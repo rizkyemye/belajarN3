@@ -92,6 +92,10 @@ where exists (
 )
 and (w.salah > 0 or w.lambat > 0);
 
+-- Tanpa baris ini view membaca tabel dengan hak pemiliknya, jadi catatan semua user
+-- bisa dibaca siapa pun (RLS di word_stats terlewati).
+alter view public.v_review_kata set (security_invoker = on);
+revoke all on public.v_review_kata from anon;
 grant select on public.v_review_kata to authenticated;
 
 -- 4) FUNGSI IMPOR DATA LAMA (waktu belajar yang cuma tercatat di HP) ---------

@@ -6,8 +6,8 @@
 <title>Latihan Kana & Kanji — Kartu & Tulis — JLPT</title>
 <meta name="description" content="Latihan menulis hiragana dan katakana pakai jari di HP: contoh karakter, urutan goresan, dan papan tulis.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
-<link rel="stylesheet" href="../aset/style.css">
-<link rel="stylesheet" href="../aset/tema-baru.css">
+<link rel="stylesheet" href="../aset/style.css?v=50">
+<link rel="stylesheet" href="../aset/tema-baru.css?v=50">
 <style>
     .tw-mode { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin: 0 0 14px; }
     .tw-mode button { min-height: 48px; border-radius: 14px; border: 2px solid #e2e8f0; background: #f8fafc;
@@ -338,7 +338,7 @@
 
     function gambarPanduan() {
         const k = daftarKini()[kini];
-        const d = data[k] || { s: [], r: "" };
+        const d = (data && data[k]) || { s: [], r: "" };
         elHuruf.firstChild.nodeValue = k;
         elRomaji.textContent = d.r || "";
         elPanduan.innerHTML = d.s.map(function (p) { return '<path d="' + p + '"></path>'; }).join("");
@@ -489,6 +489,8 @@
         if (pertama) kfTerbuka = false;
         else { kfTerbuka = false; }
         if (!deck.length) {
+            document.getElementById("kfSisa").textContent = 0;
+            document.getElementById("kfDepan").style.display = "";
             document.getElementById("kfDepan").textContent = "🎉";
             document.getElementById("kfDepan").style.fontSize = "3rem";
             document.getElementById("kfBelakang").style.display = "none";
@@ -557,7 +559,7 @@
     function muatKanji() {
         if (dataKanji) return Promise.resolve();
         return Promise.all([
-            fetch("../aset/kanji-svg.json").then(function (r) { return r.json(); }),
+            fetch("../aset/kanji-svg.json?v=2").then(function (r) { return r.json(); }),
             fetch("../aset/kanji-contoh.json").then(function (r) { return r.json(); }),
             fetch("../aset/kanji.json").then(function (r) { return r.json(); })
         ]).then(function (g) {
@@ -587,6 +589,6 @@
     if (mUrl === "kanji") { const bk = document.querySelector('.tw-mode button[data-mode="kanji"]'); if (bk) bk.click(); }
 })();
 </script>
-<script src="../aset/nav-statis.js?v=1"></script>
+<script src="../aset/nav-statis.js?v=50"></script>
 </body>
 </html>

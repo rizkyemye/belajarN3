@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Review Kosakata — JLPT N3 Master</title>
-<link rel="stylesheet" href="../aset/style.css?v=12">
+<link rel="stylesheet" href="../aset/style.css?v=50">
 <style>
     .rv-card { background:#fff; border:1px solid #eef2f7; border-radius:16px; padding:18px; margin-bottom:14px; box-shadow:0 2px 10px rgba(15,23,42,.05); }
     .rv-card h2 { font-size:1.1rem; margin:0 0 6px; color:#0f172a; }
@@ -36,7 +36,7 @@
         .rv-card h2 { font-size: 1rem; }
     }
 </style>
-    <link rel="stylesheet" href="../aset/tema-baru.css?v=26">
+    <link rel="stylesheet" href="../aset/tema-baru.css?v=50">
 </head>
 <body>
 <div class="app-container">
@@ -121,9 +121,9 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="../aset/supabase-config.js"></script>
-<script src="../aset/n3-auth.js?v=14"></script>
-<script src="../aset/level.js"></script>
-<script src="../aset/n3-srs.js"></script>
+<script src="../aset/n3-auth.js?v=50"></script>
+<script src="../aset/level.js?v=50"></script>
+<script src="../aset/n3-srs.js?v=50"></script>
 <script>
 /* ============ REVIEW KOSAKATA ============ */
 let rvData = [];        // semua entri dari ../aset/data.json
@@ -131,7 +131,7 @@ let rvQueue = [];       // antrean kartu yang sedang direview
 let rvIndexUlang = [];  // kartu yang perlu diulang (masih susah)
 let rvDone = 0;
 let rvMode = "susah";
-let rvAmbang = 3;
+let rvAmbang = 20;          // samakan dengan pilihan bawaan di #rvAmbang
 let rvMulaiKartu = 0;
 
 function ambilEntri(kata) {
@@ -147,7 +147,7 @@ function pisahContoh(raw) {
     if (potong === -1) return { arti: t.trim(), jp: "", id: "" };
     const arti = t.slice(0, potong).trim();
     const sisa = t.slice(potong + "【Contoh Kalimat】".length).trim().split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
-    return { arti: arti, jp: sisa.slice(0, -1).join(" "), id: sisa.length ? sisa[sisa.length - 1] : "" };
+    return { arti: arti, jp: (sisa.length > 1 ? sisa.slice(0, -1) : sisa).join(" "), id: sisa.length > 1 ? sisa[sisa.length - 1] : "" };
 }
 function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -157,25 +157,12 @@ function esc(s) {
 function hariSelesaiLokal() {
     const h = [];
     function tambah(x) { x = Number(x); if (x && h.indexOf(x) === -1) h.push(x); }
-    try { (window.N3 && N3.hariSelesai ? N3.hariSelesai() : (JSON.parse(localStorage.getItem("completed_quiz_days")) || [])).forEach(tambah); } catch (e) {}
+    try { N3.hariSelesai().forEach(tambah); } catch (e) {}
     return h.sort(function (a, b) { return a - b; });
 }
 function kataSusahLokal() {
     if (window.N3 && N3.kataSusah) return N3.kataSusah(rvAmbang);
-    // fallback kalau n3-auth belum siap
-    try {
-        const u = localStorage.getItem("n3_username") || localStorage.getItem("jlpt_current_user") || "-";
-        const semua = JSON.parse(localStorage.getItem("n3_kata_" + u) || "{}");
-        const hari = hariSelesaiLokal();
-        return Object.keys(semua).filter(function (k) {
-            const s = semua[k] || {};
-            return hari.indexOf(Number(s.day)) !== -1 && ((s.salah || 0) > 0 || (s.lambat || 0) > 0);
-        }).map(function (k) {
-            const s = semua[k];
-            return { kata: k, day: Number(s.day) || 0, salah: s.salah || 0, lambat: s.lambat || 0,
-                     skor: (s.salah || 0) * 3 + (s.lambat || 0) * 2 };
-        }).sort(function (a, b) { return b.skor - a.skor; });
-    } catch (e) { return []; }
+    return [];
 }
 
 function perbaruiRingkasan() {
@@ -273,6 +260,9 @@ function tampilkanKartu() {
     const e = kartu.entri;
     const p = pisahContoh(e.back);
 
+    // balik tanpa animasi dulu, supaya jawaban kartu berikutnya tidak sempat kelihatan
+    const fc = document.getElementById("rvFlashcard");
+    fc.style.transition = "none"; fc.classList.remove("flipped"); void fc.offsetWidth; fc.style.transition = "";
     document.getElementById("rvFront").textContent = String(e.front).trim();
     document.getElementById("rvBack").innerHTML =
         '<div class="back-wrap">' +
@@ -284,7 +274,6 @@ function tampilkanKartu() {
                     '</div>' : '') +
         '</div>';
 
-    document.getElementById("rvFlashcard").classList.remove("flipped");
     document.getElementById("rvRating").style.display = "none";
     document.getElementById("rvSisa").textContent = "Sisa: " + rvQueue.length + " kartu";
     document.getElementById("rvDone").textContent = "Selesai: " + rvDone;
@@ -372,6 +361,6 @@ document.getElementById("rvAmbang").addEventListener("change", function () {
     perbaruiRingkasan();
 })();
 </script>
-<script src="../aset/nav-statis.js?v=1"></script>
+<script src="../aset/nav-statis.js?v=50"></script>
 </body>
 </html>

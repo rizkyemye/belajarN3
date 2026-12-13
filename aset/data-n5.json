@@ -81,7 +81,7 @@
  },
  {
   "front": "いいえ",
-  "back": "tidak\n\n【Contoh Kalimat】\nいいえ、ちがいます。",
+  "back": "tidak\n\n【Contoh Kalimat】\nいいえ、ちがいます。\n(Tidak, bukan begitu.)",
   "day": 1,
   "furi": "いいえ、ちがいます。",
   "kata_kana": "いいえ",
@@ -113,7 +113,7 @@
  },
  {
   "front": "いす",
-  "back": "kursi\n\n【Contoh Kalimat】\nいすに座ってください。",
+  "back": "kursi\n\n【Contoh Kalimat】\nいすに座ってください。\n(Silakan duduk di kursi.)",
   "day": 1,
   "furi": "いすに座ってください。",
   "kata_kana": "いす",
@@ -121,7 +121,7 @@
  },
  {
   "front": "いちばん",
-  "back": "paling\n\n【Contoh Kalimat】\nこの店が一番安いです。",
+  "back": "paling\n\n【Contoh Kalimat】\nこの店が一番安いです。\n(Toko ini yang paling murah.)",
   "day": 1,
   "furi": "この<ruby>店<rt>みせ</rt></ruby>が<ruby>一番<rt>いちばん</rt></ruby><ruby>安<rt>やす</rt></ruby>いです。",
   "kata_kana": "いちばん",
@@ -153,7 +153,7 @@
  },
  {
   "front": "ええ",
-  "back": "ya\n\n【Contoh Kalimat】\nええ、そうです。",
+  "back": "ya\n\n【Contoh Kalimat】\nええ、そうです。\n(Ya, benar.)",
   "day": 1,
   "furi": "ええ、そうです。",
   "kata_kana": "ええ",
@@ -209,7 +209,7 @@
  },
  {
   "front": "お菓子",
-  "back": "kue/cemilan\n\n【Contoh Kalimat】\nお菓子を買ってきて。",
+  "back": "kue/cemilan\n\n【Contoh Kalimat】\nお菓子を買ってきて。\n(Tolong belikan camilan.)",
   "day": 1,
   "furi": "<ruby>お菓子<rt>おかし</rt></ruby>を<ruby>買<rt>か</rt></ruby>ってきて。",
   "kata_kana": "おかし",
@@ -217,7 +217,7 @@
  },
  {
   "front": "お金",
-  "back": "uang\n\n【Contoh Kalimat】\nお金はどこにありますか。",
+  "back": "uang\n\n【Contoh Kalimat】\nお金はどこにありますか。\n(Uangnya ada di mana?)",
   "day": 1,
   "furi": "<ruby>お金<rt>おかね</rt></ruby>はどこにありますか。",
   "kata_kana": "おかね",
@@ -225,7 +225,7 @@
  },
  {
   "front": "お兄さん",
-  "back": "kakak laki-laki (orang lain)\n\n【Contoh Kalimat】\nお兄さんを連れてきてね。",
+  "back": "kakak laki-laki (orang lain)\n\n【Contoh Kalimat】\nお兄さんを連れてきてね。\n(Ajak kakak laki-lakimu ke sini ya.)",
   "day": 1,
   "furi": "<ruby>お兄<rt>おにい</rt></ruby>さんを<ruby>連<rt>つ</rt></ruby>れてきてね。",
   "kata_kana": "おにいさん",
@@ -233,7 +233,7 @@
  },
  {
   "front": "お皿",
-  "back": "piring\n\n【Contoh Kalimat】\nお皿を洗って。",
+  "back": "piring\n\n【Contoh Kalimat】\nお皿を洗って。\n(Cuci piringnya.)",
   "day": 1,
   "furi": "<ruby>お皿<rt>おさら</rt></ruby>を<ruby>洗<rt>あら</rt></ruby>って。",
   "kata_kana": "おさら",
@@ -241,7 +241,7 @@
  },
  {
   "front": "お姉さん",
-  "back": "kakak perempuan (orang lain)\n\n【Contoh Kalimat】\nお姉さんに聞いてみて。",
+  "back": "kakak perempuan (orang lain)\n\n【Contoh Kalimat】\nお姉さんに聞いてみて。\n(Coba tanya kakak perempuanmu.)",
   "day": 1,
   "furi": "<ruby>お姉<rt>おねえ</rt></ruby>さんに<ruby>聞<rt>き</rt></ruby>いてみて。",
   "kata_kana": "おねえさん",
@@ -249,7 +249,7 @@
  },
  {
   "front": "お手洗い",
-  "back": "toilet\n\n【Contoh Kalimat】\nお手洗いはどこですか。",
+  "back": "toilet\n\n【Contoh Kalimat】\nお手洗いはどこですか。\n(Toiletnya di mana?)",
   "day": 1,
   "furi": "<ruby>お手洗<rt>おてあら</rt></ruby>いはどこですか。",
   "kata_kana": "おてあらい",
@@ -257,7 +257,7 @@
  },
  {
   "front": "お酒",
-  "back": "minuman beralkohol\n\n【Contoh Kalimat】\nお酒を飲みましょう。",
+  "back": "minuman beralkohol\n\n【Contoh Kalimat】\nお酒を飲みましょう。\n(Ayo minum sake.)",
   "day": 1,
   "furi": "<ruby>お酒<rt>おさけ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>みましょう。",
   "kata_kana": "おさけ",
@@ -265,7 +265,7 @@
  },
  {
   "front": "お茶",
-  "back": "teh\n\n【Contoh Kalimat】\nお茶を飲みませんか。",
+  "back": "teh\n\n【Contoh Kalimat】\nお茶を飲みませんか。\n(Mau minum teh?)",
   "day": 1,
   "furi": "<ruby>お茶<rt>おちゃ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>みませんか。",
   "kata_kana": "おちゃ",
@@ -273,7 +273,7 @@
  },
  {
   "front": "お父さん",
-  "back": "ayah\n\n【Contoh Kalimat】\nお父さんはどこですか。",
+  "back": "ayah\n\n【Contoh Kalimat】\nお父さんはどこですか。\n(Ayah ada di mana?)",
   "day": 1,
   "furi": "<ruby>お父<rt>おとう</rt></ruby>さんはどこですか。",
   "kata_kana": "おとうさん",
@@ -281,7 +281,7 @@
  },
  {
   "front": "お風呂",
-  "back": "mandi (air panas)\n\n【Contoh Kalimat】\nお風呂に入りましょう。",
+  "back": "mandi (air panas)\n\n【Contoh Kalimat】\nお風呂に入りましょう。\n(Ayo mandi.)",
   "day": 1,
   "furi": "<ruby>お風呂<rt>おふろ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>りましょう。",
   "kata_kana": "おふろ",
@@ -289,7 +289,7 @@
  },
  {
   "front": "お弁当",
-  "back": "bekal makan\n\n【Contoh Kalimat】\nお弁当を持って行きます。",
+  "back": "bekal makan\n\n【Contoh Kalimat】\nお弁当を持って行きます。\n(Aku akan membawa bekal.)",
   "day": 1,
   "furi": "<ruby>お弁当<rt>おべんとう</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>きます。",
   "kata_kana": "おべんとう",
@@ -297,7 +297,7 @@
  },
  {
   "front": "お母さん",
-  "back": "ibu\n\n【Contoh Kalimat】\nお母さんはどこですか。",
+  "back": "ibu\n\n【Contoh Kalimat】\nお母さんはどこですか。\n(Ibu ada di mana?)",
   "day": 1,
   "furi": "<ruby>お母<rt>おかあ</rt></ruby>さんはどこですか。",
   "kata_kana": "おかあさん",
@@ -305,7 +305,7 @@
  },
  {
   "front": "かかる",
-  "back": "memakan waktu/biaya\n\n【Contoh Kalimat】\nこの工事は三か月かかる。",
+  "back": "memakan waktu/biaya\n\n【Contoh Kalimat】\nこの工事は三か月かかる。\n(Konstruksi ini memakan waktu tiga bulan.)",
   "day": 1,
   "furi": "この<ruby>工事<rt>こうじ</rt></ruby>は<ruby>三<rt>さん</rt></ruby>か<ruby>月<rt>げつ</rt></ruby>かかる。",
   "kata_kana": "かかる",
@@ -321,7 +321,7 @@
  },
  {
   "front": "かける",
-  "back": "menelepon\n\n【Contoh Kalimat】\n友だちに電話をかける。",
+  "back": "menelepon\n\n【Contoh Kalimat】\n友だちに電話をかける。\n(Menelepon teman.)",
   "day": 1,
   "furi": "<ruby>友<rt>とも</rt></ruby>だちに<ruby>電話<rt>でんわ</rt></ruby>をかける。",
   "kata_kana": "かける",
@@ -393,7 +393,7 @@
  },
  {
   "front": "ください",
-  "back": "tolong (mohon)\n\n【Contoh Kalimat】\n塩をください。",
+  "back": "tolong (mohon)\n\n【Contoh Kalimat】\n塩をください。\n(Tolong ambilkan garam.)",
   "day": 1,
   "furi": "<ruby>塩<rt>しお</rt></ruby>をください。",
   "kata_kana": "ください",
@@ -409,7 +409,7 @@
  },
  {
   "front": "グラム",
-  "back": "gram\n\n【Contoh Kalimat】\n砂糖をグラムで量ってください。",
+  "back": "gram\n\n【Contoh Kalimat】\n砂糖をグラムで量ってください。\n(Tolong timbang gulanya dalam gram.)",
   "day": 2,
   "furi": "<ruby>砂糖<rt>さとう</rt></ruby>を<ruby>グラム<rt>グラム</rt></ruby>で<ruby>量<rt>はか</rt></ruby>ってください。",
   "kata_kana": "グラム",
@@ -425,7 +425,7 @@
  },
  {
   "front": "コーヒー",
-  "back": "kopi\n\n【Contoh Kalimat】\nコーヒーを飲む？",
+  "back": "kopi\n\n【Contoh Kalimat】\nコーヒーを飲む？\n(Mau minum kopi?)",
   "day": 2,
   "furi": "コーヒーを<ruby>飲<rt>の</rt></ruby>む？",
   "kata_kana": "コーヒー",
@@ -441,7 +441,7 @@
  },
  {
   "front": "こちら",
-  "back": "ini / sini (bentuk sopan)\n\n【Contoh Kalimat】\nこちらへどうぞ。",
+  "back": "ini / sini (bentuk sopan)\n\n【Contoh Kalimat】\nこちらへどうぞ。\n(Silakan lewat sini.)",
   "day": 2,
   "furi": "こちらへどうぞ。",
   "kata_kana": "こちら",
@@ -465,7 +465,7 @@
  },
  {
   "front": "この",
-  "back": "ini (kata tunjuk + nomina)\n\n【Contoh Kalimat】\nこの本は面白い。",
+  "back": "ini (kata tunjuk + nomina)\n\n【Contoh Kalimat】\nこの本は面白い。\n(Buku ini menarik.)",
   "day": 2,
   "furi": "この<ruby>本<rt>ほん</rt></ruby>は<ruby>面白<rt>おもしろ</rt></ruby>い。",
   "kata_kana": "この",
@@ -481,7 +481,7 @@
  },
  {
   "front": "これ",
-  "back": "ini\n\n【Contoh Kalimat】\nこれは本当だ。",
+  "back": "ini\n\n【Contoh Kalimat】\nこれは本当だ。\n(Ini benar.)",
   "day": 2,
   "furi": "これは<ruby>本当<rt>ほんとう</rt></ruby>だ。",
   "kata_kana": "これ",
@@ -489,7 +489,7 @@
  },
  {
   "front": "こんな",
-  "back": "seperti ini\n\n【Contoh Kalimat】\nこんな所は出よう。",
+  "back": "seperti ini\n\n【Contoh Kalimat】\nこんな所は出よう。\n(Ayo keluar dari tempat seperti ini.)",
   "day": 2,
   "furi": "こんな<ruby>所<rt>ところ</rt></ruby>は<ruby>出<rt>で</rt></ruby>よう。",
   "kata_kana": "こんな",
@@ -497,7 +497,7 @@
  },
  {
   "front": "さあ",
-  "back": "ayo / nah\n\n【Contoh Kalimat】\nさあ、乗って。",
+  "back": "ayo / nah\n\n【Contoh Kalimat】\nさあ、乗って。\n(Ayo, naik.)",
   "day": 2,
   "furi": "さあ、<ruby>乗<rt>の</rt></ruby>って。",
   "kata_kana": "さあ",
@@ -521,7 +521,7 @@
  },
  {
   "front": "シャワー",
-  "back": "pancuran / shower\n\n【Contoh Kalimat】\nシャワーを浴びるの？",
+  "back": "pancuran / shower\n\n【Contoh Kalimat】\nシャワーを浴びるの？\n(Kamu mau mandi (shower)?)",
   "day": 2,
   "furi": "シャワーを<ruby>浴<rt>あ</rt></ruby>びるの？",
   "kata_kana": "シャワー",
@@ -585,7 +585,7 @@
  },
  {
   "front": "する",
-  "back": "melakukan\n\n【Contoh Kalimat】\n宿題をする。",
+  "back": "melakukan\n\n【Contoh Kalimat】\n宿題をする。\n(Mengerjakan PR.)",
   "day": 2,
   "furi": "<ruby>宿題<rt>しゅくだい</rt></ruby>をする。",
   "kata_kana": "する",
@@ -625,7 +625,7 @@
  },
  {
   "front": "そちら",
-  "back": "di sana / Anda (sopan)\n\n【Contoh Kalimat】\nそちらはどうですか。",
+  "back": "di sana / Anda (sopan)\n\n【Contoh Kalimat】\nそちらはどうですか。\n(Bagaimana keadaan di sana?)",
   "day": 2,
   "furi": "そちらはどうですか。",
   "kata_kana": "そちら",
@@ -657,7 +657,7 @@
  },
  {
   "front": "それ",
-  "back": "itu\n\n【Contoh Kalimat】\nそれは何？",
+  "back": "itu\n\n【Contoh Kalimat】\nそれは何？\n(Itu apa?)",
   "day": 2,
   "furi": "それは<ruby>何<rt>なに</rt></ruby>？",
   "kata_kana": "それ",
@@ -673,7 +673,7 @@
  },
  {
   "front": "それでは",
-  "back": "kalau begitu\n\n【Contoh Kalimat】\nそれでは、始めましょう。",
+  "back": "kalau begitu\n\n【Contoh Kalimat】\nそれでは、始めましょう。\n(Kalau begitu, mari kita mulai.)",
   "day": 2,
   "furi": "それでは、<ruby>始<rt>はじ</rt></ruby>めましょう。",
   "kata_kana": "それでは",
@@ -681,7 +681,7 @@
  },
  {
   "front": "たいへん",
-  "back": "sangat / berat, sulit\n\n【Contoh Kalimat】\nたいへんですね。",
+  "back": "sangat / berat, sulit\n\n【Contoh Kalimat】\nたいへんですね。\n(Berat ya.)",
   "day": 2,
   "furi": "たいへんですね。",
   "kata_kana": "たいへん",
@@ -689,7 +689,7 @@
  },
  {
   "front": "たくさん",
-  "back": "banyak\n\n【Contoh Kalimat】\nたくさん食べた。",
+  "back": "banyak\n\n【Contoh Kalimat】\nたくさん食べた。\n(Aku makan banyak.)",
   "day": 2,
   "furi": "たくさん<ruby>食<rt>た</rt></ruby>べた。",
   "kata_kana": "たくさん",
@@ -705,9 +705,9 @@
  },
  {
   "front": "たて",
-  "back": "mendirikan / menegakkan\n\n【Contoh Kalimat】\n柱をたてる。",
+  "back": "vertikal; arah tegak; panjang (dari atas ke bawah)\n\n【Contoh Kalimat】\nたての線を引いてください。\n(Tolong tarik garis vertikal.)",
   "day": 2,
-  "furi": "<ruby>柱<rt>はしら</rt></ruby>をたてる。",
+  "furi": "たての<ruby>線<rt>せん</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>いてください。",
   "kata_kana": "たて",
   "kata_kanji": "縦"
  },
@@ -753,7 +753,7 @@
  },
  {
   "front": "つける",
-  "back": "memasang/menempelkan\n\n【Contoh Kalimat】\nエアコンをつけてください。",
+  "back": "memasang/menempelkan\n\n【Contoh Kalimat】\nエアコンをつけてください。\n(Tolong nyalakan AC.)",
   "day": 2,
   "furi": "エアコンをつけてください。",
   "kata_kana": "つける",
@@ -769,7 +769,7 @@
  },
  {
   "front": "テープ",
-  "back": "selotip / pita perekat (perekat)\n\n【Contoh Kalimat】\nテープで紙をとめてください。",
+  "back": "selotip / pita perekat (perekat)\n\n【Contoh Kalimat】\nテープで紙をとめてください。\n(Tolong rekatkan kertasnya dengan selotip.)",
   "day": 2,
   "furi": "テープで紙をとめてください。",
   "kata_kana": "テープ",
@@ -785,7 +785,7 @@
  },
  {
   "front": "テープレコーダー",
-  "back": "perekam kaset (tape recorder)\n\n【Contoh Kalimat】\nテープレコーダーで音を録る。",
+  "back": "perekam kaset (tape recorder)\n\n【Contoh Kalimat】\nテープレコーダーで音を録る。\n(Merekam suara dengan tape recorder.)",
   "day": 2,
   "furi": "テープレコーダーで音を録る。",
   "kata_kana": "テープレコーダー",
@@ -801,7 +801,7 @@
  },
  {
   "front": "テスト",
-  "back": "tes\n\n【Contoh Kalimat】\n明日テストがあります。",
+  "back": "tes\n\n【Contoh Kalimat】\n明日テストがあります。\n(Besok ada ujian.)",
   "day": 3,
   "furi": "明日テストがあります。",
   "kata_kana": "テスト",
@@ -825,7 +825,7 @@
  },
  {
   "front": "でも",
-  "back": "tapi\n\n【Contoh Kalimat】\n安いです。でも、買いません。",
+  "back": "tapi\n\n【Contoh Kalimat】\n安いです。でも、買いません。\n(Murah. Tapi, aku tidak beli.)",
   "day": 3,
   "furi": "安いです。でも、買いません。",
   "kata_kana": "でも",
@@ -849,7 +849,7 @@
  },
  {
   "front": "トイレ",
-  "back": "toilet\n\n【Contoh Kalimat】\nトイレはどこですか。",
+  "back": "toilet\n\n【Contoh Kalimat】\nトイレはどこですか。\n(Toiletnya di mana?)",
   "day": 3,
   "furi": "トイレはどこですか。",
   "kata_kana": "トイレ",
@@ -857,7 +857,7 @@
  },
  {
   "front": "どう",
-  "back": "bagaimana\n\n【Contoh Kalimat】\n味はどうですか。",
+  "back": "bagaimana\n\n【Contoh Kalimat】\n味はどうですか。\n(Bagaimana rasanya?)",
   "day": 3,
   "furi": "味はどうですか。",
   "kata_kana": "どう",
@@ -881,7 +881,7 @@
  },
  {
   "front": "どうも",
-  "back": "terima kasih / maaf\n\n【Contoh Kalimat】\nどうもありがとう。",
+  "back": "terima kasih / maaf\n\n【Contoh Kalimat】\nどうもありがとう。\n(Terima kasih banyak.)",
   "day": 3,
   "furi": "どうもありがとう。",
   "kata_kana": "どうも",
@@ -969,7 +969,7 @@
  },
  {
   "front": "なる",
-  "back": "menjadi\n\n【Contoh Kalimat】\n先生になる。",
+  "back": "menjadi\n\n【Contoh Kalimat】\n先生になる。\n(Menjadi guru.)",
   "day": 3,
   "furi": "先生になる。",
   "kata_kana": "なる",
@@ -977,7 +977,7 @@
  },
  {
   "front": "ニュース",
-  "back": "berita\n\n【Contoh Kalimat】\nニュースを見ます。",
+  "back": "berita\n\n【Contoh Kalimat】\nニュースを見ます。\n(Aku menonton berita.)",
   "day": 3,
   "furi": "<ruby>ニュース<rt>ニュース</rt></ruby>を<ruby>見<rt>み</rt></ruby>ます。",
   "kata_kana": "ニュース",
@@ -993,7 +993,7 @@
  },
  {
   "front": "ノート",
-  "back": "buku catatan\n\n【Contoh Kalimat】\nノートに書いてください。",
+  "back": "buku catatan\n\n【Contoh Kalimat】\nノートに書いてください。\n(Tolong tulis di buku catatan.)",
   "day": 3,
   "furi": "ノートに書いてください。",
   "kata_kana": "ノート",
@@ -1017,7 +1017,7 @@
  },
  {
   "front": "はく",
-  "back": "memakai (bawahan/sepatu)\n\n【Contoh Kalimat】\nズボンをはく。",
+  "back": "memakai (bawahan/sepatu)\n\n【Contoh Kalimat】\nズボンをはく。\n(Memakai celana.)",
   "day": 3,
   "furi": "ズボンをはく。",
   "kata_kana": "はく",
@@ -1025,7 +1025,7 @@
  },
  {
   "front": "はし",
-  "back": "sumpit\n\n【Contoh Kalimat】\nはしで食べる。",
+  "back": "sumpit\n\n【Contoh Kalimat】\nはしで食べる。\n(Makan dengan sumpit.)",
   "day": 3,
   "furi": "はしで食べる。",
   "kata_kana": "はし",
@@ -1033,7 +1033,7 @@
  },
  {
   "front": "バス",
-  "back": "bus\n\n【Contoh Kalimat】\nバスで行きます。",
+  "back": "bus\n\n【Contoh Kalimat】\nバスで行きます。\n(Aku pergi naik bus.)",
   "day": 3,
   "furi": "バスで行きます。",
   "kata_kana": "バス",
@@ -1049,7 +1049,7 @@
  },
  {
   "front": "パン",
-  "back": "roti\n\n【Contoh Kalimat】\nパンを食べます。",
+  "back": "roti\n\n【Contoh Kalimat】\nパンを食べます。\n(Aku makan roti.)",
   "day": 3,
   "furi": "パンを食べます。",
   "kata_kana": "パン",
@@ -1089,7 +1089,7 @@
  },
  {
   "front": "ふろ",
-  "back": "mandi (air panas); pemandian\n\n【Contoh Kalimat】\n彼はふろに入った。",
+  "back": "mandi (air panas); pemandian\n\n【Contoh Kalimat】\n彼はふろに入った。\n(Dia masuk ke bak mandi.)",
   "day": 3,
   "furi": "彼はふろに入った。",
   "kata_kana": "ふろ",
@@ -1105,7 +1105,7 @@
  },
  {
   "front": "ベッド",
-  "back": "tempat tidur\n\n【Contoh Kalimat】\nベッドで寝てください。",
+  "back": "tempat tidur\n\n【Contoh Kalimat】\nベッドで寝てください。\n(Silakan tidur di ranjang.)",
   "day": 3,
   "furi": "ベッドで<ruby>寝<rt>ね</rt></ruby>てください。",
   "kata_kana": "べっど",
@@ -1129,7 +1129,7 @@
  },
  {
   "front": "ボールペン",
-  "back": "pulpen\n\n【Contoh Kalimat】\nボールペンで書いてください。",
+  "back": "pulpen\n\n【Contoh Kalimat】\nボールペンで書いてください。\n(Tolong tulis dengan bolpoin.)",
   "day": 3,
   "furi": "ボールペンで書いてください。",
   "kata_kana": "ぼーるぺん",
@@ -1145,7 +1145,7 @@
  },
  {
   "front": "ポケット",
-  "back": "kantong (saku)\n\n【Contoh Kalimat】\nポケットに鍵を入れた。",
+  "back": "kantong (saku)\n\n【Contoh Kalimat】\nポケットに鍵を入れた。\n(Aku memasukkan kunci ke saku.)",
   "day": 3,
   "furi": "ポケットに<ruby>鍵<rt>かぎ</rt></ruby>を<ruby>入<rt>い</rt></ruby>れた。",
   "kata_kana": "ぽけっと",
@@ -1153,7 +1153,7 @@
  },
  {
   "front": "ポスト",
-  "back": "kotak pos\n\n【Contoh Kalimat】\n手紙をポストに入れた。",
+  "back": "kotak pos\n\n【Contoh Kalimat】\n手紙をポストに入れた。\n(Aku memasukkan surat ke kotak pos.)",
   "day": 3,
   "furi": "手紙をポストに入れた。",
   "kata_kana": "ぽすと",
@@ -1161,7 +1161,7 @@
  },
  {
   "front": "ボタン",
-  "back": "tombol; kancing\n\n【Contoh Kalimat】\nボタンを押してください。",
+  "back": "tombol; kancing\n\n【Contoh Kalimat】\nボタンを押してください。\n(Tolong tekan tombolnya.)",
   "day": 3,
   "furi": "ボタンを<ruby>押<rt>お</rt></ruby>してください。",
   "kata_kana": "ぼたん",
@@ -1169,7 +1169,7 @@
  },
  {
   "front": "ホテル",
-  "back": "hotel\n\n【Contoh Kalimat】\n今、ホテルにいます。",
+  "back": "hotel\n\n【Contoh Kalimat】\n今、ホテルにいます。\n(Sekarang aku ada di hotel.)",
   "day": 3,
   "furi": "今、ホテルにいます。",
   "kata_kana": "ほてる",
@@ -1177,7 +1177,7 @@
  },
  {
   "front": "ほんとう",
-  "back": "benar-benar\n\n【Contoh Kalimat】\nほんとうにうれしいです。",
+  "back": "benar-benar\n\n【Contoh Kalimat】\nほんとうにうれしいです。\n(Aku sungguh senang.)",
   "day": 3,
   "furi": "ほんとうにうれしいです。",
   "kata_kana": "ほんとう",
@@ -1209,7 +1209,7 @@
  },
  {
   "front": "まっすぐ",
-  "back": "lurus (terus)\n\n【Contoh Kalimat】\nまっすぐ行ってください。",
+  "back": "lurus (terus)\n\n【Contoh Kalimat】\nまっすぐ行ってください。\n(Silakan jalan lurus.)",
   "day": 4,
   "furi": "まっすぐ<ruby>行<rt>い</rt></ruby>ってください。",
   "kata_kana": "まっすぐ",
@@ -1225,7 +1225,7 @@
  },
  {
   "front": "みんな",
-  "back": "semua orang\n\n【Contoh Kalimat】\nみんなで行きます。",
+  "back": "semua orang\n\n【Contoh Kalimat】\nみんなで行きます。\n(Kita pergi bersama-sama.)",
   "day": 4,
   "furi": "みんなで行きます。",
   "kata_kana": "みんな",
@@ -1233,7 +1233,7 @@
  },
  {
   "front": "メートル",
-  "back": "meter\n\n【Contoh Kalimat】\n彼は７０メートル投げた。",
+  "back": "meter\n\n【Contoh Kalimat】\n彼は７０メートル投げた。\n(Dia melempar sejauh 70 meter.)",
   "day": 4,
   "furi": "彼は７０メートル投げた。",
   "kata_kana": "めーとる",
@@ -1249,7 +1249,7 @@
  },
  {
   "front": "もう一度",
-  "back": "sekali lagi\n\n【Contoh Kalimat】\nもう一度言ってください。",
+  "back": "sekali lagi\n\n【Contoh Kalimat】\nもう一度言ってください。\n(Tolong katakan sekali lagi.)",
   "day": 4,
   "furi": "もう<ruby>一度<rt>いちど</rt></ruby><ruby>言<rt>い</rt></ruby>ってください。",
   "kata_kana": "もういちど",
@@ -1257,7 +1257,7 @@
  },
  {
   "front": "もっと",
-  "back": "lebih (banyak/lagi)\n\n【Contoh Kalimat】\nもっと欲しいです。",
+  "back": "lebih (banyak/lagi)\n\n【Contoh Kalimat】\nもっと欲しいです。\n(Aku mau lebih banyak.)",
   "day": 4,
   "furi": "もっと<ruby>欲<rt>ほ</rt></ruby>しいです。",
   "kata_kana": "もっと",
@@ -1265,7 +1265,7 @@
  },
  {
   "front": "やる",
-  "back": "melakukan\n\n【Contoh Kalimat】\n宿題をやる。",
+  "back": "melakukan\n\n【Contoh Kalimat】\n宿題をやる。\n(Mengerjakan PR.)",
   "day": 4,
   "furi": "<ruby>宿題<rt>しゅくだい</rt></ruby>をやる。",
   "kata_kana": "やる",
@@ -1273,7 +1273,7 @@
  },
  {
   "front": "ゆっくりと",
-  "back": "dengan perlahan\n\n【Contoh Kalimat】\nゆっくりと歩いてください。",
+  "back": "dengan perlahan\n\n【Contoh Kalimat】\nゆっくりと歩いてください。\n(Tolong berjalan pelan-pelan.)",
   "day": 4,
   "furi": "ゆっくりと<ruby>歩<rt>ある</rt></ruby>いてください。",
   "kata_kana": "ゆっくりと",
@@ -1281,7 +1281,7 @@
  },
  {
   "front": "よく",
-  "back": "sering\n\n【Contoh Kalimat】\nよく映画を見ます。",
+  "back": "sering\n\n【Contoh Kalimat】\nよく映画を見ます。\n(Aku sering menonton film.)",
   "day": 4,
   "furi": "よく<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>ます。",
   "kata_kana": "よく",
@@ -1289,7 +1289,7 @@
  },
  {
   "front": "ラジオ",
-  "back": "radio\n\n【Contoh Kalimat】\nラジオを切った？",
+  "back": "radio\n\n【Contoh Kalimat】\nラジオを切った？\n(Radionya sudah dimatikan?)",
   "day": 4,
   "furi": "ラジオを<ruby>切<rt>き</rt></ruby>った？",
   "kata_kana": "らじお",
@@ -1297,7 +1297,7 @@
  },
  {
   "front": "りっぱ",
-  "back": "hebat\n\n【Contoh Kalimat】\n彼はりっぱな医者です。",
+  "back": "hebat\n\n【Contoh Kalimat】\n彼はりっぱな医者です。\n(Dia dokter yang hebat.)",
   "day": 4,
   "furi": "<ruby>彼<rt>かれ</rt></ruby>はりっぱな<ruby>医者<rt>いしゃ</rt></ruby>です。",
   "kata_kana": "りっぱ",
@@ -1305,7 +1305,7 @@
  },
  {
   "front": "レコード",
-  "back": "piringan hitam\n\n【Contoh Kalimat】\n彼はレコードを持っています。",
+  "back": "piringan hitam\n\n【Contoh Kalimat】\n彼はレコードを持っています。\n(Dia punya piringan hitam.)",
   "day": 4,
   "furi": "彼はレコードを持っています。",
   "kata_kana": "れこーど",
@@ -1321,7 +1321,7 @@
  },
  {
   "front": "ワイシャツ",
-  "back": "kemeja (putih)\n\n【Contoh Kalimat】\n私の白いワイシャツはどこ？",
+  "back": "kemeja (putih)\n\n【Contoh Kalimat】\n私の白いワイシャツはどこ？\n(Kemeja putihku di mana?)",
   "day": 4,
   "furi": "私の白いワイシャツはどこ？",
   "kata_kana": "わいしゃつ",
@@ -1337,7 +1337,7 @@
  },
  {
   "front": "飴",
-  "back": "permen\n\n【Contoh Kalimat】\n飴が欲しいです。",
+  "back": "permen\n\n【Contoh Kalimat】\n飴が欲しいです。\n(Aku mau permen.)",
   "day": 4,
   "furi": "<ruby>飴<rt>あめ</rt></ruby>が<ruby>欲<rt>ほ</rt></ruby>しいです。",
   "kata_kana": "あめ",
@@ -1345,7 +1345,7 @@
  },
  {
   "front": "安い",
-  "back": "murah\n\n【Contoh Kalimat】\n今日は魚が安いです。",
+  "back": "murah\n\n【Contoh Kalimat】\n今日は魚が安いです。\n(Hari ini ikannya murah.)",
   "day": 4,
   "furi": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>魚<rt>さかな</rt></ruby>が<ruby>安<rt>やす</rt></ruby>いです。",
   "kata_kana": "やすい",
@@ -1353,7 +1353,7 @@
  },
  {
   "front": "暗い",
-  "back": "gelap\n\n【Contoh Kalimat】\n外は暗いです。",
+  "back": "gelap\n\n【Contoh Kalimat】\n外は暗いです。\n(Di luar gelap.)",
   "day": 4,
   "furi": "<ruby>外<rt>そと</rt></ruby>は<ruby>暗<rt>くら</rt></ruby>いです。",
   "kata_kana": "くらい",
@@ -1361,7 +1361,7 @@
  },
  {
   "front": "意味",
-  "back": "arti; makna\n\n【Contoh Kalimat】\nどういう意味ですか。",
+  "back": "arti; makna\n\n【Contoh Kalimat】\nどういう意味ですか。\n(Apa maksudnya?)",
   "day": 4,
   "furi": "どういう<ruby>意味<rt>いみ</rt></ruby>ですか。",
   "kata_kana": "いみ",
@@ -1369,7 +1369,7 @@
  },
  {
   "front": "易しい",
-  "back": "mudah\n\n【Contoh Kalimat】\n第２課は易しいです。",
+  "back": "mudah\n\n【Contoh Kalimat】\n第２課は易しいです。\n(Pelajaran 2 mudah.)",
   "day": 4,
   "furi": "<ruby>第<rt>だい</rt></ruby>２<ruby>課<rt>か</rt></ruby>は<ruby>易<rt>やさ</rt></ruby>しいです。",
   "kata_kana": "やさしい",
@@ -1377,7 +1377,7 @@
  },
  {
   "front": "違う",
-  "back": "berbeda; salah\n\n【Contoh Kalimat】\nそれは違います。",
+  "back": "berbeda; salah\n\n【Contoh Kalimat】\nそれは違います。\n(Itu berbeda.)",
   "day": 4,
   "furi": "それは<ruby>違<rt>ちが</rt></ruby>います。",
   "kata_kana": "ちがう",
@@ -1385,7 +1385,7 @@
  },
  {
   "front": "医者",
-  "back": "dokter\n\n【Contoh Kalimat】\n彼は医者です。",
+  "back": "dokter\n\n【Contoh Kalimat】\n彼は医者です。\n(Dia seorang dokter.)",
   "day": 4,
   "furi": "彼は医者です。",
   "kata_kana": "いしゃ",
@@ -1393,7 +1393,7 @@
  },
  {
   "front": "一",
-  "back": "satu\n\n【Contoh Kalimat】\n一から始めます。",
+  "back": "satu\n\n【Contoh Kalimat】\n一から始めます。\n(Aku mulai dari satu.)",
   "day": 4,
   "furi": "<ruby>一<rt>いち</rt></ruby>から<ruby>始<rt>はじ</rt></ruby>めます。",
   "kata_kana": "いち",
@@ -1401,7 +1401,7 @@
  },
  {
   "front": "一つ",
-  "back": "satu (buah)\n\n【Contoh Kalimat】\n一つ選んでください。",
+  "back": "satu (buah)\n\n【Contoh Kalimat】\n一つ選んでください。\n(Silakan pilih satu.)",
   "day": 4,
   "furi": "<ruby>一<rt>ひと</rt></ruby>つ<ruby>選<rt>えら</rt></ruby>んでください。",
   "kata_kana": "ひとつ",
@@ -1409,7 +1409,7 @@
  },
  {
   "front": "一月",
-  "back": "Januari\n\n【Contoh Kalimat】\n一月に日本へ行きます。",
+  "back": "Januari\n\n【Contoh Kalimat】\n一月に日本へ行きます。\n(Aku pergi ke Jepang bulan Januari.)",
   "day": 4,
   "furi": "<ruby>一月<rt>いちがつ</rt></ruby>に<ruby>日本<rt>にほん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。",
   "kata_kana": "いちがつ",
@@ -1417,7 +1417,7 @@
  },
  {
   "front": "一昨日",
-  "back": "kemarin lusa\n\n【Contoh Kalimat】\n一昨日は風が強かったです。",
+  "back": "kemarin lusa\n\n【Contoh Kalimat】\n一昨日は風が強かったです。\n(Kemarin lusa anginnya kencang.)",
   "day": 4,
   "furi": "<ruby>一昨日<rt>おととい</rt></ruby>は<ruby>風<rt>かぜ</rt></ruby>が<ruby>強<rt>つよ</rt></ruby>かったです。",
   "kata_kana": "おととい",
@@ -1425,7 +1425,7 @@
  },
  {
   "front": "一昨年",
-  "back": "dua tahun lalu\n\n【Contoh Kalimat】\n私は一昨年この山に登りました。",
+  "back": "dua tahun lalu\n\n【Contoh Kalimat】\n私は一昨年この山に登りました。\n(Dua tahun lalu aku mendaki gunung ini.)",
   "day": 4,
   "furi": "私は一昨年この山に登りました。",
   "kata_kana": "おととし",
@@ -1433,7 +1433,7 @@
  },
  {
   "front": "一緒",
-  "back": "bersama\n\n【Contoh Kalimat】\n一緒に来てください。",
+  "back": "bersama\n\n【Contoh Kalimat】\n一緒に来てください。\n(Tolong ikut bersamaku.)",
   "day": 4,
   "furi": "<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>来<rt>き</rt></ruby>てください。",
   "kata_kana": "いっしょ",
@@ -1457,15 +1457,15 @@
  },
  {
   "front": "引く",
-  "back": "menarik; mengunduh (data); menarik garis\n\n【Contoh Kalimat】\nそのボタンを押してください。",
+  "back": "menarik; mengunduh (data); menarik garis\n\n【Contoh Kalimat】\nドアを引いてください。\n(Tolong tarik pintunya.)",
   "day": 4,
-  "furi": "その<ruby>ボタン<rt>ぼたん</rt></ruby>を<ruby>押<rt>お</rt></ruby>してください。",
+  "furi": "ドアを<ruby>引<rt>ひ</rt></ruby>いてください。",
   "kata_kana": "ひく",
   "kata_kanji": "引く"
  },
  {
   "front": "飲み物",
-  "back": "minuman\n\n【Contoh Kalimat】\n何か飲み物が欲しい。",
+  "back": "minuman\n\n【Contoh Kalimat】\n何か飲み物が欲しい。\n(Aku mau sesuatu untuk diminum.)",
   "day": 4,
   "furi": "<ruby>何<rt>なに</rt></ruby>か<ruby>飲<rt>の</rt></ruby>み<ruby>物<rt>もの</rt></ruby>が<ruby>欲<rt>ほ</rt></ruby>しい。",
   "kata_kana": "のみもの",
@@ -1473,7 +1473,7 @@
  },
  {
   "front": "飲む",
-  "back": "minum\n\n【Contoh Kalimat】\nビールを飲む？",
+  "back": "minum\n\n【Contoh Kalimat】\nビールを飲む？\n(Mau minum bir?)",
   "day": 4,
   "furi": "ビールを<ruby>飲<rt>の</rt></ruby>む？",
   "kata_kana": "のむ",
@@ -1513,7 +1513,7 @@
  },
  {
   "front": "泳ぐ",
-  "back": "berenang\n\n【Contoh Kalimat】\n彼は泳ぐのが下手だ。",
+  "back": "berenang\n\n【Contoh Kalimat】\n彼は泳ぐのが下手だ。\n(Dia tidak pandai berenang.)",
   "day": 4,
   "furi": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>泳<rt>およ</rt></ruby>ぐのが<ruby>下手<rt>へた</rt></ruby>だ。",
   "kata_kana": "およぐ",
@@ -1521,7 +1521,7 @@
  },
  {
   "front": "英語",
-  "back": "bahasa Inggris\n\n【Contoh Kalimat】\n英語を話せますか。",
+  "back": "bahasa Inggris\n\n【Contoh Kalimat】\n英語を話せますか。\n(Apakah kamu bisa berbahasa Inggris?)",
   "day": 4,
   "furi": "<ruby>英語<rt>えいご</rt></ruby>を<ruby>話<rt>はな</rt></ruby>せますか。",
   "kata_kana": "えいご",
@@ -1529,7 +1529,7 @@
  },
  {
   "front": "駅",
-  "back": "stasiun\n\n【Contoh Kalimat】\n東京駅にいます。",
+  "back": "stasiun\n\n【Contoh Kalimat】\n東京駅にいます。\n(Aku ada di Stasiun Tokyo.)",
   "day": 4,
   "furi": "<ruby>東京駅<rt>とうきょうえき</rt></ruby>にいます。",
   "kata_kana": "えき",
@@ -1561,7 +1561,7 @@
  },
  {
   "front": "汚い",
-  "back": "kotor\n\n【Contoh Kalimat】\n部屋が汚い。",
+  "back": "kotor\n\n【Contoh Kalimat】\n部屋が汚い。\n(Kamarnya kotor.)",
   "day": 4,
   "furi": "<ruby>部屋<rt>へや</rt></ruby>が<ruby>汚<rt>きたな</rt></ruby>い。",
   "kata_kana": "きたない",
@@ -1593,7 +1593,7 @@
  },
  {
   "front": "黄色",
-  "back": "kuning\n\n【Contoh Kalimat】\n花は黄色です。",
+  "back": "kuning\n\n【Contoh Kalimat】\n花は黄色です。\n(Bunganya berwarna kuning.)",
   "day": 4,
   "furi": "<ruby>花<rt>はな</rt></ruby>は<ruby>黄色<rt>きいろ</rt></ruby>です。",
   "kata_kana": "きいろ",
@@ -1601,7 +1601,7 @@
  },
  {
   "front": "黄色い",
-  "back": "kuning\n\n【Contoh Kalimat】\n花は黄色い。",
+  "back": "kuning\n\n【Contoh Kalimat】\n花は黄色い。\n(Bunganya kuning.)",
   "day": 5,
   "furi": "<ruby>花<rt>はな</rt></ruby>は<ruby>黄色<rt>きいろ</rt></ruby>い。",
   "kata_kana": "きいろい",
@@ -1609,7 +1609,7 @@
  },
  {
   "front": "温い",
-  "back": "hangat suam-suam\n\n【Contoh Kalimat】\nお風呂が温い。",
+  "back": "hangat suam-suam\n\n【Contoh Kalimat】\nお風呂が温い。\n(Air mandinya hangat-hangat kuku.)",
   "day": 5,
   "furi": "お<ruby>風呂<rt>ふろ</rt></ruby>が<ruby>温<rt>ぬる</rt></ruby>い。",
   "kata_kana": "ぬるい",
@@ -1625,7 +1625,7 @@
  },
  {
   "front": "下",
-  "back": "bawah\n\n【Contoh Kalimat】\n机の下に猫がいる。",
+  "back": "bawah\n\n【Contoh Kalimat】\n机の下に猫がいる。\n(Ada kucing di bawah meja.)",
   "day": 5,
   "furi": "<ruby>机<rt>つくえ</rt></ruby>の<ruby>下<rt>した</rt></ruby>に<ruby>猫<rt>ねこ</rt></ruby>がいる。",
   "kata_kana": "した",
@@ -1665,7 +1665,7 @@
  },
  {
   "front": "家",
-  "back": "rumah\n\n【Contoh Kalimat】\n私の家は駅の近くです。",
+  "back": "rumah\n\n【Contoh Kalimat】\n私の家は駅の近くです。\n(Rumahku dekat stasiun.)",
   "day": 5,
   "furi": "<ruby>私<rt>わたし</rt></ruby>の<ruby>家<rt>いえ</rt></ruby>は<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くです。",
   "kata_kana": "いえ",
@@ -1681,7 +1681,7 @@
  },
  {
   "front": "家庭",
-  "back": "keluarga; rumah tangga\n\n【Contoh Kalimat】\n家庭は円満だ。",
+  "back": "keluarga; rumah tangga\n\n【Contoh Kalimat】\n家庭は円満だ。\n(Keluarganya harmonis.)",
   "day": 5,
   "furi": "<ruby>家庭<rt>かてい</rt></ruby>は<ruby>円満<rt>えんまん</rt></ruby>だ。",
   "kata_kana": "かてい",
@@ -1689,7 +1689,7 @@
  },
  {
   "front": "暇",
-  "back": "waktu luang; senggang\n\n【Contoh Kalimat】\n今日は暇だから、映画を見に行く。",
+  "back": "waktu luang; senggang\n\n【Contoh Kalimat】\n今日は暇だから、映画を見に行く。\n(Hari ini aku senggang, jadi pergi menonton film.)",
   "day": 5,
   "furi": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>暇<rt>ひま</rt></ruby>だから、<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>く。",
   "kata_kana": "ひま",
@@ -1697,7 +1697,7 @@
  },
  {
   "front": "果物",
-  "back": "buah\n\n【Contoh Kalimat】\n好きな果物は？",
+  "back": "buah\n\n【Contoh Kalimat】\n好きな果物は？\n(Buah kesukaanmu apa?)",
   "day": 5,
   "furi": "<ruby>好<rt>す</rt></ruby>きな<ruby>果物<rt>くだもの</rt></ruby>は？",
   "kata_kana": "くだもの",
@@ -1705,7 +1705,7 @@
  },
  {
   "front": "歌",
-  "back": "lagu\n\n【Contoh Kalimat】\nこの歌はとても人気がある。",
+  "back": "lagu\n\n【Contoh Kalimat】\nこの歌はとても人気がある。\n(Lagu ini sangat populer.)",
   "day": 5,
   "furi": "この<ruby>歌<rt>うた</rt></ruby>はとても<ruby>人気<rt>にんき</rt></ruby>がある。",
   "kata_kana": "うた",
@@ -1713,7 +1713,7 @@
  },
  {
   "front": "歌う",
-  "back": "bernyanyi\n\n【Contoh Kalimat】\n私は歌を歌う。",
+  "back": "bernyanyi\n\n【Contoh Kalimat】\n私は歌を歌う。\n(Aku menyanyikan lagu.)",
   "day": 5,
   "furi": "<ruby>私<rt>わたし</rt></ruby>は<ruby>歌<rt>うた</rt></ruby>を<ruby>歌<rt>うた</rt></ruby>う。",
   "kata_kana": "うたう",
@@ -1737,7 +1737,7 @@
  },
  {
   "front": "花瓶",
-  "back": "vas bunga\n\n【Contoh Kalimat】\n花瓶を割ったのは誰？",
+  "back": "vas bunga\n\n【Contoh Kalimat】\n花瓶を割ったのは誰？\n(Siapa yang memecahkan vas bunga?)",
   "day": 5,
   "furi": "<ruby>花瓶<rt>かびん</rt></ruby>を<ruby>割<rt>わ</rt></ruby>ったのは<ruby>誰<rt>だれ</rt></ruby>？",
   "kata_kana": "かびん",
@@ -1745,7 +1745,7 @@
  },
  {
   "front": "荷物",
-  "back": "barang bawaan; koper\n\n【Contoh Kalimat】\n荷物を見ててね。",
+  "back": "barang bawaan; koper\n\n【Contoh Kalimat】\n荷物を見ててね。\n(Tolong jaga barangku ya.)",
   "day": 5,
   "furi": "<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>見<rt>み</rt></ruby>ててね。",
   "kata_kana": "にもつ",
@@ -1753,7 +1753,7 @@
  },
  {
   "front": "会う",
-  "back": "bertemu\n\n【Contoh Kalimat】\nよく彼に会う。",
+  "back": "bertemu\n\n【Contoh Kalimat】\nよく彼に会う。\n(Aku sering bertemu dia.)",
   "day": 5,
   "furi": "よく<ruby>彼<rt>かれ</rt></ruby>に<ruby>会<rt>あ</rt></ruby>う。",
   "kata_kana": "あう",
@@ -1761,7 +1761,7 @@
  },
  {
   "front": "会社",
-  "back": "perusahaan\n\n【Contoh Kalimat】\n会社員です。",
+  "back": "perusahaan\n\n【Contoh Kalimat】\n会社員です。\n(Aku karyawan perusahaan.)",
   "day": 5,
   "furi": "<ruby>会社員<rt>かいしゃいん</rt></ruby>です。",
   "kata_kana": "かいしゃ",
@@ -1769,7 +1769,7 @@
  },
  {
   "front": "海",
-  "back": "laut\n\n【Contoh Kalimat】\n海が見たい。",
+  "back": "laut\n\n【Contoh Kalimat】\n海が見たい。\n(Aku ingin melihat laut.)",
   "day": 5,
   "furi": "<ruby>海<rt>うみ</rt></ruby>が<ruby>見<rt>み</rt></ruby>たい。",
   "kata_kana": "うみ",
@@ -1777,7 +1777,7 @@
  },
  {
   "front": "灰皿",
-  "back": "asbak\n\n【Contoh Kalimat】\n灰皿をください。",
+  "back": "asbak\n\n【Contoh Kalimat】\n灰皿をください。\n(Tolong ambilkan asbak.)",
   "day": 5,
   "furi": "<ruby>灰皿<rt>はいざら</rt></ruby>をください。",
   "kata_kana": "はいざら",
@@ -1785,7 +1785,7 @@
  },
  {
   "front": "皆さん",
-  "back": "semuanya\n\n【Contoh Kalimat】\n皆さん、お元気ですか。",
+  "back": "semuanya\n\n【Contoh Kalimat】\n皆さん、お元気ですか。\n(Apa kabar semuanya?)",
   "day": 5,
   "furi": "<ruby>皆<rt>みな</rt></ruby>さん、お<ruby>元気<rt>げんき</rt></ruby>ですか。",
   "kata_kana": "みなさん",
@@ -1801,7 +1801,7 @@
  },
  {
   "front": "開く",
-  "back": "あく - terbuka (intransitif)\n\n【Contoh Kalimat】\nドアが開く。",
+  "back": "あく - terbuka (intransitif)\n\n【Contoh Kalimat】\nドアが開く。\n(Pintunya terbuka.)",
   "day": 5,
   "furi": "ドアが開く。",
   "kata_kana": "あく",
@@ -1809,7 +1809,7 @@
  },
  {
   "front": "開ける",
-  "back": "あける - membuka\n\n【Contoh Kalimat】\n窓を開けます。",
+  "back": "あける - membuka\n\n【Contoh Kalimat】\n窓を開けます。\n(Aku membuka jendela.)",
   "day": 5,
   "furi": "<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けます。",
   "kata_kana": "あける",
@@ -1825,7 +1825,7 @@
  },
  {
   "front": "外",
-  "back": "そと - luar\n\n【Contoh Kalimat】\n外は暗い。",
+  "back": "そと - luar\n\n【Contoh Kalimat】\n外は暗い。\n(Di luar gelap.)",
   "day": 5,
   "furi": "<ruby>外<rt>そと</rt></ruby>は<ruby>暗<rt>くら</rt></ruby>い。",
   "kata_kana": "そと",
@@ -1833,7 +1833,7 @@
  },
  {
   "front": "外国",
-  "back": "luar negeri\n\n【Contoh Kalimat】\n外国に行きたいです。",
+  "back": "luar negeri\n\n【Contoh Kalimat】\n外国に行きたいです。\n(Aku ingin pergi ke luar negeri.)",
   "day": 5,
   "furi": "<ruby>外国<rt>がいこく</rt></ruby>に行きたいです。",
   "kata_kana": "がいこく",
@@ -1841,7 +1841,7 @@
  },
  {
   "front": "外国人",
-  "back": "がいこくじん - orang asing\n\n【Contoh Kalimat】\n外国人と話したい。",
+  "back": "がいこくじん - orang asing\n\n【Contoh Kalimat】\n外国人と話したい。\n(Aku ingin berbicara dengan orang asing.)",
   "day": 5,
   "furi": "<ruby>外国人<rt>がいこくじん</rt></ruby>と<ruby>話<rt>はな</rt></ruby>したい。",
   "kata_kana": "がいこくじん",
@@ -1849,7 +1849,7 @@
  },
  {
   "front": "覚える",
-  "back": "おぼえる - mengingat; menghafal\n\n【Contoh Kalimat】\n単語を覚える。",
+  "back": "おぼえる - mengingat; menghafal\n\n【Contoh Kalimat】\n単語を覚える。\n(Menghafal kosakata.)",
   "day": 5,
   "furi": "<ruby>単語<rt>たんご</rt></ruby>を<ruby>覚<rt>おぼ</rt></ruby>える。",
   "kata_kana": "おぼえる",
@@ -1857,7 +1857,7 @@
  },
  {
   "front": "角",
-  "back": "かど - sudut; pojok\n\n【Contoh Kalimat】\n角を曲がってください。",
+  "back": "かど - sudut; pojok\n\n【Contoh Kalimat】\n角を曲がってください。\n(Silakan belok di sudut itu.)",
   "day": 5,
   "furi": "<ruby>角<rt>かど</rt></ruby>を<ruby>曲<rt>ま</rt></ruby>がってください。",
   "kata_kana": "かど",
@@ -1873,7 +1873,7 @@
  },
  {
   "front": "学生",
-  "back": "pelajar; mahasiswa\n\n【Contoh Kalimat】\n私は学生です。",
+  "back": "pelajar; mahasiswa\n\n【Contoh Kalimat】\n私は学生です。\n(Saya pelajar.)",
   "day": 5,
   "furi": "私は<ruby>学生<rt>がくせい</rt></ruby>です。",
   "kata_kana": "がくせい",
@@ -1881,7 +1881,7 @@
  },
  {
   "front": "楽しい",
-  "back": "たのしい - menyenangkan\n\n【Contoh Kalimat】\n楽しいパーティーだった。",
+  "back": "たのしい - menyenangkan\n\n【Contoh Kalimat】\n楽しいパーティーだった。\n(Pestanya menyenangkan.)",
   "day": 5,
   "furi": "<ruby>楽<rt>たの</rt></ruby>しいパーティーだった。",
   "kata_kana": "たのしい",
@@ -1889,7 +1889,7 @@
  },
  {
   "front": "寒い",
-  "back": "さむい - dingin\n\n【Contoh Kalimat】\n今日は寒い。",
+  "back": "さむい - dingin\n\n【Contoh Kalimat】\n今日は寒い。\n(Hari ini dingin.)",
   "day": 5,
   "furi": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>寒<rt>さむ</rt></ruby>い。",
   "kata_kana": "さむい",
@@ -1905,7 +1905,7 @@
  },
  {
   "front": "甘い",
-  "back": "あまい - manis\n\n【Contoh Kalimat】\nこのケーキは甘い。",
+  "back": "あまい - manis\n\n【Contoh Kalimat】\nこのケーキは甘い。\n(Kue ini manis.)",
   "day": 5,
   "furi": "このケーキは<ruby>甘<rt>あま</rt></ruby>い。",
   "kata_kana": "あまい",
@@ -1913,7 +1913,7 @@
  },
  {
   "front": "眼鏡",
-  "back": "めがね - kacamata\n\n【Contoh Kalimat】\n眼鏡をかけます。",
+  "back": "めがね - kacamata\n\n【Contoh Kalimat】\n眼鏡をかけます。\n(Aku memakai kacamata.)",
   "day": 5,
   "furi": "<ruby>眼鏡<rt>めがね</rt></ruby>をかけます。",
   "kata_kana": "めがね",
@@ -1921,7 +1921,7 @@
  },
  {
   "front": "危ない",
-  "back": "あぶない - berbahaya\n\n【Contoh Kalimat】\nここは危ない。",
+  "back": "あぶない - berbahaya\n\n【Contoh Kalimat】\nここは危ない。\n(Di sini berbahaya.)",
   "day": 5,
   "furi": "ここは<ruby>危<rt>あぶ</rt></ruby>ない。",
   "kata_kana": "あぶない",
@@ -1945,7 +1945,7 @@
  },
  {
   "front": "起きる",
-  "back": "おきる - bangun tidur\n\n【Contoh Kalimat】\n毎朝六時に起きる。",
+  "back": "おきる - bangun tidur\n\n【Contoh Kalimat】\n毎朝六時に起きる。\n(Bangun jam enam setiap pagi.)",
   "day": 5,
   "furi": "<ruby>毎朝<rt>まいあさ</rt></ruby><ruby>六時<rt>ろくじ</rt></ruby>に<ruby>起<rt>お</rt></ruby>きる。",
   "kata_kana": "おきる",
@@ -1953,7 +1953,7 @@
  },
  {
   "front": "喫茶店",
-  "back": "kedai kopi\n\n【Contoh Kalimat】\n喫茶店でコーヒーを飲みます。",
+  "back": "kedai kopi\n\n【Contoh Kalimat】\n喫茶店でコーヒーを飲みます。\n(Aku minum kopi di kedai kopi.)",
   "day": 5,
   "furi": "<ruby>喫茶店<rt>きっさてん</rt></ruby>でコーヒーを飲みます。",
   "kata_kana": "きっさてん",
@@ -1961,7 +1961,7 @@
  },
  {
   "front": "休み",
-  "back": "やすみ - libur\n\n【Contoh Kalimat】\n明日は休みです。",
+  "back": "やすみ - libur\n\n【Contoh Kalimat】\n明日は休みです。\n(Besok libur.)",
   "day": 5,
   "furi": "<ruby>明日<rt>あした</rt></ruby>は<ruby>休<rt>やす</rt></ruby>みです。",
   "kata_kana": "やすみ",
@@ -1977,7 +1977,7 @@
  },
  {
   "front": "吸う",
-  "back": "すう - mengisap; menghirup\n\n【Contoh Kalimat】\nタバコを吸う。",
+  "back": "すう - mengisap; menghirup\n\n【Contoh Kalimat】\nタバコを吸う。\n(Merokok.)",
   "day": 5,
   "furi": "タバコを<ruby>吸<rt>す</rt></ruby>う。",
   "kata_kana": "すう",
@@ -2001,7 +2001,7 @@
  },
  {
   "front": "去年",
-  "back": "きょねん - tahun lalu\n\n【Contoh Kalimat】\n去年日本へ行った。",
+  "back": "きょねん - tahun lalu\n\n【Contoh Kalimat】\n去年日本へ行った。\n(Tahun lalu aku pergi ke Jepang.)",
   "day": 6,
   "furi": "<ruby>去年<rt>きょねん</rt></ruby><ruby>日本<rt>にほん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>った。",
   "kata_kana": "きょねん",
@@ -2009,7 +2009,7 @@
  },
  {
   "front": "居る",
-  "back": "いる - berada; ada (makhluk hidup)\n\n【Contoh Kalimat】\n猫が庭に居る。",
+  "back": "いる - berada; ada (makhluk hidup)\n\n【Contoh Kalimat】\n猫が庭に居る。\n(Ada kucing di halaman.)",
   "day": 6,
   "furi": "<ruby>猫<rt>ねこ</rt></ruby>が<ruby>庭<rt>にわ</rt></ruby>に<ruby>居<rt>い</rt></ruby>る。",
   "kata_kana": "いる",
@@ -2025,7 +2025,7 @@
  },
  {
   "front": "強い",
-  "back": "kuat\n\n【Contoh Kalimat】\n彼は力が強い。",
+  "back": "kuat\n\n【Contoh Kalimat】\n彼は力が強い。\n(Tenaganya kuat.)",
   "day": 6,
   "furi": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>力<rt>ちから</rt></ruby>が<ruby>強<rt>つよ</rt></ruby>い。",
   "kata_kana": "つよい",
@@ -2033,7 +2033,7 @@
  },
  {
   "front": "教える",
-  "back": "おしえる - mengajar; memberitahu\n\n【Contoh Kalimat】\n日本語を教える。",
+  "back": "おしえる - mengajar; memberitahu\n\n【Contoh Kalimat】\n日本語を教える。\n(Mengajar bahasa Jepang.)",
   "day": 6,
   "furi": "<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>教<rt>おし</rt></ruby>える。",
   "kata_kana": "おしえる",
@@ -2041,7 +2041,7 @@
  },
  {
   "front": "教室",
-  "back": "きょうしつ - ruang kelas\n\n【Contoh Kalimat】\n教室で勉強する。",
+  "back": "きょうしつ - ruang kelas\n\n【Contoh Kalimat】\n教室で勉強する。\n(Belajar di kelas.)",
   "day": 6,
   "furi": "<ruby>教室<rt>きょうしつ</rt></ruby>で<ruby>勉強<rt>べんきょう</rt></ruby>する。",
   "kata_kana": "きょうしつ",
@@ -2065,7 +2065,7 @@
  },
  {
   "front": "勤める",
-  "back": "つとめる - bekerja di\n\n【Contoh Kalimat】\n彼は銀行に勤めている。",
+  "back": "つとめる - bekerja di\n\n【Contoh Kalimat】\n彼は銀行に勤めている。\n(Dia bekerja di bank.)",
   "day": 6,
   "furi": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>銀行<rt>ぎんこう</rt></ruby>に<ruby>勤<rt>つと</rt></ruby>めている。",
   "kata_kana": "つとめる",
@@ -2073,7 +2073,7 @@
  },
  {
   "front": "近い",
-  "back": "ちかい - dekat\n\n【Contoh Kalimat】\n駅は家に近い。",
+  "back": "ちかい - dekat\n\n【Contoh Kalimat】\n駅は家に近い。\n(Stasiunnya dekat dari rumah.)",
   "day": 6,
   "furi": "<ruby>駅<rt>えき</rt></ruby>は<ruby>家<rt>いえ</rt></ruby>に<ruby>近<rt>ちか</rt></ruby>い。",
   "kata_kana": "ちかい",
@@ -2081,7 +2081,7 @@
  },
  {
   "front": "近く",
-  "back": "ちかく - dekat; sekitar\n\n【Contoh Kalimat】\n駅の近くに住む。",
+  "back": "ちかく - dekat; sekitar\n\n【Contoh Kalimat】\n駅の近くに住む。\n(Tinggal di dekat stasiun.)",
   "day": 6,
   "furi": "<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くに<ruby>住<rt>す</rt></ruby>む。",
   "kata_kana": "ちかく",
@@ -2089,7 +2089,7 @@
  },
  {
   "front": "金曜日",
-  "back": "きんようび - hari Jumat\n\n【Contoh Kalimat】\n金曜日に会いましょう。",
+  "back": "きんようび - hari Jumat\n\n【Contoh Kalimat】\n金曜日に会いましょう。\n(Ayo bertemu hari Jumat.)",
   "day": 6,
   "furi": "<ruby>金曜日<rt>きんようび</rt></ruby>に<ruby>会<rt>あ</rt></ruby>いましょう。",
   "kata_kana": "きんようび",
@@ -2105,7 +2105,7 @@
  },
  {
   "front": "九",
-  "back": "きゅう / く - sembilan\n\n【Contoh Kalimat】\n九時に起きる。",
+  "back": "きゅう / く - sembilan\n\n【Contoh Kalimat】\n九時に起きる。\n(Bangun jam sembilan.)",
   "day": 6,
   "furi": "<ruby>九時<rt>くじ</rt></ruby>に<ruby>起<rt>お</rt></ruby>きる。",
   "kata_kana": "きゅう",
@@ -2113,7 +2113,7 @@
  },
  {
   "front": "九つ",
-  "back": "ここのつ - sembilan buah\n\n【Contoh Kalimat】\nりんごを九つ買った。",
+  "back": "ここのつ - sembilan buah\n\n【Contoh Kalimat】\nりんごを九つ買った。\n(Aku membeli sembilan buah apel.)",
   "day": 6,
   "furi": "りんごを<ruby>九<rt>ここの</rt></ruby>つ<ruby>買<rt>か</rt></ruby>った。",
   "kata_kana": "ここのつ",
@@ -2121,7 +2121,7 @@
  },
  {
   "front": "空",
-  "back": "そら - langit\n\n【Contoh Kalimat】\n空が青い。",
+  "back": "そら - langit\n\n【Contoh Kalimat】\n空が青い。\n(Langitnya biru.)",
   "day": 6,
   "furi": "<ruby>空<rt>そら</rt></ruby>が<ruby>青<rt>あお</rt></ruby>い。",
   "kata_kana": "そら",
@@ -2129,7 +2129,7 @@
  },
  {
   "front": "靴",
-  "back": "sepatu\n\n【Contoh Kalimat】\n靴を履きます。",
+  "back": "sepatu\n\n【Contoh Kalimat】\n靴を履きます。\n(Aku memakai sepatu.)",
   "day": 6,
   "furi": "<ruby>靴<rt>くつ</rt></ruby>を<ruby>履<rt>は</rt></ruby>きます。",
   "kata_kana": "くつ",
@@ -2137,7 +2137,7 @@
  },
  {
   "front": "靴下",
-  "back": "くつした - kaus kaki\n\n【Contoh Kalimat】\n靴下を履く。",
+  "back": "くつした - kaus kaki\n\n【Contoh Kalimat】\n靴下を履く。\n(Memakai kaus kaki.)",
   "day": 6,
   "furi": "<ruby>靴下<rt>くつした</rt></ruby>を<ruby>履<rt>は</rt></ruby>く。",
   "kata_kana": "くつした",
@@ -2145,7 +2145,7 @@
  },
  {
   "front": "兄",
-  "back": "kakak laki-laki\n\n【Contoh Kalimat】\n兄が二人います。",
+  "back": "kakak laki-laki\n\n【Contoh Kalimat】\n兄が二人います。\n(Aku punya dua kakak laki-laki.)",
   "day": 6,
   "furi": "<ruby>兄<rt>あに</rt></ruby>が<ruby>二人<rt>ふたり</rt></ruby>います。",
   "kata_kana": "あに",
@@ -2153,7 +2153,7 @@
  },
  {
   "front": "兄弟",
-  "back": "きょうだい - saudara kandung\n\n【Contoh Kalimat】\n兄弟がいます。",
+  "back": "きょうだい - saudara kandung\n\n【Contoh Kalimat】\n兄弟がいます。\n(Aku punya saudara.)",
   "day": 6,
   "furi": "<ruby>兄弟<rt>きょうだい</rt></ruby>がいます。",
   "kata_kana": "きょうだい",
@@ -2201,7 +2201,7 @@
  },
  {
   "front": "嫌",
-  "back": "tidak suka; enggan\n\n【Contoh Kalimat】\n私は嫌だ。",
+  "back": "tidak suka; enggan\n\n【Contoh Kalimat】\n私は嫌だ。\n(Aku tidak mau.)",
   "day": 6,
   "furi": "<ruby>私<rt>わたし</rt></ruby>は<ruby>嫌<rt>いや</rt></ruby>だ。",
   "kata_kana": "いや",
@@ -2209,7 +2209,7 @@
  },
  {
   "front": "嫌い",
-  "back": "tidak suka; benci\n\n【Contoh Kalimat】\n私は野菜が嫌いだ。",
+  "back": "tidak suka; benci\n\n【Contoh Kalimat】\n私は野菜が嫌いだ。\n(Aku tidak suka sayuran.)",
   "day": 6,
   "furi": "私は<ruby>野菜<rt>やさい</rt></ruby>が<ruby>嫌<rt>きら</rt></ruby>いだ。",
   "kata_kana": "きらい",
@@ -2225,7 +2225,7 @@
  },
  {
   "front": "犬",
-  "back": "anjing\n\n【Contoh Kalimat】\n犬が好きです。",
+  "back": "anjing\n\n【Contoh Kalimat】\n犬が好きです。\n(Aku suka anjing.)",
   "day": 6,
   "furi": "<ruby>犬<rt>いぬ</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです。",
   "kata_kana": "いぬ",
@@ -2233,7 +2233,7 @@
  },
  {
   "front": "見せる",
-  "back": "menunjukkan; memperlihatkan\n\n【Contoh Kalimat】\n写真を見せてください。",
+  "back": "menunjukkan; memperlihatkan\n\n【Contoh Kalimat】\n写真を見せてください。\n(Tolong perlihatkan fotonya.)",
   "day": 6,
   "furi": "<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>見<rt>み</rt></ruby>せてください。",
   "kata_kana": "みせる",
@@ -2257,7 +2257,7 @@
  },
  {
   "front": "言う",
-  "back": "berkata; mengatakan\n\n【Contoh Kalimat】\n先生に言います。",
+  "back": "berkata; mengatakan\n\n【Contoh Kalimat】\n先生に言います。\n(Aku akan bilang ke guru.)",
   "day": 6,
   "furi": "<ruby>先生<rt>せんせい</rt></ruby>に<ruby>言<rt>い</rt></ruby>います。",
   "kata_kana": "いう",
@@ -2273,7 +2273,7 @@
  },
  {
   "front": "古い",
-  "back": "tua; kuno\n\n【Contoh Kalimat】\nこの建物は古いです。",
+  "back": "tua; kuno\n\n【Contoh Kalimat】\nこの建物は古いです。\n(Bangunan ini tua.)",
   "day": 6,
   "furi": "この<ruby>建物<rt>たてもの</rt></ruby>は<ruby>古<rt>ふる</rt></ruby>いです。",
   "kata_kana": "ふるい",
@@ -2281,7 +2281,7 @@
  },
  {
   "front": "呼ぶ",
-  "back": "memanggil\n\n【Contoh Kalimat】\n友達を呼びます。",
+  "back": "memanggil\n\n【Contoh Kalimat】\n友達を呼びます。\n(Aku memanggil teman.)",
   "day": 6,
   "furi": "<ruby>友達<rt>ともだち</rt></ruby>を<ruby>呼<rt>よ</rt></ruby>びます。",
   "kata_kana": "よぶ",
@@ -2289,7 +2289,7 @@
  },
  {
   "front": "戸",
-  "back": "pintu (gaya Jepang)\n\n【Contoh Kalimat】\n戸を閉めてください。",
+  "back": "pintu (gaya Jepang)\n\n【Contoh Kalimat】\n戸を閉めてください。\n(Tolong tutup pintunya.)",
   "day": 6,
   "furi": "<ruby>戸<rt>と</rt></ruby>を<ruby>閉<rt>し</rt></ruby>めてください。",
   "kata_kana": "と",
@@ -2297,7 +2297,7 @@
  },
  {
   "front": "五",
-  "back": "lima\n\n【Contoh Kalimat】\n五時に起きます。",
+  "back": "lima\n\n【Contoh Kalimat】\n五時に起きます。\n(Aku bangun jam lima.)",
   "day": 6,
   "furi": "<ruby>五<rt>ご</rt></ruby><ruby>時<rt>じ</rt></ruby>に<ruby>起<rt>お</rt></ruby>きます。",
   "kata_kana": "ご",
@@ -2305,7 +2305,7 @@
  },
  {
   "front": "五つ",
-  "back": "lima (buah)\n\n【Contoh Kalimat】\nりんごを五つ買いました。",
+  "back": "lima (buah)\n\n【Contoh Kalimat】\nりんごを五つ買いました。\n(Aku membeli lima buah apel.)",
   "day": 6,
   "furi": "りんごを<ruby>五<rt>いつ</rt></ruby>つ<ruby>買<rt>か</rt></ruby>いました。",
   "kata_kana": "いつつ",
@@ -2313,7 +2313,7 @@
  },
  {
   "front": "五日",
-  "back": "tanggal lima; lima hari\n\n【Contoh Kalimat】\n五日に日本へ行きます。",
+  "back": "tanggal lima; lima hari\n\n【Contoh Kalimat】\n五日に日本へ行きます。\n(Aku pergi ke Jepang tanggal lima.)",
   "day": 6,
   "furi": "<ruby>五日<rt>いつか</rt></ruby>に<ruby>日本<rt>にほん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。",
   "kata_kana": "いつか",
@@ -2337,7 +2337,7 @@
  },
  {
   "front": "後",
-  "back": "setelah; nanti\n\n【Contoh Kalimat】\n後で電話します。",
+  "back": "setelah; nanti\n\n【Contoh Kalimat】\n後で電話します。\n(Nanti aku telepon.)",
   "day": 6,
   "furi": "<ruby>後<rt>あと</rt></ruby>で<ruby>電話<rt>でんわ</rt></ruby>します。",
   "kata_kana": "あと",
@@ -2345,7 +2345,7 @@
  },
  {
   "front": "後ろ",
-  "back": "belakang\n\n【Contoh Kalimat】\n後ろを見ろ。",
+  "back": "belakang\n\n【Contoh Kalimat】\n後ろを見ろ。\n(Lihat ke belakang.)",
   "day": 6,
   "furi": "<ruby>後<rt>うし</rt></ruby>ろを<ruby>見<rt>み</rt></ruby>ろ。",
   "kata_kana": "うしろ",
@@ -2353,7 +2353,7 @@
  },
  {
   "front": "御飯",
-  "back": "nasi; makanan\n\n【Contoh Kalimat】\n御飯を食べます。",
+  "back": "nasi; makanan\n\n【Contoh Kalimat】\n御飯を食べます。\n(Aku makan nasi.)",
   "day": 6,
   "furi": "<ruby>御飯<rt>ごはん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べます。",
   "kata_kana": "ごはん",
@@ -2377,7 +2377,7 @@
  },
  {
   "front": "公園",
-  "back": "taman\n\n【Contoh Kalimat】\n公園へ行きます。",
+  "back": "taman\n\n【Contoh Kalimat】\n公園へ行きます。\n(Aku pergi ke taman.)",
   "day": 6,
   "furi": "<ruby>公園<rt>こうえん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。",
   "kata_kana": "こうえん",
@@ -2385,7 +2385,7 @@
  },
  {
   "front": "厚い",
-  "back": "tebal\n\n【Contoh Kalimat】\nこの本は厚いです。",
+  "back": "tebal\n\n【Contoh Kalimat】\nこの本は厚いです。\n(Buku ini tebal.)",
   "day": 6,
   "furi": "この<ruby>本<rt>ほん</rt></ruby>は<ruby>厚<rt>あつ</rt></ruby>いです。",
   "kata_kana": "あつい",
@@ -2393,7 +2393,7 @@
  },
  {
   "front": "口",
-  "back": "mulut\n\n【Contoh Kalimat】\n口を開けてください。",
+  "back": "mulut\n\n【Contoh Kalimat】\n口を開けてください。\n(Tolong buka mulutnya.)",
   "day": 6,
   "furi": "<ruby>口<rt>くち</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けてください。",
   "kata_kana": "くち",
@@ -2401,7 +2401,7 @@
  },
  {
   "front": "向こう",
-  "back": "seberang; arah sana\n\n【Contoh Kalimat】\n向こうに山が見えます。",
+  "back": "seberang; arah sana\n\n【Contoh Kalimat】\n向こうに山が見えます。\n(Di seberang sana terlihat gunung.)",
   "day": 7,
   "furi": "<ruby>向<rt>む</rt></ruby>こうに<ruby>山<rt>やま</rt></ruby>が<ruby>見<rt>み</rt></ruby>えます。",
   "kata_kana": "むこう",
@@ -2409,7 +2409,7 @@
  },
  {
   "front": "好き",
-  "back": "suka\n\n【Contoh Kalimat】\n私は猫が好きです。",
+  "back": "suka\n\n【Contoh Kalimat】\n私は猫が好きです。\n(Aku suka kucing.)",
   "day": 7,
   "furi": "私は<ruby>猫<rt>ねこ</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです。",
   "kata_kana": "すき",
@@ -2425,7 +2425,7 @@
  },
  {
   "front": "紅茶",
-  "back": "teh hitam\n\n【Contoh Kalimat】\n紅茶を飲みます。",
+  "back": "teh hitam\n\n【Contoh Kalimat】\n紅茶を飲みます。\n(Aku minum teh hitam.)",
   "day": 7,
   "furi": "<ruby>紅茶<rt>こうちゃ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>みます。",
   "kata_kana": "こうちゃ",
@@ -2433,7 +2433,7 @@
  },
  {
   "front": "行く",
-  "back": "pergi\n\n【Contoh Kalimat】\n学校へ行きます。",
+  "back": "pergi\n\n【Contoh Kalimat】\n学校へ行きます。\n(Aku pergi ke sekolah.)",
   "day": 7,
   "furi": "<ruby>学校<rt>がっこう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。",
   "kata_kana": "いく",
@@ -2457,7 +2457,7 @@
  },
  {
   "front": "高い",
-  "back": "tinggi; mahal\n\n【Contoh Kalimat】\nこの山は高いです。",
+  "back": "tinggi; mahal\n\n【Contoh Kalimat】\nこの山は高いです。\n(Gunung ini tinggi.)",
   "day": 7,
   "furi": "この<ruby>山<rt>やま</rt></ruby>は<ruby>高<rt>たか</rt></ruby>いです。",
   "kata_kana": "たかい",
@@ -2465,7 +2465,7 @@
  },
  {
   "front": "国",
-  "back": "negara\n\n【Contoh Kalimat】\n日本は島国です。",
+  "back": "negara\n\n【Contoh Kalimat】\n日本は島国です。\n(Jepang adalah negara kepulauan.)",
   "day": 7,
   "furi": "<ruby>日本<rt>にほん</rt></ruby>は<ruby>島国<rt>しまぐに</rt></ruby>です。",
   "kata_kana": "くに",
@@ -2473,7 +2473,7 @@
  },
  {
   "front": "黒",
-  "back": "hitam\n\n【Contoh Kalimat】\n黒が好きです。",
+  "back": "hitam\n\n【Contoh Kalimat】\n黒が好きです。\n(Aku suka warna hitam.)",
   "day": 7,
   "furi": "<ruby>黒<rt>くろ</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです。",
   "kata_kana": "くろ",
@@ -2481,7 +2481,7 @@
  },
  {
   "front": "黒い",
-  "back": "hitam\n\n【Contoh Kalimat】\n黒いかばんです。",
+  "back": "hitam\n\n【Contoh Kalimat】\n黒いかばんです。\n(Ini tas hitam.)",
   "day": 7,
   "furi": "<ruby>黒<rt>くろ</rt></ruby>いかばんです。",
   "kata_kana": "くろい",
@@ -2489,7 +2489,7 @@
  },
  {
   "front": "今",
-  "back": "sekarang\n\n【Contoh Kalimat】\n今、勉強しています。",
+  "back": "sekarang\n\n【Contoh Kalimat】\n今、勉強しています。\n(Sekarang aku sedang belajar.)",
   "day": 7,
   "furi": "<ruby>今<rt>いま</rt></ruby>、<ruby>勉強<rt>べんきょう</rt></ruby>しています。",
   "kata_kana": "いま",
@@ -2497,7 +2497,7 @@
  },
  {
   "front": "今月",
-  "back": "bulan ini\n\n【Contoh Kalimat】\n今月は忙しいです。",
+  "back": "bulan ini\n\n【Contoh Kalimat】\n今月は忙しいです。\n(Bulan ini aku sibuk.)",
   "day": 7,
   "furi": "<ruby>今月<rt>こんげつ</rt></ruby>は<ruby>忙<rt>いそが</rt></ruby>しいです。",
   "kata_kana": "こんげつ",
@@ -2505,7 +2505,7 @@
  },
  {
   "front": "今週",
-  "back": "minggu ini\n\n【Contoh Kalimat】\n今週は雨が多いです。",
+  "back": "minggu ini\n\n【Contoh Kalimat】\n今週は雨が多いです。\n(Minggu ini banyak hujan.)",
   "day": 7,
   "furi": "<ruby>今週<rt>こんしゅう</rt></ruby>は<ruby>雨<rt>あめ</rt></ruby>が<ruby>多<rt>おお</rt></ruby>いです。",
   "kata_kana": "こんしゅう",
@@ -2513,7 +2513,7 @@
  },
  {
   "front": "今朝",
-  "back": "pagi ini\n\n【Contoh Kalimat】\n今朝の虹みた？",
+  "back": "pagi ini\n\n【Contoh Kalimat】\n今朝の虹みた？\n(Kamu lihat pelangi tadi pagi?)",
   "day": 7,
   "furi": "<ruby>今朝<rt>けさ</rt></ruby>の<ruby>虹<rt>にじ</rt></ruby>みた？",
   "kata_kana": "けさ",
@@ -2561,7 +2561,7 @@
  },
  {
   "front": "差す",
-  "back": "menusuk / menyengat / mengulurkan (payung)\n\n【Contoh Kalimat】\n傘を差す。",
+  "back": "menusuk / menyengat / mengulurkan (payung)\n\n【Contoh Kalimat】\n傘を差す。\n(Memakai payung.)",
   "day": 7,
   "furi": "<ruby>傘<rt>かさ</rt></ruby>を<ruby>差<rt>さ</rt></ruby>す。",
   "kata_kana": "さす",
@@ -2585,7 +2585,7 @@
  },
  {
   "front": "細い",
-  "back": "tipis / kurus / halus\n\n【Contoh Kalimat】\nこの糸は細い。",
+  "back": "tipis / kurus / halus\n\n【Contoh Kalimat】\nこの糸は細い。\n(Benang ini tipis.)",
   "day": 7,
   "furi": "この<ruby>糸<rt>いと</rt></ruby>は<ruby>細<rt>ほそ</rt></ruby>い。",
   "kata_kana": "ほそい",
@@ -2689,7 +2689,7 @@
  },
  {
   "front": "山",
-  "back": "やま - gunung\n\n【Contoh Kalimat】\n山に登りたい。",
+  "back": "やま - gunung\n\n【Contoh Kalimat】\n山に登りたい。\n(Aku ingin mendaki gunung.)",
   "day": 7,
   "furi": "<ruby>山<rt>やま</rt></ruby>に<ruby>登<rt>のぼ</rt></ruby>りたい。",
   "kata_kana": "やま",
@@ -2697,7 +2697,7 @@
  },
  {
   "front": "散歩",
-  "back": "さんぽ - jalan-jalan (kata benda)\n\n【Contoh Kalimat】\n公園を散歩する。",
+  "back": "さんぽ - jalan-jalan (kata benda)\n\n【Contoh Kalimat】\n公園を散歩する。\n(Berjalan-jalan di taman.)",
   "day": 7,
   "furi": "<ruby>公園<rt>こうえん</rt></ruby>を<ruby>散歩<rt>さんぽ</rt></ruby>する。",
   "kata_kana": "さんぽ",
@@ -2785,7 +2785,7 @@
  },
  {
   "front": "私",
-  "back": "わたし - saya\n\n【Contoh Kalimat】\n私は行った。",
+  "back": "わたし - saya\n\n【Contoh Kalimat】\n私は行った。\n(Aku sudah pergi.)",
   "day": 7,
   "furi": "<ruby>私<rt>わたし</rt></ruby>は<ruby>行<rt>い</rt></ruby>った。",
   "kata_kana": "わたし",
@@ -2809,7 +2809,7 @@
  },
  {
   "front": "字引",
-  "back": "じびき - kamus (bentuk lama)\n\n【Contoh Kalimat】\n字引で調べる。",
+  "back": "じびき - kamus (bentuk lama)\n\n【Contoh Kalimat】\n字引で調べる。\n(Mencari di kamus.)",
   "day": 8,
   "furi": "<ruby>字引<rt>じびき</rt></ruby>で<ruby>調<rt>しら</rt></ruby>べる。",
   "kata_kana": "じびき",
@@ -2849,7 +2849,7 @@
  },
  {
   "front": "次",
-  "back": "つぎ - berikutnya\n\n【Contoh Kalimat】\n次の電車に乗る。",
+  "back": "つぎ - berikutnya\n\n【Contoh Kalimat】\n次の電車に乗る。\n(Naik kereta berikutnya.)",
   "day": 8,
   "furi": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>る。",
   "kata_kana": "つぎ",
@@ -3009,7 +3009,7 @@
  },
  {
   "front": "終る",
-  "back": "berakhir\n\n【Contoh Kalimat】\n会議は午後五時に終わる。",
+  "back": "berakhir\n\n【Contoh Kalimat】\n会議は午後五時に終わる。\n(Rapatnya selesai jam lima sore.)",
   "day": 8,
   "furi": "会議は午後五時に<ruby>終<rt>お</rt></ruby>わる。",
   "kata_kana": "おわる",
@@ -3033,7 +3033,7 @@
  },
  {
   "front": "十",
-  "back": "じゅう - sepuluh\n\n【Contoh Kalimat】\n十まで数えて。",
+  "back": "じゅう - sepuluh\n\n【Contoh Kalimat】\n十まで数えて。\n(Hitunglah sampai sepuluh.)",
   "day": 8,
   "furi": "<ruby>十<rt>じゅう</rt></ruby>まで<ruby>数<rt>かぞ</rt></ruby>えて。",
   "kata_kana": "じゅう",
@@ -3137,7 +3137,7 @@
  },
  {
   "front": "女",
-  "back": "おんな - wanita\n\n【Contoh Kalimat】\nあの女は先生だ。",
+  "back": "おんな - wanita\n\n【Contoh Kalimat】\nあの女は先生だ。\n(Wanita itu seorang guru.)",
   "day": 8,
   "furi": "あの<ruby>女<rt>おんな</rt></ruby>は<ruby>先生<rt>せんせい</rt></ruby>だ。",
   "kata_kana": "おんな",
@@ -3201,7 +3201,7 @@
  },
  {
   "front": "上",
-  "back": "うえ - atas\n\n【Contoh Kalimat】\n机の上に本がある。",
+  "back": "うえ - atas\n\n【Contoh Kalimat】\n机の上に本がある。\n(Ada buku di atas meja.)",
   "day": 9,
   "furi": "<ruby>机<rt>つくえ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>に<ruby>本<rt>ほん</rt></ruby>がある。",
   "kata_kana": "うえ",
@@ -3225,7 +3225,7 @@
  },
  {
   "front": "上着",
-  "back": "うわぎ - jaket\n\n【Contoh Kalimat】\n上着を着て出かける。",
+  "back": "うわぎ - jaket\n\n【Contoh Kalimat】\n上着を着て出かける。\n(Pergi keluar memakai jaket.)",
   "day": 9,
   "furi": "<ruby>上着<rt>うわぎ</rt></ruby>を<ruby>着<rt>き</rt></ruby>て<ruby>出<rt>で</rt></ruby>かける。",
   "kata_kana": "うわぎ",
@@ -3233,7 +3233,7 @@
  },
  {
   "front": "丈夫",
-  "back": "kuat; kokoh\n\n【Contoh Kalimat】\nこの机は丈夫だ。",
+  "back": "kuat; kokoh\n\n【Contoh Kalimat】\nこの机は丈夫だ。\n(Meja ini kokoh.)",
   "day": 9,
   "furi": "この<ruby>机<rt>つくえ</rt></ruby>は<ruby>丈夫<rt>じょうぶ</rt></ruby>だ。",
   "kata_kana": "じょうぶ",
@@ -3241,7 +3241,7 @@
  },
  {
   "front": "乗る",
-  "back": "のる - naik\n\n【Contoh Kalimat】\n電車に乗る。",
+  "back": "のる - naik\n\n【Contoh Kalimat】\n電車に乗る。\n(Naik kereta.)",
   "day": 9,
   "furi": "<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>る。",
   "kata_kana": "のる",
@@ -3305,7 +3305,7 @@
  },
  {
   "front": "辛い",
-  "back": "からい - pedas\n\n【Contoh Kalimat】\nこのカレーは辛い。",
+  "back": "からい - pedas\n\n【Contoh Kalimat】\nこのカレーは辛い。\n(Kari ini pedas.)",
   "day": 9,
   "furi": "このカレーは<ruby>辛<rt>から</rt></ruby>い。",
   "kata_kana": "からい",
@@ -3313,7 +3313,7 @@
  },
  {
   "front": "人",
-  "back": "ひと - orang\n\n【Contoh Kalimat】\nあの人は先生です。",
+  "back": "ひと - orang\n\n【Contoh Kalimat】\nあの人は先生です。\n(Orang itu seorang guru.)",
   "day": 9,
   "furi": "あの<ruby>人<rt>ひと</rt></ruby>は<ruby>先生<rt>せんせい</rt></ruby>です。",
   "kata_kana": "ひと",
@@ -3353,7 +3353,7 @@
  },
  {
   "front": "晴れ",
-  "back": "cerah\n\n【Contoh Kalimat】\n今日は晴れです。",
+  "back": "cerah\n\n【Contoh Kalimat】\n今日は晴れです。\n(Hari ini cerah.)",
   "day": 9,
   "furi": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>晴<rt>は</rt></ruby>れです。",
   "kata_kana": "はれ",
@@ -3361,7 +3361,7 @@
  },
  {
   "front": "晴れる",
-  "back": "menjadi cerah\n\n【Contoh Kalimat】\n明日は晴れると思う。",
+  "back": "menjadi cerah\n\n【Contoh Kalimat】\n明日は晴れると思う。\n(Kurasa besok akan cerah.)",
   "day": 9,
   "furi": "<ruby>明日<rt>あした</rt></ruby>は<ruby>晴<rt>は</rt></ruby>れると<ruby>思<rt>おも</rt></ruby>う。",
   "kata_kana": "はれる",
@@ -3369,7 +3369,7 @@
  },
  {
   "front": "生まれる",
-  "back": "うまれる - lahir\n\n【Contoh Kalimat】\n赤ちゃんが生まれる。",
+  "back": "うまれる - lahir\n\n【Contoh Kalimat】\n赤ちゃんが生まれる。\n(Seorang bayi akan lahir.)",
   "day": 9,
   "furi": "<ruby>赤<rt>あか</rt></ruby>ちゃんが<ruby>生<rt>う</rt></ruby>まれる。",
   "kata_kana": "うまれる",
@@ -3385,7 +3385,7 @@
  },
  {
   "front": "声",
-  "back": "こえ - suara\n\n【Contoh Kalimat】\n大きな声で話す。",
+  "back": "こえ - suara\n\n【Contoh Kalimat】\n大きな声で話す。\n(Berbicara dengan suara keras.)",
   "day": 9,
   "furi": "<ruby>大<rt>おお</rt></ruby>きな<ruby>声<rt>こえ</rt></ruby>で<ruby>話<rt>はな</rt></ruby>す。",
   "kata_kana": "こえ",
@@ -3441,7 +3441,7 @@
  },
  {
   "front": "切る",
-  "back": "きる - memotong\n\n【Contoh Kalimat】\n紙を切る。",
+  "back": "きる - memotong\n\n【Contoh Kalimat】\n紙を切る。\n(Memotong kertas.)",
   "day": 9,
   "furi": "<ruby>紙<rt>かみ</rt></ruby>を<ruby>切<rt>き</rt></ruby>る。",
   "kata_kana": "きる",
@@ -3449,7 +3449,7 @@
  },
  {
   "front": "切手",
-  "back": "きって - perangko\n\n【Contoh Kalimat】\n切手を貼る。",
+  "back": "きって - perangko\n\n【Contoh Kalimat】\n切手を貼る。\n(Menempelkan prangko.)",
   "day": 9,
   "furi": "<ruby>切手<rt>きって</rt></ruby>を<ruby>貼<rt>は</rt></ruby>る。",
   "kata_kana": "きって",
@@ -3473,7 +3473,7 @@
  },
  {
   "front": "先",
-  "back": "さき - ujung/depan/tujuan\n\n【Contoh Kalimat】\nこの先に駅がある。",
+  "back": "さき - ujung/depan/tujuan\n\n【Contoh Kalimat】\nこの先に駅がある。\n(Ada stasiun di depan sana.)",
   "day": 9,
   "furi": "この<ruby>先<rt>さき</rt></ruby>に<ruby>駅<rt>えき</rt></ruby>がある。",
   "kata_kana": "さき",
@@ -3505,7 +3505,7 @@
  },
  {
   "front": "千",
-  "back": "せん - seribu\n\n【Contoh Kalimat】\n千円です。",
+  "back": "せん - seribu\n\n【Contoh Kalimat】\n千円です。\n(Harganya seribu yen.)",
   "day": 9,
   "furi": "<ruby>千<rt>せん</rt></ruby><ruby>円<rt>えん</rt></ruby>です。",
   "kata_kana": "せん",
@@ -3513,7 +3513,7 @@
  },
  {
   "front": "洗う",
-  "back": "あらう - mencuci\n\n【Contoh Kalimat】\n手を洗う。",
+  "back": "あらう - mencuci\n\n【Contoh Kalimat】\n手を洗う。\n(Mencuci tangan.)",
   "day": 9,
   "furi": "<ruby>手<rt>て</rt></ruby>を<ruby>洗<rt>あら</rt></ruby>う。",
   "kata_kana": "あらう",
@@ -3521,7 +3521,7 @@
  },
  {
   "front": "洗濯",
-  "back": "cucian; mencuci (pakaian)\n\n【Contoh Kalimat】\n洗濯をする。",
+  "back": "cucian; mencuci (pakaian)\n\n【Contoh Kalimat】\n洗濯をする。\n(Mencuci pakaian.)",
   "day": 9,
   "furi": "<ruby>洗濯<rt>せんたく</rt></ruby>をする。",
   "kata_kana": "せんたく",
@@ -3529,7 +3529,7 @@
  },
  {
   "front": "前",
-  "back": "depan; sebelum\n\n【Contoh Kalimat】\n７時前にね。",
+  "back": "depan; sebelum\n\n【Contoh Kalimat】\n７時前にね。\n(Sebelum jam 7 ya.)",
   "day": 9,
   "furi": "７<ruby>時<rt>じ</rt></ruby><ruby>前<rt>まえ</rt></ruby>にね。",
   "kata_kana": "まえ",
@@ -3545,7 +3545,7 @@
  },
  {
   "front": "掃除",
-  "back": "そうじ - membersihkan\n\n【Contoh Kalimat】\n部屋を掃除する。",
+  "back": "そうじ - membersihkan\n\n【Contoh Kalimat】\n部屋を掃除する。\n(Membersihkan kamar.)",
   "day": 9,
   "furi": "<ruby>部屋<rt>へや</rt></ruby>を<ruby>掃除<rt>そうじ</rt></ruby>する。",
   "kata_kana": "そうじ",
@@ -3553,7 +3553,7 @@
  },
  {
   "front": "早い",
-  "back": "はやい - cepat\n\n【Contoh Kalimat】\n朝早いですね。",
+  "back": "はやい - cepat\n\n【Contoh Kalimat】\n朝早いですね。\n(Pagi sekali ya.)",
   "day": 9,
   "furi": "<ruby>朝<rt>あさ</rt></ruby><ruby>早<rt>はや</rt></ruby>いですね。",
   "kata_kana": "はやい",
@@ -3577,7 +3577,7 @@
  },
  {
   "front": "足",
-  "back": "あし - kaki\n\n【Contoh Kalimat】\n足が痛い。",
+  "back": "あし - kaki\n\n【Contoh Kalimat】\n足が痛い。\n(Kakiku sakit.)",
   "day": 9,
   "furi": "<ruby>足<rt>あし</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>い。",
   "kata_kana": "あし",
@@ -3601,7 +3601,7 @@
  },
  {
   "front": "多い",
-  "back": "banyak\n\n【Contoh Kalimat】\nこの町は人が多い。",
+  "back": "banyak\n\n【Contoh Kalimat】\nこの町は人が多い。\n(Kota ini banyak orangnya.)",
   "day": 10,
   "furi": "この<ruby>町<rt>まち</rt></ruby>は<ruby>人<rt>ひと</rt></ruby>が<ruby>多<rt>おお</rt></ruby>い。",
   "kata_kana": "おおい",
@@ -3609,7 +3609,7 @@
  },
  {
   "front": "太い",
-  "back": "tebal; gemuk\n\n【Contoh Kalimat】\nトムは首が太い。",
+  "back": "tebal; gemuk\n\n【Contoh Kalimat】\nトムは首が太い。\n(Leher Tom besar.)",
   "day": 10,
   "furi": "トムは<ruby>首<rt>くび</rt></ruby>が<ruby>太<rt>ふと</rt></ruby>い。",
   "kata_kana": "ふとい",
@@ -3617,7 +3617,7 @@
  },
  {
   "front": "体",
-  "back": "tubuh; badan\n\n【Contoh Kalimat】\n体を大切にしてください。",
+  "back": "tubuh; badan\n\n【Contoh Kalimat】\n体を大切にしてください。\n(Jagalah kesehatanmu.)",
   "day": 10,
   "furi": "<ruby>体<rt>からだ</rt></ruby>を<ruby>大切<rt>たいせつ</rt></ruby>にしてください。",
   "kata_kana": "からだ",
@@ -3633,7 +3633,7 @@
  },
  {
   "front": "貸す",
-  "back": "meminjamkan\n\n【Contoh Kalimat】\n友達に本を貸しました。",
+  "back": "meminjamkan\n\n【Contoh Kalimat】\n友達に本を貸しました。\n(Aku meminjamkan buku kepada teman.)",
   "day": 10,
   "furi": "<ruby>友達<rt>ともだち</rt></ruby>に<ruby>本<rt>ほん</rt></ruby>を<ruby>貸<rt>か</rt></ruby>しました。",
   "kata_kana": "かす",
@@ -3649,7 +3649,7 @@
  },
  {
   "front": "大きい",
-  "back": "besar\n\n【Contoh Kalimat】\n彼は声が大きい。",
+  "back": "besar\n\n【Contoh Kalimat】\n彼は声が大きい。\n(Suaranya keras.)",
   "day": 10,
   "furi": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>声<rt>こえ</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きい。",
   "kata_kana": "おおきい",
@@ -3657,7 +3657,7 @@
  },
  {
   "front": "大きな",
-  "back": "besar\n\n【Contoh Kalimat】\n大きな犬だね。",
+  "back": "besar\n\n【Contoh Kalimat】\n大きな犬だね。\n(Anjingnya besar ya.)",
   "day": 10,
   "furi": "<ruby>大<rt>おお</rt></ruby>きな<ruby>犬<rt>いぬ</rt></ruby>だね。",
   "kata_kana": "おおきな",
@@ -3665,7 +3665,7 @@
  },
  {
   "front": "大学",
-  "back": "universitas\n\n【Contoh Kalimat】\n大学で日本語を勉強しています。",
+  "back": "universitas\n\n【Contoh Kalimat】\n大学で日本語を勉強しています。\n(Aku belajar bahasa Jepang di universitas.)",
   "day": 10,
   "furi": "<ruby>大学<rt>だいがく</rt></ruby>で<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>しています。",
   "kata_kana": "だいがく",
@@ -3673,7 +3673,7 @@
  },
  {
   "front": "大好き",
-  "back": "sangat suka\n\n【Contoh Kalimat】\n私は日本のアニメが大好きです。",
+  "back": "sangat suka\n\n【Contoh Kalimat】\n私は日本のアニメが大好きです。\n(Aku sangat suka anime Jepang.)",
   "day": 10,
   "furi": "<ruby>私<rt>わたし</rt></ruby>は<ruby>日本<rt>にほん</rt></ruby>のアニメが<ruby>大好<rt>だいす</rt></ruby>きです。",
   "kata_kana": "だいすき",
@@ -3681,7 +3681,7 @@
  },
  {
   "front": "大使館",
-  "back": "kedutaan\n\n【Contoh Kalimat】\n大使館はどこですか。",
+  "back": "kedutaan\n\n【Contoh Kalimat】\n大使館はどこですか。\n(Kedutaannya di mana?)",
   "day": 10,
   "furi": "<ruby>大使館<rt>たいしかん</rt></ruby>はどこですか。",
   "kata_kana": "たいしかん",
@@ -3689,7 +3689,7 @@
  },
  {
   "front": "大丈夫",
-  "back": "tidak apa-apa; aman\n\n【Contoh Kalimat】\n大丈夫ですか。",
+  "back": "tidak apa-apa; aman\n\n【Contoh Kalimat】\n大丈夫ですか。\n(Kamu tidak apa-apa?)",
   "day": 10,
   "furi": "<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>ですか。",
   "kata_kana": "だいじょうぶ",
@@ -3697,7 +3697,7 @@
  },
  {
   "front": "大人",
-  "back": "orang dewasa\n\n【Contoh Kalimat】\nトムは大人です。",
+  "back": "orang dewasa\n\n【Contoh Kalimat】\nトムは大人です。\n(Tom sudah dewasa.)",
   "day": 10,
   "furi": "トムは<ruby>大人<rt>おとな</rt></ruby>です。",
   "kata_kana": "おとな",
@@ -3705,7 +3705,7 @@
  },
  {
   "front": "大勢",
-  "back": "banyak orang\n\n【Contoh Kalimat】\n公園に大勢の人がいます。",
+  "back": "banyak orang\n\n【Contoh Kalimat】\n公園に大勢の人がいます。\n(Ada banyak orang di taman.)",
   "day": 10,
   "furi": "<ruby>公園<rt>こうえん</rt></ruby>に<ruby>大勢<rt>おおぜい</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>がいます。",
   "kata_kana": "おおぜい",
@@ -3721,7 +3721,7 @@
  },
  {
   "front": "脱ぐ",
-  "back": "melepas\n\n【Contoh Kalimat】\n靴を脱いでください。",
+  "back": "melepas\n\n【Contoh Kalimat】\n靴を脱いでください。\n(Silakan lepas sepatu.)",
   "day": 10,
   "furi": "<ruby>靴<rt>くつ</rt></ruby>を<ruby>脱<rt>ぬ</rt></ruby>いでください。",
   "kata_kana": "ぬぐ",
@@ -3753,7 +3753,7 @@
  },
  {
   "front": "弾く",
-  "back": "memainkan (alat musik)\n\n【Contoh Kalimat】\n私はピアノを弾きます。",
+  "back": "memainkan (alat musik)\n\n【Contoh Kalimat】\n私はピアノを弾きます。\n(Aku bermain piano.)",
   "day": 10,
   "furi": "<ruby>私<rt>わたし</rt></ruby>はピアノを<ruby>弾<rt>ひ</rt></ruby>きます。",
   "kata_kana": "ひく",
@@ -3761,7 +3761,7 @@
  },
  {
   "front": "暖かい",
-  "back": "hangat\n\n【Contoh Kalimat】\n今日は暖かいですね。",
+  "back": "hangat\n\n【Contoh Kalimat】\n今日は暖かいですね。\n(Hari ini hangat ya.)",
   "day": 10,
   "furi": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>暖<rt>あたた</rt></ruby>かいですね。",
   "kata_kana": "あたたかい",
@@ -3769,7 +3769,7 @@
  },
  {
   "front": "男",
-  "back": "pria\n\n【Contoh Kalimat】\n男の人がいます。",
+  "back": "pria\n\n【Contoh Kalimat】\n男の人がいます。\n(Ada seorang pria.)",
   "day": 10,
   "furi": "<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>がいます。",
   "kata_kana": "おとこ",
@@ -3777,7 +3777,7 @@
  },
  {
   "front": "男の子",
-  "back": "anak laki-laki\n\n【Contoh Kalimat】\n男の子がいます。",
+  "back": "anak laki-laki\n\n【Contoh Kalimat】\n男の子がいます。\n(Ada seorang anak laki-laki.)",
   "day": 10,
   "furi": "<ruby>男<rt>おとこ</rt></ruby>の<ruby>子<rt>こ</rt></ruby>がいます。",
   "kata_kana": "おとこのこ",
@@ -3785,7 +3785,7 @@
  },
  {
   "front": "知る",
-  "back": "tahu\n\n【Contoh Kalimat】\n彼の名前を知っていますか。",
+  "back": "tahu\n\n【Contoh Kalimat】\n彼の名前を知っていますか。\n(Apakah kamu tahu namanya?)",
   "day": 10,
   "furi": "<ruby>彼<rt>かれ</rt></ruby>の<ruby>名前<rt>なまえ</rt></ruby>を<ruby>知<rt>し</rt></ruby>っていますか。",
   "kata_kana": "しる",
@@ -3809,7 +3809,7 @@
  },
  {
   "front": "池",
-  "back": "kolam\n\n【Contoh Kalimat】\n公園の池に魚がいます。",
+  "back": "kolam\n\n【Contoh Kalimat】\n公園の池に魚がいます。\n(Ada ikan di kolam taman.)",
   "day": 10,
   "furi": "<ruby>公園<rt>こうえん</rt></ruby>の<ruby>池<rt>いけ</rt></ruby>に<ruby>魚<rt>さかな</rt></ruby>がいます。",
   "kata_kana": "いけ",
@@ -3825,7 +3825,7 @@
  },
  {
   "front": "遅い",
-  "back": "lambat; terlambat\n\n【Contoh Kalimat】\nトムは遅い。",
+  "back": "lambat; terlambat\n\n【Contoh Kalimat】\nトムは遅い。\n(Tom lambat.)",
   "day": 10,
   "furi": "トムは<ruby>遅<rt>おそ</rt></ruby>い。",
   "kata_kana": "おそい",
@@ -3833,7 +3833,7 @@
  },
  {
   "front": "茶色",
-  "back": "cokelat (warna)\n\n【Contoh Kalimat】\n茶色の動物は何ですか。",
+  "back": "cokelat (warna)\n\n【Contoh Kalimat】\n茶色の動物は何ですか。\n(Hewan yang berwarna cokelat itu apa?)",
   "day": 10,
   "furi": "<ruby>茶色<rt>ちゃいろ</rt></ruby>の<ruby>動物<rt>どうぶつ</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。",
   "kata_kana": "ちゃいろ",
@@ -3849,7 +3849,7 @@
  },
  {
   "front": "着る",
-  "back": "memakai (pakaian)\n\n【Contoh Kalimat】\nシャツを着てください。",
+  "back": "memakai (pakaian)\n\n【Contoh Kalimat】\nシャツを着てください。\n(Tolong pakai kemejanya.)",
   "day": 10,
   "furi": "シャツを<ruby>着<rt>き</rt></ruby>てください。",
   "kata_kana": "きる",
@@ -3857,7 +3857,7 @@
  },
  {
   "front": "中",
-  "back": "dalam; tengah\n\n【Contoh Kalimat】\n箱の中に何がありますか。",
+  "back": "dalam; tengah\n\n【Contoh Kalimat】\n箱の中に何がありますか。\n(Ada apa di dalam kotak?)",
   "day": 10,
   "furi": "<ruby>箱<rt>はこ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に<ruby>何<rt>なに</rt></ruby>がありますか。",
   "kata_kana": "なか",
@@ -3889,7 +3889,7 @@
  },
  {
   "front": "町",
-  "back": "kota; desa\n\n【Contoh Kalimat】\nこの町は静かです。",
+  "back": "kota; desa\n\n【Contoh Kalimat】\nこの町は静かです。\n(Kota ini tenang.)",
   "day": 10,
   "furi": "この<ruby>町<rt>まち</rt></ruby>は<ruby>静<rt>しず</rt></ruby>かです。",
   "kata_kana": "まち",
@@ -3913,7 +3913,7 @@
  },
  {
   "front": "痛い",
-  "back": "sakit\n\n【Contoh Kalimat】\n頭が痛いです。",
+  "back": "sakit\n\n【Contoh Kalimat】\n頭が痛いです。\n(Kepalaku sakit.)",
   "day": 10,
   "furi": "<ruby>頭<rt>あたま</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>いです。",
   "kata_kana": "いたい",
@@ -3929,7 +3929,7 @@
  },
  {
   "front": "庭",
-  "back": "halaman; taman\n\n【Contoh Kalimat】\n庭に花が咲いています。",
+  "back": "halaman; taman\n\n【Contoh Kalimat】\n庭に花が咲いています。\n(Bunga bermekaran di halaman.)",
   "day": 10,
   "furi": "<ruby>庭<rt>にわ</rt></ruby>に<ruby>花<rt>はな</rt></ruby>が<ruby>咲<rt>さ</rt></ruby>いています。",
   "kata_kana": "にわ",
@@ -3945,7 +3945,7 @@
  },
  {
   "front": "締める",
-  "back": "mengencangkan; mengikat\n\n【Contoh Kalimat】\nベルトを締めてください。",
+  "back": "mengencangkan; mengikat\n\n【Contoh Kalimat】\nベルトを締めてください。\n(Tolong kencangkan sabuknya.)",
   "day": 10,
   "furi": "ベルトを<ruby>締<rt>し</rt></ruby>めてください。",
   "kata_kana": "しめる",
@@ -3977,7 +3977,7 @@
  },
  {
   "front": "電気",
-  "back": "でんき - listrik\n\n【Contoh Kalimat】\n電気を消して。",
+  "back": "でんき - listrik\n\n【Contoh Kalimat】\n電気を消して。\n(Matikan lampunya.)",
   "day": 10,
   "furi": "<ruby>電気<rt>でんき</rt></ruby>を<ruby>消<rt>け</rt></ruby>して。",
   "kata_kana": "でんき",
@@ -3985,7 +3985,7 @@
  },
  {
   "front": "電車",
-  "back": "でんしゃ - kereta listrik\n\n【Contoh Kalimat】\n電車が来たよ。",
+  "back": "でんしゃ - kereta listrik\n\n【Contoh Kalimat】\n電車が来たよ。\n(Keretanya datang.)",
   "day": 10,
   "furi": "<ruby>電車<rt>でんしゃ</rt></ruby>が<ruby>来<rt>き</rt></ruby>たよ。",
   "kata_kana": "でんしゃ",
@@ -3993,7 +3993,7 @@
  },
  {
   "front": "電話",
-  "back": "でんわ - telepon\n\n【Contoh Kalimat】\n今、電話中です。",
+  "back": "でんわ - telepon\n\n【Contoh Kalimat】\n今、電話中です。\n(Sekarang sedang menelepon.)",
   "day": 10,
   "furi": "<ruby>今<rt>いま</rt></ruby>、<ruby>電話<rt>でんわ</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>です。",
   "kata_kana": "でんわ",
@@ -4009,7 +4009,7 @@
  },
  {
   "front": "渡る",
-  "back": "わたる - menyeberang\n\n【Contoh Kalimat】\n通りを渡りましょう。",
+  "back": "わたる - menyeberang\n\n【Contoh Kalimat】\n通りを渡りましょう。\n(Ayo menyeberangi jalan.)",
   "day": 11,
   "furi": "<ruby>通<rt>とお</rt></ruby>りを<ruby>渡<rt>わた</rt></ruby>りましょう。",
   "kata_kana": "わたる",
@@ -4025,7 +4025,7 @@
  },
  {
   "front": "土曜日",
-  "back": "どようび - Sabtu\n\n【Contoh Kalimat】\n明日は土曜日だよ。",
+  "back": "どようび - Sabtu\n\n【Contoh Kalimat】\n明日は土曜日だよ。\n(Besok hari Sabtu, lho.)",
   "day": 11,
   "furi": "<ruby>明日<rt>あした</rt></ruby>は<ruby>土曜日<rt>どようび</rt></ruby>だよ。",
   "kata_kana": "どようび",
@@ -4033,7 +4033,7 @@
  },
  {
   "front": "冬",
-  "back": "ふゆ - musim dingin\n\n【Contoh Kalimat】\n冬は寒い。",
+  "back": "ふゆ - musim dingin\n\n【Contoh Kalimat】\n冬は寒い。\n(Musim dingin itu dingin.)",
   "day": 11,
   "furi": "<ruby>冬<rt>ふゆ</rt></ruby>は<ruby>寒<rt>さむ</rt></ruby>い。",
   "kata_kana": "ふゆ",
@@ -4041,7 +4041,7 @@
  },
  {
   "front": "東",
-  "back": "ひがし - timur\n\n【Contoh Kalimat】\n東京は日本の東にあります。",
+  "back": "ひがし - timur\n\n【Contoh Kalimat】\n東京は日本の東にあります。\n(Tokyo ada di bagian timur Jepang.)",
   "day": 11,
   "furi": "<ruby>東京<rt>とうきょう</rt></ruby>は<ruby>日本<rt>にほん</rt></ruby>の<ruby>東<rt>ひがし</rt></ruby>にあります。",
   "kata_kana": "ひがし",
@@ -4049,7 +4049,7 @@
  },
  {
   "front": "答える",
-  "back": "こたえる - menjawab\n\n【Contoh Kalimat】\n質問に答えてください。",
+  "back": "こたえる - menjawab\n\n【Contoh Kalimat】\n質問に答えてください。\n(Tolong jawab pertanyaannya.)",
   "day": 11,
   "furi": "<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えてください。",
   "kata_kana": "こたえる",
@@ -4057,7 +4057,7 @@
  },
  {
   "front": "頭",
-  "back": "あたま - kepala\n\n【Contoh Kalimat】\n頭が痛い。",
+  "back": "あたま - kepala\n\n【Contoh Kalimat】\n頭が痛い。\n(Kepalaku sakit.)",
   "day": 11,
   "furi": "<ruby>頭<rt>あたま</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>い。",
   "kata_kana": "あたま",
@@ -4065,7 +4065,7 @@
  },
  {
   "front": "働く",
-  "back": "はたらく - bekerja\n\n【Contoh Kalimat】\n毎日働いています。",
+  "back": "はたらく - bekerja\n\n【Contoh Kalimat】\n毎日働いています。\n(Aku bekerja setiap hari.)",
   "day": 11,
   "furi": "<ruby>毎日<rt>まいにち</rt></ruby><ruby>働<rt>はたら</rt></ruby>いています。",
   "kata_kana": "はたらく",
@@ -4073,7 +4073,7 @@
  },
  {
   "front": "動物",
-  "back": "どうぶつ - hewan\n\n【Contoh Kalimat】\n動物園に行きたい。",
+  "back": "どうぶつ - hewan\n\n【Contoh Kalimat】\n動物園に行きたい。\n(Aku ingin pergi ke kebun binatang.)",
   "day": 11,
   "furi": "<ruby>動物<rt>どうぶつ</rt></ruby><ruby>園<rt>えん</rt></ruby>に<ruby>行<rt>い</rt></ruby>きたい。",
   "kata_kana": "どうぶつ",
@@ -4089,7 +4089,7 @@
  },
  {
   "front": "道",
-  "back": "みち - jalan\n\n【Contoh Kalimat】\nこの道をまっすぐ行ってください。",
+  "back": "みち - jalan\n\n【Contoh Kalimat】\nこの道をまっすぐ行ってください。\n(Silakan lurus di jalan ini.)",
   "day": 11,
   "furi": "この<ruby>道<rt>みち</rt></ruby>をまっすぐ<ruby>行<rt>い</rt></ruby>ってください。",
   "kata_kana": "みち",
@@ -4097,7 +4097,7 @@
  },
  {
   "front": "読む",
-  "back": "よむ - membaca\n\n【Contoh Kalimat】\n毎日本を読む。",
+  "back": "よむ - membaca\n\n【Contoh Kalimat】\n毎日本を読む。\n(Membaca buku setiap hari.)",
   "day": 11,
   "furi": "<ruby>毎日<rt>まいにち</rt></ruby><ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>む。",
   "kata_kana": "よむ",
@@ -4105,7 +4105,7 @@
  },
  {
   "front": "豚肉",
-  "back": "ぶたにく - daging babi\n\n【Contoh Kalimat】\n豚肉を買いました。",
+  "back": "ぶたにく - daging babi\n\n【Contoh Kalimat】\n豚肉を買いました。\n(Aku membeli daging babi.)",
   "day": 11,
   "furi": "<ruby>豚肉<rt>ぶたにく</rt></ruby>を<ruby>買<rt>か</rt></ruby>いました。",
   "kata_kana": "ぶたにく",
@@ -4113,7 +4113,7 @@
  },
  {
   "front": "曇り",
-  "back": "くもり - cuaca mendung\n\n【Contoh Kalimat】\n今日は曇りです。",
+  "back": "くもり - cuaca mendung\n\n【Contoh Kalimat】\n今日は曇りです。\n(Hari ini berawan.)",
   "day": 11,
   "furi": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>曇<rt>くも</rt></ruby>りです。",
   "kata_kana": "くもり",
@@ -4121,7 +4121,7 @@
  },
  {
   "front": "曇る",
-  "back": "くもる - menjadi mendung\n\n【Contoh Kalimat】\n空が曇ってきた。",
+  "back": "くもる - menjadi mendung\n\n【Contoh Kalimat】\n空が曇ってきた。\n(Langitnya mulai mendung.)",
   "day": 11,
   "furi": "<ruby>空<rt>そら</rt></ruby>が<ruby>曇<rt>くも</rt></ruby>ってきた。",
   "kata_kana": "くもる",
@@ -4129,7 +4129,7 @@
  },
  {
   "front": "南",
-  "back": "みなみ - selatan\n\n【Contoh Kalimat】\n南の空に月が出ている。",
+  "back": "みなみ - selatan\n\n【Contoh Kalimat】\n南の空に月が出ている。\n(Bulan terlihat di langit selatan.)",
   "day": 11,
   "furi": "<ruby>南<rt>みなみ</rt></ruby>の<ruby>空<rt>そら</rt></ruby>に<ruby>月<rt>つき</rt></ruby>が<ruby>出<rt>で</rt></ruby>ている。",
   "kata_kana": "みなみ",
@@ -4137,7 +4137,7 @@
  },
  {
   "front": "難しい",
-  "back": "むずかしい - sulit\n\n【Contoh Kalimat】\nこの問題は難しい。",
+  "back": "むずかしい - sulit\n\n【Contoh Kalimat】\nこの問題は難しい。\n(Soal ini sulit.)",
   "day": 11,
   "furi": "この<ruby>問題<rt>もんだい</rt></ruby>は<ruby>難<rt>むずか</rt></ruby>しい。",
   "kata_kana": "むずかしい",
@@ -4145,7 +4145,7 @@
  },
  {
   "front": "二",
-  "back": "に - dua\n\n【Contoh Kalimat】\n二時に会いましょう。",
+  "back": "に - dua\n\n【Contoh Kalimat】\n二時に会いましょう。\n(Ayo bertemu jam dua.)",
   "day": 11,
   "furi": "<ruby>二<rt>に</rt></ruby><ruby>時<rt>じ</rt></ruby>に<ruby>会<rt>あ</rt></ruby>いましょう。",
   "kata_kana": "に",
@@ -4153,7 +4153,7 @@
  },
  {
   "front": "二つ",
-  "back": "ふたつ - dua buah\n\n【Contoh Kalimat】\nりんごを二つ買った。",
+  "back": "ふたつ - dua buah\n\n【Contoh Kalimat】\nりんごを二つ買った。\n(Aku membeli dua buah apel.)",
   "day": 11,
   "furi": "りんごを<ruby>二<rt>ふた</rt></ruby>つ<ruby>買<rt>か</rt></ruby>った。",
   "kata_kana": "ふたつ",
@@ -4161,7 +4161,7 @@
  },
  {
   "front": "二十歳",
-  "back": "はたち - dua puluh tahun\n\n【Contoh Kalimat】\n私は二十歳です。",
+  "back": "はたち - dua puluh tahun\n\n【Contoh Kalimat】\n私は二十歳です。\n(Aku berumur dua puluh tahun.)",
   "day": 11,
   "furi": "<ruby>私<rt>わたし</rt></ruby>は<ruby>二十歳<rt>はたち</rt></ruby>です。",
   "kata_kana": "はたち",
@@ -4169,7 +4169,7 @@
  },
  {
   "front": "二十日",
-  "back": "はつか - tanggal dua puluh\n\n【Contoh Kalimat】\n十月二十日に会いましょう。",
+  "back": "はつか - tanggal dua puluh\n\n【Contoh Kalimat】\n十月二十日に会いましょう。\n(Ayo bertemu tanggal dua puluh Oktober.)",
   "day": 11,
   "furi": "<ruby>十月<rt>じゅうがつ</rt></ruby><ruby>二十日<rt>はつか</rt></ruby>に<ruby>会<rt>あ</rt></ruby>いましょう。",
   "kata_kana": "はつか",
@@ -4177,7 +4177,7 @@
  },
  {
   "front": "二人",
-  "back": "ふたり - dua orang\n\n【Contoh Kalimat】\n二人で映画を見た。",
+  "back": "ふたり - dua orang\n\n【Contoh Kalimat】\n二人で映画を見た。\n(Kami menonton film berdua.)",
   "day": 11,
   "furi": "<ruby>二人<rt>ふたり</rt></ruby>で<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>た。",
   "kata_kana": "ふたり",
@@ -4185,7 +4185,7 @@
  },
  {
   "front": "二日",
-  "back": "ふつか - dua hari\n\n【Contoh Kalimat】\n二日間休みました。",
+  "back": "ふつか - dua hari\n\n【Contoh Kalimat】\n二日間休みました。\n(Aku libur dua hari.)",
   "day": 11,
   "furi": "<ruby>二日<rt>ふつか</rt></ruby><ruby>間<rt>かん</rt></ruby><ruby>休<rt>やす</rt></ruby>みました。",
   "kata_kana": "ふつか",
@@ -4201,7 +4201,7 @@
  },
  {
   "front": "肉",
-  "back": "にく - daging\n\n【Contoh Kalimat】\n肉を食べたい。",
+  "back": "にく - daging\n\n【Contoh Kalimat】\n肉を食べたい。\n(Aku ingin makan daging.)",
   "day": 11,
   "furi": "<ruby>肉<rt>にく</rt></ruby>を<ruby>食<rt>た</rt></ruby>べたい。",
   "kata_kana": "にく",
@@ -4209,7 +4209,7 @@
  },
  {
   "front": "日曜日",
-  "back": "にちようび - hari Minggu\n\n【Contoh Kalimat】\n日曜日に買い物に行きます。",
+  "back": "にちようび - hari Minggu\n\n【Contoh Kalimat】\n日曜日に買い物に行きます。\n(Aku pergi belanja hari Minggu.)",
   "day": 11,
   "furi": "<ruby>日曜日<rt>にちようび</rt></ruby>に<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。",
   "kata_kana": "にちようび",
@@ -4233,7 +4233,7 @@
  },
  {
   "front": "入口",
-  "back": "いりぐち - pintu masuk\n\n【Contoh Kalimat】\n入口で待っています。",
+  "back": "いりぐち - pintu masuk\n\n【Contoh Kalimat】\n入口で待っています。\n(Aku menunggu di pintu masuk.)",
   "day": 11,
   "furi": "<ruby>入口<rt>いりぐち</rt></ruby>で<ruby>待<rt>ま</rt></ruby>っています。",
   "kata_kana": "いりぐち",
@@ -4241,7 +4241,7 @@
  },
  {
   "front": "猫",
-  "back": "ねこ - kucing\n\n【Contoh Kalimat】\n猫が好きです。",
+  "back": "ねこ - kucing\n\n【Contoh Kalimat】\n猫が好きです。\n(Aku suka kucing.)",
   "day": 11,
   "furi": "<ruby>猫<rt>ねこ</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです。",
   "kata_kana": "ねこ",
@@ -4249,15 +4249,15 @@
  },
  {
   "front": "熱い",
-  "back": "panas (untuk benda/sentuhan)\n\n【Contoh Kalimat】\n今日は暑いですね。",
+  "back": "panas (untuk benda/sentuhan)\n\n【Contoh Kalimat】\nこのお茶は熱いです。\n(Teh ini panas.)",
   "day": 11,
-  "furi": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>暑<rt>あつ</rt></ruby>いですね。",
+  "furi": "このお<ruby>茶<rt>ちゃ</rt></ruby>は<ruby>熱<rt>あつ</rt></ruby>いです。",
   "kata_kana": "あつい",
   "kata_kanji": "熱い"
  },
  {
   "front": "年",
-  "back": "とし - tahun\n\n【Contoh Kalimat】\n年を取るのは早い。",
+  "back": "とし - tahun\n\n【Contoh Kalimat】\n年を取るのは早い。\n(Bertambah tua itu cepat.)",
   "day": 11,
   "furi": "<ruby>年<rt>とし</rt></ruby>を<ruby>取<rt>と</rt></ruby>るのは<ruby>早<rt>はや</rt></ruby>い。",
   "kata_kana": "とし",
@@ -4265,7 +4265,7 @@
  },
  {
   "front": "背",
-  "back": "せ - tinggi badan\n\n【Contoh Kalimat】\n彼は背が高い。",
+  "back": "せ - tinggi badan\n\n【Contoh Kalimat】\n彼は背が高い。\n(Dia tinggi badannya.)",
   "day": 11,
   "furi": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>背<rt>せ</rt></ruby>が<ruby>高<rt>たか</rt></ruby>い。",
   "kata_kana": "せ",
@@ -4273,7 +4273,7 @@
  },
  {
   "front": "背広",
-  "back": "せびろ - jas\n\n【Contoh Kalimat】\n背広を着て出かけた。",
+  "back": "せびろ - jas\n\n【Contoh Kalimat】\n背広を着て出かけた。\n(Aku pergi memakai setelan jas.)",
   "day": 11,
   "furi": "<ruby>背広<rt>せびろ</rt></ruby>を<ruby>着<rt>き</rt></ruby>て<ruby>出<rt>で</rt></ruby>かけた。",
   "kata_kana": "せびろ",
@@ -4281,7 +4281,7 @@
  },
  {
   "front": "買い物",
-  "back": "かいもの - belanja\n\n【Contoh Kalimat】\n買い物に行きます。",
+  "back": "かいもの - belanja\n\n【Contoh Kalimat】\n買い物に行きます。\n(Aku pergi belanja.)",
   "day": 11,
   "furi": "<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。",
   "kata_kana": "かいもの",
@@ -4289,7 +4289,7 @@
  },
  {
   "front": "買う",
-  "back": "かう - membeli\n\n【Contoh Kalimat】\nこれを買います。",
+  "back": "かう - membeli\n\n【Contoh Kalimat】\nこれを買います。\n(Aku beli yang ini.)",
   "day": 11,
   "furi": "これを<ruby>買<rt>か</rt></ruby>います。",
   "kata_kana": "かう",
@@ -4297,7 +4297,7 @@
  },
  {
   "front": "売る",
-  "back": "うる - menjual\n\n【Contoh Kalimat】\nあの店は果物を売っています。",
+  "back": "うる - menjual\n\n【Contoh Kalimat】\nあの店は果物を売っています。\n(Toko itu menjual buah-buahan.)",
   "day": 11,
   "furi": "あの<ruby>店<rt>みせ</rt></ruby>は<ruby>果物<rt>くだもの</rt></ruby>を<ruby>売<rt>う</rt></ruby>っています。",
   "kata_kana": "うる",
@@ -4305,7 +4305,7 @@
  },
  {
   "front": "白",
-  "back": "しろ - putih\n\n【Contoh Kalimat】\n白が好きです。",
+  "back": "しろ - putih\n\n【Contoh Kalimat】\n白が好きです。\n(Aku suka warna putih.)",
   "day": 11,
   "furi": "<ruby>白<rt>しろ</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです。",
   "kata_kana": "しろ",
@@ -4313,7 +4313,7 @@
  },
  {
   "front": "白い",
-  "back": "しろい - putih\n\n【Contoh Kalimat】\nこの紙は白いです。",
+  "back": "しろい - putih\n\n【Contoh Kalimat】\nこの紙は白いです。\n(Kertas ini putih.)",
   "day": 11,
   "furi": "この<ruby>紙<rt>かみ</rt></ruby>は<ruby>白<rt>しろ</rt></ruby>いです。",
   "kata_kana": "しろい",
@@ -4337,7 +4337,7 @@
  },
  {
   "front": "八",
-  "back": "delapan\n\n【Contoh Kalimat】\n八時に起きます。",
+  "back": "delapan\n\n【Contoh Kalimat】\n八時に起きます。\n(Aku bangun jam delapan.)",
   "day": 11,
   "furi": "<ruby>八<rt>はち</rt></ruby><ruby>時<rt>じ</rt></ruby>に<ruby>起<rt>お</rt></ruby>きます。",
   "kata_kana": "はち",
@@ -4345,7 +4345,7 @@
  },
  {
   "front": "八つ",
-  "back": "delapan (buah)\n\n【Contoh Kalimat】\nりんごを八つ買いました。",
+  "back": "delapan (buah)\n\n【Contoh Kalimat】\nりんごを八つ買いました。\n(Aku membeli delapan buah apel.)",
   "day": 11,
   "furi": "りんごを<ruby>八<rt>やっ</rt></ruby>つ<ruby>買<rt>か</rt></ruby>いました。",
   "kata_kana": "やっつ",
@@ -4353,7 +4353,7 @@
  },
  {
   "front": "八日",
-  "back": "tanggal delapan\n\n【Contoh Kalimat】\n八月八日に旅行します。",
+  "back": "tanggal delapan\n\n【Contoh Kalimat】\n八月八日に旅行します。\n(Aku akan bepergian tanggal delapan Agustus.)",
   "day": 11,
   "furi": "<ruby>八<rt>はち</rt></ruby><ruby>月<rt>がつ</rt></ruby><ruby>八<rt>よう</rt></ruby><ruby>日<rt>か</rt></ruby>に<ruby>旅行<rt>りょこう</rt></ruby>します。",
   "kata_kana": "ようか",
@@ -4369,7 +4369,7 @@
  },
  {
   "front": "半",
-  "back": "setengah\n\n【Contoh Kalimat】\n半分をあげます。",
+  "back": "setengah\n\n【Contoh Kalimat】\n半分をあげます。\n(Kuberi separuhnya.)",
   "day": 11,
   "furi": "<ruby>半分<rt>はんぶん</rt></ruby>をあげます。",
   "kata_kana": "はん",
@@ -4393,7 +4393,7 @@
  },
  {
   "front": "晩",
-  "back": "malam\n\n【Contoh Kalimat】\n晩ご飯を食べました。",
+  "back": "malam\n\n【Contoh Kalimat】\n晩ご飯を食べました。\n(Aku sudah makan malam.)",
   "day": 11,
   "furi": "<ruby>晩<rt>ばん</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べました。",
   "kata_kana": "ばん",
@@ -4409,7 +4409,7 @@
  },
  {
   "front": "番号",
-  "back": "nomor\n\n【Contoh Kalimat】\n電話番号を教えてください。",
+  "back": "nomor\n\n【Contoh Kalimat】\n電話番号を教えてください。\n(Tolong beri tahu nomor teleponnya.)",
   "day": 12,
   "furi": "<ruby>電話番号<rt>でんわばんごう</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えてください。",
   "kata_kana": "ばんごう",
@@ -4417,7 +4417,7 @@
  },
  {
   "front": "疲れる",
-  "back": "lelah\n\n【Contoh Kalimat】\n今日は仕事で疲れた。",
+  "back": "lelah\n\n【Contoh Kalimat】\n今日は仕事で疲れた。\n(Hari ini aku lelah karena kerja.)",
   "day": 12,
   "furi": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>仕事<rt>しごと</rt></ruby>で<ruby>疲<rt>つか</rt></ruby>れた。",
   "kata_kana": "つかれる",
@@ -4425,7 +4425,7 @@
  },
  {
   "front": "飛ぶ",
-  "back": "terbang\n\n【Contoh Kalimat】\n鳥が空を飛ぶ。",
+  "back": "terbang\n\n【Contoh Kalimat】\n鳥が空を飛ぶ。\n(Burung terbang di langit.)",
   "day": 12,
   "furi": "<ruby>鳥<rt>とり</rt></ruby>が<ruby>空<rt>そら</rt></ruby>を<ruby>飛<rt>と</rt></ruby>ぶ。",
   "kata_kana": "とぶ",
@@ -4433,7 +4433,7 @@
  },
  {
   "front": "飛行機",
-  "back": "pesawat terbang\n\n【Contoh Kalimat】\n飛行機で行きます。",
+  "back": "pesawat terbang\n\n【Contoh Kalimat】\n飛行機で行きます。\n(Aku pergi naik pesawat.)",
   "day": 12,
   "furi": "<ruby>飛行機<rt>ひこうき</rt></ruby>で<ruby>行<rt>い</rt></ruby>きます。",
   "kata_kana": "ひこうき",
@@ -4441,7 +4441,7 @@
  },
  {
   "front": "鼻",
-  "back": "hidung\n\n【Contoh Kalimat】\n鼻が高いですね。",
+  "back": "hidung\n\n【Contoh Kalimat】\n鼻が高いですね。\n(Hidungnya mancung ya.)",
   "day": 12,
   "furi": "<ruby>鼻<rt>はな</rt></ruby>が<ruby>高<rt>たか</rt></ruby>いですね。",
   "kata_kana": "はな",
@@ -4449,7 +4449,7 @@
  },
  {
   "front": "百",
-  "back": "seratus\n\n【Contoh Kalimat】\n百円です。",
+  "back": "seratus\n\n【Contoh Kalimat】\n百円です。\n(Harganya seratus yen.)",
   "day": 12,
   "furi": "<ruby>百<rt>ひゃく</rt></ruby><ruby>円<rt>えん</rt></ruby>です。",
   "kata_kana": "ひゃく",
@@ -4457,7 +4457,7 @@
  },
  {
   "front": "病院",
-  "back": "rumah sakit\n\n【Contoh Kalimat】\n病院へ行きます。",
+  "back": "rumah sakit\n\n【Contoh Kalimat】\n病院へ行きます。\n(Aku pergi ke rumah sakit.)",
   "day": 12,
   "furi": "<ruby>病院<rt>びょういん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。",
   "kata_kana": "びょういん",
@@ -4465,7 +4465,7 @@
  },
  {
   "front": "病気",
-  "back": "penyakit\n\n【Contoh Kalimat】\n病気になりました。",
+  "back": "penyakit\n\n【Contoh Kalimat】\n病気になりました。\n(Aku jatuh sakit.)",
   "day": 12,
   "furi": "<ruby>病気<rt>びょうき</rt></ruby>になりました。",
   "kata_kana": "びょうき",
@@ -4473,7 +4473,7 @@
  },
  {
   "front": "部屋",
-  "back": "kamar\n\n【Contoh Kalimat】\n部屋に入ってください。",
+  "back": "kamar\n\n【Contoh Kalimat】\n部屋に入ってください。\n(Silakan masuk ke kamar.)",
   "day": 12,
   "furi": "<ruby>部屋<rt>へや</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ってください。",
   "kata_kana": "へや",
@@ -4481,7 +4481,7 @@
  },
  {
   "front": "封筒",
-  "back": "amplop\n\n【Contoh Kalimat】\n封筒に入れてください。",
+  "back": "amplop\n\n【Contoh Kalimat】\n封筒に入れてください。\n(Tolong masukkan ke amplop.)",
   "day": 12,
   "furi": "<ruby>封筒<rt>ふうとう</rt></ruby>に<ruby>入<rt>い</rt></ruby>れてください。",
   "kata_kana": "ふうとう",
@@ -4489,7 +4489,7 @@
  },
  {
   "front": "風",
-  "back": "angin\n\n【Contoh Kalimat】\n風が強いです。",
+  "back": "angin\n\n【Contoh Kalimat】\n風が強いです。\n(Anginnya kencang.)",
   "day": 12,
   "furi": "<ruby>風<rt>かぜ</rt></ruby>が<ruby>強<rt>つよ</rt></ruby>いです。",
   "kata_kana": "かぜ",
@@ -4497,7 +4497,7 @@
  },
  {
   "front": "風邪",
-  "back": "masuk angin\n\n【Contoh Kalimat】\n風邪をひきました。",
+  "back": "masuk angin\n\n【Contoh Kalimat】\n風邪をひきました。\n(Aku masuk angin.)",
   "day": 12,
   "furi": "<ruby>風邪<rt>かぜ</rt></ruby>をひきました。",
   "kata_kana": "かぜ",
@@ -4505,7 +4505,7 @@
  },
  {
   "front": "服",
-  "back": "pakaian\n\n【Contoh Kalimat】\n服を着ます。",
+  "back": "pakaian\n\n【Contoh Kalimat】\n服を着ます。\n(Aku memakai baju.)",
   "day": 12,
   "furi": "<ruby>服<rt>ふく</rt></ruby>を<ruby>着<rt>き</rt></ruby>ます。",
   "kata_kana": "ふく",
@@ -4513,7 +4513,7 @@
  },
  {
   "front": "物",
-  "back": "benda\n\n【Contoh Kalimat】\n物を大切にします。",
+  "back": "benda\n\n【Contoh Kalimat】\n物を大切にします。\n(Aku menjaga barang dengan baik.)",
   "day": 12,
   "furi": "<ruby>物<rt>もの</rt></ruby>を<ruby>大切<rt>たいせつ</rt></ruby>にします。",
   "kata_kana": "もの",
@@ -4521,7 +4521,7 @@
  },
  {
   "front": "分かる",
-  "back": "mengerti\n\n【Contoh Kalimat】\n意味が分かります。",
+  "back": "mengerti\n\n【Contoh Kalimat】\n意味が分かります。\n(Aku mengerti artinya.)",
   "day": 12,
   "furi": "<ruby>意味<rt>いみ</rt></ruby>が<ruby>分<rt>わ</rt></ruby>かります。",
   "kata_kana": "わかる",
@@ -4529,7 +4529,7 @@
  },
  {
   "front": "文章",
-  "back": "kalimat\n\n【Contoh Kalimat】\nこの文章を読んでください。",
+  "back": "kalimat\n\n【Contoh Kalimat】\nこの文章を読んでください。\n(Tolong baca tulisan ini.)",
   "day": 12,
   "furi": "この<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでください。",
   "kata_kana": "ぶんしょう",
@@ -4537,7 +4537,7 @@
  },
  {
   "front": "聞く",
-  "back": "mendengar\n\n【Contoh Kalimat】\n音楽を聞きます。",
+  "back": "mendengar\n\n【Contoh Kalimat】\n音楽を聞きます。\n(Aku mendengarkan musik.)",
   "day": 12,
   "furi": "<ruby>音楽<rt>おんがく</rt></ruby>を<ruby>聞<rt>き</rt></ruby>きます。",
   "kata_kana": "きく",
@@ -4545,7 +4545,7 @@
  },
  {
   "front": "並ぶ",
-  "back": "berbaris\n\n【Contoh Kalimat】\nみんなで並びます。",
+  "back": "berbaris\n\n【Contoh Kalimat】\nみんなで並びます。\n(Semuanya berbaris.)",
   "day": 12,
   "furi": "みんなで<ruby>並<rt>なら</rt></ruby>びます。",
   "kata_kana": "ならぶ",
@@ -4553,7 +4553,7 @@
  },
  {
   "front": "並べる",
-  "back": "menjejerkan\n\n【Contoh Kalimat】\n本を棚に並べます。",
+  "back": "menjejerkan\n\n【Contoh Kalimat】\n本を棚に並べます。\n(Aku menata buku di rak.)",
   "day": 12,
   "furi": "<ruby>本<rt>ほん</rt></ruby>を<ruby>棚<rt>たな</rt></ruby>に<ruby>並<rt>なら</rt></ruby>べます。",
   "kata_kana": "ならべる",
@@ -4561,7 +4561,7 @@
  },
  {
   "front": "閉まる",
-  "back": "tertutup\n\n【Contoh Kalimat】\n店は七時に閉まります。",
+  "back": "tertutup\n\n【Contoh Kalimat】\n店は七時に閉まります。\n(Tokonya tutup jam tujuh.)",
   "day": 12,
   "furi": "<ruby>店<rt>みせ</rt></ruby>は<ruby>七時<rt>しちじ</rt></ruby>に<ruby>閉<rt>し</rt></ruby>まります。",
   "kata_kana": "しまる",
@@ -4569,7 +4569,7 @@
  },
  {
   "front": "閉める",
-  "back": "menutup\n\n【Contoh Kalimat】\n窓を閉めます。",
+  "back": "menutup\n\n【Contoh Kalimat】\n窓を閉めます。\n(Aku menutup jendela.)",
   "day": 12,
   "furi": "<ruby>窓<rt>まど</rt></ruby>を<ruby>閉<rt>し</rt></ruby>めます。",
   "kata_kana": "しめる",
@@ -4577,7 +4577,7 @@
  },
  {
   "front": "辺",
-  "back": "sekitar sini\n\n【Contoh Kalimat】\nこの辺に住んでいます。",
+  "back": "sekitar sini\n\n【Contoh Kalimat】\nこの辺に住んでいます。\n(Aku tinggal di sekitar sini.)",
   "day": 12,
   "furi": "この<ruby>辺<rt>へん</rt></ruby>に<ruby>住<rt>す</rt></ruby>んでいます。",
   "kata_kana": "へん",
@@ -4585,7 +4585,7 @@
  },
  {
   "front": "返す",
-  "back": "mengembalikan\n\n【Contoh Kalimat】\n本を返します。",
+  "back": "mengembalikan\n\n【Contoh Kalimat】\n本を返します。\n(Aku mengembalikan buku.)",
   "day": 12,
   "furi": "<ruby>本<rt>ほん</rt></ruby>を<ruby>返<rt>かえ</rt></ruby>します。",
   "kata_kana": "かえす",
@@ -4593,7 +4593,7 @@
  },
  {
   "front": "便利",
-  "back": "praktis\n\n【Contoh Kalimat】\nこの道具は便利です。",
+  "back": "praktis\n\n【Contoh Kalimat】\nこの道具は便利です。\n(Alat ini praktis.)",
   "day": 12,
   "furi": "この<ruby>道具<rt>どうぐ</rt></ruby>は<ruby>便利<rt>べんり</rt></ruby>です。",
   "kata_kana": "べんり",
@@ -4601,7 +4601,7 @@
  },
  {
   "front": "勉強",
-  "back": "belajar\n\n【Contoh Kalimat】\n毎日日本語を勉強します。",
+  "back": "belajar\n\n【Contoh Kalimat】\n毎日日本語を勉強します。\n(Aku belajar bahasa Jepang setiap hari.)",
   "day": 12,
   "furi": "<ruby>毎日<rt>まいにち</rt></ruby><ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>します。",
   "kata_kana": "べんきょう",
@@ -4609,7 +4609,7 @@
  },
  {
   "front": "歩く",
-  "back": "berjalan\n\n【Contoh Kalimat】\n公園を歩きます。",
+  "back": "berjalan\n\n【Contoh Kalimat】\n公園を歩きます。\n(Aku berjalan di taman.)",
   "day": 12,
   "furi": "<ruby>公園<rt>こうえん</rt></ruby>を<ruby>歩<rt>ある</rt></ruby>きます。",
   "kata_kana": "あるく",
@@ -4617,7 +4617,7 @@
  },
  {
   "front": "方",
-  "back": "orang\n\n【Contoh Kalimat】\nあの方は先生です。",
+  "back": "orang\n\n【Contoh Kalimat】\nあの方は先生です。\n(Beliau itu seorang guru.)",
   "day": 12,
   "furi": "あの<ruby>方<rt>かた</rt></ruby>は<ruby>先生<rt>せんせい</rt></ruby>です。",
   "kata_kana": "ほう",
@@ -4625,7 +4625,7 @@
  },
  {
   "front": "帽子",
-  "back": "topi\n\n【Contoh Kalimat】\n帽子をかぶります。",
+  "back": "topi\n\n【Contoh Kalimat】\n帽子をかぶります。\n(Aku memakai topi.)",
   "day": 12,
   "furi": "<ruby>帽子<rt>ぼうし</rt></ruby>をかぶります。",
   "kata_kana": "ぼうし",
@@ -4633,7 +4633,7 @@
  },
  {
   "front": "忘れる",
-  "back": "melupakan\n\n【Contoh Kalimat】\n名前を忘れました。",
+  "back": "melupakan\n\n【Contoh Kalimat】\n名前を忘れました。\n(Aku lupa namanya.)",
   "day": 12,
   "furi": "<ruby>名前<rt>なまえ</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れました。",
   "kata_kana": "わすれる",
@@ -4641,7 +4641,7 @@
  },
  {
   "front": "忙しい",
-  "back": "sibuk\n\n【Contoh Kalimat】\n今日は忙しいです。",
+  "back": "sibuk\n\n【Contoh Kalimat】\n今日は忙しいです。\n(Hari ini aku sibuk.)",
   "day": 12,
   "furi": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>忙<rt>いそが</rt></ruby>しいです。",
   "kata_kana": "いそがしい",
@@ -4649,7 +4649,7 @@
  },
  {
   "front": "北",
-  "back": "utara\n\n【Contoh Kalimat】\n北へ行きます。",
+  "back": "utara\n\n【Contoh Kalimat】\n北へ行きます。\n(Aku pergi ke utara.)",
   "day": 12,
   "furi": "<ruby>北<rt>きた</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。",
   "kata_kana": "きた",
@@ -4657,7 +4657,7 @@
  },
  {
   "front": "本",
-  "back": "buku\n\n【Contoh Kalimat】\n本を読みます。",
+  "back": "buku\n\n【Contoh Kalimat】\n本を読みます。\n(Aku membaca buku.)",
   "day": 12,
   "furi": "<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>みます。",
   "kata_kana": "ほん",
@@ -4665,7 +4665,7 @@
  },
  {
   "front": "本棚",
-  "back": "rak buku\n\n【Contoh Kalimat】\n本棚に本を置きます。",
+  "back": "rak buku\n\n【Contoh Kalimat】\n本棚に本を置きます。\n(Aku menaruh buku di rak buku.)",
   "day": 12,
   "furi": "<ruby>本棚<rt>ほんだな</rt></ruby>に<ruby>本<rt>ほん</rt></ruby>を<ruby>置<rt>お</rt></ruby>きます。",
   "kata_kana": "ほんだな",
@@ -4673,7 +4673,7 @@
  },
  {
   "front": "磨く",
-  "back": "menyikat gigi\n\n【Contoh Kalimat】\n毎日歯を磨きます。",
+  "back": "menyikat gigi\n\n【Contoh Kalimat】\n毎日歯を磨きます。\n(Aku menyikat gigi setiap hari.)",
   "day": 12,
   "furi": "<ruby>毎日<rt>まいにち</rt></ruby><ruby>歯<rt>は</rt></ruby>を<ruby>磨<rt>みが</rt></ruby>きます。",
   "kata_kana": "みがく",
@@ -4745,7 +4745,7 @@
  },
  {
   "front": "万年筆",
-  "back": "pena tinta (fountain pen)\n\n【Contoh Kalimat】\n万年筆で手紙を書きます。",
+  "back": "pena tinta (fountain pen)\n\n【Contoh Kalimat】\n万年筆で手紙を書きます。\n(Aku menulis surat dengan pena tinta.)",
   "day": 12,
   "furi": "万年筆で手紙を書きます。",
   "kata_kana": "まんねんひつ",
@@ -4769,7 +4769,7 @@
  },
  {
   "front": "明い",
-  "back": "あかるい - terang\n\n【Contoh Kalimat】\nこの部屋は明るいです。",
+  "back": "あかるい - terang\n\n【Contoh Kalimat】\nこの部屋は明るいです。\n(Kamar ini terang.)",
   "day": 12,
   "furi": "この<ruby>部屋<rt>へや</rt></ruby>は<ruby>明<rt>あか</rt></ruby>るいです。",
   "kata_kana": "あかるい",
@@ -4945,7 +4945,7 @@
  },
  {
   "front": "来月",
-  "back": "らいげつ - bulan depan\n\n【Contoh Kalimat】\n来月は十二月です。",
+  "back": "らいげつ - bulan depan\n\n【Contoh Kalimat】\n来月は十二月です。\n(Bulan depan bulan Desember.)",
   "day": 13,
   "furi": "来月は十二月です。",
   "kata_kana": "らいげつ",
@@ -4953,7 +4953,7 @@
  },
  {
   "front": "来週",
-  "back": "らいしゅう - minggu depan\n\n【Contoh Kalimat】\n来週会いましょう。",
+  "back": "らいしゅう - minggu depan\n\n【Contoh Kalimat】\n来週会いましょう。\n(Ayo bertemu minggu depan.)",
   "day": 13,
   "furi": "来週会いましょう。",
   "kata_kana": "らいしゅう",
@@ -4985,7 +4985,7 @@
  },
  {
   "front": "立つ",
-  "back": "たつ - berdiri\n\n【Contoh Kalimat】\n電車で立つ。",
+  "back": "たつ - berdiri\n\n【Contoh Kalimat】\n電車で立つ。\n(Berdiri di kereta.)",
   "day": 13,
   "furi": "電車で立つ。",
   "kata_kana": "たつ",
@@ -5033,7 +5033,7 @@
  },
  {
   "front": "緑",
-  "back": "みどり - hijau\n\n【Contoh Kalimat】\n緑の木々が美しい。",
+  "back": "みどり - hijau\n\n【Contoh Kalimat】\n緑の木々が美しい。\n(Pepohonan hijau itu indah.)",
   "day": 13,
   "furi": "<ruby>緑<rt>みどり</rt></ruby>の<ruby>木々<rt>きぎ</rt></ruby>が<ruby>美<rt>うつく</rt></ruby>しい。",
   "kata_kana": "みどり",
@@ -5041,7 +5041,7 @@
  },
  {
   "front": "隣",
-  "back": "sebelah / tetangga sebelah\n\n【Contoh Kalimat】\n隣の家に犬がいます。",
+  "back": "sebelah / tetangga sebelah\n\n【Contoh Kalimat】\n隣の家に犬がいます。\n(Ada anjing di rumah sebelah.)",
   "day": 13,
   "furi": "<ruby>隣<rt>となり</rt></ruby>の<ruby>家<rt>いえ</rt></ruby>に<ruby>犬<rt>いぬ</rt></ruby>がいます。",
   "kata_kana": "となり",
@@ -5049,7 +5049,7 @@
  },
  {
   "front": "冷たい",
-  "back": "つめたい - dingin (untuk benda/sentuhan)\n\n【Contoh Kalimat】\n冷たい水を飲みます。",
+  "back": "つめたい - dingin (untuk benda/sentuhan)\n\n【Contoh Kalimat】\n冷たい水を飲みます。\n(Aku minum air dingin.)",
   "day": 13,
   "furi": "<ruby>冷<rt>つめ</rt></ruby>たい<ruby>水<rt>みず</rt></ruby>を<ruby>飲<rt>の</rt></ruby>みます。",
   "kata_kana": "つめたい",
@@ -5065,7 +5065,7 @@
  },
  {
   "front": "零",
-  "back": "nol\n\n【Contoh Kalimat】\n零から十まで数えます。",
+  "back": "nol\n\n【Contoh Kalimat】\n零から十まで数えます。\n(Aku menghitung dari nol sampai sepuluh.)",
   "day": 13,
   "furi": "<ruby>零<rt>れい</rt></ruby>から<ruby>十<rt>じゅう</rt></ruby>まで<ruby>数<rt>かぞ</rt></ruby>えます。",
   "kata_kana": "れい",
@@ -5073,7 +5073,7 @@
  },
  {
   "front": "練習",
-  "back": "れんしゅう - latihan (kata benda); れんしゅうする - berlatih\n\n【Contoh Kalimat】\n毎日日本語を練習します。",
+  "back": "れんしゅう - latihan (kata benda); れんしゅうする - berlatih\n\n【Contoh Kalimat】\n毎日日本語を練習します。\n(Aku berlatih bahasa Jepang setiap hari.)",
   "day": 13,
   "furi": "<ruby>毎日<rt>まいにち</rt></ruby><ruby>日本語<rt>にほんご</rt></ruby>を<ruby>練習<rt>れんしゅう</rt></ruby>します。",
   "kata_kana": "れんしゅう",
@@ -5089,7 +5089,7 @@
  },
  {
   "front": "六",
-  "back": "enam\n\n【Contoh Kalimat】\n六時に起きます。",
+  "back": "enam\n\n【Contoh Kalimat】\n六時に起きます。\n(Aku bangun jam enam.)",
   "day": 13,
   "furi": "<ruby>六<rt>ろく</rt></ruby><ruby>時<rt>じ</rt></ruby>に<ruby>起<rt>お</rt></ruby>きます。",
   "kata_kana": "ろく",
@@ -5097,7 +5097,7 @@
  },
  {
   "front": "六つ",
-  "back": "enam (buah)\n\n【Contoh Kalimat】\nりんごを六つ買いました。",
+  "back": "enam (buah)\n\n【Contoh Kalimat】\nりんごを六つ買いました。\n(Aku membeli enam buah apel.)",
   "day": 13,
   "furi": "りんごを<ruby>六<rt>むっつ</rt></ruby>つ<ruby>買<rt>か</rt></ruby>いました。",
   "kata_kana": "むっつ",
@@ -5105,7 +5105,7 @@
  },
  {
   "front": "六日",
-  "back": "むいか - tanggal enam / enam hari\n\n【Contoh Kalimat】\n六日後に友達に会います。",
+  "back": "むいか - tanggal enam / enam hari\n\n【Contoh Kalimat】\n六日後に友達に会います。\n(Aku akan bertemu teman enam hari lagi.)",
   "day": 13,
   "furi": "<ruby>六日<rt>むいか</rt></ruby><ruby>後<rt>ご</rt></ruby>に<ruby>友達<rt>ともだち</rt></ruby>に<ruby>会<rt>あ</rt></ruby>います。",
   "kata_kana": "むいか",
@@ -5113,7 +5113,7 @@
  },
  {
   "front": "話",
-  "back": "cerita / pembicaraan\n\n【Contoh Kalimat】\n昨日の話は面白かったです。",
+  "back": "cerita / pembicaraan\n\n【Contoh Kalimat】\n昨日の話は面白かったです。\n(Cerita kemarin menarik.)",
   "day": 13,
   "furi": "<ruby>昨日<rt>きのう</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>は<ruby>面白<rt>おもしろ</rt></ruby>かったです。",
   "kata_kana": "はなし",
@@ -5121,7 +5121,7 @@
  },
  {
   "front": "話す",
-  "back": "はなす - berbicara\n\n【Contoh Kalimat】\n日本語で話します。",
+  "back": "はなす - berbicara\n\n【Contoh Kalimat】\n日本語で話します。\n(Aku berbicara dalam bahasa Jepang.)",
   "day": 13,
   "furi": "<ruby>日本語<rt>にほんご</rt></ruby>で<ruby>話<rt>はな</rt></ruby>します。",
   "kata_kana": "はなす",
@@ -5171,14 +5171,14 @@
  },
  {
   "front": "〜がいます",
-  "back": "Ada (untuk makhluk hidup)\n\n【Contoh Kalimat】\n庭に猫がいます。",
+  "back": "Ada (untuk makhluk hidup)\n\n【Contoh Kalimat】\n庭に猫がいます。\n(Ada kucing di halaman.)",
   "day": 1,
   "furi": "<ruby>庭<rt>にわ</rt></ruby>に<ruby>猫<rt>ねこ</rt></ruby>がいます。",
   "jenis": "bunpou"
  },
  {
   "front": "〜にあります",
-  "back": "Ada (untuk benda mati)\n\n【Contoh Kalimat】\n机の上に本があります。",
+  "back": "Ada (untuk benda mati)\n\n【Contoh Kalimat】\n机の上に本があります。\n(Ada buku di atas meja.)",
   "day": 1,
   "furi": "<ruby>机<rt>つくえ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>に<ruby>本<rt>ほん</rt></ruby>があります。",
   "jenis": "bunpou"
@@ -5192,14 +5192,14 @@
  },
  {
   "front": "〜が好きです",
-  "back": "Suka (akan)\n\n【Contoh Kalimat】\n私は日本語が好きです。",
+  "back": "Suka (akan)\n\n【Contoh Kalimat】\n私は日本語が好きです。\n(Aku suka bahasa Jepang.)",
   "day": 2,
   "furi": "<ruby>私<rt>わたし</rt></ruby>は<ruby>日本語<rt>にほんご</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです。",
   "jenis": "bunpou"
  },
  {
   "front": "〜に会います",
-  "back": "Bertemu dengan\n\n【Contoh Kalimat】\n私は友達に会います。",
+  "back": "Bertemu dengan\n\n【Contoh Kalimat】\n私は友達に会います。\n(Aku bertemu teman.)",
   "day": 2,
   "furi": "<ruby>私<rt>わたし</rt></ruby>は<ruby>友達<rt>ともだち</rt></ruby>に<ruby>会<rt>あ</rt></ruby>います。",
   "jenis": "bunpou"
@@ -5241,14 +5241,14 @@
  },
  {
   "front": "〜を散歩します",
-  "back": "Berjalan-jalan di\n\n【Contoh Kalimat】\n私は公園を散歩します。",
+  "back": "Berjalan-jalan di\n\n【Contoh Kalimat】\n私は公園を散歩します。\n(Aku berjalan-jalan di taman.)",
   "day": 4,
   "furi": "<ruby>私<rt>わたし</rt></ruby>は<ruby>公園<rt>こうえん</rt></ruby>を<ruby>散歩<rt>さんぽ</rt></ruby>します。",
   "jenis": "bunpou"
  },
  {
   "front": "〜に電話します",
-  "back": "Menelepon\n\n【Contoh Kalimat】\n私は友達に電話します。",
+  "back": "Menelepon\n\n【Contoh Kalimat】\n私は友達に電話します。\n(Aku menelepon teman.)",
   "day": 4,
   "furi": "<ruby>私<rt>わたし</rt></ruby>は<ruby>友達<rt>ともだち</rt></ruby>に<ruby>電話<rt>でんわ</rt></ruby>します。",
   "jenis": "bunpou"
@@ -5262,21 +5262,21 @@
  },
  {
   "front": "〜に習います",
-  "back": "Belajar dari\n\n【Contoh Kalimat】\n私は母に料理を習います。",
+  "back": "Belajar dari\n\n【Contoh Kalimat】\n私は母に料理を習います。\n(Aku belajar memasak dari ibu.)",
   "day": 4,
   "furi": "<ruby>私<rt>わたし</rt></ruby>は<ruby>母<rt>はは</rt></ruby>に<ruby>料理<rt>りょうり</rt></ruby>を<ruby>習<rt>なら</rt></ruby>います。",
   "jenis": "bunpou"
  },
  {
   "front": "〜に乗ります",
-  "back": "Naik\n\n【Contoh Kalimat】\n私は電車に乗ります。",
+  "back": "Naik\n\n【Contoh Kalimat】\n私は電車に乗ります。\n(Aku naik kereta.)",
   "day": 4,
   "furi": "<ruby>私<rt>わたし</rt></ruby>は<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>ります。",
   "jenis": "bunpou"
  },
  {
   "front": "〜に帰ります",
-  "back": "Pulang ke\n\n【Contoh Kalimat】\n私は家に帰ります。",
+  "back": "Pulang ke\n\n【Contoh Kalimat】\n私は家に帰ります。\n(Aku pulang ke rumah.)",
   "day": 4,
   "furi": "<ruby>私<rt>わたし</rt></ruby>は<ruby>家<rt>いえ</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>ります。",
   "jenis": "bunpou"
@@ -5290,7 +5290,7 @@
  },
  {
   "front": "です",
-  "back": "Adalah (kopula)\n\n【Contoh Kalimat】\nわたしは がくせいです。",
+  "back": "Adalah (kopula)\n\n【Contoh Kalimat】\nわたしは がくせいです。\n(Saya pelajar.)",
   "day": 5,
   "furi": "わたしは がくせいです。",
   "jenis": "bunpou"
@@ -5339,9 +5339,9 @@
  },
  {
   "front": "から",
-  "back": "Partikel dari (titik awal)\n\n【Contoh Kalimat】\nあさ ろくじから おきます。",
+  "back": "Partikel dari (titik awal)\n\n【Contoh Kalimat】\nあさ ろくじから べんきょうします。\n(Belajar dari jam 6 pagi.)",
   "day": 5,
-  "furi": "あさ ろくじから おきます。",
+  "furi": "あさ ろくじから べんきょうします。",
   "jenis": "bunpou"
  },
  {
@@ -5360,7 +5360,7 @@
  },
  {
   "front": "川",
-  "back": "sungai\n\n【Contoh Kalimat】\n家の近くに川があります。",
+  "back": "sungai\n\n【Contoh Kalimat】\n家の近くに川があります。\n(Ada sungai di dekat rumah.)",
   "day": 14,
   "furi": "<ruby>家<rt>いえ</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くに<ruby>川<rt>かわ</rt></ruby>があります。",
   "kata_kana": "かわ",
@@ -5536,7 +5536,7 @@
  },
  {
   "front": "いらっしゃいませ",
-  "back": "selamat datang (ucapan di toko/restoran)\n\n【Contoh Kalimat】\nいらっしゃいませ。何をお探しですか。",
+  "back": "selamat datang (ucapan di toko/restoran)\n\n【Contoh Kalimat】\nいらっしゃいませ。何をお探しですか。\n(Selamat datang. Anda mencari apa?)",
   "day": 14,
   "furi": "いらっしゃいませ。何をお探しですか。",
   "kata_kana": "いらっしゃいませ",
@@ -5816,7 +5816,7 @@
  },
  {
   "front": "お祝い",
-  "back": "ucapan selamat; perayaan\n\n【Contoh Kalimat】\n入学のお祝いをしました。",
+  "back": "ucapan selamat; perayaan\n\n【Contoh Kalimat】\n入学のお祝いをしました。\n(Kami merayakan masuk sekolah.)",
   "day": 14,
   "furi": "<ruby>入学<rt>にゅうがく</rt></ruby>のお<ruby>祝<rt>いわ</rt></ruby>いをしました。",
   "kata_kana": "おいわい",
@@ -6240,7 +6240,7 @@
  },
  {
   "front": "かつ",
-  "back": "menang\n\n【Contoh Kalimat】\nサッカーの試合にかつと思います。",
+  "back": "menang\n\n【Contoh Kalimat】\nサッカーの試合にかつと思います。\n(Kurasa kami akan menang dalam pertandingan sepak bola.)",
   "day": 15,
   "furi": "サッカーの試合にかつと思います。",
   "kata_kana": "かつ",
@@ -6704,7 +6704,7 @@
  },
  {
   "front": "かえす",
-  "back": "mengembalikan\n\n【Contoh Kalimat】\n図書館に本を返します。",
+  "back": "mengembalikan\n\n【Contoh Kalimat】\n図書館に本を返します。\n(Aku mengembalikan buku ke perpustakaan.)",
   "day": 17,
   "furi": "<ruby>図書館<rt>としょかん</rt></ruby>に<ruby>本<rt>ほん</rt></ruby>を<ruby>返<rt>かえ</rt></ruby>します。",
   "kata_kana": "かえす",
@@ -6840,7 +6840,7 @@
  },
  {
   "front": "うまれる",
-  "back": "lahir\n\n【Contoh Kalimat】\n妹に赤ちゃんが生まれました。",
+  "back": "lahir\n\n【Contoh Kalimat】\n妹に赤ちゃんが生まれました。\n(Adik perempuanku melahirkan bayi.)",
   "day": 17,
   "furi": "<ruby>妹<rt>いもうと</rt></ruby>に<ruby>赤<rt>あか</rt></ruby>ちゃんが<ruby>生<rt>う</rt></ruby>まれました。",
   "kata_kana": "うまれる",
@@ -6880,7 +6880,7 @@
  },
  {
   "front": "おくさん",
-  "back": "istri (orang lain); nyonya\n\n【Contoh Kalimat】\n隣の人はおくさんと買い物に行きました。",
+  "back": "istri (orang lain); nyonya\n\n【Contoh Kalimat】\n隣の人はおくさんと買い物に行きました。\n(Tetangga pergi belanja bersama istrinya.)",
   "day": 17,
   "furi": "<ruby>隣<rt>となり</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>はおくさんと<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>に<ruby>行<rt>い</rt></ruby>きました。",
   "kata_kana": "おくさん",
@@ -7064,7 +7064,7 @@
  },
  {
   "front": "かばんを持ちます",
-  "back": "membawa tas\n\n【Contoh Kalimat】\n毎日かばんを持って学校へ行きます。",
+  "back": "membawa tas\n\n【Contoh Kalimat】\n毎日かばんを持って学校へ行きます。\n(Setiap hari aku pergi ke sekolah membawa tas.)",
   "day": 18,
   "furi": "<ruby>毎日<rt>まいにち</rt></ruby>かばんを<ruby>持<rt>も</rt></ruby>って<ruby>学校<rt>がっこう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。",
   "kata_kana": "かばんをもちます",
@@ -7240,7 +7240,7 @@
  },
  {
   "front": "しごとがおそい",
-  "back": "pekerjaan yang lambat / kerja lambat\n\n【Contoh Kalimat】\nちちはまいにちしごとがおそくて、うちへかえるのがおそいです。",
+  "back": "pekerjaan yang lambat / kerja lambat\n\n【Contoh Kalimat】\nちちはまいにちしごとがおそくて、うちへかえるのがおそいです。\n(Ayah setiap hari bekerja sampai malam, jadi pulangnya terlambat.)",
   "day": 18,
   "furi": "ちちはまいにちしごとがおそくて、うちへかえるのがおそいです。",
   "kata_kana": "しごとがおそい",
@@ -7688,7 +7688,7 @@
  },
  {
   "front": "せいと",
-  "back": "murid; siswa\n\n【Contoh Kalimat】\nこの学校のせいとは千人います。",
+  "back": "murid; siswa\n\n【Contoh Kalimat】\nこの学校のせいとは千人います。\n(Murid sekolah ini ada seribu orang.)",
   "day": 19,
   "furi": "この学校のせいとは千人います。",
   "kata_kana": "せいと",
@@ -7728,7 +7728,7 @@
  },
  {
   "front": "あんない",
-  "back": "pemandu; penunjuk jalan; bimbingan\n\n【Contoh Kalimat】\n田中さんがあんないしてくれます。",
+  "back": "pemandu; penunjuk jalan; bimbingan\n\n【Contoh Kalimat】\n田中さんがあんないしてくれます。\n(Tanaka-san akan memandu kami.)",
   "day": 19,
   "furi": "<ruby>田中<rt>たなか</rt></ruby>さんがあんないしてくれます。",
   "kata_kana": "あんない",
@@ -7736,7 +7736,7 @@
  },
  {
   "front": "いちど",
-  "back": "sekali; satu kali\n\n【Contoh Kalimat】\nいちど京都へ行ったことがあります。",
+  "back": "sekali; satu kali\n\n【Contoh Kalimat】\nいちど京都へ行ったことがあります。\n(Aku pernah sekali pergi ke Kyoto.)",
   "day": 19,
   "furi": "いちど<ruby>京都<rt>きょうと</rt></ruby>へ<ruby>行<rt>い</rt></ruby>ったことがあります。",
   "kata_kana": "いちど",
@@ -7848,7 +7848,7 @@
  },
  {
   "front": "うた",
-  "back": "lagu\n\n【Contoh Kalimat】\nこのうたはとてもきれいな声で歌われています。",
+  "back": "lagu\n\n【Contoh Kalimat】\nこのうたはとてもきれいな声で歌われています。\n(Lagu ini dinyanyikan dengan suara yang sangat indah.)",
   "day": 20,
   "furi": "このうたはとてもきれいな<ruby>声<rt>こえ</rt></ruby>で<ruby>歌<rt>うた</rt></ruby>われています。",
   "kata_kana": "うた",
@@ -7880,7 +7880,7 @@
  },
  {
   "front": "けん",
-  "back": "prefektur\n\n【Contoh Kalimat】\n私のけんは静かです。",
+  "back": "prefektur\n\n【Contoh Kalimat】\n私のけんは静かです。\n(Prefekturku tenang.)",
   "day": 20,
   "furi": "<ruby>私<rt>わたし</rt></ruby>のけんは<ruby>静<rt>しず</rt></ruby>かです。",
   "kata_kana": "けん",
@@ -8088,7 +8088,7 @@
  },
  {
   "front": "双",
-  "back": "pasangan; sepasang\n\n【Contoh Kalimat】\n靴を一足買いました。",
+  "back": "pasangan; sepasang\n\n【Contoh Kalimat】\n靴を一足買いました。\n(Aku membeli sepasang sepatu.)",
   "day": 20,
   "furi": "靴を一足買いました。",
   "kata_kana": "そう",
@@ -8218,7 +8218,7 @@
  },
  {
   "front": "そして",
-  "back": "dan\n\n【Contoh Kalimat】\n私はパン<b>そして</b>卵を買った。\n(Saya membeli roti dan telur.)",
+  "back": "dan\n\n【Contoh Kalimat】\n私はパンそして卵を買った。\n(Saya membeli roti dan telur.)",
   "day": 20,
   "furi": "私<ruby>私<rt>わたし</rt></ruby>はパン<b>そして</b><ruby>卵<rt>たまご</rt></ruby>を<ruby>買<rt>か</rt></ruby>った。",
   "jenis": "kotoba",
@@ -8228,7 +8228,7 @@
  },
  {
   "front": "とり肉",
-  "back": "daging ayam\n\n【Contoh Kalimat】\n<b>とり肉</b>を焼いて食べます。\n(Saya memanggang dan makan daging ayam.)",
+  "back": "daging ayam\n\n【Contoh Kalimat】\nとり肉を焼いて食べます。\n(Saya memanggang dan makan daging ayam.)",
   "day": 20,
   "furi": "<ruby>鳥肉<rt>とりにく</rt></ruby>を<ruby>焼<rt>や</rt></ruby>いて<ruby>食<rt>た</rt></ruby>べます。",
   "jenis": "kotoba",
@@ -8238,7 +8238,7 @@
  },
  {
   "front": "より、ほう",
-  "back": "untuk perbandingan\n\n【Contoh Kalimat】\n犬<b>より</b>猫<b>のほう</b>が好きです。\n(Saya lebih suka kucing daripada anjing.)",
+  "back": "untuk perbandingan\n\n【Contoh Kalimat】\n犬より猫のほうが好きです。\n(Saya lebih suka kucing daripada anjing.)",
   "day": 20,
   "furi": "<ruby>犬<rt>いぬ</rt></ruby><b>より</b><ruby>猫<rt>ねこ</rt></ruby><b>のほう</b>が<ruby>好<rt>す</rt></ruby>きです。",
   "jenis": "kotoba",
@@ -8248,7 +8248,7 @@
  },
  {
   "front": "ラジカセ",
-  "back": "radio kaset\n\n【Contoh Kalimat】\n<b>ラジカセ</b>で音楽を聞きます。\n(Saya mendengarkan musik dengan radio kaset.)",
+  "back": "radio kaset\n\n【Contoh Kalimat】\nラジカセで音楽を聞きます。\n(Saya mendengarkan musik dengan radio kaset.)",
   "day": 21,
   "furi": "<b>ラジカセ</b>で<ruby>音楽<rt>おんがく</rt></ruby>を<ruby>聞<rt>き</rt></ruby>きます。",
   "jenis": "kotoba",
@@ -8258,7 +8258,7 @@
  },
  {
   "front": "ラジオカセット",
-  "back": "radio kaset\n\n【Contoh Kalimat】\n<b>ラジオカセット</b>はもう古いです。\n(Radio kaset sudah kuno.)",
+  "back": "radio kaset\n\n【Contoh Kalimat】\nラジオカセットはもう古いです。\n(Radio kaset sudah kuno.)",
   "day": 21,
   "furi": "<b>ラジオカセット</b>はもう<ruby>古<rt>ふる</rt></ruby>いです。",
   "jenis": "kotoba",
@@ -8268,7 +8268,7 @@
  },
  {
   "front": "丸い",
-  "back": "bulat; bundar\n\n【Contoh Kalimat】\n月が<b>丸い</b>ですね。\n(Bulannya bulat, ya.)",
+  "back": "bulat; bundar\n\n【Contoh Kalimat】\n月が丸いですね。\n(Bulannya bulat, ya.)",
   "day": 21,
   "furi": "<ruby>月<rt>つき</rt></ruby>が<b><ruby>丸<rt>まる</rt></ruby>い</b>ですね。",
   "jenis": "kotoba",
@@ -8278,7 +8278,7 @@
  },
  {
   "front": "円い",
-  "back": "bulat; bundar\n\n【Contoh Kalimat】\n<b>円い</b>テーブルを買いました。\n(Saya membeli meja bundar.)",
+  "back": "bulat; bundar\n\n【Contoh Kalimat】\n円いテーブルを買いました。\n(Saya membeli meja bundar.)",
   "day": 21,
   "furi": "<b><ruby>円<rt>まる</rt></ruby>い</b>テーブルを<ruby>買<rt>か</rt></ruby>いました。",
   "jenis": "kotoba",
@@ -8288,7 +8288,7 @@
  },
  {
   "front": "曲る",
-  "back": "berbelok; membengkok\n\n【Contoh Kalimat】\nあの角を右に<b>曲る</b>と駅です。\n(Kalau berbelok ke kanan di tikungan itu, itu stasiun.)",
+  "back": "berbelok; membengkok\n\n【Contoh Kalimat】\nあの角を右に曲ると駅です。\n(Kalau berbelok ke kanan di tikungan itu, itu stasiun.)",
   "day": 21,
   "furi": "あの<ruby>角<rt>かど</rt></ruby>を<ruby>右<rt>みぎ</rt></ruby>に<b><ruby>曲<rt>まが</rt></ruby>る</b>と<ruby>駅<rt>えき</rt></ruby>です。",
   "jenis": "kotoba",
@@ -8298,7 +8298,7 @@
  },
  {
   "front": "九日",
-  "back": "tanggal sembilan\n\n【Contoh Kalimat】\n今日は<b>九日</b>です。\n(Hari ini tanggal sembilan.)",
+  "back": "tanggal sembilan\n\n【Contoh Kalimat】\n今日は九日です。\n(Hari ini tanggal sembilan.)",
   "day": 21,
   "furi": "<ruby>今日<rt>きょう</rt></ruby>は<b><ruby>九日<rt>ここのか</rt></ruby></b>です。",
   "jenis": "kotoba",
@@ -8308,7 +8308,7 @@
  },
  {
   "front": "見る 観る",
-  "back": "melihat; menonton\n\n【Contoh Kalimat】\n映画を<b>観る</b>のが好きです。\n(Saya suka menonton film.)",
+  "back": "melihat; menonton\n\n【Contoh Kalimat】\n映画を観るのが好きです。\n(Saya suka menonton film.)",
   "day": 21,
   "furi": "<ruby>映画<rt>えいが</rt></ruby>を<b><ruby>観<rt>み</rt></ruby>る</b>のが<ruby>好<rt>す</rt></ruby>きです。",
   "jenis": "kotoba",

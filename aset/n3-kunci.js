@@ -4,8 +4,8 @@
    ATURAN BARU (agar situs aman untuk banyak orang):
        · Setiap akun punya "tanggal mulai" sendiri.
        · Hari ke-1 = hari kamu mulai belajar → 1 hari = 1 materi baru kebuka.
-       · Akun lama (yang sudah punya progres) otomatis dihitung ulang supaya
-         materi yang sudah terbuka TIDAK ikut terkunci.
+       · Tanggal mulai akun diambil dari catatan belajar pertamanya di server (n3-auth.js),
+         dan hari yang sudah pernah dikerjakan TIDAK ikut terkunci.
        · Tombol "Tampilkan semua" tetap ada kalau mau mengulang / mengintip.
    ========================================================================== */
 (function () {
@@ -13,7 +13,6 @@
 
     const KUNCI_SEMUA = "n3_buka_semua";        // "1" = jangan dikunci (lihat semua)
     const KUNCI_MULAI = "n3_tanggal_mulai";     // "YYYY-MM-DD" milik akun/browser ini
-    const KUNCI_MAKS = "n3_hari_maks";          // hari tertinggi yang PERNAH terbuka (biar tidak pernah mundur)
     const SEHARI = 24 * 60 * 60 * 1000;
 
     /* ---------- tanggal mulai ---------- */
@@ -46,26 +45,9 @@
         } catch (e) { return null; }
     }
 
-    function kunciMaks() {
-        const u = penggunaAktif();
-        return u ? KUNCI_MAKS + "_" + u : KUNCI_MAKS;
-    }
-
-    function bacaMaks() {
-        try { return Number(localStorage.getItem(kunciMaks())) || 0; } catch (e) { return 0; }
-    }
-
-    /* hari terjauh menurut AKUN (diisi oleh n3-auth.js saat sinkron data) */
+    /* hari terjauh yang pernah dikerjakan AKUN ini (diisi n3-auth.js saat sinkron data) */
     function bacaAkun() {
-        try {
-            const u = (penggunaAktif() || "").toLowerCase();
-            const a = u ? localStorage.getItem("n3_hari_akun_" + u) : null;
-            return Number(a || localStorage.getItem("n3_hari_akun")) || 0;
-        } catch (e) { return 0; }
-    }
-
-    function simpanMaks(n) {
-        try { if (n > bacaMaks()) localStorage.setItem(kunciMaks(), String(n)); } catch (e) {}
+        try { return Number(localStorage.getItem(window.kunciN3 ? window.kunciN3("n3_hari_akun") : "")) || 0; } catch (e) { return 0; }
     }
 
     function tanggalMulai() {
@@ -76,36 +58,18 @@
     function setTanggalMulai(t) {
         try {
             localStorage.setItem(kunciMulai(), t);
-            localStorage.setItem(KUNCI_MULAI, t);
+            const u = penggunaAktif();
+            if (u) localStorage.setItem("n3_tanggal_tetap_" + u, "1");
+            if (window.N3 && N3.simpanTanggalMulai) N3.simpanTanggalMulai(t);
         } catch (e) {}
-    }
-
-    /* ---------- ada progres lama? (akun yang sudah belajar sebelum aturan baru) ---------- */
-
-    function punyaProgresLama() {
-        try {
-            // ponytail: penanda 'user lokal' dihapus — progres lama cuma dihitung dari kunci progres asli
-            for (let i = 0; i < localStorage.length; i++) {
-                const k = localStorage.key(i) || "";
-                if (k.indexOf("n3_detik_") === 0 || k.indexOf("n3_selesai_") === 0) return true;
-            }
-        } catch (e) {}
-        return false;
     }
 
     /* ---------- inti: hari maksimal yang terbuka ---------- */
 
-    // aturan lama (hari ke-1 = tanggal 5) — hanya dipakai sekali untuk akun lama
-    function maksHariLama() {
-        const tgl = sekarangEfektif().getDate();
-        return tgl < 5 ? 1 : tgl - 4;
-    }
-
     function hariKe() {
-        const dasar = new Date(HARI_1[0], HARI_1[1], HARI_1[2]);
         const kini = sekarangEfektif();
         const kiniDasar = new Date(kini.getFullYear(), kini.getMonth(), kini.getDate());
-        const selisih = Math.floor((kiniDasar - dasar) / SEHARI);
+        const selisih = Math.round((kiniDasar - (tanggalMulai() || kiniDasar)) / SEHARI);
         return Math.max(1, selisih + 1);
     }
 
@@ -116,11 +80,6 @@
     const KUNCI_HARI = true;
     const JAM_GANTI_HARI = 5;                  // jam 5 pagi = hari baru
 
-    /* Hari 1 = 10 Sep 2026. Angka hari di sini SAMA dengan yang dipakai
-       cron WhatsApp/Notion (Hari 22 = 1 Okt, Hari 27 = 6 Okt) — biar materi
-       yang masuk WhatsApp pagi itu memang yang kebuka di web. */
-    const HARI_1 = [2026, 8, 10];              // bulan 0-based: 8 = September
-
     function sekarangEfektif() {
         const d = new Date();
         d.setHours(d.getHours() - JAM_GANTI_HARI);   // 04:59 → masih dianggap hari sebelumnya
@@ -128,34 +87,10 @@
     }
 
     /* Hari progres (buat tulisan "Hari N" di layar) — tidak ada hubungannya dengan kuncian. */
-    function hariIni() {
-        let mulai = bacaMulai();
-
-        if (!mulai) {
-            if (punyaProgresLama()) {
-                // akun lama: bekukan progres sekarang supaya tidak ada yang terkunci
-                const lama = maksHariLama();
-                const d = new Date();
-                d.setDate(d.getDate() - (lama - 1));
-                setTanggalMulai(jadikanTeks(d));
-            } else {
-                // pengunjung baru: mulai dari Hari 1 hari ini
-                setTanggalMulai(jadikanTeks(sekarangEfektif()));
-            }
-            mulai = bacaMulai();
-        }
-
-        /* Jangan pernah mundur: kalau aplikasi lupa tanggal mulai (atau buka di browser lain),
-           hari yang sudah pernah terbuka tetap terbuka. Dulu di tanggal 1–4 materi bisa
-           ke-lock balik ke Hari 1 — itu yang terjadi 1 Oktober 2026. */
-        const hari = hariKe();
-        const hasil = Math.max(hari, bacaMaks(), bacaAkun());   // tanggal mulai · ingatan HP · data AKUN
-        simpanMaks(hasil);
-        return hasil;
-    }
+    function hariIni() { return Math.max(hariKe(), bacaAkun()); }
 
     /* Batas hari yang boleh dibuka. Mode bebas → semua (9999).
-       Semua aturan kuncian lama tetap ada di hariIni() di atas kalau nanti diaktifkan lagi. */
+       Hitungannya ada di hariIni() di atas. */
     function maksHari() {
         return KUNCI_HARI ? hariIni() : 9999;
     }
@@ -236,13 +171,13 @@
         });
         // pulihkan "tanggal mulai" (mis. sesudah dibuka di browser lain atau ke-lock ke Hari 1)
         div.querySelector(".kunci-tgl").addEventListener("click", function () {
-            const sekarang = jadikanTeks(new Date());
-            const jawab = window.prompt("Tanggal mulai belajar (YYYY-MM-DD):\nContoh: 2026-09-11 → hari ini otomatis jadi Hari 21.", sekarang);
+            const sekarang = jadikanTeks(sekarangEfektif());
+            const jawab = window.prompt("Tanggal mulai belajar (YYYY-MM-DD).\nTanggal itu jadi Hari 1, besoknya Hari 2, dan seterusnya.", bacaMulai() || sekarang);
             if (!jawab) return;
             const bersih = String(jawab).trim();
-            if (!/^\d{4}-\d{2}-\d{2}$/.test(bersih)) { window.alert("Formatnya harus YYYY-MM-DD, contoh 2026-09-11"); return; }
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(bersih) || jadikanTeks(ubahKeTanggal(bersih)) !== bersih) { window.alert("Formatnya harus YYYY-MM-DD, contoh 2026-09-11"); return; }
+            if (bersih > sekarang) { window.alert("Tanggal mulai tidak boleh lewat dari hari ini."); return; }
             setTanggalMulai(bersih);
-            simpanMaks(hariKe(ubahKeTanggal(bersih)));   // ikut naikkan batas yang diingat
             if (typeof onUbah === "function") onUbah();
         });
         return div;
@@ -259,14 +194,8 @@
         setTanggalMulai: setTanggalMulai,
         hariKe: function () { return hariIni(); },
         jamGantiHari: function () { return JAM_GANTI_HARI; },
-        /* Kapan Hari ke-n kebuka (objek Date) — untuk tulisan "buka 7 Okt 05:00". */
-        tanggalBuka: function (n) {
-            const d = new Date(HARI_1[0], HARI_1[1], HARI_1[2]);
-            d.setDate(d.getDate() + (n - 1));
-            return d;
-        },
-        jamBuka: function () { return JAM_GANTI_HARI; },
-        kunciAktif: function () { return KUNCI_HARI; },     // hari progres buat tulisan "Hari N"
+        hariEfektif: function () { return jadikanTeks(sekarangEfektif()); },
+        kunciAktif: function () { return KUNCI_HARI; },
         tanggalIndah: tanggalIndah
     };
 })();

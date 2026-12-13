@@ -1,0 +1,12 @@
+/* Gaya "Minimalis": tanpa gradasi dan bayangan, garis tipis. Dimuat setelah tema-baru.css. */
+:root { --radius: 10px; --bayang: none; --bayang-kecil: none; --gradasi: #312e81; }
+html:not(.gelap) body, html:not(.gelap) .app-container { background: #fff !important; }
+.hero-banner { background: #312e81 !important; border-radius: 0 0 12px 12px !important; }
+.hero-banner::after { display: none !important; }
+.study-hub-card, .calendar-card, .bunpou-item, .bunpou-header-card, .kanji-item, .kanji-header-card, .learning-card,
+.session-menu-card, .session-btn, .kartu, .ka-kartu, .tugas, .stat-badge, .card-face, .sh-item, .strip-hari,
+.tab-navigation, .nav-bawah, .rail-alat, .fab-aksi, .hero-banner, .tab-btn, .day-cell {
+    box-shadow: none !important; border-radius: 10px !important;
+}
+.action-btn-primary, .restart-btn, .tombol-utama, .tab-btn.active, .tn-pil, .bunpou-chip.active, .kanji-chip.aktif,
+.tombol-aksi.utama, .fab-aksi { background: #4f46e5 !important; box-shadow: none !important; }

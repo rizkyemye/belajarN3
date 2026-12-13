@@ -6,8 +6,8 @@
 <title>Mulai dari sini — JLPT N3 Master</title>
 <meta name="description" content="Panduan singkat memulai belajar JLPT N3: isi nama, pilih target harian, tes kecil 10 soal, lalu mulai Hari 1.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
-<link rel="stylesheet" href="../aset/style.css">
-<link rel="stylesheet" href="../aset/tema-baru.css">
+<link rel="stylesheet" href="../aset/style.css?v=50">
+<link rel="stylesheet" href="../aset/tema-baru.css?v=50">
 <style>
     .langkah-kartu{background:#fff;border:1px solid #e6e9f2;border-radius:20px;padding:18px 16px;margin:0 0 14px;box-shadow:0 6px 18px rgba(27,32,53,.06);display:none}
     .langkah-kartu.tampil{display:block;animation:naik .35s ease}
@@ -103,7 +103,7 @@
     </p>
 </div>
 
-<script src="../aset/n3-kunci.js"></script>
+<script src="../aset/n3-kunci.js?v=50"></script>
 <script>
 (function () {
     "use strict";
@@ -214,13 +214,13 @@
     /* ---- langkah 4 ---- */
     $("tombolMulai").addEventListener("click", function () {
         try {
-            if (window.N3Unlock && N3Unlock.setTanggalMulai) {
-                const d = new Date();
-                N3Unlock.setTanggalMulai(d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"));
+            if (window.N3Unlock && !N3Unlock.tanggalMulai()) {       // yang sudah jalan jangan diulang dari Hari 1
+                N3Unlock.setTanggalMulai(N3Unlock.hariEfektif());
             }
             localStorage.setItem("n3_onboarding_selesai", "1");
         } catch (e) {}
-        location.href = "../";
+        const lv = String(localStorage.getItem("n3_level") || "").toLowerCase();
+        location.href = localStorage.getItem("n3_username") && lv ? "../" + lv + "/" : "login.html?daftar=1";
     });
 
     // kalau nama sudah pernah diisi, isikan otomatis
@@ -237,6 +237,6 @@
     } catch (e) {}
 })();
 </script>
-<script src="../aset/nav-statis.js?v=1"></script>
+<script src="../aset/nav-statis.js?v=50"></script>
 </body>
 </html>

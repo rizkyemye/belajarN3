@@ -139,9 +139,11 @@ function populateQuizDayDropdown() {
     const maxUnlocked = getMaxUnlockedDay();
     const days = [...new Set(allQuizData.map(item => item.day))].sort((a, b) => a - b);
     
-    const completedDays = JSON.parse(localStorage.getItem('completed_quiz_days')) || [];
-    const savedDay = localStorage.getItem('saved_quiz_day');
-    const savedSessionIdx = parseInt(localStorage.getItem('saved_session_idx')) || 0;
+    const completedDays = N3.hariSelesai();   // catatan HP ini + server
+    const dipilih = selectElement.dataset.dipilih;
+    selectElement.onchange = () => { selectElement.dataset.dipilih = selectElement.value; };
+    const savedDay = localStorage.getItem(kunciN3('saved_quiz_day'));
+    const savedSessionIdx = parseInt(localStorage.getItem(kunciN3('saved_session_idx'))) || 0;
     
     if (days.length === 0) {
         const opt = document.createElement('option');
@@ -175,6 +177,7 @@ function populateQuizDayDropdown() {
         
         selectElement.appendChild(opt);
     });
+    selectElement.value = String(dipilih || savedDay || Math.min(maxUnlocked, days[days.length - 1]));
 }
 
 // --- TIMER KONTROL ---
@@ -211,10 +214,10 @@ function startQuiz() {
         return;
     }
 
-    const savedDay = localStorage.getItem('saved_quiz_day');
-    const savedSessionIdx = parseInt(localStorage.getItem('saved_session_idx'));
-    const savedDaySessions = JSON.parse(localStorage.getItem('saved_day_sessions'));
-    const savedCorrectCount = parseInt(localStorage.getItem('saved_correct_count'));
+    const savedDay = localStorage.getItem(kunciN3('saved_quiz_day'));
+    const savedSessionIdx = parseInt(localStorage.getItem(kunciN3('saved_session_idx')));
+    const savedDaySessions = JSON.parse(localStorage.getItem(kunciN3('saved_day_sessions')));
+    const savedCorrectCount = parseInt(localStorage.getItem(kunciN3('saved_correct_count')));
 
     if (savedDay && parseInt(savedDay) === selectedDay && savedDaySessions) {
         daySessions = savedDaySessions;
@@ -234,10 +237,10 @@ function startQuiz() {
         currentSessionIdx = 0;
         correctCount = 0;
         
-        localStorage.removeItem('saved_quiz_day');
-        localStorage.removeItem('saved_session_idx');
-        localStorage.removeItem('saved_day_sessions');
-        localStorage.removeItem('saved_correct_count');
+        localStorage.removeItem(kunciN3('saved_quiz_day'));
+        localStorage.removeItem(kunciN3('saved_session_idx'));
+        localStorage.removeItem(kunciN3('saved_day_sessions'));
+        localStorage.removeItem(kunciN3('saved_correct_count'));
     }
 
     document.getElementById('quizSelectionCard').style.display = 'none';
@@ -337,7 +340,7 @@ function loadQuizQuestion() {
     // 129 item bunpou (jenis 'bunpou'), jadi pilihan jawaban bisa berisi arti pola tata
     // bahasa seperti "Tentang / Mengenai" — bukan arti kosakata.
     const wrongChoices = allQuizData
-        .filter(item => item.jenis !== "bunpou" && item.back !== currentQuestion.back)
+        .filter(item => item.jenis !== "bunpou" && getCleanBack(item.back) !== cleanCorrectAnswer)
         .map(item => getCleanBack(item.back));
     
     const uniqueWrongChoices = [...new Set(wrongChoices)];
@@ -391,6 +394,7 @@ function selectQuizAnswer(buttonElement, selectedAnswer, correctAnswer) {
     }
 
     setTimeout(() => {
+        if (document.getElementById('quizArea').style.display !== 'block') return;   // sudah keluar dari kuis
         currentQuestionIndex++;
         loadQuizQuestion();
     }, 1200);
@@ -403,36 +407,34 @@ function getFormattedDateKey(year, month, day, user) {
     return `study_time_${user}_${year}-${mStr}-${dStr}`;
 }
 
+/* dipanggil saat sesi selesai, kuis ditinggal, atau halamannya ditutup */
+function simpanWaktuKuis(tunda) {
+    const detik = quizSecondsElapsed;
+    quizSecondsElapsed = 0;
+    if (detik <= 0) return;
+    const currentUser = localStorage.getItem('jlpt_current_user') || 'DefaultUser';
+    const today = new Date();
+    const calendarKey = getFormattedDateKey(today.getFullYear(), today.getMonth(), today.getDate(), currentUser);
+    localStorage.setItem(calendarKey, (parseInt(localStorage.getItem(calendarKey)) || 0) + detik);
+    // kirim juga ke server (biar jam belajar kuis muncul di Dashboard)
+    if (window.N3 && N3.kirimDetik) N3.kirimDetik(selectedDay, 'kuis', detik, tunda);
+}
+window.addEventListener("pagehide", () => { if (quizTimerInterval) simpanWaktuKuis(true); });
+
 function triggerSessionBreak() {
     document.getElementById('quizArea').style.display = 'none';
     
     // Matikan timer dan langsung simpan waktu sesi ini ke kalender
     stopQuizTimer();
     
-    if (quizSecondsElapsed > 0) {
-        const currentUser = localStorage.getItem('jlpt_current_user') || 'DefaultUser';
-        const today = new Date();
-        const year = today.getFullYear();
-        const month = today.getMonth();
-        const day = today.getDate();
-        
-        const calendarKey = getFormattedDateKey(year, month, day, currentUser);
-        const currentSec = parseInt(localStorage.getItem(calendarKey)) || 0;
-        
-        localStorage.setItem(calendarKey, currentSec + quizSecondsElapsed);
-
-        // kirim juga ke server (biar jam belajar kuis muncul di Dashboard)
-        try {
-            if (window.N3 && N3.kirimDetik) N3.kirimDetik(selectedDay, 'kuis', quizSecondsElapsed);
-        } catch (e) { console.warn("gagal kirim waktu kuis:", e); }
-    }
+    simpanWaktuKuis();
 
     let nextSessionIdx = currentSessionIdx + 1;
 
-    localStorage.setItem('saved_quiz_day', selectedDay);
-    localStorage.setItem('saved_session_idx', nextSessionIdx);
-    localStorage.setItem('saved_day_sessions', JSON.stringify(daySessions));
-    localStorage.setItem('saved_correct_count', correctCount);
+    localStorage.setItem(kunciN3('saved_quiz_day'), selectedDay);
+    localStorage.setItem(kunciN3('saved_session_idx'), nextSessionIdx);
+    localStorage.setItem(kunciN3('saved_day_sessions'), JSON.stringify(daySessions));
+    localStorage.setItem(kunciN3('saved_correct_count'), correctCount);
 
     const breakTextEl = document.getElementById('breakText');
     if (currentSessionIdx < daySessions.length - 1) {
@@ -448,7 +450,7 @@ function resumeQuizAfterBreak() {
     document.getElementById('quizBreakScreen').style.display = 'none';
     currentSessionIdx++;
     
-    localStorage.setItem('saved_session_idx', currentSessionIdx);
+    localStorage.setItem(kunciN3('saved_session_idx'), currentSessionIdx);
     
     if (currentSessionIdx >= daySessions.length) {
         finishQuizCompletion();
@@ -460,29 +462,24 @@ function resumeQuizAfterBreak() {
 }
 
 function goHomeFromBreak() {
-    window.location.href = '../';
+    window.location.href = '../' + levelN3().toLowerCase() + '/';
 }
 
 function finishQuizCompletion() {
     tampilkanRingkasanKuis();
-    // XP: kirim nilai ke server (menambah "hari selesai" + "jawaban benar" di dashboard)
-    try {
-        const totalHari = allQuizData.filter(function (i) { return i.day === selectedDay && i.jenis !== 'bunpou'; }).length;
-        if (window.N3 && N3.kirimNilai) N3.kirimNilai(selectedDay, correctCount, totalHari);
-    } catch (e) { console.warn("gagal kirim nilai kuis:", e); }
     setTimeout(function () { muatXp(); }, 2500);
-    let completedDays = JSON.parse(localStorage.getItem('completed_quiz_days')) || [];
+    let completedDays = JSON.parse(localStorage.getItem(kunciN3('completed_quiz_days'))) || [];
     if (!completedDays.includes(selectedDay)) {
         completedDays.push(selectedDay);
-        localStorage.setItem('completed_quiz_days', JSON.stringify(completedDays));
+        localStorage.setItem(kunciN3('completed_quiz_days'), JSON.stringify(completedDays));
     }
 
-    localStorage.removeItem('saved_quiz_day');
-    localStorage.removeItem('saved_session_idx');
-    localStorage.removeItem('saved_day_sessions');
-    localStorage.removeItem('saved_correct_count');
+    localStorage.removeItem(kunciN3('saved_quiz_day'));
+    localStorage.removeItem(kunciN3('saved_session_idx'));
+    localStorage.removeItem(kunciN3('saved_day_sessions'));
+    localStorage.removeItem(kunciN3('saved_correct_count'));
 
-    // === Hari ini dianggap "selesai" (dipakai halaman Review Kosakata) ===
+    // === Hari ini dianggap "selesai" (dipakai Review Kosakata) + nilainya dikirim ke server ===
     try {
         const totalSoalSemua = daySessions.reduce((acc, s) => acc + s.length, 0);
         if (window.N3 && N3.tandaiHariKuis) N3.tandaiHariKuis(selectedDay, correctCount, totalSoalSemua);
@@ -555,13 +552,7 @@ function exitQuiz() {
 
 function executeExitQuiz() {
     stopQuizTimer();
-    document.getElementById('quizArea').style.display = 'none';
-    document.getElementById('quizBreakScreen').style.display = 'none';
-    document.getElementById('quizSelectionCard').style.display = 'block';
-    populateQuizDayDropdown();
-}
-function executeExitQuiz() {
-    stopQuizTimer();
+    simpanWaktuKuis();
     document.getElementById('quizArea').style.display = 'none';
     document.getElementById('quizBreakScreen').style.display = 'none';
     document.getElementById('quizSelectionCard').style.display = 'block';

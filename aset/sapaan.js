@@ -175,6 +175,7 @@
 
     // dipakai juga untuk uji cepat di konsol browser
     window.hitungAngkaSapaan = hitungAngka;
+    window.renderSapaan = pasang;
 
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", pasang);

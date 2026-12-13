@@ -23,20 +23,7 @@ function switchProfile() {
         return;
     }
     // ponytail: dulu di sini bikin profil lokal pakai prompt() -> sekarang wajib login.
-    location.href = 'login.html';
-    return;
-    /* sisa kode di bawah nggak kepakai lagi (dibiarkan biar diff-nya kecil) */
-    if (false) {
-        currentUser = inputName.trim();
-        localStorage.setItem('jlpt_current_user', currentUser);
-        updateProfileDisplay();
-        
-        // Refresh data kalender dan statistik sesuai user baru
-        renderCalendar();
-        updateStatsBar();
-        populateDirectStudyDropdown();
-        alert(`Berhasil beralih ke profil: ${currentUser}`);
-    }
+    location.href = '../fitur/login.html';
 }
 
 // Menampilkan nama profil di layar
@@ -46,11 +33,12 @@ function updateProfileDisplay() {
         profileEl.textContent = currentUser ? `👤 ${currentUser}` : '👤 belum masuk';
     }
     // kalau online, tombol "Ganti Profil" berubah jadi "Keluar"
-    const btnGanti = document.querySelector('.quiz-link-btn[onclick="switchProfile()"]');
-    if (btnGanti && window.N3 && N3.aktif) {
-        btnGanti.textContent = 'Keluar';
-        btnGanti.style.backgroundColor = '#fee2e2';
-        btnGanti.style.color = '#b91c1c';
+    const btnGanti = document.querySelector('[onclick="switchProfile()"]');
+    if (btnGanti && currentUser) {
+        const teks = btnGanti.querySelector('.ta-teks');
+        if (teks) teks.textContent = 'Keluar'; else btnGanti.textContent = '👤 Keluar';
+        btnGanti.title = 'Keluar';
+        btnGanti.setAttribute('aria-label', 'Keluar');
     }
 }
 
@@ -65,6 +53,7 @@ let currentActiveDay = 1;        // Hari yang sedang dipilih di menu belajar
 let currentSession = null;       // 'pagi', 'siang', 'malam'
 
 let secondsElapsed = 0;
+let detikTersimpan = 0;          // bagian secondsElapsed yang sudah dicatat
 let timerInterval = null;
 
 const calendarSection = document.getElementById("calendarSection");
@@ -86,6 +75,7 @@ fetch((window.N3BerkasData ? N3BerkasData() : 'data.json?v=10'))
         updateStatsBar();
         populateDirectStudyDropdown();
         initBunpouUI();
+        renderKotakAlat();
     })
     .catch(error => {
         console.error("Error loading data.json:", error);
@@ -116,8 +106,8 @@ function renderCardBack(el, rawText, furi) {
 
     // baris terakhir = terjemahan Indonesia, sisanya = kalimat Jepang
     const lines = rest.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
-    const indo = lines.length ? lines[lines.length - 1] : "";
-    const jp = lines.slice(0, -1).join(" ");
+    const indo = lines.length > 1 ? lines[lines.length - 1] : "";      // satu baris saja = belum ada terjemahan
+    const jp = (indo ? lines.slice(0, -1) : lines).join(" ");
 
     let html = '<div class="back-wrap"><div class="back-word">' + escapeHtml(head) + "</div>";
     if (rest) {
@@ -221,8 +211,8 @@ function parseBunpouBack(rawText) {
     const meaning = (cut === -1 ? text : text.slice(0, cut)).trim();
     const rest = cut === -1 ? "" : text.slice(cut + BUNPOU_MARK.length).trim();
     const lines = rest.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
-    const id = lines.length ? lines[lines.length - 1] : "";
-    const jp = lines.slice(0, -1).join(" ");
+    const id = lines.length > 1 ? lines[lines.length - 1] : "";
+    const jp = (id ? lines.slice(0, -1) : lines).join(" ");
     return { meaning: meaning, jp: jp, id: id };
 }
 
@@ -599,7 +589,7 @@ function initBunpouUI() {
 (function muatDoushi() {
     if (window.__doushiDimuat) return;
     window.__doushiDimuat = true;
-    ["../aset/doushi-engine.js", "../aset/doushi.js"].forEach(function (src) {
+    ["../aset/doushi-engine.js?v=50", "../aset/doushi.js?v=50"].forEach(function (src) {
         const s = document.createElement("script");
         s.src = src; s.async = false;
         document.head.appendChild(s);
@@ -619,7 +609,7 @@ function pasangNavBawah() {
         bar.id = "navBawah";
         bar.className = "nav-bawah";
         document.body.appendChild(bar);
-    } else if (bar.querySelector(".nb-item")) {
+    } else if (bar.querySelector(".nb-item") && !!bar.querySelector('[data-tab="doushi"]') === !!document.getElementById("btnTabDoushi")) {
         return bar;      // sudah dibangun → JANGAN bongkar ulang (biar pil penanda bisa meluncur, bukan lahir dari nol)
     }
     const tombol = [];
@@ -911,6 +901,7 @@ function switchTab(tabName) {
         tanyaKeluarBelajar(function (ya) {
             if (!ya) return;                       // Batalkan perpindahan tab jika user pilih Batal
             stopTimer();                           // Jika user tetap ingin keluar, matikan timer sesi
+            simpanWaktuSesi();
             lewatiTanyaKeluar = true;
             try { switchTab(tabName); } finally { lewatiTanyaKeluar = false; }
         });
@@ -991,45 +982,11 @@ function getIntensityLevel(seconds) {
     return 4;                       // >= 1 jam
 }
 
-/* PEMULIHAN KALENDER — data menit belajar tersimpan per nama pengguna:
-   "study_time_<user>_YYYY-MM-DD". Kalau nama pengguna di peranti berubah
-   (mis. dulu nama tampilan, sekarang nama akun), datanya seolah hilang —
-   padahal masih ada di kunci lama. Di sini dipindahkan sekali saja. */
-function pulihkanDataKalender() {
-    try {
-        // WAJIB sama dengan yang dipakai getFormattedDateKey(): variabel currentUser.
-        // Kalau belum login (currentUser kosong), jangan dipindahkan — nanti jadi kunci kosong.
-        const nama = String(currentUser || "").trim();
-        if (!nama) return;
-        if (localStorage.getItem("n3_pulih_kalender") === "1") return;
-        const awalan = "study_time_" + nama + "_";
-        const punyaSendiri = Object.keys(localStorage).some(function (k) { return k.indexOf(awalan) === 0; });
-        if (!punyaSendiri) {
-            const lain = Object.keys(localStorage).filter(function (k) {
-                return /^study_time_.+_\d{4}-\d{2}-\d{2}$/.test(k);
-            });
-            let pindah = 0;
-            lain.forEach(function (k) {
-                const pisah = k.lastIndexOf("_");
-                const tanggal = k.slice(pisah + 1);
-                const baru = awalan + tanggal;
-                const nilai = localStorage.getItem(k);
-                if (!localStorage.getItem(baru) && nilai) {
-                    localStorage.setItem(baru, nilai);
-                    pindah++;
-                }
-            });
-            if (pindah) console.log("kalender dipulihkan:", pindah, "hari untuk", nama);
-        }
-        localStorage.setItem("n3_pulih_kalender", "1");
-    } catch (e) {}
-}
-
 /* ====== KARTU TUGAS HARIAN (tampil di bawah kalender) ====== */
 const KUNCI_BUNPOU_BUKA = "n3_bunpou_buka";     // {"pola": 1} — pola bunpou yang sudah dibuka
 
 function bunpouDibuka() {
-    try { return JSON.parse(localStorage.getItem(KUNCI_BUNPOU_BUKA) || "{}") || {}; } catch (e) { return {}; }
+    try { return JSON.parse(localStorage.getItem(kunciN3(KUNCI_BUNPOU_BUKA)) || "{}") || {}; } catch (e) { return {}; }
 }
 
 function catatBunpouDibuka(pola) {
@@ -1038,9 +995,13 @@ function catatBunpouDibuka(pola) {
     const d = bunpouDibuka();
     if (d[pola]) return;
     d[pola] = 1;
-    try { localStorage.setItem(KUNCI_BUNPOU_BUKA, JSON.stringify(d)); } catch (e) {}
-    renderTugasHari(currentActiveDay);
+    try { localStorage.setItem(kunciN3(KUNCI_BUNPOU_BUKA), JSON.stringify(d)); } catch (e) {}
+    renderTugasHari();
 }
+
+/* hari materi terakhir yang ada datanya, dan hari yang sedang berjalan sekarang */
+function hariMateriTerakhir() { return allData.reduce(function (m, i) { return Math.max(m, Number(i.day) || 0); }, 1); }
+function hariKini() { return Math.min(getMaxUnlockedDay(), hariMateriTerakhir()); }
 
 function daftarPolaHari(dayNum) {
     const set = new Set();
@@ -1054,16 +1015,10 @@ function daftarPolaHari(dayNum) {
    Ini yang bikin kartu tugas bisa bilang "ada N hari ... belum selesai". */
 function hitungHariTertinggal() {
     const hasil = { sesi: 0, bunpou: 0, dokkai: 0, kuis: 0, sampaiHari: 0 };
-    let maks = 1;
-    // pakai aturan yang sama dengan tab Dokkai/Belajar: N3Unlock (per akun) kalau ada, kalau tidak aturan lama
-    try {
-        maks = (window.N3Unlock && typeof window.N3Unlock.maksHari === "function")
-            ? window.N3Unlock.maksHari() : getMaxUnlockedDay();
-    } catch (e) { try { maks = getMaxUnlockedDay(); } catch (e2) {} }
+    const maks = hariKini();
     hasil.sampaiHari = maks;
     const dibuka = bunpouDibuka();
-    let hariDokkai = [];
-    try { if (typeof window.hariDokkaiAda === "function") hariDokkai = window.hariDokkaiAda() || []; } catch (e) {}
+    const hariDokkai = hariPunyaDokkai();
     for (let d = 1; d <= maks; d++) {
         try {
             const tigaBeres = ["pagi", "siang", "malam"].every(function (s) { return isSessionCompleted(d, s); });
@@ -1077,27 +1032,27 @@ function hitungHariTertinggal() {
     return hasil;
 }
 
-/* Kuis harian dianggap selesai kalau harinya ada di completed_quiz_days (ditulis halaman Kuis). */
+function hariPunyaDokkai() {
+    return (typeof window.hariDokkaiAda === "function") ? (window.hariDokkaiAda() || []) : [];
+}
+
+/* Kuis harian: gabungan catatan HP ini dan server (lihat N3.hariSelesai). */
 function kuisSelesaiAkhir(dayNum) {
-    try {
-        const daftar = JSON.parse(localStorage.getItem("completed_quiz_days") || "[]") || [];
-        return daftar.map(Number).indexOf(Number(dayNum)) !== -1;
-    } catch (e) { return false; }
+    return !!(window.N3 && N3.hariSelesai) && N3.hariSelesai().indexOf(Number(dayNum)) !== -1;
 }
 
 function dokkaiSelesai(dayNum) {
     try {
-        const h = JSON.parse(localStorage.getItem("n3_dokkai_hasil") || "{}") || {};
+        const h = JSON.parse(localStorage.getItem(kunciN3("n3_dokkai_hasil")) || "{}") || {};
         return !!h[dayNum];
     } catch (e) { return false; }
 }
 
-let hariTerakhirTugas = 1;      // supaya kartu bisa disegarkan tanpa harus tahu hari aktifnya
-function renderTugasHari(dayNum) {
+function renderTugasHari() {
     const kalender = document.getElementById("calendarSection");
+    if (!kalender || !allData.length) return;
+    const dayNum = hariKini();
     const sisa = hitungHariTertinggal();
-    if (dayNum) hariTerakhirTugas = dayNum;
-    if (!kalender || !dayNum) return;
     let kotak = document.getElementById("tugasHariBox");
     if (!kotak) {
         kotak = document.createElement("div");
@@ -1111,7 +1066,8 @@ function renderTugasHari(dayNum) {
     const pola = daftarPolaHari(dayNum);
     const dibuka = bunpouDibuka();
     const polaBeres = pola.filter(function (p) { return dibuka[p]; });
-    const dk = dokkaiSelesai(dayNum);
+    const adaDokkai = hariPunyaDokkai().indexOf(dayNum) !== -1;
+    const dk = !adaDokkai || dokkaiSelesai(dayNum);
     const kuisBeres = kuisSelesaiAkhir(dayNum);
     const elJlpt = document.getElementById("jlptCountdown");
     const sisaHari = elJlpt ? String(elJlpt.textContent || "").trim() : "";
@@ -1131,9 +1087,9 @@ function renderTugasHari(dayNum) {
                (polaBeres.length === pola.length ? "Semua pola sudah dibaca" :
                 polaBeres.length + " dari " + pola.length + " pola sudah dibaca — belum selesai dibaca"),
           sisa: antre(sisa.bunpou, "bunpou-nya belum dibaca", "bunpou-nya sudah dibaca"), sisaAda: sisa.bunpou > 0,
-          beres: pola.length > 0 && polaBeres.length === pola.length },
+          beres: polaBeres.length === pola.length },
         { ikon: "📖", judul: "Dokkai hari ini",
-          sub: dk ? "Sudah dikerjakan" : "Masih belum dikerjakan",
+          sub: !adaDokkai ? "Belum ada dokkai untuk hari ini" : dk ? "Sudah dikerjakan" : "Masih belum dikerjakan",
           sisa: antre(sisa.dokkai, "dokkainya belum dikerjakan", "dokkainya sudah dikerjakan"), sisaAda: sisa.dokkai > 0,
           beres: dk },
         { ikon: "📝", judul: "Kuis harian",
@@ -1145,7 +1101,7 @@ function renderTugasHari(dayNum) {
                           "Pelan-pelan aja, yang penting rutin", semangat: true }
     ];
 
-    const hariIniBeres = (sesiBeres.length === 3) && (pola.length > 0 ? polaBeres.length === pola.length : true) && dk && kuisBeres;
+    const hariIniBeres = (sesiBeres.length === 3) && polaBeres.length === pola.length && dk && kuisBeres;
     const bannerSelesai = hariIniBeres
         ? '<div class="tugas-selesai" role="status">✓ Hari ini sudah selesai! <small>Semua tugas hari ke-' + dayNum +
           " beres — istirahat dulu, besok lanjut ✨</small></div>"
@@ -1164,7 +1120,7 @@ function renderTugasHari(dayNum) {
     }).join("");
 }
 window.renderTugasHari = renderTugasHari;
-window.segarkanTugasHari = function () { renderTugasHari(hariTerakhirTugas); };
+window.segarkanTugasHari = renderTugasHari;
 
 /* Strip hari (versi HP) — deretan tanggal bisa digeser, hari ini kotak penuh.
    Mengikuti contoh リズ: nama hari kecil di atas, angka besar di bawah, panah » di ujung. */
@@ -1209,9 +1165,8 @@ window.renderStripHari = renderStripHari;
 window.populateDirectStudyDropdown = populateDirectStudyDropdown;   // dipanggil ulang setelah data akun turun
 
 function renderCalendar() {
-    pulihkanDataKalender();
     renderStripHari();
-    renderTugasHari(currentActiveDay);
+    renderTugasHari();
     const year = currentDateObj.getFullYear();
     const month = currentDateObj.getMonth();
 
@@ -1261,6 +1216,16 @@ function renderCalendar() {
     }
 }
 
+/* JLPT diadakan hari Minggu pertama bulan Juli dan Desember */
+function ujianBerikut(kini) {
+    const awal = new Date(kini.getFullYear(), kini.getMonth(), kini.getDate());
+    for (let i = 0; ; i++) {
+        const d = new Date(kini.getFullYear() + (i >> 1), i % 2 ? 11 : 6, 1);
+        d.setDate(1 + (7 - d.getDay()) % 7);
+        if (d >= awal) return d;
+    }
+}
+
 function updateStatsBar() {
     const year = currentDateObj.getFullYear();
     const month = currentDateObj.getMonth();
@@ -1291,10 +1256,7 @@ function updateStatsBar() {
     if (targetPercentage > 100) targetPercentage = 100;
 
     const today = new Date();
-    const jlptDate = new Date('2026-12-06');
-    const diffTime = jlptDate - today;
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    const daysRemaining = diffDays > 0 ? diffDays : 0;
+    const daysRemaining = Math.round((ujianBerikut(today) - new Date(today.getFullYear(), today.getMonth(), today.getDate())) / 86400000);
 
     let streak = 0;
     let checkDate = new Date();
@@ -1367,6 +1329,8 @@ function getMaxUnlockedDay() {
 function populateDirectStudyDropdown() {
     const selectElement = document.getElementById('directDaySelect');
     if (!selectElement) return;
+    const dipilih = selectElement.dataset.dipilih;
+    selectElement.onchange = function () { selectElement.dataset.dipilih = selectElement.value; };
     selectElement.innerHTML = '';
     
     const maxUnlocked = getMaxUnlockedDay();
@@ -1398,6 +1362,7 @@ function populateDirectStudyDropdown() {
         }
         selectElement.appendChild(opt);
     });
+    if (allData.length) selectElement.value = String(dipilih || hariKini());   // pilihan user, kalau belum ada: hari ini
 }
 
 /* ====== JUDUL MENU SESI (#studySessionMenuTitle) ======
@@ -1490,7 +1455,7 @@ function backToStudySelection() {
 
 // KUNCI SESI HARIAN UNIK BERDASARKAN USER AKTIF
 function getDaySessionKey(dayNum, sessionName) {
-    return `session_done_${currentUser}_day_${dayNum}_${sessionName}`;
+    return `session_done_${currentUser}_${levelN3()}_day_${dayNum}_${sessionName}`;
 }
 
 function isSessionCompleted(dayNum, sessionName) {
@@ -1542,7 +1507,7 @@ function updateStudySessionButtonsState(dayNum) {
     }
 
     tandaHariSelesai(dayNum, pagiDone && siangDone && malamDone);
-    renderTugasHari(dayNum);
+    renderTugasHari();
     tulisJudulSesi(dayNum);
 }
 
@@ -1605,6 +1570,7 @@ function backToStudySessionsMenu() {
     }
 
     stopTimer();
+    simpanWaktuSesi();
     learningArea.style.display = 'none';
     document.body.classList.remove('sesi-aktif');
     document.getElementById('studySessionMenu').style.display = 'block';
@@ -1635,6 +1601,7 @@ function formatTime(totalSeconds) {
 function startTimer() {
     stopTimer();
     secondsElapsed = 0;
+    detikTersimpan = 0;
     timerDisplay.textContent = `⏱️ 00:00`;
     
     timerInterval = setInterval(() => {
@@ -1650,7 +1617,15 @@ function stopTimer() {
     }
 }
 
-function addStudyTimeToToday(seconds) {
+/* dipanggil saat sesi selesai, ditinggal di tengah jalan, atau halamannya ditutup */
+function simpanWaktuSesi(tunda) {
+    const detik = secondsElapsed - detikTersimpan;
+    detikTersimpan = secondsElapsed;
+    if (detik > 0) addStudyTimeToToday(detik, tunda);
+}
+window.addEventListener("pagehide", function () { if (timerInterval) simpanWaktuSesi(true); });
+
+function addStudyTimeToToday(seconds, tunda) {
     const today = new Date();
     const key = getFormattedDateKey(today.getFullYear(), today.getMonth(), today.getDate());
     const currentSec = parseInt(localStorage.getItem(key)) || 0;
@@ -1658,14 +1633,14 @@ function addStudyTimeToToday(seconds) {
 
     // kirim juga ke server (Supabase) supaya data tidak hilang
     if (window.N3 && N3.kirimDetik) {
-        N3.kirimDetik(currentActiveDay, currentSession || '-', seconds);
+        N3.kirimDetik(currentActiveDay, currentSession || '-', seconds, tunda);
     }
 }
 
 function updateCard() {
     if (cardQueue.length === 0) {
         stopTimer();
-        addStudyTimeToToday(secondsElapsed);
+        simpanWaktuSesi();
         setSessionCompleted(currentActiveDay, currentSession);
 
         learningArea.style.display = 'none';
@@ -1679,11 +1654,14 @@ function updateCard() {
     }
 
     waktuKartu = Date.now();
+    // balik tanpa animasi dulu, supaya jawaban kartu berikutnya tidak sempat kelihatan
+    flashcard.style.transition = "none";
+    flashcard.classList.remove("flipped");
+    void flashcard.offsetWidth;
+    flashcard.style.transition = "";
     cardFront.textContent = cardQueue[0].front;
     renderCardBack(cardBack, cardQueue[0].back, cardQueue[0].furi);
     counter.textContent = `Sisa: ${cardQueue.length} kartu`;
-    
-    flashcard.classList.remove("flipped");
 }
 
 flashcard.addEventListener("click", () => {
@@ -1890,16 +1868,14 @@ function maksHariAlat() {
 
 /* ---------- kenapa progres macet? ---------- */
 function cariTertahan() {
-    const maks = maksHariAlat();
+    const maks = hariKini();
     for (let d = 1; d <= maks; d++) {
         const sesi = ["pagi", "siang", "malam"].filter(function (s) { return isSessionCompleted(d, s); }).length;
         if (sesi < 3) return { hari: d, sebab: "sesi " + (sesi + 1) + " dari 3 belum selesai" };
         const pola = daftarPolaHari(d), dibuka = bunpouDibuka();
         const beres = pola.filter(function (p) { return dibuka[p]; }).length;
         if (pola.length && beres < pola.length) return { hari: d, sebab: "bunpou belum dibaca (" + beres + "/" + pola.length + ")" };
-        let adaDokkai = [];
-        try { adaDokkai = (typeof window.hariDokkaiAda === "function") ? (window.hariDokkaiAda() || []) : []; } catch (e) {}
-        if (adaDokkai.indexOf(d) >= 0 && !dokkaiSelesai(d)) return { hari: d, sebab: "dokkai belum dikerjakan" };
+        if (hariPunyaDokkai().indexOf(d) >= 0 && !dokkaiSelesai(d)) return { hari: d, sebab: "dokkai belum dikerjakan" };
         if (!kuisSelesaiAkhir(d)) return { hari: d, sebab: "kuis harian belum dikerjakan" };
     }
     return null;
@@ -1949,7 +1925,7 @@ function renderKotakAlat() {
             : '<div class="ka-tahan beres">✓ Tidak ada yang tertahan — semua hari yang terbuka sudah tuntas</div>');
 
     const btnUtang = document.getElementById("kaUtang");
-    if (btnUtang) btnUtang.onclick = function () { location.href = "review.html"; };
+    if (btnUtang) btnUtang.onclick = function () { location.href = "../fitur/review.html"; };
     const btnP3k = document.getElementById("kaP3k");
     if (btnP3k) btnP3k.onclick = function () { mulaiKilat(true); };
     const btnKilat = document.getElementById("kaKilat");
@@ -1957,7 +1933,7 @@ function renderKotakAlat() {
     const btnHari = document.getElementById("kaKeHari");
     if (btnHari && tahan) btnHari.onclick = function () {
         const sel = document.getElementById("directDaySelect");
-        if (sel) { sel.value = String(tahan.hari); onDayDropdownChange(); openStudySessions(); }
+        if (sel) { sel.value = sel.dataset.dipilih = String(tahan.hari); onDayDropdownChange(); openStudySessions(); }
     };
 }
 window.renderKotakAlat = renderKotakAlat;
@@ -2153,12 +2129,13 @@ function pasangTombolTema() {
     function jalan() {
         const t = String(location.hash || "").replace(/^#/, "").split("?")[0];
         if (SAH.indexOf(t) === -1) return;
-        try { if (typeof window.switchTab === "function") window.switchTab(t); } catch (e) {}
+        // tab 動詞 dipasang belakangan: kalau tombolnya belum ada, coba lagi sebentar
+        if (t === "doushi" && !document.getElementById("btnTabDoushi")) { if (cuba++ < 10) setTimeout(jalan, 500); return; }
+        window.switchTab(t);
     }
     let cuba = 0;
-    function cobaNanti() { cuba++; jalan(); if (cuba < 6) setTimeout(cobaNanti, 500); }
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", cobaNanti);
-    else setTimeout(cobaNanti, 300);
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", jalan);
+    else jalan();
     window.addEventListener("hashchange", jalan);
 })();
 

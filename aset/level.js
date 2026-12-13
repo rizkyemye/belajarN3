@@ -58,15 +58,17 @@
 
 
 
+    function simpan(lv) { try { localStorage.setItem("n3_level", lv); } catch (e) {} }
+
     function level() {
         if (window.N3_LEVEL) {
             const lv = String(window.N3_LEVEL).toUpperCase();
             // simpan supaya halaman /fitur/ (kuis, dashboard, review) ikut tingkat ini
-            if (window.simpanTingkat) window.simpanTingkat(lv); else { try { localStorage.setItem("n3_level", lv); } catch (e) {} }
+            simpan(lv);
             if (DAFTAR.indexOf(lv) >= 0) return lv;
         }
         const m = /[?&]lv=(N[345])/i.exec(location.search);
-        if (m) return m[1].toUpperCase();
+        if (m) { simpan(m[1].toUpperCase()); return m[1].toUpperCase(); }   // ikut terbawa ke halaman berikutnya
         try {
             const s = String(localStorage.getItem("n3_level") || "").toUpperCase();
             if (DAFTAR.indexOf(s) >= 0) return s;
@@ -76,9 +78,9 @@
 
     function berkasData() {
         const lv = level();
-        if (lv === "N5") return "../aset/data-n5.json?v=10";
-        if (lv === "N4") return "../aset/data-n4.json?v=10";
-        return "../aset/data.json?v=10";
+        if (lv === "N5") return "../aset/data-n5.json?v=11";
+        if (lv === "N4") return "../aset/data-n4.json?v=11";
+        return "../aset/data.json?v=11";
     }
 
     /* ---------- tampilan: judul ikut level, tab khusus N3 disembunyikan ---------- */

@@ -20,8 +20,8 @@
     const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const $ = (s) => document.querySelector(s);
 
-    function bacaHasil() { try { return JSON.parse(localStorage.getItem(KUNCI_HASIL) || "{}"); } catch (e) { return {}; } }
-    function simpanHasil(h) { try { localStorage.setItem(KUNCI_HASIL, JSON.stringify(h)); } catch (e) {} }
+    function bacaHasil() { try { return JSON.parse(localStorage.getItem(kunciN3(KUNCI_HASIL)) || "{}"); } catch (e) { return {}; } }
+    function simpanHasil(h) { try { localStorage.setItem(kunciN3(KUNCI_HASIL), JSON.stringify(h)); } catch (e) {} }
 
     function daftarHari() {
         return Object.keys(semua || {}).map(Number).sort((a, b) => a - b);
@@ -35,7 +35,7 @@
     function pilihHari(d) {
         hariAktif = d;
         jawaban = {}; diperiksa = false;
-        try { localStorage.setItem(KUNCI_TERAKHIR, String(d)); } catch (e) {}
+        try { localStorage.setItem(kunciN3(KUNCI_TERAKHIR), String(d)); } catch (e) {}
         render();
     }
 
@@ -210,7 +210,7 @@
         const chip = document.querySelector(`#isiDokkai .dokkai-chip[data-hari="${hariAktif}"]`);
         if (chip && !chip.classList.contains("selesai")) { chip.classList.add("selesai"); chip.innerHTML += " ✓"; }
         // kartu tugas harian di bawah kalender ikut diperbarui
-        if (typeof window.renderTugasHari === "function") { window.renderTugasHari(hariAktif); }
+        if (typeof window.renderTugasHari === "function") { window.renderTugasHari(); }
     }
 
     function muat() {
@@ -229,7 +229,7 @@
                     $("#isiDokkai").innerHTML = '<div class="dokkai-kosong">Materi dokkai belum tersedia 😢<br>Pastikan ../aset/dokkai.json sudah di-upload.</div>';
                     return;
                 }
-                const terakhir = Number(localStorage.getItem(KUNCI_TERAKHIR) || 0);
+                const terakhir = Number(localStorage.getItem(kunciN3(KUNCI_TERAKHIR)) || 0);
                 const daftar = daftarHariTerbuka();
                 // default = hari terakhir yang sudah kebuka (hari yang sedang dipelajari sekarang)
                 hariAktif = daftar.indexOf(terakhir) !== -1 ? terakhir : daftar[daftar.length - 1];

@@ -50,7 +50,7 @@
         if (bentuk === "jisho") return k;
         const g = Number(golongan) || 1;
         if (g === 3) {
-            const dasar3 = k.endsWith("する") ? k.slice(0, -2) : "";
+            const dasar3 = k.slice(0, -2);
             const tabel = k.endsWith("くる") ? KURU : SURU;      // くる / する
             if (!k.endsWith("する") && !k.endsWith("くる")) return k;   // tidak dikenal
             return dasar3 + (tabel[bentuk] || "");
@@ -61,6 +61,7 @@
         }
         // golongan 1 (godan)
         if (KHUSUS[k] && KHUSUS[k][bentuk]) return KHUSUS[k][bentuk];
+        if (k.endsWith("にいく") && KHUSUS["いく"][bentuk]) return k.slice(0, -2) + KHUSUS["いく"][bentuk];   // むかえにいく → むかえにいって
         const akhir = k.slice(-1), dasar = k.slice(0, -1);
         const b = BARIS[akhir];
         if (!b) return k;

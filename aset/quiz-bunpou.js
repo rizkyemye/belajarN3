@@ -138,13 +138,13 @@
                 w.style.cssText = "margin:12px 0 0;font-size:.82rem;line-height:1.5;color:#92400e;background:#fffbeb;border:1px solid #fcd34d;border-radius:12px;padding:10px 12px;";
                 w.innerHTML = "ℹ️ Halaman ini sedang dibuka <b>langsung dari berkas di komputer</b> (alamat berawalan <code>file://</code>). " +
                     "Peramban tidak mengizinkan halaman membaca berkas data dalam kondisi ini, jadi daftar hari kosong. " +
-                    "Solusi: buka lewat <b>situs</b>-nya (<code>https://rizkyemye.github.io/belajarN3/quiz-bunpou.html</code>) setelah berkas di-upload ✓";
+                    "Solusi: buka lewat <b>situs</b>-nya (<code>https://rizkyemye.github.io/belajarN3/fitur/quiz-bunpou.html</code>) setelah berkas di-upload ✓";
                 sel.parentNode.insertBefore(w, sel.nextSibling);
             }
             return;
         }
         const maks = maksHari();
-        const selesai = JSON.parse(localStorage.getItem("bunpou_selesai") || "[]");
+        const selesai = JSON.parse(localStorage.getItem(kunciN3("bunpou_selesai")) || "[]");
         hari.forEach(function (d) {
             const o = document.createElement("option");
             o.value = d;
@@ -263,8 +263,8 @@
         document.getElementById("bunpouResultText").innerHTML =
             "Hari ke-" + hariTerpilih + " · benar <b>" + benar + " / " + total + "</b><br>" +
             "Level " + tvAkhir.no + " · " + tvAkhir.nama + " · " + xpSaya.toLocaleString("id-ID") + " XP";
-        // kirim nilai kuis ke server (menambah XP “hari selesai” di dashboard)
-        try { if (window.N3 && N3.kirimNilai) N3.kirimNilai(hariTerpilih, benar, total); } catch (e) {}
+        // nama sesinya beda dari kuis kosakata ("kuis"), supaya tidak saling menandai selesai
+        try { if (window.N3 && N3.kirimSelesai) N3.kirimSelesai(hariTerpilih, "kuis-bunpou", benar, total); } catch (e) {}
         setTimeout(function () { muatXp(); }, 2500);
 
         // simpan waktu belajar ke kalender (kalau fungsi tersedia)
@@ -273,10 +273,10 @@
             if (window.N3 && N3.kirimDetik) N3.kirimDetik(hariTerpilih, "kuis", detik);
         } catch (e) { console.warn("gagal kirim waktu:", e); }
 
-        const selesai = JSON.parse(localStorage.getItem("bunpou_selesai") || "[]");
+        const selesai = JSON.parse(localStorage.getItem(kunciN3("bunpou_selesai")) || "[]");
         if (benar >= Math.ceil(total * 0.7) && selesai.indexOf(hariTerpilih) === -1) {
             selesai.push(hariTerpilih);
-            localStorage.setItem("bunpou_selesai", JSON.stringify(selesai));
+            localStorage.setItem(kunciN3("bunpou_selesai"), JSON.stringify(selesai));
         }
     }
 
@@ -306,11 +306,10 @@
     document.addEventListener("DOMContentLoaded", function () {
         muatXp();
         fetch((function () {                       /* berkas soal mengikuti tingkat halaman */
-        const lv = String(window.N3_LEVEL || "").toUpperCase()
-            || String(localStorage.getItem("n3_level") || "").toUpperCase() || "N3";
-        return lv === "N5" ? "../aset/bunpou_quiz-n5.json?v=1"
-             : lv === "N4" ? "../aset/bunpou_quiz-n4.json?v=1"
-             : "../aset/bunpou_quiz.json?v=1";
+        const lv = levelN3();
+        return lv === "N5" ? "../aset/bunpou_quiz-n5.json?v=2"
+             : lv === "N4" ? "../aset/bunpou_quiz-n4.json?v=2"
+             : "../aset/bunpou_quiz.json?v=2";
     })())
             .then(function (r) { return r.json(); })
             .then(function (data) {

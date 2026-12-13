@@ -82,7 +82,7 @@
     .bar-teks { font-size: 0.72rem; }
   }
 </style>
-    <link rel="stylesheet" href="../aset/tema-baru.css?v=26">
+    <link rel="stylesheet" href="../aset/tema-baru.css?v=50">
 </head>
 <body class="dash">
 <div class="wrap">
@@ -119,7 +119,7 @@
       Masukkan di sini — aman dikirim berulang, yang dipakai selalu nilai tertinggi.
     </p>
     <div class="nl-row">
-      <input id="nlHari" class="nl-input" type="number" min="1" max="31" inputmode="numeric" placeholder="Hari">
+      <input id="nlHari" class="nl-input" type="number" min="1" max="58" inputmode="numeric" placeholder="Hari">
       <input id="nlBenar" class="nl-input" type="number" min="0" inputmode="numeric" placeholder="Benar">
       <input id="nlTotal" class="nl-input" type="number" min="1" inputmode="numeric" placeholder="Total soal">
     </div>
@@ -149,8 +149,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="../aset/supabase-config.js?v=13"></script>
-<script src="../aset/n3-auth.js?v=14"></script>
-<script src="../aset/level.js"></script>
+<script src="../aset/n3-auth.js?v=50"></script>
+<script src="../aset/level.js?v=50"></script>
 <script>
 (function () {
   const TINGKAT = [
@@ -176,24 +176,11 @@
   }
   function jam(n) { return (Math.round((Number(n) || 0) * 10) / 10).toLocaleString("id-ID"); }
 
-  // --- data lama yang masih cuma ada di HP ini ---
-  function dataLamaDiHP(user) {
-    const pre = "study_time_" + user + "_";
-    const tanggal = [];
-    let detik = 0;
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (!k || k.indexOf(pre) !== 0) continue;
-      const d = parseInt(localStorage.getItem(k)) || 0;
-      if (d > 0) { tanggal.push({ tanggal: k.slice(pre.length), detik: d }); detik += d; }
-    }
-    return { tanggal: tanggal, detik: detik };
-  }
-
   async function tampilkanImpor(aku) {
     if (!aku) return;
-    const lokal = dataLamaDiHP(aku.username);
-    const hari = (N3.hariSelesai ? N3.hariSelesai() : []);
+    const belum = N3.belumTerkirim();          // hanya yang memang belum ada di server
+    const lokal = { tanggal: belum.tanggal, detik: belum.tanggal.reduce((s, x) => s + x.detik, 0) };
+    const hari = belum.hari;
     if (!lokal.detik && !hari.length) return;
 
     const kartu = document.getElementById("kartuImpor");
@@ -225,7 +212,7 @@
       const benar = parseInt(document.getElementById("nlBenar").value);
       const total = parseInt(document.getElementById("nlTotal").value);
 
-      if (!hari || hari < 1 || hari > 31) { alert("Isi hari materi (1–31) dulu ya"); return; }
+      if (!hari || hari < 1 || hari > 58) { alert("Isi hari materi (1–58) dulu ya"); return; }
       if (isNaN(benar) || benar < 0) { alert("Isi jumlah jawaban benar"); return; }
       if (!total || total < 1) { alert("Isi jumlah soal"); return; }
       if (benar > total) { alert("Jawaban benar tidak boleh lebih besar dari total soal"); return; }
@@ -386,6 +373,6 @@
   jalan();
 })();
 </script>
-<script src="../aset/nav-statis.js?v=1"></script>
+<script src="../aset/nav-statis.js?v=50"></script>
 </body>
 </html>

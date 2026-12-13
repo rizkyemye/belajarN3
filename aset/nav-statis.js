@@ -29,7 +29,7 @@
     }
     /* kedalaman folder halaman ini → "../" kalau di dalam folder */
     function naik() { return (location.pathname.split("/").filter(Boolean).length > 1) ? "../" : ""; }
-    function ini(berkas) { return (location.pathname.split("/").pop() || "").toLowerCase() === berkas; }
+    function ini(berkas) { return (location.pathname.split("/").pop() || "").toLowerCase() .replace(/\.html$/, "") === berkas.replace(/\.html$/, ""); }
 
     const GAYA = `
     .ns-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));
@@ -49,7 +49,7 @@
     .ns-panel a.utama{background:#eef2ff;color:#312e81}
     .ns-panel[hidden]{display:none}
     @media (min-width:701px){
-      body.ns-ada-rail{padding-left:96px}
+      body.ns-ada-rail{padding-left:96px !important;padding-top:74px !important}
       .ns-bar{display:none}
       .ns-rail{display:flex;position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:60;
         flex-direction:column;gap:8px;width:64px;padding:10px 6px;background:#fff;border:1px solid #e6e8f4;
@@ -81,7 +81,7 @@
                    '" href="' + n + lv + '/#' + t.k + '"><span class="ns-ikon">' + t.ikon + '</span>' + t.teks + '</a>';
         }).join("");
         const alatHTML = ALAT.map(function (a) {
-            return '<a class="ns-item' + (ini(a.berkas + ".html") ? " aktif" : "") + '" href="' + n + 'fitur/' + a.berkas + '">' +
+            return '<a class="ns-item' + (ini(a.berkas + ".html") ? " aktif" : "") + '" href="' + n + 'fitur/' + a.berkas + '.html">' +
                    '<span class="ns-ikon">' + a.ikon + '</span>' + a.teks.replace("Buka ", "") + '</a>';
         }).join("");
 
@@ -95,7 +95,7 @@
             const panel = document.createElement("div");
             panel.className = "ns-panel"; panel.id = "nsPanel"; panel.hidden = true;
             panel.innerHTML = ALAT.map(function (a) {
-                return '<a class="' + (a.utama ? "utama" : "") + '" href="' + n + 'fitur/' + a.berkas + '">' + a.ikon + " " + a.teks + "</a>";
+                return '<a class="' + (a.utama ? "utama" : "") + '" href="' + n + 'fitur/' + a.berkas + '.html">' + a.ikon + " " + a.teks + "</a>";
             }).join("");
             document.body.appendChild(panel);
             bar.querySelector("#nsLain").addEventListener("click", function () {
@@ -119,7 +119,7 @@
             rail.setAttribute("aria-label", "Alat");
             rail.innerHTML = '<span class="ns-ikon" aria-hidden="true">⚡</span><span class="ns-garis"></span>' +
                 ALAT.map(function (a) {
-                    return '<a class="' + (ini(a.berkas + ".html") ? "aktif" : "") + '" href="' + n + 'fitur/' + a.berkas + '">' +
+                    return '<a class="' + (ini(a.berkas + ".html") ? "aktif" : "") + '" href="' + n + 'fitur/' + a.berkas + '.html">' +
                            '<span class="ns-ikon">' + a.ikon + '</span>' + a.teks.replace("Buka ", "") + "</a>";
                 }).join("") + '<span class="ns-garis"></span><a href="' + n + lv + '/"><span class="ns-ikon">🏠</span>Beranda</a>';
             document.body.appendChild(rail);

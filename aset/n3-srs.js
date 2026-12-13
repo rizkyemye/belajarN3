@@ -6,7 +6,7 @@
        kotak 1 → 3 hari lagi         kotak 4 → 30 hari lagi
        kotak 2 → 7 hari lagi         kotak 5 → 60 hari · kotak 6 → 120 hari
    "Sudah ingat" → naik satu kotak.  "Belum ingat" → turun ke kotak 0 (besok lagi).
-   Disimpan di localStorage: n3_srs_<pengguna>. Tidak mengubah data apa pun
+   Disimpan di localStorage (per akun & tingkat) dan di tabel srs. Tidak mengubah data apa pun
    yang lama — kalau ingin dibuang: hapus berkas ini dari halaman.
    ========================================================================== */
 (function () {
@@ -17,15 +17,7 @@
     const MAKS_SESI = 30;                            // batas kata per sesi (biar tidak kebanjiran)
     const SEHARI = 24 * 60 * 60 * 1000;
 
-    function kunci() {
-        let u = "";
-        try {
-            u = (window.N3 && N3.namaPengguna && N3.namaPengguna()) ||
-                localStorage.getItem("n3_username") ||
-                localStorage.getItem("jlpt_current_user") || "-";
-        } catch (e) { u = "-"; }
-        return "n3_srs_" + u;
-    }
+    function kunci() { return window.kunciN3("n3_srs"); }
 
     function baca() {
         try { return JSON.parse(localStorage.getItem(kunci()) || "{}") || {}; } catch (e) { return {}; }
@@ -33,79 +25,84 @@
 
     function simpan(d) {
         try { localStorage.setItem(kunci(), JSON.stringify(d)); } catch (e) {}
-        try { dorong(d); } catch (e) {}
     }
 
     /* ---------- sinkron ke akun (biar jadwal ikut pindah HP) ---------- */
-    let klienSrs = null, dorongTimer = null, sinkronSiap = false;
+    let dorongTimer = null, sinkronSiap = false;
+    const belumKirim = {};                       // kata yang berubah dan belum sampai server
 
-    function klien() {
-        if (klienSrs) return klienSrs;
-        try {
-            const cfg = window.N3_SUPABASE;
-            if (!cfg || !window.supabase || !cfg.url || !cfg.anonKey) return null;
-            klienSrs = window.supabase.createClient(cfg.url, cfg.anonKey);
-            return klienSrs;
-        } catch (e) { return null; }
+    function klien() { return window.N3 && N3.pengguna && N3.klien ? N3.klien() : null; }
+
+    /* kapan kata terakhir dinilai = tanggal jatuh tempo dikurangi jeda kotaknya */
+    function dinilaiPada(x) {
+        const p = String(x.t || "1970-01-01").slice(0, 10).split("-").map(Number);
+        return Date.UTC(p[0], p[1] - 1, p[2]) - HARI_KOTAK[Math.max(0, Math.min(MAKS_KOTAK, Number(x.k) || 0))] * SEHARI;
     }
 
-    /* Aturan gabung dua catatan: kotak lebih tinggi menang; kalau kotaknya sama,
-       tanggal jatuh tempo yang lebih jauh menang.
-       ponytail: tidak ada penyelesaian per-ulasan. Kalau nanti salah di kasus nyata,
-       simpan log ulasan per baris (tabel srs_log) lalu hitung ulang. */
+    /* Aturan gabung dua catatan: yang TERAKHIR dinilai menang; kalau harinya sama,
+       yang lebih banyak ulangannya. (Dulu kotak tertinggi yang menang, jadi kata yang
+       baru saja salah bisa balik dianggap hafal.) */
     function gabung(a, b) {
-        const out = {};
-        Object.keys(a).concat(Object.keys(b)).forEach(function (k) {
+        const out = Object.assign({}, b);
+        Object.keys(a).forEach(function (k) {
             const x = a[k], y = b[k];
-            if (!x) { out[k] = y; return; }
             if (!y) { out[k] = x; return; }
-            const kx = Number(x.k) || 0, ky = Number(y.k) || 0;
-            if (kx !== ky) { out[k] = kx > ky ? x : y; return; }
-            out[k] = String(x.t || "") >= String(y.t || "") ? x : y;
+            const beda = dinilaiPada(x) - dinilaiPada(y);
+            const samaPersis = beda === 0 && Number(x.k) === Number(y.k) && Number(x.n) === Number(y.n);
+            if (samaPersis) y.bisa = x.bisa;         // server tidak menyimpan tanda ini
+            out[k] = samaPersis ? y : (beda > 0 || (beda === 0 && (Number(x.n) || 0) >= (Number(y.n) || 0)) ? x : y);
         });
         return out;
     }
 
-    function dorong(d) {
-        if (dorongTimer) clearTimeout(dorongTimer);
-        dorongTimer = setTimeout(function () {
-            const sb = klien();
-            if (!sb || !sinkronSiap) return;
-            sb.auth.getUser().then(function (r) {
-                const uid = r && r.data && r.data.user ? r.data.user.id : null;
-                if (!uid) return;
-                const baris = Object.keys(d).map(function (k) {
-                    return { user_id: uid, kata: k, kotak: Number(d[k].k) || 0, n: Number(d[k].n) || 0,
-                             salah: Number(d[k].salah) || 0, t: d[k].t || null };
-                });
-                if (baris.length) sb.from("srs").upsert(baris, { onConflict: "user_id,kata" });
-            });
-        }, 8000);
+    async function kirim() {
+        clearTimeout(dorongTimer);
+        const sb = klien(), kata = Object.keys(belumKirim);
+        if (!sb || !sinkronSiap || !kata.length) return;
+        const d = baca(), uid = N3.pengguna.id, level = window.levelN3();
+        const baris = kata.filter(function (k) { return d[k]; }).map(function (k) {
+            return { user_id: uid, level: level, kata: k, kotak: Number(d[k].k) || 0, n: Number(d[k].n) || 0,
+                     salah: Number(d[k].salah) || 0, t: d[k].t || null };
+        });
+        kata.forEach(function (k) { delete belumKirim[k]; });
+        for (let i = 0; i < baris.length; i += 500) {
+            const potong = baris.slice(i, i + 500);
+            let res = await sb.from("srs").upsert(potong, { onConflict: "user_id,kata,level" });
+            // 42P10 = kunci tabelnya tanpa level
+            if (res.error && res.error.code === "42P10") res = await sb.from("srs").upsert(potong, { onConflict: "user_id,kata" });
+            if (res.error) {
+                console.warn("[N3] jadwal ulang belum terkirim:", res.error.message);
+                potong.forEach(function (b) { belumKirim[b.kata] = 1; });
+            }
+        }
     }
+    function dorong() { clearTimeout(dorongTimer); dorongTimer = setTimeout(kirim, 4000); }
 
-    function sinkron() {
+    async function sinkron() {
         const sb = klien();
-        if (!sb) return Promise.resolve(false);
-        return sb.auth.getUser().then(function (r) {
-            const uid = r && r.data && r.data.user ? r.data.user.id : null;
-            if (!uid) return false;
-            return sb.from("srs").select("kata,kotak,n,salah,t").then(function (res) {
-                if (res.error) return false;
-                const server = {};
-                (res.data || []).forEach(function (x) { server[x.kata] = { k: x.kotak, n: x.n, salah: x.salah, t: x.t }; });
-                const gab = gabung(baca(), server);
-                simpan(gab);
-                sinkronSiap = true;
-                dorong(gab);
-                return true;
-            });
-        }).catch(function () { return false; });
+        if (!sb) return false;
+        const res = await N3.ambilSemua(function () {
+            return sb.from("srs").select("kata,kotak,n,salah,t").eq("user_id", N3.pengguna.id).eq("level", window.levelN3()).order("kata");
+        });
+        if (res.error) { console.warn("[N3] jadwal ulang belum bisa diambil:", res.error.message); return false; }
+        const server = {};
+        res.data.forEach(function (x) { server[x.kata] = { k: x.kotak, n: x.n, salah: x.salah, t: x.t }; });
+        const gab = gabung(baca(), server);
+        simpan(gab);
+        Object.keys(gab).forEach(function (k) { if (gab[k] !== server[k]) belumKirim[k] = 1; });
+        sinkronSiap = true;
+        dorong();
+        if (typeof window.renderKotakAlat === "function") window.renderKotakAlat();
+        if (typeof window.perbaruiRingkasan === "function") window.perbaruiRingkasan();
+        return true;
     }
 
     document.addEventListener("visibilitychange", function () {
-        if (document.visibilityState === "hidden") dorong(baca());
+        if (document.visibilityState === "hidden") kirim();
     });
-    setTimeout(sinkron, 1500);
+    document.addEventListener("DOMContentLoaded", function () {
+        if (window.N3) N3.tungguSiap(30000).then(sinkron).catch(function (e) { console.warn("[N3] sinkron jadwal gagal:", e); });
+    });
 
     function hariIni() {
         const d = new Date();
@@ -132,8 +129,8 @@
         const s = semua[k] || { k: -1, n: 0, salah: 0 };
         s.n = (s.n || 0) + 1;
         if (benar && !lambat) {
-            // benar & cepat → naik satu tingkat
-            s.k = Math.min(MAKS_KOTAK, (Number(s.k) < 0 ? 0 : Number(s.k)) + 1);
+            // benar & cepat → naik satu tingkat (kata baru mulai dari kotak 0 = besok)
+            s.k = Math.min(MAKS_KOTAK, Number(s.k) + 1);
         } else if (benar) {
             // benar tapi lambat (> ambang) → tingkat TIDAK naik, jadi muncul lagi lebih cepat
             s.k = Math.max(0, Number(s.k) < 0 ? 0 : Number(s.k));
@@ -141,10 +138,13 @@
             s.k = 0;
             s.salah = (s.salah || 0) + 1;
         }
+        s.bisa = !!benar && !lambat;
         s.t = tambahHari(HARI_KOTAK[Math.max(0, Math.min(MAKS_KOTAK, Number(s.k)))]);
         s.terakhir = new Date().toISOString();
         semua[k] = s;
         simpan(semua);
+        belumKirim[k] = 1;
+        dorong();
         return s;
     }
 
@@ -190,6 +190,20 @@
         return dekat;
     }
 
+    /* terakhir dijawab benar & cepat, dan belum waktunya diulang lagi */
+    function sudahBisa(kata) {
+        const s = baca()[String(kata).trim()];
+        return !!s && (s.bisa === undefined ? Number(s.k) >= 1 : s.bisa) && String(s.t) > teksTanggal(hariIni());
+    }
+
+    /* kata yang paling sering salah (Kotak P3K) */
+    function palingSalah(n) {
+        const semua = baca();
+        return Object.keys(semua).filter(function (k) { return (semua[k].salah || 0) > 0 && !sudahBisa(k); })
+            .sort(function (a, b) { return semua[b].salah - semua[a].salah; })
+            .slice(0, n).map(function (k) { return { kata: k, salah: semua[k].salah }; });
+    }
+
     function lupakanSemua() {
         try { localStorage.removeItem(kunci()); } catch (e) {}
     }
@@ -200,6 +214,8 @@
         statistik: statistik,
         kataTerdekat: kataTerdekat,
         lupakanSemua: lupakanSemua,
+        palingSalah: palingSalah,
+        sudahBisa: sudahBisa,
         HARI_KOTAK: HARI_KOTAK,
         MAKS_SESI: MAKS_SESI,
         sinkron: sinkron,

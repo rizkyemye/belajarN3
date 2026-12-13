@@ -18,19 +18,19 @@
 | Bagian | Isi |
 | --- | --- |
 | 🌸 **Banner & sapaan** | sapaan otomatis sesuai waktu (おはよう / こんにちは / こんばんは) + pesan harian; nama diambil dari halaman *Mulai dari sini* |
-| 📅 **Kalender** | hari konsisten (streak), jumlah hari belajar bulan ini, total jam, target 20 jam, hitung mundur ke JLPT (6 Desember 2026) |
+| 📅 **Kalender** | hari konsisten (streak), jumlah hari belajar bulan ini, total jam, target 20 jam, hitung mundur ke JLPT berikutnya (Minggu pertama Juli / Desember, dihitung otomatis) |
 | 🗓️ **Strip hari & kartu tugas** | strip 7 hari yang bisa digeser (di HP) + **5 kartu tugas** hari ini: Sesi · Bunpou · Dokkai · **Kuis** · Motivasi; yang belum selesai berlatar merah, yang selesai hijau + centang ✓, dan kalau semua beres muncul **“✓ Hari ini sudah selesai!”**. Tiap kartu juga bilang *“masih ada N hari yang … belum dikerjakan”* |
-| 🎯 **Level terpisah** | waktu daftar wajib pilih **N5 / N4 / N3** — masing-masing punya halamannya sendiri (`n5.html` · `n4.html` · `index.html`), tersimpan di akun, dan tidak ada fitur ganti-ganti level |
+| 🎯 **Level terpisah** | waktu daftar wajib pilih **N5 / N4 / N3** — masing-masing punya halamannya sendiri (`n5/` · `n4/` · `n3/`), tersimpan di akun, dan tidak ada fitur ganti-ganti level |
 | ✍️ **Tulis (kana & kanji)** | `tulis.html` — **(a) 🃏 Kartu hafalan kana** (khusus N5): 71 kana hiragana & katakana, ketuk untuk membalik, 🔁 Belum ingat / ✅ Sudah ingat + penghitung hafal; **(b) ✍️ Latihan tulis**: tulis pakai jari dengan panduan **urutan goresan** (KanjiVG), tombol *Cara tulis* (animasi), 🔊 dengar |
 | 🈳 **Tulis Kanji per tingkat** | kanji yang muncul **sesuai tingkat akun** (N5 168 · N4 220 · N3 437 kanji), ada **pemilih “Hari belajar”** supaya sama dengan tab 漢字 Kanji hari itu, lengkap **音読み / 訓読み / arti + kosakata terkait** |
-| 📖 **Belajar** | **1.384 kartu** dari 38 hari materi (31 hari tema harian + **Hari 32–38: set kosakata ujian N3, 50 kata per hari**) — kosakata + contoh kalimat **berfurigana**, 3 sesi per hari, tombol nilai *Belum ingat / Sudah ingat*, timer belajar otomatis |
+| 📖 **Belajar** | **2.350 kartu** dari 58 hari materi (31 hari tema harian + **Hari 32–38: set kosakata ujian N3, 50 kata per hari**) — kosakata + contoh kalimat **berfurigana**, 3 sesi per hari, tombol nilai *Belum ingat / Sudah ingat*, timer belajar otomatis |
 | 🔁 **Jadwal ulang (spaced repetition)** | tiap kata punya tingkat ulangan sendiri: **besok → 3 → 7 → 14 → 30 → 60 → 120 hari**. Benar & cepat = naik tingkat, benar tapi lambat = tingkatnya tetap, salah = mulai dari besok lagi |
-| ⚡ **Aturan 3 detik** | kata yang dijawab **lebih dari 3 detik** (walau jawabannya benar) otomatis masuk Review Kosakata — ambangnya bisa diganti dari 3 / 5 / 8 / 15 / … / 60 detik |
-| 📐 **Bunpou** | **119 pola tata bahasa** N3 — tiap pola ada **rumus sambung**, arti, contoh kalimat + terjemahan, bisa dicari & difilter per hari |
+| ⚡ **Aturan jawaban lambat** | kata yang dijawab terlalu lama di kuis (**lebih dari 20 detik**, walau benar) otomatis masuk Review Kosakata — di halaman Review ambangnya bisa diganti dari 3 sampai 60 detik |
+| 📐 **Bunpou** | **129 pola tata bahasa** N3 — tiap pola ada **rumus sambung**, arti, contoh kalimat + terjemahan, bisa dicari & difilter per hari |
 | 🎓 **Kuiz Bunpou** | **310 soal** tata bahasa (10 soal per hari, 31 hari) — isian kalimat, arti pola, dan arah balik |
 | 🈶 **漢字 Kanji** | **1.197 kanji** (N5 168 · N4 220 · N3 437) — bacaan **音読み (onyomi)**, **訓読み (kunyomi)**, arti Bahasa Indonesia, jumlah goresan, level JLPT, dan **kosakata terkait** (mis. 中 → 集中, 中古) |
 | 📝 **Kuis** | 13 soal pilihan ganda per hari (kanji→hiragana, hiragana→kanji, bunpou), timer per soal |
-| 🔁 **Review Kosakata** | kata yang **pernah salah** atau **jawabnya lebih dari 3 detik** otomatis masuk daftar ulang — cuma dari hari yang kuisnya sudah selesai; kartunya menampilkan *⚡ rata-rata waktu jawab* |
+| 🔁 **Review Kosakata** | kata yang **pernah salah** atau **jawabnya lambat** otomatis masuk daftar ulang, dan keluar lagi setelah dijawab benar sampai jadwal ulangnya tiba — cuma dari hari yang kuisnya sudah selesai; kartunya menampilkan *⚡ rata-rata waktu jawab* |
 | 🔊 **Dengar pengucapan** | tombol 🔊 di kartu & soal — membaca dengan suara Jepang (Web Speech API, kecepatan 0.85×) |
 | 📈 **EXP & level** | EXP dihitung dari jam belajar + hari selesai + jawaban benar, dengan animasi **+1 XP** dan **LEVEL UP**; 7 tingkat (初心者 → 見習い → 学習者 → 中級者 → 上級者 → 達人) |
 | 📊 **Dashboard** | login aman, total jam, akurasi kuis, level, papan peringkat antar pengguna |
@@ -39,7 +39,7 @@
 | 📖 **Cara pakai & kredit** | panduan 5 langkah, sumber data & lisensi, keterangan data pribadi |
 | 🔑 **Lupa sandi mandiri** | tiap akun dapat **kode pemulihan** — kalau lupa sandi tinggal pakai kode itu, tanpa email |
 
-**Aturan buka materi:** hari ke-1 dimulai di **tanggal kamu mulai** — 1 hari = 1 materi baru. Materi lama tetap bisa dibuka kapan saja, dan ada tombol *Tampilkan semua* kalau mau mengintip ke depan.
+**Aturan buka materi:** hari ke-1 dimulai di **tanggal kamu mulai** (catatan belajar pertama akunmu, bisa diganti lewat tombol *Atur tanggal*) — 1 hari = 1 materi baru, ganti hari jam 05.00. Materi lama tetap bisa dibuka kapan saja, dan ada tombol *Tampilkan semua* kalau mau mengintip ke depan.
 
 Semua jalan di HP **dan desktop**: tampilan responsif (satu kolom di HP, banyak kolom di layar lebar), data belajar tersimpan di server (bisa dibuka dari HP mana pun), dan ada antrean offline kalau internet sempat putus.
 
@@ -80,7 +80,7 @@ Semua jalan di HP **dan desktop**: tampilan responsif (satu kolom di HP, banyak 
 - **Kosakata terkait** tiap kanji (mis. 中 → 集中, 中古) diambil dari **JMdict** (EDRDG, **CC BY-SA 4.0**) — kata yang memuat kanji itu — lalu artinya diterjemahkan sendiri.
 - **Urutan goresan** kana & kanji dari **KanjiVG** oleh Ulrich Apel (**CC BY-SA 3.0**).
 - **Kosakata, contoh kalimat, pola bunpou, dan bacaan dokkai** disusun sendiri untuk latihan pribadi (kalimat contoh sebagian memakai [Tatoeba](https://tatoeba.org) — CC BY 2.0 FR).
-- Rinciannya juga ada di halaman **[Cara pakai & kredit](https://rizkyemye.github.io/belajarN3/kredit.html)**.
+- Rinciannya juga ada di halaman **[Cara pakai & kredit](https://rizkyemye.github.io/belajarN3/fitur/kredit.html)**.
 
 ---
 
@@ -115,10 +115,10 @@ quiz-bunpou.html/js   kuiz tata bahasa (10 soal per hari)
 review.html           Review Kosakata + jadwal ulang
 dashboard.html        dashboard: statistik, level, papan peringkat, input nilai lama
 style.css             seluruh tampilan lama (responsif)
-data.json             1.384 kartu N3 (front/back + furigana + hari)
+data.json             2.350 kartu N3 (front/back + furigana + hari)
 kanji.json            1.197 kanji (bacaan on/kun + arti + kosakata terkait + hari & tingkat)
 kanji-svg.json        urutan goresan kanji (KanjiVG, CC BY-SA 3.0)
-data-n4.json          kosakata & materi N4 (948 entri) · data-n5.json (1.013 entri)
+data-n4.json          kosakata & materi N4 (958 entri) · data-n5.json (1.059 entri)
 dokkai-n3/n4/n5.json  bacaan + soal per tingkat · bunpou-note.json catatan bunpou
 tulis.html            latihan tulis kana & kanji (kartu hafalan + urutan goresan)
 bunpou_rumus.json     119 pola tata bahasa
@@ -139,8 +139,8 @@ schema-reset.sql      fungsi kode pemulihan (fitur lupa sandi)
 1. Buka **[rizkyemye.github.io/belajarN3](https://rizkyemye.github.io/belajarN3/)**
 2. Klik **Daftar Baru** — bikin username + sandi (nggak perlu email)
 3. **Simpan kode pemulihannya** (dikasih sekali waktu daftar) — buat jaga-jaga kalau lupa sandi
-4. Buka halaman **[Mulai dari sini](https://rizkyemye.github.io/belajarN3/mulai.html)** — isi nama, pilih target harian, kerjakan tes kecil 10 soal
-5. Mulai belajar: 1 hari = 1 materi baru. Kuis jam 17:00, dan keesokan harinya cek **Review Kosakata** — kata yang lambat (>3 detik) atau salah akan muncul di sana
+4. Buka halaman **[Mulai dari sini](https://rizkyemye.github.io/belajarN3/fitur/mulai.html)** — isi nama, pilih target harian, kerjakan tes kecil 10 soal
+5. Mulai belajar: 1 hari = 1 materi baru. Kuis jam 17:00, dan keesokan harinya cek **Review Kosakata** — kata yang lambat atau salah akan muncul di sana
 
 ---
 
@@ -173,13 +173,13 @@ Supaya fitur login & penyimpanan progres jalan, siapkan Supabase:
 
 ## 🗺️ Rencana berikutnya
 
-- [ ] 2.000 kosakata (sekarang 1.384 — termasuk set ujian N3 Hari 32–38)
+- [x] 2.000 kosakata (sekarang 2.221 kosakata N3)
 - [ ] latihan 聴解 (mendengar) penuh — sekarang baru pengucapan per kata
 - [ ] mode gelap
 - [x] latihan tulis hiragana & katakana + **kanji** (KanjiVG) — sekarang per tingkat, ada pemilih hari
 - [ ] export/import progres belajar
 - [x] level N5 & N4 (kosakata + kuis) — **bunpou/kanji/dokkai per level sudah jalan**
-- [ ] simulasi ujian JLPT (dijadwalkan H-60 sebelum 6 Desember 2026)
+- [ ] simulasi ujian JLPT
 
 ---
 

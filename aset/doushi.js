@@ -140,7 +140,7 @@
 
         function gambarDaftarKata() {
             list.innerHTML = '<div class="bunpou-empty">Memuat…</div>';
-            muat("../aset/kata-kerja.json").then(function (d) {
+            muat("../aset/kata-kerja.json?v=2").then(function (d) {
                 DATA_KATA = d;
                 const arr = (d[tingkatAktif] || []);
                 if (!arr.length) { list.innerHTML = '<div class="bunpou-empty">Belum ada data untuk ' + tingkatAktif + " 🙈</div>"; return; }
@@ -229,6 +229,13 @@
         isi.id = "doushiTabContent";
         isi.style.display = "none";
         acuan.parentNode.insertBefore(isi, acuan.nextSibling);
+
+        // menu bawah HP sudah terlanjur dibuat tanpa tab ini → pasang ulang
+        if (document.getElementById("navBawah") && window.pasangNavBawah) {
+            window.pasangNavBawah();
+            const aktif = /switchTab\('([a-z]+)'\)/.exec((nav.querySelector(".tab-btn.active") || btn).getAttribute("onclick"));
+            window.perbaruiNavBawah(aktif[1]);
+        }
 
         bagianBentuk(isi);
         bagianKata(isi);

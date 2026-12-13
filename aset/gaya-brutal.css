@@ -1,0 +1,22 @@
+/* Gaya "Brutal": garis hitam tebal, bayangan keras, sudut siku. Dimuat setelah tema-baru.css. */
+:root { --radius: 0; --tinta: #111; }
+html.gelap { --tinta: #e9ecff; }
+html:not(.gelap) body, html:not(.gelap) .app-container { background: #fff7d6 !important; }
+.hero-banner { background: #ffd43b !important; color: #111 !important; border: 3px solid var(--tinta); border-radius: 0 !important; box-shadow: 5px 5px 0 var(--tinta) !important; }
+html.gelap .hero-banner { background: #4c1d95 !important; color: #fff !important; }
+.hero-banner::after { display: none !important; }
+html:not(.gelap) .hero-banner .sb-hari span, html:not(.gelap) .sb-kaki, html:not(.gelap) .sb-kaki b, html:not(.gelap) .hero-profil { color: #111 !important; }
+.study-hub-card, .calendar-card, .bunpou-item, .bunpou-header-card, .kanji-item, .kanji-header-card, .learning-card,
+.session-menu-card, .session-btn, .kartu, .ka-kartu, .tugas, .card-face, .tab-navigation {
+    border: 3px solid var(--tinta) !important; border-radius: 0 !important; box-shadow: 5px 5px 0 var(--tinta) !important;
+}
+.stat-badge, .sh-item, .day-cell, .bunpou-chip, .kanji-chip, .dokkai-chip, .nav-bawah, .study-select, .tab-btn, .tn-pil {
+    border: 2px solid var(--tinta) !important; border-radius: 0 !important; box-shadow: none !important;
+}
+.day-cell.empty { border: 0 !important; }
+.action-btn-primary, .restart-btn, .tombol-utama, .btn-ingat, .btn-lupa {
+    background: #4f46e5 !important; color: #fff !important; border: 3px solid var(--tinta) !important;
+    border-radius: 0 !important; box-shadow: 4px 4px 0 var(--tinta) !important;
+}
+.btn-ingat { background: #047857 !important; }
+.btn-lupa { background: #b45309 !important; }

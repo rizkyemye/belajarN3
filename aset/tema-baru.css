@@ -772,7 +772,7 @@ body.sesi-aktif .aksi-grid { display: none !important; }
 }
 /* tautan & teks bantuan: naikkan kontras */
 .sapaan-kotak a, .rv-sub a, a { }
-.hero-pesan, .kf-hint, .kf-maju, .tw-kredit, .card-hint, .rv-soal, .rv-badge,
+.kf-hint, .kf-maju, .tw-kredit, .card-hint, .rv-soal, .rv-badge,
 .rv-label, .rv-sub, .kunci-catatan, #rvRingkas, .pl-sub {
     color: #64748b !important;
 }
@@ -2020,7 +2020,7 @@ html.gelap .tugas, html.gelap .tugas-hari, html.gelap .tombol-aksi, html.gelap .
 html.gelap .strip-hari, html.gelap .sh-item, html.gelap .tab-btn, html.gelap .kaki-app,
 html.gelap .popup-bunpou-isi, html.gelap .legend-box, html.gelap .stat-badge, html.gelap .sb-strip,
 html.gelap .sb-hari, html.gelap .fab-aksi, html.gelap .dokkai-soal-item, html.gelap .quiz-option-btn,
-html.gelap .btn-ingat, html.gelap .tombol-kana, html.gelap .n3r-bungkus, html.gelap .modal-isi {
+html.gelap .tombol-kana, html.gelap .n3r-bungkus, html.gelap .modal-isi {
     background: var(--kartu) !important; color: var(--teks) !important; border-color: var(--garis) !important;
 }
 html.gelap .day-cell.selesai, html.gelap .day-cell.buka { background: #1d2745 !important; }
@@ -2029,3 +2029,56 @@ html.gelap .ka-tahan.beres { background: #142a1e !important; border-color: #2f5c
 html.gelap .kilat-pilih button { background: #1b2240 !important; }
 html.gelap .kilat-pilih button.tepat { background: #14351f !important; color: #b7f0c6 !important; }
 html.gelap .kilat-pilih button.salah { background: #3a1a1a !important; color: #ffc9c9 !important; }
+
+/* ===== BANNER DI HP: ikon + profil + tombol satu baris, sapaan & strip hari di bawahnya selebar layar ===== */
+@media (max-width: 700px) {
+    .hero-baris { flex-wrap: wrap; }
+    .hero-baris:has(> .tombol-tema) > div { order: 5; flex: 1 1 100%; }
+}
+
+/* ===== MODE GELAP: bagian yang dulu masih putih atau teksnya tenggelam ===== */
+html.gelap .nav-bawah, html.gelap .rail-alat, html.gelap .tab-navigation, html.gelap .study-hub-card,
+html.gelap .session-menu-card, html.gelap .session-btn, html.gelap .learning-card, html.gelap .card-face,
+html.gelap .completion-card, html.gelap .bunpou-header-card, html.gelap .bunpou-item, html.gelap .kanji-header-card,
+html.gelap .kanji-item, html.gelap .calendar-card, html.gelap .vocab-item, html.gelap .vocab-list-scroll,
+html.gelap .study-select, html.gelap .bunpou-search, html.gelap .kanji-cari, html.gelap .doushi-cari,
+html.gelap .popup-bunpou-kotak, html.gelap .popup-bunpou-note, html.gelap .bunpou-rumus, html.gelap .bunpou-legend,
+html.gelap .bunpou-chip, html.gelap .kanji-chip, html.gelap .dokkai-chip, html.gelap .dokkai-opsi, html.gelap .rv-chip,
+html.gelap .kanji-kata, html.gelap .dokkai-kata, html.gelap .dokkai-arti, html.gelap .back-calendar-btn,
+html.gelap .nav-arrow, html.gelap .kanji-meta, html.gelap .doushi-cara, html.gelap .doushi-contoh,
+html.gelap .doushi-catatan, html.gelap .doushi-tabel-baris, html.gelap .doushi-gol-header, html.gelap .doushi-ringkas,
+html.gelap .dokkai-ukuran button, html.gelap .sh-item, html.gelap .ka-tahan button, html.gelap .ts-teks {
+    background: var(--kartu) !important; color: var(--teks) !important; border-color: var(--garis) !important;
+}
+html.gelap h1, html.gelap h2, html.gelap h3, html.gelap h4, html.gelap label, html.gelap .vocab-front,
+html.gelap .bunpou-pattern, html.gelap .bunpou-jp, html.gelap .back-word, html.gelap .back-example-jp,
+html.gelap .session-title, html.gelap .kanji-baca, html.gelap .kanji-arti, html.gelap .dokkai-teks,
+html.gelap .dokkai-judul, html.gelap .dokkai-pertanyaan, html.gelap .ka-kartu b, html.gelap .day-number,
+html.gelap .bunpou-rumus-text, html.gelap .bunpou-meaning, html.gelap .popup-bunpou-note-isi, html.gelap .info-bar,
+html.gelap .kanji-kata b, html.gelap .dokkai-kata b, html.gelap .bunpou-legend b, html.gelap .doushi-gol-header b,
+html.gelap .tugas.semangat .tugas-teks b, html.gelap .ss-utama, html.gelap .saklar-label, html.gelap .ka-merek { color: var(--teks) !important; }
+html.gelap p, html.gelap small, html.gelap .vocab-back, html.gelap .vocab-number, html.gelap .bunpou-id,
+html.gelap .back-example-id, html.gelap .back-example-label, html.gelap .bunpou-ex-label, html.gelap .bunpou-legend,
+html.gelap .kanji-meta, html.gelap .kanji-legenda, html.gelap .session-desc, html.gelap .calendar-subtitle,
+html.gelap .weekdays-grid, html.gelap .day-time, html.gelap .calendar-legend, html.gelap .card-hint, html.gelap .catatan,
+html.gelap .doushi-hint, html.gelap .dokkai-tema, html.gelap .sh-hari, html.gelap .sh-menit, html.gelap .ss-rincian,
+html.gelap .ka-sumber, html.gelap .doushi-gol-ciri, html.gelap rt { color: var(--teks-lembut) !important; }
+html.gelap .hero-banner { background: linear-gradient(120deg, #1e1b4b, #4c1d95 60%, #831843) !important; }
+html.gelap .tab-btn.active, html.gelap .bunpou-chip.active, html.gelap .kanji-chip.aktif, html.gelap .dokkai-chip.aktif,
+html.gelap .rv-chip.aktif, html.gelap .dokkai-opsi.dipilih, html.gelap .sh-item.ini, html.gelap .dokkai-ukuran button.aktif {
+    background: #4f46e5 !important; color: #fff !important; border-color: #818cf8 !important;
+}
+html.gelap .sh-item.ini span { color: #fff !important; }
+html.gelap .tugas.belum { background: #2a1a1f !important; border-color: #5a2b33 !important; }
+html.gelap .tugas.belum, html.gelap .tugas.belum b, html.gelap .tugas.belum .tugas-teks span { color: #ffc9c9 !important; }
+html.gelap .tugas.beres { background: #142a1e !important; border-color: #2f5c3f !important; }
+html.gelap .tugas.beres, html.gelap .tugas.beres b, html.gelap .tugas.beres .tugas-teks span { color: #b7f0c6 !important; }
+html.gelap .tugas .tugas-sisa, html.gelap .tugas .tugas-label { background: rgba(255,255,255,.08) !important; }
+html.gelap .tugas .tugas-label { color: inherit !important; }
+html.gelap .dokkai-opsi.jawaban-benar { background: #14351f !important; color: #b7f0c6 !important; }
+html.gelap .dokkai-opsi.jawaban-salah { background: #3a1a1a !important; color: #ffc9c9 !important; }
+html.gelap .kunci-catatan { background: #2b2413 !important; border-color: #5c4a1c !important; color: #fde68a !important; }
+html.gelap .nb-item { color: var(--teks-lembut) !important; }
+html.gelap .nb-item.aktif { color: #c7d2fe !important; }
+html.gelap .nb-pil { background: #28305a !important; }
+html.gelap #customStudyExitModal > div { background: var(--kartu) !important; }

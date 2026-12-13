@@ -8,7 +8,9 @@
 
    Yang dipakai dari ../aset/app.js (kompatibel, tidak diubah formatnya):
      study_time_<username>_<YYYY-MM-DD>      -> detik belajar per hari (cache lokal)
-     session_done_<username>_day_<n>_<sesi>  -> penanda sesi selesai (cache lokal)
+     session_done_<username>_<tingkat>_day_<n>_<sesi>  -> penanda sesi selesai (cache lokal)
+   Progres lain memakai kunciN3("nama") -> "nama:<username>:<tingkat>", jadi akun dan
+   tingkat yang berbeda di HP yang sama tidak pernah bercampur.
    ========================================================================== */
 (function () {
     "use strict";
@@ -33,7 +35,56 @@
         return /^[a-z0-9_]{3,20}$/.test(String(u || "").trim().toLowerCase());
     }
     function kunciHari(u, tanggal) { return "study_time_" + u + "_" + tanggal; }
-    function kunciSesi(u, day, sesi) { return "session_done_" + u + "_day_" + day + "_" + sesi; }
+    function kunciSesi(u, day, sesi) { return "session_done_" + u + "_" + levelKini() + "_day_" + day + "_" + sesi; }
+    function bacaJson(kunci, cadangan) {
+        try { return JSON.parse(localStorage.getItem(kunci)) || cadangan; } catch (e) { return cadangan; }
+    }
+
+    // tingkat aktif: halaman tingkat -> ?lv= di alamat -> pilihan terakhir
+    function levelKini() {
+        const dariAlamat = /[?&]lv=(N[345])/i.exec(location.search);
+        return String(window.N3_LEVEL || (dariAlamat && dariAlamat[1]) || localStorage.getItem("n3_level") || "N3").toUpperCase();
+    }
+    window.levelN3 = levelKini;
+    window.kunciN3 = function (nama) {
+        return nama + ":" + (localStorage.getItem(KUNCI_USER) || "-") + ":" + levelKini();
+    };
+    window.simpanTingkat = function (lv) { try { localStorage.setItem("n3_level", lv); } catch (e) {} };
+
+    /* ================= pindahkan kunci lama (sekali) =================
+       Dulu progres disimpan tanpa nama akun & tingkat. Dipindah ke akun yang sedang masuk.
+       Kalau pemiliknya tidak jelas (beberapa akun, tidak ada yang masuk), datanya dibiarkan. */
+    (function pindahkanKunciLama() {
+        try {
+            if (localStorage.getItem("n3_kunci_v2")) return;
+            let u = localStorage.getItem(KUNCI_USER);
+            if (!u) {
+                const akun = Object.keys(localStorage).filter(function (k) { return k.indexOf("n3_level_") === 0; });
+                if (akun.length === 1) u = akun[0].slice("n3_level_".length);
+            }
+            if (u) {
+                const lv = String(localStorage.getItem("n3_level_" + u.toLowerCase()) || localStorage.getItem("n3_level") || "N3").toUpperCase();
+                const pindah = function (lama, baru) {
+                    const isi = localStorage.getItem(lama);
+                    if (isi === null) return;
+                    if (localStorage.getItem(baru) === null) localStorage.setItem(baru, isi);
+                    localStorage.removeItem(lama);
+                };
+                ["completed_quiz_days", "bunpou_selesai", "saved_day_sessions", "saved_correct_count", "saved_quiz_day",
+                 "saved_session_idx", "n3_hari_kuis", "n3_dokkai_hasil", "n3_dokkai_terakhir", "n3_bunpou_buka"]
+                    .forEach(function (nama) { pindah(nama, nama + ":" + u + ":" + lv); });
+                pindah("n3_kata_" + u, "n3_kata:" + u + ":" + lv);
+                pindah("n3_srs_" + u, "n3_srs:" + u + ":" + lv);
+                const awalan = "session_done_" + u + "_day_";
+                Object.keys(localStorage).forEach(function (k) {
+                    if (k.indexOf(awalan) === 0) pindah(k, "session_done_" + u + "_" + lv + "_day_" + k.slice(awalan.length));
+                });
+                if (localStorage.getItem("n3_tanggal_mulai_" + u)) localStorage.removeItem("n3_tanggal_mulai");
+                simpanPending(bacaPending().map(function (it) { return Object.assign({ id: idBaru(), user: u }, it); }));
+            }
+            localStorage.setItem("n3_kunci_v2", "1");
+        } catch (e) { console.warn("[N3] kunci lama belum bisa dipindah:", e); }
+    })();
 
     /* ================= pemulihan sesi (sinkron, sebelum ../aset/app.js jalan) =========
        Supaya ../aset/app.js langsung melihat "sudah login" tanpa nunggu jaringan.      */
@@ -47,42 +98,47 @@
     })();
 
     /* ================= antrean tulis (kalau jaringan bermasalah) ============= */
-    function bacaPending() {
-        try { return JSON.parse(localStorage.getItem(KUNCI_PENDING) || "[]"); } catch (e) { return []; }
-    }
+    function bacaPending() { return bacaJson(KUNCI_PENDING, []); }
+    function idBaru() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
     function simpanPending(arr) {
-        try { localStorage.setItem(KUNCI_PENDING, JSON.stringify(arr.slice(-300))); } catch (e) {}
+        try { localStorage.setItem(KUNCI_PENDING, JSON.stringify(arr.slice(-3000))); } catch (e) {}
     }
-    // tingkat aktif (N5/N4/N3) — dipakai supaya data tidak tercampur
-    // Kunci lokal yang isinya khusus satu tingkat. Kalau pengguna PINDAH tingkat,
-    // kunci ini dibersihkan supaya progres N5 tidak terbawa ke N4
-    // (data aslinya tetap aman di server, sudah dipisah per level).
-    const KUNCI_SENSITIF = ["completed_quiz_days","bunpou_selesai","saved_day_sessions",
-                            "saved_correct_count","saved_quiz_day","saved_session_idx","n3_hari_kuis"];
-    window.bersihkanKunciTingkatLama = function () {
-        try { KUNCI_SENSITIF.forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
-    };
-    // setItem n3_level yang aman: bersihkan dulu kalau tingkatnya BERUBAH
-    window.simpanTingkat = function (lv) {
-        try {
-            const lama = localStorage.getItem("n3_level");
-            if (lama && String(lama).toUpperCase() !== String(lv).toUpperCase()) window.bersihkanKunciTingkatLama();
-            localStorage.setItem("n3_level", lv);
-        } catch (e) {}
-    };
+    // tiap item membawa nama akunnya, supaya tidak pernah terkirim atas nama akun lain
+    function antre(item) {
+        item.level = item.level || levelKini();
+        item.id = item.id || idBaru();
+        item.user = item.user || (pengguna ? pengguna.username : localStorage.getItem(KUNCI_USER) || "");
+        simpanPending(bacaPending().concat(item));
+    }
 
-    function levelKini() { return String(localStorage.getItem("n3_level") || "N3").toUpperCase(); }
-
-    function antre(item) { if (!item.level) item.level = levelKini(); const a = bacaPending(); a.push(item); simpanPending(a); }
-
-    async function kirimAntrean() {
-        if (!sb || !pengguna) return;
-        const sisa = [];
-        for (const it of bacaPending()) {
-            const ok = await kirimKeServer(it);
-            if (!ok) sisa.push(it);
+    let sedangKirim = null;
+    function kirimAntrean() {
+        if (!sb || !pengguna) return Promise.resolve();
+        if (!sedangKirim) sedangKirim = kirimSatuSatu().finally(function () { sedangKirim = null; });
+        return sedangKirim;
+    }
+    async function kirimSatuSatu() {
+        const aku = pengguna.username;
+        for (const it of bacaPending().filter(function (x) { return x.user === aku; })) {
+            if (!pengguna || pengguna.username !== aku) return;
+            if (!(await kirimKeServer(it))) continue;
+            // baca ulang: selama mengirim bisa ada catatan baru yang masuk
+            simpanPending(bacaPending().filter(function (x) { return x.id !== it.id; }));
         }
-        simpanPending(sisa);
+    }
+    function kirimAtauAntre(item) {
+        item.level = levelKini();
+        if (!sb || !pengguna) return antre(item);
+        item.user = pengguna.username;
+        kirimKeServer(item).then(function (ok) { if (!ok) antre(item); });
+    }
+
+    // 23xxx = ditolak aturan tabel: dikirim ulang pun tetap ditolak, jadi jangan diantre selamanya
+    function beres(error, it) {
+        if (!error) return true;
+        if (!/^23/.test(String(error.code || ""))) return false;
+        console.warn("[N3] ditolak server:", it, error.message);
+        return true;
     }
 
     async function kirimKeServer(it) {
@@ -92,7 +148,7 @@
                     p_day: it.day, p_session: it.session, p_seconds: it.detik,
                     p_level: it.level || levelKini()
                 });
-                return !error;
+                return beres(error, it);
             }
             if (it.jenis === "kata") {
                 const { error } = await sb.rpc("catat_kata", {
@@ -100,7 +156,7 @@
                     p_benar: !!it.benar, p_detik: Math.round(it.detik || 0),
                     p_ambang: it.ambang || 30, p_level: it.level || levelKini()
                 });
-                return !error;
+                return beres(error, it);
             }
             if (it.jenis === "selesai") {
                 const { error } = await sb.rpc("mark_session_done", {
@@ -108,7 +164,7 @@
                     p_benar: it.benar || 0, p_total: it.total || 0,
                     p_level: it.level || levelKini()
                 });
-                return !error;
+                return beres(error, it);
             }
             return true;
         } catch (e) { return false; }
@@ -121,11 +177,11 @@
         siap: false,
 
         // dipanggil ../aset/app.js saat ada sesi belajar selesai
-        kirimDetik: function (day, session, detik) {
+        // tunda = halaman sedang ditutup: simpan di antrean, dikirim waktu dibuka lagi
+        kirimDetik: function (day, session, detik, tunda) {
             if (!AKTIF || !detik || detik <= 0) return;
             const item = { jenis: "detik", day: Number(day) || 0, session: String(session || ""), detik: Math.round(detik) };
-            if (!sb || !pengguna) return antre(item);
-            kirimKeServer(item).then(function (ok) { if (!ok) antre(item); });
+            if (tunda) antre(item); else kirimAtauAntre(item);
         },
 
         // dipanggil ../aset/app.js saat satu sesi (pagi/siang/malam) ditandai selesai
@@ -135,12 +191,8 @@
                 jenis: "selesai", day: Number(day) || 0, session: String(session || ""),
                 benar: Number(benar) || 0, total: Number(total) || 0
             };
-            if (!sb || !pengguna) return antre(item);
-            kirimKeServer(item).then(function (ok) { if (!ok) antre(item); });
+            kirimAtauAntre(item);
         },
-
-        // nilai kuis (dipakai halaman quiz kalau mau dihubungkan)
-        kirimNilai: function (day, benar, total) { N3.kirimSelesai(day, "kuis", benar, total); },
 
         masuk: masuk,
         daftar: daftar,
@@ -155,7 +207,6 @@
         hariSelesai: hariSelesai,
         tandaiHariKuis: tandaiHariKuis,
         muatKata: muatKataDariServer,
-        muatHariKuis: muatHariKuisDariServer,
         imporWaktuLama: imporWaktuLama,
         gantiSandi: gantiSandi,
         // --- kode pemulihan / lupa sandi ---
@@ -173,7 +224,11 @@
         // kirim ulang data yang sempat gagal (dipakai juga oleh dashboard)
         cekAntrean: function () { return kirimAntrean(); },
         jumlahAntrean: function () { return bacaPending().length; },
-        segarkan: function () { return sinkronData(); }
+        segarkan: function () { return sinkronData(); },
+        ambilSemua: ambilSemua,
+        klien: function () { return sb; },               // dipakai n3-srs.js, supaya cuma ada satu sambungan
+        belumTerkirim: belumTerkirim,
+        simpanTanggalMulai: simpanTanggalMulai
     };
     window.N3 = N3;
 
@@ -191,8 +246,9 @@
             throw new Error(error.message);
         }
         await pasangPengguna(data.user);
-        await sinkronData();
         simpanSesiLokal();
+        if (pengguna.level) window.simpanTingkat(pengguna.level);
+        await sinkronData();
     }
 
     async function daftar(username, sandi, nama, level) {
@@ -234,10 +290,14 @@
 
     async function keluar() {
         try { localStorage.removeItem("n3_gate_lewat"); localStorage.removeItem("n3_baru_keluar"); } catch (e) {}
+        // kirim sisa antrean dulu, tapi jangan sampai tombol Keluar macet kalau jaringan mati
+        try { await Promise.race([kirimAntrean(), new Promise(function (r) { setTimeout(r, 3000); })]); } catch (e) {}
         try { if (sb) await sb.auth.signOut(); } catch (e) {}
         localStorage.removeItem(KUNCI_USER);
         localStorage.removeItem(KUNCI_NAMA);
         localStorage.removeItem("jlpt_current_user");
+        localStorage.removeItem("n3_level");
+        localStorage.removeItem("n3_tulis_level");
         pengguna = null; N3.pengguna = null;
         // ganti akun -> langsung ke halaman login (bukan overlay di halaman ini)
         try {
@@ -268,15 +328,55 @@
         pengguna = { id: user.id, username: username || ("user_" + String(user.id).slice(0, 6)), nama: nama || username, level: lv || "" };
         N3.pengguna = pengguna;
         try {
-            if (lv) { (window.simpanTingkat ? window.simpanTingkat(lv) : localStorage.setItem("n3_level", lv)); localStorage.setItem("n3_level_" + String(pengguna.username).toLowerCase(), lv); }
+            if (lv) {
+                // jangan timpa tingkat yang sedang dibuka: akun N3 yang melihat /n5/ tetap di N5
+                if (!localStorage.getItem("n3_level")) window.simpanTingkat(lv);
+                localStorage.setItem("n3_level_" + String(pengguna.username).toLowerCase(), lv);
+            }
+            const mulai = user.user_metadata && user.user_metadata.tanggal_mulai;
+            if (mulai) { localStorage.setItem("n3_tanggal_mulai_" + pengguna.username, mulai); localStorage.setItem("n3_tanggal_tetap_" + pengguna.username, "1"); }
         } catch (e) {}
     }
 
+    /* Supabase mengirim paling banyak 1.000 baris sekali minta, jadi diambil per halaman. */
+    async function ambilSemua(buat) {
+        let semua = [];
+        for (let n = 0; ; n += 1000) {
+            const { data, error } = await buat().range(n, n + 999);
+            if (error) return { data: null, error: error };
+            semua = semua.concat(data || []);
+            if (!data || data.length < 1000) return { data: semua, error: null };
+        }
+    }
+
+    /* tanggal mulai yang diatur sendiri ikut tersimpan di akun, jadi sama di semua HP */
+    async function simpanTanggalMulai(tanggal) {
+        if (!sb || !pengguna) return;
+        try { const { error } = await sb.auth.updateUser({ data: { tanggal_mulai: tanggal } }); if (error) throw error; }
+        catch (e) { console.warn("[N3] tanggal mulai belum tersimpan di akun:", e); }
+    }
+
     /* ================= tarik data server -> cache lokal ================= */
+    let detikServer = null;         // { "YYYY-MM-DD": detik } menurut server
+    let hariKuisServer = [];
+
+    // catatan yang benar-benar cuma ada di HP ini (dipakai kartu impor di Dashboard)
+    function belumTerkirim() {
+        if (!detikServer || !pengguna || bacaPending().some(function (x) { return x.user === pengguna.username; })) return { tanggal: [], hari: [] };
+        const awalan = "study_time_" + pengguna.username + "_";
+        const tanggal = [];
+        Object.keys(localStorage).forEach(function (k) {
+            if (k.indexOf(awalan) !== 0) return;
+            const t = k.slice(awalan.length), sisa = (parseInt(localStorage.getItem(k)) || 0) - (detikServer[t] || 0);
+            if (/^\d{4}-\d{2}-\d{2}$/.test(t) && sisa > 0) tanggal.push({ tanggal: t, detik: sisa });
+        });
+        return { tanggal: tanggal, hari: hariSelesai().filter(function (d) { return hariKuisServer.indexOf(d) === -1; }) };
+    }
+
     async function sinkronData() {
         if (!sb || !pengguna) return;
         try {
-            const ses = await sb.from("study_sessions").select("tanggal,day_no,session,detik").eq("user_id", pengguna.id).eq("level", levelKini());
+            const ses = await ambilSemua(function () { return sb.from("study_sessions").select("tanggal,day_no,session,detik,level").eq("user_id", pengguna.id).order("tanggal").order("day_no").order("session"); });
             const prg = await sb.from("progress").select("day_no,session,selesai").eq("user_id", pengguna.id).eq("level", levelKini());
 
             if (ses.data) {
@@ -284,37 +384,47 @@
                 ses.data.forEach(function (r) {
                     perTanggal[r.tanggal] = (perTanggal[r.tanggal] || 0) + (r.detik || 0);
                 });
+                detikServer = perTanggal;
+                // pakai yang terbesar: catatan di HP bisa lebih baru daripada server kalau sempat offline
                 Object.keys(perTanggal).forEach(function (t) {
-                    localStorage.setItem(kunciHari(pengguna.username, t), String(perTanggal[t]));
+                    const k = kunciHari(pengguna.username, t);
+                    localStorage.setItem(k, String(Math.max(perTanggal[t], parseInt(localStorage.getItem(k)) || 0)));
                 });
+                aturTanggalMulai(Object.keys(perTanggal).sort()[0]);
             }
             if (prg.data) {
                 prg.data.forEach(function (r) {
                     if (r.selesai) localStorage.setItem(kunciSesi(pengguna.username, r.day_no, r.session), "true");
                 });
+                hariKuisServer = prg.data.filter(function (r) { return r.selesai && r.session === "kuis"; }).map(function (r) { return Number(r.day_no); });
+                simpanHariKuis(hariKuisServer);
             }
             /* Hari terjauh menurut AKUN (bukan cuma HP/browser ini).
                Ini yang bikin kuncian hari tidak reset kalau dibuka dari tempat lain. */
             let maksAkun = 0;
-            (ses.data || []).forEach(function (r) { const d = Number(r.day_no) || 0; if (d > maksAkun) maksAkun = d; });
-            (prg.data || []).forEach(function (r) { const d = Number(r.day_no) || 0; if (d > maksAkun) maksAkun = d; });
-            if (maksAkun > 0) {
-                try {
-                    const u = String(pengguna.username || "").toLowerCase();
-                    if (u) localStorage.setItem("n3_hari_akun_" + u, String(maksAkun));
-                    localStorage.setItem("n3_hari_akun", String(maksAkun));
-                    localStorage.setItem("n3_tanggal_mulai_akun", "1");
-                } catch (e) {}
-            }
+            (ses.data || []).filter(function (r) { return r.level === levelKini(); }).concat(prg.data || [])
+                .forEach(function (r) { maksAkun = Math.max(maksAkun, Number(r.day_no) || 0); });
+            if (maksAkun > 0) localStorage.setItem(window.kunciN3("n3_hari_akun"), String(maksAkun));
 
             segarkanTampilan();
         } catch (e) { console.warn("Sinkron data gagal:", e); }
+    }
+
+    /* Hari 1 = hari pertama akun ini belajar (menurut server), kecuali tanggalnya diatur sendiri. */
+    function aturTanggalMulai(pertama) {
+        const k = "n3_tanggal_mulai_" + pengguna.username;
+        if (localStorage.getItem("n3_tanggal_tetap_" + pengguna.username)) return;
+        const calon = [pertama, localStorage.getItem(k), localStorage.getItem("n3_tanggal_mulai")].filter(Boolean).sort()[0];
+        if (calon) localStorage.setItem(k, calon);
+        else if (window.N3Unlock) localStorage.setItem(k, N3Unlock.hariEfektif());
+        localStorage.removeItem("n3_tanggal_mulai");
     }
 
     function segarkanTampilan() {
         try {
             if (typeof window.renderCalendar === "function") window.renderCalendar();
             if (typeof window.updateStatsBar === "function") window.updateStatsBar();
+            if (typeof window.renderSapaan === "function") window.renderSapaan();
             /* setelah data akun turun, pemilih hari harus dibangun ulang —
                kalau tidak, dia masih menampilkan kuncian lama (Hari 1) */
             if (typeof window.populateDirectStudyDropdown === "function") window.populateDirectStudyDropdown();
@@ -342,9 +452,9 @@
 
     /* ================= REVIEW KOSAKATA: catatan per kata =================
        Mirror lokal (biar tetap jalan walau offline / belum jalankan SQL baru):
-         n3_kata_<username> = { "<kanji>": {day, benar, salah, lambat, detik_total, terakhir} }
+         n3_kata:<username>:<tingkat> = { "<kanji>": {day, benar, salah, lambat, detik_total, terakhir} }
        Server: tabel word_stats lewat RPC catat_kata.                        */
-    function kunciKata() { return "n3_kata_" + (pengguna ? pengguna.username : (localStorage.getItem(KUNCI_USER) || "-")); }
+    function kunciKata() { return window.kunciN3("n3_kata"); }
 
     function bacaKata() {
         try { return JSON.parse(localStorage.getItem(kunciKata()) || "{}") || {}; } catch (e) { return {}; }
@@ -376,30 +486,20 @@
         // 2) kirim ke server
         if (!AKTIF) return;
         const item = { jenis: "kata", kata: k, day: Number(day) || 0, benar: !!benar, detik: d, ambang: amb };
-        if (!sb || !pengguna) return antre(item);
-        kirimKeServer(item).then(function (ok) { if (!ok) antre(item); });
+        kirimAtauAntre(item);
     }
 
-    async function muatHariKuisDariServer() {
-        if (!sb || !pengguna) return;
-        try {
-            const { data } = await sb.from("progress").select("day_no").eq("user_id", pengguna.id).eq("level", levelKini()).eq("session", "kuis").eq("selesai", true);
-            if (!data || !data.length) return;
-            let arr = [];
-            try { arr = JSON.parse(localStorage.getItem("n3_hari_kuis")) || []; } catch (e) { arr = []; }
-            data.forEach(function (r) {
-                if (arr.indexOf(Number(r.day_no)) === -1) arr.push(Number(r.day_no));
-            });
-            localStorage.setItem("n3_hari_kuis", JSON.stringify(arr.sort(function (x, y) { return x - y; })));
-        } catch (e) {}
+    function simpanHariKuis(hari) {
+        const k = window.kunciN3("n3_hari_kuis"), arr = bacaJson(k, []).map(Number);
+        hari.forEach(function (d) { if (arr.indexOf(Number(d)) === -1) arr.push(Number(d)); });
+        try { localStorage.setItem(k, JSON.stringify(arr.sort(function (x, y) { return x - y; }))); } catch (e) {}
     }
 
     async function muatKataDariServer() {
         if (!sb || !pengguna) return;
-        await muatHariKuisDariServer();
         try {
-            const { data } = await sb.from("word_stats")
-                .select("kata,day_no,benar,salah,lambat,detik_total,terakhir").eq("user_id", pengguna.id).eq("level", levelKini());
+            const { data } = await ambilSemua(function () { return sb.from("word_stats")
+                .select("kata,day_no,benar,salah,lambat,detik_total,terakhir").eq("user_id", pengguna.id).eq("level", levelKini()).order("kata"); });
             if (!data) return;
             const lokal = bacaKata();
             data.forEach(function (r) {
@@ -421,6 +521,7 @@
         Object.keys(semua).forEach(function (k) {
             const s = semua[k] || {};
             if (!hariOK.includes(Number(s.day))) return;      // hari belum selesai -> jangan muncul
+            if (window.N3SRS && N3SRS.sudahBisa(k)) return;   // jawaban terakhir benar -> tunggu jadwal ulangnya
             const rataKata = (s.detik_total || 0) / Math.max((s.benar || 0) + (s.salah || 0), 1);
             // masuk daftar "perlu diulang" kalau pernah salah, pernah lama, ATAU rata-rata jawabnya lebih lambat dari ambang
             if ((s.salah || 0) > 0 || (s.lambat || 0) > 0 || rataKata > amb) {
@@ -440,18 +541,15 @@
     function hariSelesai() {
         const hari = [];
         function tambah(d) { d = Number(d); if (d && hari.indexOf(d) === -1) hari.push(d); }
-        try { (JSON.parse(localStorage.getItem("completed_quiz_days")) || []).forEach(tambah); } catch (e) {}
-        try { (JSON.parse(localStorage.getItem("n3_hari_kuis")) || []).forEach(tambah); } catch (e) {}
+        bacaJson(window.kunciN3("completed_quiz_days"), []).forEach(tambah);
+        bacaJson(window.kunciN3("n3_hari_kuis"), []).forEach(tambah);
         return hari.sort(function (a, b) { return a - b; });
     }
 
     // dipanggil ../aset/quiz.js saat satu hari selesai dikerjakan
     function tandaiHariKuis(day, benar, total) {
         if (!day) return;
-        try {
-            const arr = JSON.parse(localStorage.getItem("n3_hari_kuis")) || [];
-            if (arr.indexOf(Number(day)) === -1) { arr.push(Number(day)); localStorage.setItem("n3_hari_kuis", JSON.stringify(arr)); }
-        } catch (e) {}
+        simpanHariKuis([day]);
         N3.kirimSelesai(day, "kuis", benar, total);
     }
 
@@ -628,7 +726,7 @@
                     }
                     kodeBaru = await daftar(elUser.value, elPass.value, elNama.value, levelDipilih);
                     try {
-                        if (window.simpanTingkat) window.simpanTingkat(levelDipilih); else localStorage.setItem("n3_level", levelDipilih);
+                        window.simpanTingkat(levelDipilih);
                         localStorage.setItem("n3_level_" + String(elUser.value).trim().toLowerCase(), levelDipilih);
                     } catch (e) {}
                 } else {
@@ -807,7 +905,7 @@
                         k.appendChild(d);
                     }
                     console.warn("[N3] supabase gagal dimuat, dicatat di kartu (tanpa bilah merah).");
-                    selesaiMuat();
+                    selesaiSiap();
                 }
             }, 250);
             return;
@@ -820,8 +918,8 @@
             const sesi = res && res.data ? res.data.session : null;
             if (sesi && sesi.user) {
                 await pasangPengguna(sesi.user);
-                    tampilkanGerbang(false);
-                await sinkronData();
+                simpanSesiLokal();
+                tampilkanGerbang(false);
                 await kirimAntrean();
                 await sinkronData();
                 await muatKataDariServer();
