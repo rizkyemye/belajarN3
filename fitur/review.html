@@ -123,7 +123,7 @@
 <script src="../aset/supabase-config.js"></script>
 <script src="../aset/n3-auth.js?v=51"></script>
 <script src="../aset/level.js?v=51"></script>
-<script src="../aset/n3-srs.js?v=50"></script>
+<script src="../aset/n3-srs.js?v=53"></script>
 <script>
 /* ============ REVIEW KOSAKATA ============ */
 let rvData = [];        // semua entri dari ../aset/data.json
@@ -332,7 +332,8 @@ document.getElementById("rvAmbang").addEventListener("change", function () {
 (async function () {
     try {
         const r = await fetch((window.N3BerkasData ? N3BerkasData() : "../aset/data.json?v=10"));
-        rvData = await r.json();
+        rvData = (await r.json()).filter(function (e) { return e.jenis !== "bunpou" && !/^[〜～]/.test(e.front) || e.jenis === "kotoba"; });
+        if (window.N3SRS) N3SRS.hanyaKata(rvData.map(function (e) { return e.front; }));
     } catch (e) { console.warn("gagal muat ../aset/data.json", e); }
 
     if (window.N3 && N3.aktif) {

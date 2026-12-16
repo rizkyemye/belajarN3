@@ -104,6 +104,18 @@
         if (window.N3) N3.tungguSiap(30000).then(sinkron).catch(function (e) { console.warn("[N3] sinkron jadwal gagal:", e); });
     });
 
+    /* Review & P3K cuma untuk kosakata: halaman mendaftarkan kata dari berkas datanya,
+       selain itu (pola bunpou) tidak ditampilkan. Catatannya tidak dihapus. */
+    let daftarKosakata = null;
+    function hanyaKata(daftar) {
+        daftarKosakata = new Set(daftar.map(function (k) { return String(k).trim(); }));
+    }
+    function bacaKosakata() {
+        const semua = baca();
+        if (daftarKosakata) Object.keys(semua).forEach(function (k) { if (!daftarKosakata.has(k)) delete semua[k]; });
+        return semua;
+    }
+
     function hariIni() {
         const d = new Date();
         return new Date(d.getFullYear(), d.getMonth(), d.getDate());
@@ -151,7 +163,7 @@
     /* ---------- daftar kata yang jatuh tempo (termasuk yang telat) ---------- */
     function jatuhTempo() {
         const hari = teksTanggal(hariIni());
-        const semua = baca();
+        const semua = bacaKosakata();
         return Object.keys(semua).filter(function (k) {
             const s = semua[k] || {};
             return s.t && String(s.t) <= hari;
@@ -163,7 +175,7 @@
 
     /* ---------- ringkasan untuk tampilan ---------- */
     function statistik() {
-        const semua = baca();
+        const semua = bacaKosakata();
         const hari = teksTanggal(hariIni());
         const out = { total: 0, jatuhTempo: 0, baru: 0, sedang: 0, kuat: 0, kotak: [0, 0, 0, 0, 0, 0, 0] };
         Object.keys(semua).forEach(function (k) {
@@ -180,7 +192,7 @@
     }
 
     function kataTerdekat() {
-        const semua = baca();
+        const semua = bacaKosakata();
         let dekat = null;
         Object.keys(semua).forEach(function (k) {
             const t = semua[k] && semua[k].t;
@@ -198,7 +210,7 @@
 
     /* kata yang paling sering salah (Kotak P3K) */
     function palingSalah(n) {
-        const semua = baca();
+        const semua = bacaKosakata();
         return Object.keys(semua).filter(function (k) { return (semua[k].salah || 0) > 0 && !sudahBisa(k); })
             .sort(function (a, b) { return semua[b].salah - semua[a].salah; })
             .slice(0, n).map(function (k) { return { kata: k, salah: semua[k].salah }; });
@@ -219,6 +231,7 @@
         HARI_KOTAK: HARI_KOTAK,
         MAKS_SESI: MAKS_SESI,
         sinkron: sinkron,
+        hanyaKata: hanyaKata,
         _gabung: gabung
     };
 })();

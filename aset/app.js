@@ -63,6 +63,7 @@ fetch((window.N3BerkasData ? N3BerkasData() : 'data.json?v=10'))
     .then(response => response.json())
     .then(data => {
         allData = data;
+        if (window.N3SRS) N3SRS.hanyaKata(data.filter(function (d) { return !isBunpouItem(d); }).map(function (d) { return d.front; }));
         renderCalendar();
         updateStatsBar();
         populateDirectStudyDropdown();
