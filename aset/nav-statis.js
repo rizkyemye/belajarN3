@@ -33,7 +33,7 @@
 
     const GAYA = `
     .ns-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));
-      background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid #e6e8f4;
+      background:#fff;border-top:1px solid #e6e8f4;
       box-shadow:0 -8px 24px rgba(27,32,53,.08)}
     .ns-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:transparent;
       color:#6b7280;font:inherit;font-size:10.5px;font-weight:700;padding:6px 2px;border-radius:12px;cursor:pointer;text-decoration:none}
@@ -57,6 +57,7 @@
       .ns-rail a{width:52px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:14px;
         color:#6b7280;font-size:9.5px;font-weight:700;text-decoration:none;text-align:center;line-height:1.2}
       .ns-rail a .ns-ikon{font-size:16px}
+      .ns-logo{display:block;width:44px;height:44px;border-radius:14px;box-shadow:0 8px 18px rgba(79,70,229,.3)}
       .ns-rail a:hover{background:#f5f6fb;color:#312e81}
       .ns-rail a.aktif{background:#eef2ff;color:#4f46e5}
       .ns-rail .ns-garis{width:32px;height:1px;background:#e6e8f4;margin:2px 0}
@@ -117,7 +118,7 @@
             const rail = document.createElement("aside");
             rail.className = "ns-rail";
             rail.setAttribute("aria-label", "Alat");
-            rail.innerHTML = '<span class="ns-ikon" aria-hidden="true">⚡</span><span class="ns-garis"></span>' +
+            rail.innerHTML = '<img class="ns-logo" src="../aset/logo.svg" alt="BelajarN3" width="44" height="44"><span class="ns-garis"></span>' +
                 ALAT.map(function (a) {
                     return '<a class="' + (ini(a.berkas + ".html") ? "aktif" : "") + '" href="' + n + 'fitur/' + a.berkas + '.html">' +
                            '<span class="ns-ikon">' + a.ikon + '</span>' + a.teks.replace("Buka ", "") + "</a>";

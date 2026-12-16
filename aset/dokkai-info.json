@@ -1,0 +1,1506 @@
+{
+ "N5": [
+  {
+   "id": "n5-email",
+   "format": "email",
+   "judul": "あしたの えいが",
+   "tema_id": "Email ajakan nonton film",
+   "isi": {
+    "kepala": [
+     [
+      "から",
+      "リン"
+     ],
+     [
+      "あて",
+      "山田さん"
+     ],
+     [
+      "けんめい",
+      "あしたの えいが"
+     ]
+    ],
+    "blok": [
+     {
+      "p": "山田さん\nこんにちは。リンです。"
+     },
+     {
+      "p": "あした、いっしょに えいがを 見ませんか。えいがは 午後3時からです。2時半に えきの まえで あいましょう。"
+     },
+     {
+      "p": "チケットは わたしが 買います。1まい 1,200円です。へんじを ください。"
+     },
+     {
+      "ttd": "リン"
+     }
+    ]
+   },
+   "terjemahan": "Lin mengajak Yamada nonton film besok. Filmnya mulai jam 3 sore, tapi mereka janjian jam 2.30 di depan stasiun. Lin yang beli tiket (1.200 yen per lembar) dan minta Yamada membalas.",
+   "kotoba": [
+    {
+     "kata": "えいが",
+     "arti": "film"
+    },
+    {
+     "kata": "へんじ",
+     "arti": "balasan"
+    },
+    {
+     "kata": "チケット",
+     "arti": "tiket"
+    }
+   ],
+   "soal": [
+    {
+     "t": "山田さんは あした 何時に どこへ 行きますか。",
+     "pilihan": [
+      "2時半に えきの まえ",
+      "3時に えきの まえ",
+      "2時半に えいがかん",
+      "3時に えいがかん"
+     ],
+     "jawab": 0,
+     "bahas": "Janjiannya 「2時半に えきの まえで」. Jam 3 itu jam mulai filmnya, bukan jam ketemu.",
+     "t_furi": "<ruby>山田<rt>やまだ</rt></ruby>さんは あした <ruby>何<rt>なん</rt></ruby><ruby>時<rt>じ</rt></ruby>に どこへ <ruby>行<rt>い</rt></ruby>きますか。"
+    },
+    {
+     "t": "山田さんは まず 何を しますか。",
+     "pilihan": [
+      "チケットを 買います",
+      "リンさんに へんじを します",
+      "えいがかんに でんわします",
+      "えきで 3時まで まちます"
+     ],
+     "jawab": 1,
+     "bahas": "Tiket dibeli Lin (「わたしが 買います」). Yang diminta dari Yamada adalah 「へんじを ください」.",
+     "t_furi": "<ruby>山田<rt>やまだ</rt></ruby>さんは まず <ruby>何<rt>なに</rt></ruby>を しますか。"
+    }
+   ],
+   "judul_furi": "あしたの えいが",
+   "isi_furi": {
+    "kepala": [
+     [
+      "から",
+      "リン"
+     ],
+     [
+      "あて",
+      "<ruby>山田<rt>やまだ</rt></ruby>さん"
+     ],
+     [
+      "けんめい",
+      "あしたの えいが"
+     ]
+    ],
+    "blok": [
+     {
+      "p": "<ruby>山田<rt>やまだ</rt></ruby>さん\nこんにちは。リンです。"
+     },
+     {
+      "p": "あした、いっしょに えいがを <ruby>見<rt>み</rt></ruby>ませんか。えいがは <ruby>午後<rt>ごご</rt></ruby>3<ruby>時<rt>じ</rt></ruby>からです。2<ruby>時<rt>じ</rt></ruby><ruby>半<rt>はん</rt></ruby>に えきの まえで あいましょう。"
+     },
+     {
+      "p": "チケットは わたしが <ruby>買<rt>か</rt></ruby>います。1まい 1,200<ruby>円<rt>えん</rt></ruby>です。へんじを ください。"
+     },
+     {
+      "ttd": "リン"
+     }
+    ]
+   }
+  },
+  {
+   "id": "n5-poster",
+   "format": "poster",
+   "judul": "としょかんの おしらせ",
+   "tema_id": "Poster jam buka perpustakaan",
+   "isi": {
+    "blok": [
+     {
+      "judul": "ひがし としょかん"
+     },
+     {
+      "daftar": [
+       [
+        "あいている 時間",
+        "月よう日〜金よう日　9:00〜19:00\n土よう日・日よう日　10:00〜17:00"
+       ],
+       [
+        "休み",
+        "まい月 さいごの 水よう日"
+       ],
+       [
+        "かりる 本",
+        "1回に 5さつまで"
+       ],
+       [
+        "かりる 日",
+        "2しゅうかん"
+       ]
+      ]
+     },
+     {
+      "catatan": [
+       "本を かえす ときは、休みの 日でも 入り口の ポストに 入れて ください。"
+      ]
+     }
+    ]
+   },
+   "terjemahan": "Perpustakaan Higashi buka Senin–Jumat 9.00–19.00, Sabtu–Minggu 10.00–17.00, libur tiap Rabu terakhir setiap bulan. Sekali pinjam maksimal 5 buku selama 2 minggu. Saat libur, buku dikembalikan lewat kotak di pintu masuk.",
+   "kotoba": [
+    {
+     "kata": "おしらせ",
+     "arti": "pengumuman"
+    },
+    {
+     "kata": "かりる",
+     "arti": "meminjam"
+    },
+    {
+     "kata": "かえす",
+     "arti": "mengembalikan"
+    }
+   ],
+   "soal": [
+    {
+     "t": "土よう日、としょかんは 何時まで あいていますか。",
+     "pilihan": [
+      "9:00",
+      "10:00",
+      "17:00",
+      "19:00"
+     ],
+     "jawab": 2,
+     "bahas": "Untuk 土よう日・日よう日 jamnya 10:00〜17:00, jadi tutup jam 17:00.",
+     "t_furi": "<ruby>土<rt>ど</rt></ruby>よう<ruby>日<rt>び</rt></ruby>、としょかんは <ruby>何<rt>なん</rt></ruby><ruby>時<rt>じ</rt></ruby>まで あいていますか。"
+    },
+    {
+     "t": "あきらさんは 6月3日（月）に 本を かりました。いつまでに かえしますか。",
+     "pilihan": [
+      "6月10日",
+      "6月17日",
+      "6月24日",
+      "6月30日"
+     ],
+     "jawab": 1,
+     "bahas": "Masa pinjam 2しゅうかん (2 minggu): 3 Juni + 14 hari = 17 Juni.",
+     "t_furi": "あきらさんは 6<ruby>月<rt>がつ</rt></ruby><ruby>3日<rt>みっか</rt></ruby>（<ruby>月<rt>げつ</rt></ruby>）に <ruby>本<rt>ほん</rt></ruby>を かりました。いつまでに かえしますか。"
+    }
+   ],
+   "judul_furi": "としょかんの おしらせ",
+   "isi_furi": {
+    "blok": [
+     {
+      "judul": "ひがし としょかん"
+     },
+     {
+      "daftar": [
+       [
+        "あいている <ruby>時間<rt>じかん</rt></ruby>",
+        "<ruby>月<rt>げつ</rt></ruby>よう<ruby>日<rt>び</rt></ruby>〜<ruby>金<rt>きん</rt></ruby>よう<ruby>日<rt>び</rt></ruby>　9:00〜19:00\n<ruby>土<rt>ど</rt></ruby>よう<ruby>日<rt>にち</rt></ruby>・<ruby>日<rt>にち</rt></ruby>よう<ruby>日<rt>び</rt></ruby>　10:00〜17:00"
+       ],
+       [
+        "<ruby>休<rt>やす</rt></ruby>み",
+        "まい<ruby>月<rt>がつ</rt></ruby> さいごの <ruby>水<rt>すい</rt></ruby>よう<ruby>日<rt>び</rt></ruby>"
+       ],
+       [
+        "かりる <ruby>本<rt>ほん</rt></ruby>",
+        "1<ruby>回<rt>かい</rt></ruby>に 5さつまで"
+       ],
+       [
+        "かりる <ruby>日<rt>ひ</rt></ruby>",
+        "2しゅうかん"
+       ]
+      ]
+     },
+     {
+      "catatan": [
+       "<ruby>本<rt>ほん</rt></ruby>を かえす ときは、<ruby>休<rt>やす</rt></ruby>みの <ruby>日<rt>ひ</rt></ruby>でも <ruby>入<rt>い</rt></ruby>り<ruby>口<rt>ぐち</rt></ruby>の ポストに <ruby>入<rt>い</rt></ruby>れて ください。"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "n5-sport",
+   "format": "jadwal",
+   "judul": "スポーツセンターの プール",
+   "tema_id": "Jadwal kelas renang",
+   "isi": {
+    "blok": [
+     {
+      "judul": "みどり スポーツセンター　プールの クラス"
+     },
+     {
+      "tabel": {
+       "kolom": [
+        "よう日",
+        "時間",
+        "クラス",
+        "お金"
+       ],
+       "baris": [
+        [
+         "月・水",
+         "10:00〜11:00",
+         "はじめての すいえい",
+         "500円"
+        ],
+        [
+         "火・木",
+         "18:00〜19:00",
+         "こどもの すいえい（6〜12さい）",
+         "300円"
+        ],
+        [
+         "土",
+         "9:00〜10:00",
+         "おとなの すいえい",
+         "600円"
+        ]
+       ]
+      }
+     },
+     {
+      "catatan": [
+       "日よう日は 休みです。"
+      ]
+     }
+    ]
+   },
+   "terjemahan": "Kelas renang: Senin & Rabu 10–11 untuk pemula (500 yen), Selasa & Kamis 18–19 untuk anak 6–12 tahun (300 yen), Sabtu 9–10 untuk dewasa (600 yen). Minggu libur.",
+   "kotoba": [
+    {
+     "kata": "すいえい",
+     "arti": "renang"
+    },
+    {
+     "kata": "こども",
+     "arti": "anak-anak"
+    },
+    {
+     "kata": "おとな",
+     "arti": "orang dewasa"
+    }
+   ],
+   "soal": [
+    {
+     "t": "8さいの おとうとは どの クラスに 入りますか。",
+     "pilihan": [
+      "月・水の クラス",
+      "火・木の クラス",
+      "土よう日の クラス",
+      "日よう日の クラス"
+     ],
+     "jawab": 1,
+     "bahas": "Anak 8 tahun masuk 「こどもの すいえい（6〜12さい）」, yaitu hari Selasa dan Kamis.",
+     "t_furi": "8さいの おとうとは どの クラスに <ruby>入<rt>はい</rt></ruby>りますか。"
+    },
+    {
+     "t": "たなかさんは 月よう日から 金よう日まで、9時から 6時半まで しごとを します。たなかさんが 行ける クラスは どれですか。",
+     "pilihan": [
+      "月・水の はじめての すいえい",
+      "火・木の こどもの すいえい",
+      "土よう日の おとなの すいえい",
+      "日よう日の クラス"
+     ],
+     "jawab": 2,
+     "bahas": "Hari kerja dia sibuk jam 9–18.30 (kelas Senin/Rabu jam 10). Kelas Selasa/Kamis khusus anak. Hari Minggu libur. Tinggal kelas dewasa hari Sabtu.",
+     "t_furi": "たなかさんは <ruby>月<rt>げつ</rt></ruby>よう<ruby>日<rt>び</rt></ruby>から <ruby>金<rt>きん</rt></ruby>よう<ruby>日<rt>び</rt></ruby>まで、9<ruby>時<rt>じ</rt></ruby>から 6<ruby>時<rt>じ</rt></ruby><ruby>半<rt>はん</rt></ruby>まで しごとを します。たなかさんが <ruby>行<rt>い</rt></ruby>ける クラスは どれですか。"
+    }
+   ],
+   "judul_furi": "スポーツセンターの プール",
+   "isi_furi": {
+    "blok": [
+     {
+      "judul": "みどり スポーツセンター　プールの クラス"
+     },
+     {
+      "tabel": {
+       "kolom": [
+        "よう<ruby>日<rt>び</rt></ruby>",
+        "<ruby>時間<rt>じかん</rt></ruby>",
+        "クラス",
+        "お<ruby>金<rt>かね</rt></ruby>"
+       ],
+       "baris": [
+        [
+         "<ruby>月<rt>げつ</rt></ruby>・<ruby>水<rt>すい</rt></ruby>",
+         "10:00〜11:00",
+         "はじめての すいえい",
+         "500<ruby>円<rt>えん</rt></ruby>"
+        ],
+        [
+         "<ruby>火<rt>か</rt></ruby>・<ruby>木<rt>もく</rt></ruby>",
+         "18:00〜19:00",
+         "こどもの すいえい（6〜12さい）",
+         "300<ruby>円<rt>えん</rt></ruby>"
+        ],
+        [
+         "<ruby>土<rt>ど</rt></ruby>",
+         "9:00〜10:00",
+         "おとなの すいえい",
+         "600<ruby>円<rt>えん</rt></ruby>"
+        ]
+       ]
+      }
+     },
+     {
+      "catatan": [
+       "<ruby>日<rt>にち</rt></ruby>よう<ruby>日<rt>び</rt></ruby>は <ruby>休<rt>やす</rt></ruby>みです。"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "n5-kereta",
+   "format": "jadwal",
+   "judul": "でんしゃの じこくひょう",
+   "tema_id": "Jadwal kereta",
+   "isi": {
+    "blok": [
+     {
+      "judul": "さくらえき → みなとえき"
+     },
+     {
+      "tabel": {
+       "kolom": [
+        "でる 時間",
+        "つく 時間",
+        "でんしゃ"
+       ],
+       "baris": [
+        [
+         "7:10",
+         "7:40",
+         "ふつう"
+        ],
+        [
+         "7:25",
+         "7:50",
+         "きゅうこう"
+        ],
+        [
+         "7:40",
+         "8:15",
+         "ふつう"
+        ],
+        [
+         "8:00",
+         "8:25",
+         "きゅうこう"
+        ]
+       ]
+      }
+     },
+     {
+      "catatan": [
+       "ふつうは 300円、きゅうこうは 500円です。"
+      ]
+     }
+    ]
+   },
+   "terjemahan": "Jadwal kereta dari Stasiun Sakura ke Stasiun Minato. Kereta biasa (ふつう) 300 yen, kereta cepat (きゅうこう) 500 yen.",
+   "kotoba": [
+    {
+     "kata": "じこくひょう",
+     "arti": "jadwal kereta"
+    },
+    {
+     "kata": "つく",
+     "arti": "tiba"
+    },
+    {
+     "kata": "きゅうこう",
+     "arti": "kereta cepat"
+    }
+   ],
+   "soal": [
+    {
+     "t": "8時までに みなとえきに つきたいです。いちばん おそい でんしゃは どれですか。",
+     "pilihan": [
+      "7:10",
+      "7:25",
+      "7:40",
+      "8:00"
+     ],
+     "jawab": 1,
+     "bahas": "Kereta 7:25 tiba 7:50, masih sebelum jam 8. Kereta 7:40 baru tiba 8:15.",
+     "t_furi": "8<ruby>時<rt>じ</rt></ruby>までに みなとえきに つきたいです。いちばん おそい でんしゃは どれですか。"
+    },
+    {
+     "t": "300円で 行きたいです。いちばん おそい でんしゃは どれですか。",
+     "pilihan": [
+      "7:10",
+      "7:25",
+      "7:40",
+      "8:00"
+     ],
+     "jawab": 2,
+     "bahas": "300 yen berarti kereta ふつう: 7:10 dan 7:40. Yang paling lambat 7:40.",
+     "t_furi": "300<ruby>円<rt>えん</rt></ruby>で <ruby>行<rt>い</rt></ruby>きたいです。いちばん おそい でんしゃは どれですか。"
+    }
+   ],
+   "judul_furi": "でんしゃの じこくひょう",
+   "isi_furi": {
+    "blok": [
+     {
+      "judul": "さくらえき → みなとえき"
+     },
+     {
+      "tabel": {
+       "kolom": [
+        "でる <ruby>時間<rt>じかん</rt></ruby>",
+        "つく <ruby>時間<rt>じかん</rt></ruby>",
+        "でんしゃ"
+       ],
+       "baris": [
+        [
+         "7:10",
+         "7:40",
+         "ふつう"
+        ],
+        [
+         "7:25",
+         "7:50",
+         "きゅうこう"
+        ],
+        [
+         "7:40",
+         "8:15",
+         "ふつう"
+        ],
+        [
+         "8:00",
+         "8:25",
+         "きゅうこう"
+        ]
+       ]
+      }
+     },
+     {
+      "catatan": [
+       "ふつうは 300<ruby>円<rt>えん</rt></ruby>、きゅうこうは 500<ruby>円<rt>えん</rt></ruby>です。"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "N4": [
+  {
+   "id": "n4-email",
+   "format": "email",
+   "judul": "面談の時間について",
+   "tema_id": "Email ke guru minta ganti jadwal",
+   "isi": {
+    "kepala": [
+     [
+      "送信者",
+      "マリア"
+     ],
+     [
+      "宛先",
+      "木村先生"
+     ],
+     [
+      "件名",
+      "面談の時間について"
+     ]
+    ],
+    "blok": [
+     {
+      "p": "木村先生\nいつもお世話になっております。2年B組のマリアです。"
+     },
+     {
+      "p": "来週の月曜日の面談は午後4時からと聞きましたが、その日はアルバイトがあって、5時までに店に行かなければなりません。"
+     },
+     {
+      "p": "すみませんが、火曜日か水曜日の同じ時間に変えていただけないでしょうか。木曜日は授業が6時まであるので、難しいです。"
+     },
+     {
+      "p": "よろしくお願いいたします。"
+     },
+     {
+      "ttd": "マリア"
+     }
+    ]
+   },
+   "terjemahan": "Maria memberi tahu Pak/Bu Kimura bahwa ia tidak bisa ikut konsultasi Senin jam 4 karena harus kerja paruh waktu sebelum jam 5. Ia minta diganti ke Selasa atau Rabu di jam yang sama, karena Kamis ia ada kuliah sampai jam 6.",
+   "kotoba": [
+    {
+     "kata": "面談",
+     "arti": "konsultasi / wawancara"
+    },
+    {
+     "kata": "変える",
+     "arti": "mengubah"
+    },
+    {
+     "kata": "授業",
+     "arti": "pelajaran"
+    }
+   ],
+   "soal": [
+    {
+     "t": "マリアさんは、どうしてこのメールを書きましたか。",
+     "pilihan": [
+      "アルバイトを休みたいから",
+      "面談の日を変えてほしいから",
+      "授業の時間を知りたいから",
+      "店の場所を聞きたいから"
+     ],
+     "jawab": 1,
+     "bahas": "Inti emailnya 「火曜日か水曜日の同じ時間に変えていただけないでしょうか」: minta jadwal konsultasi diganti.",
+     "t_furi": "マリアさんは、どうしてこのメールを<ruby>書<rt>か</rt></ruby>きましたか。"
+    },
+    {
+     "t": "マリアさんが面談できるのは、いつですか。",
+     "pilihan": [
+      "月曜日の午後4時",
+      "月曜日の午後5時",
+      "火曜日か水曜日の午後4時",
+      "木曜日の午後4時"
+     ],
+     "jawab": 2,
+     "bahas": "「同じ時間」 = jam 4 sore, di hari Selasa atau Rabu. Kamis tidak bisa karena ada kelas sampai jam 6.",
+     "t_furi": "マリアさんが<ruby>面談<rt>めんだん</rt></ruby>できるのは、いつですか。"
+    }
+   ],
+   "judul_furi": "<ruby>面談<rt>めんだん</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby>について",
+   "isi_furi": {
+    "kepala": [
+     [
+      "<ruby>送信<rt>そうしん</rt></ruby><ruby>者<rt>しゃ</rt></ruby>",
+      "マリア"
+     ],
+     [
+      "<ruby>宛先<rt>あてさき</rt></ruby>",
+      "<ruby>木村<rt>きむら</rt></ruby><ruby>先生<rt>せんせい</rt></ruby>"
+     ],
+     [
+      "<ruby>件名<rt>けんめい</rt></ruby>",
+      "<ruby>面談<rt>めんだん</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby>について"
+     ]
+    ],
+    "blok": [
+     {
+      "p": "<ruby>木村<rt>きむら</rt></ruby><ruby>先生<rt>せんせい</rt></ruby>\nいつもお<ruby>世話<rt>せわ</rt></ruby>になっております。2<ruby>年<rt>ねん</rt></ruby>B<ruby>組<rt>くみ</rt></ruby>のマリアです。"
+     },
+     {
+      "p": "<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>月曜<rt>げつよう</rt></ruby><ruby>日<rt>び</rt></ruby>の<ruby>面談<rt>めんだん</rt></ruby>は<ruby>午後<rt>ごご</rt></ruby>4<ruby>時<rt>じ</rt></ruby>からと<ruby>聞<rt>き</rt></ruby>きましたが、その<ruby>日<rt>ひ</rt></ruby>はアルバイトがあって、5<ruby>時<rt>じ</rt></ruby>までに<ruby>店<rt>みせ</rt></ruby>に<ruby>行<rt>い</rt></ruby>かなければなりません。"
+     },
+     {
+      "p": "すみませんが、<ruby>火曜<rt>かよう</rt></ruby><ruby>日<rt>び</rt></ruby>か<ruby>水曜<rt>すいよう</rt></ruby><ruby>日<rt>び</rt></ruby>の<ruby>同<rt>おな</rt></ruby>じ<ruby>時間<rt>じかん</rt></ruby>に<ruby>変<rt>か</rt></ruby>えていただけないでしょうか。<ruby>木曜<rt>もくよう</rt></ruby><ruby>日<rt>び</rt></ruby>は<ruby>授業<rt>じゅぎょう</rt></ruby>が6<ruby>時<rt>じ</rt></ruby>まであるので、<ruby>難<rt>むずか</rt></ruby>しいです。"
+     },
+     {
+      "p": "よろしくお<ruby>願<rt>ねが</rt></ruby>いいたします。"
+     },
+     {
+      "ttd": "マリア"
+     }
+    ]
+   }
+  },
+  {
+   "id": "n4-poster",
+   "format": "poster",
+   "judul": "フリーマーケットのお知らせ",
+   "tema_id": "Poster pasar loak",
+   "isi": {
+    "blok": [
+     {
+      "judul": "みどり公園 フリーマーケット"
+     },
+     {
+      "daftar": [
+       [
+        "日時",
+        "5月18日（日）10:00〜15:00\n※雨の場合は、25日（日）に変わります。"
+       ],
+       [
+        "場所",
+        "みどり公園　東側の広場"
+       ],
+       [
+        "出店料",
+        "1つのお店　800円（中学生以下は無料）"
+       ],
+       [
+        "申し込み",
+        "5月10日（土）までに、市役所2階の市民課へ来てください。電話では申し込めません。"
+       ]
+      ]
+     },
+     {
+      "catatan": [
+       "食べ物を売ることはできません。"
+      ]
+     }
+    ]
+   },
+   "terjemahan": "Pasar loak di Taman Midori tanggal 18 Mei (Minggu) jam 10–15; kalau hujan diganti 25 Mei. Biaya buka lapak 800 yen (gratis untuk siswa SMP ke bawah). Daftar langsung ke bagian warga di lantai 2 balai kota paling lambat 10 Mei, tidak bisa lewat telepon. Tidak boleh menjual makanan.",
+   "kotoba": [
+    {
+     "kata": "出店料",
+     "arti": "biaya buka lapak"
+    },
+    {
+     "kata": "申し込み",
+     "arti": "pendaftaran"
+    },
+    {
+     "kata": "以下",
+     "arti": "ke bawah / kurang dari sama dengan"
+    }
+   ],
+   "soal": [
+    {
+     "t": "高校生のケンさんは、古い本を売りたいです。どうしますか。",
+     "pilihan": [
+      "5月10日までに電話で申し込む",
+      "5月10日までに市民課へ行って、800円払う",
+      "5月10日までに市民課へ行く。お金は払わない",
+      "5月18日に公園で申し込む"
+     ],
+     "jawab": 1,
+     "bahas": "Pendaftaran harus datang langsung ke 市民課 sebelum 10 Mei. Yang gratis hanya 中学生以下, sedangkan Ken siswa SMA, jadi tetap bayar 800 yen.",
+     "t_furi": "<ruby>高校<rt>こうこう</rt></ruby><ruby>生<rt>せい</rt></ruby>のケンさんは、<ruby>古<rt>ふる</rt></ruby>い<ruby>本<rt>ほん</rt></ruby>を<ruby>売<rt>う</rt></ruby>りたいです。どうしますか。"
+    },
+    {
+     "t": "5月18日に雨が降りました。フリーマーケットはいつになりますか。",
+     "pilihan": [
+      "5月10日",
+      "5月18日の午後",
+      "5月25日",
+      "中止になる"
+     ],
+     "jawab": 2,
+     "bahas": "「雨の場合は、25日（日）に変わります」.",
+     "t_furi": "5<ruby>月<rt>がつ</rt></ruby>18<ruby>日<rt>にち</rt></ruby>に<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>りました。フリーマーケットはいつになりますか。"
+    }
+   ],
+   "judul_furi": "フリーマーケットのお<ruby>知<rt>し</rt></ruby>らせ",
+   "isi_furi": {
+    "blok": [
+     {
+      "judul": "みどり<ruby>公園<rt>こうえん</rt></ruby> フリーマーケット"
+     },
+     {
+      "daftar": [
+       [
+        "<ruby>日時<rt>にちじ</rt></ruby>",
+        "5<ruby>月<rt>がつ</rt></ruby>18<ruby>日<rt>にち</rt></ruby>（<ruby>日<rt>にち</rt></ruby>）10:00〜15:00\n※<ruby>雨<rt>あめ</rt></ruby>の<ruby>場合<rt>ばあい</rt></ruby>は、25<ruby>日<rt>にち</rt></ruby>（<ruby>日<rt>にち</rt></ruby>）に<ruby>変<rt>か</rt></ruby>わります。"
+       ],
+       [
+        "<ruby>場所<rt>ばしょ</rt></ruby>",
+        "みどり<ruby>公園<rt>こうえん</rt></ruby>　<ruby>東側<rt>ひがしがわ</rt></ruby>の<ruby>広場<rt>ひろば</rt></ruby>"
+       ],
+       [
+        "<ruby>出店<rt>しゅってん</rt></ruby><ruby>料<rt>りょう</rt></ruby>",
+        "1つのお<ruby>店<rt>みせ</rt></ruby>　800<ruby>円<rt>えん</rt></ruby>（<ruby>中学<rt>ちゅうがく</rt></ruby><ruby>生<rt>せい</rt></ruby><ruby>以下<rt>いか</rt></ruby>は<ruby>無料<rt>むりょう</rt></ruby>）"
+       ],
+       [
+        "<ruby>申<rt>もう</rt></ruby>し<ruby>込<rt>こ</rt></ruby>み",
+        "5<ruby>月<rt>がつ</rt></ruby><ruby>10日<rt>とおか</rt></ruby>（<ruby>土<rt>ど</rt></ruby>）までに、<ruby>市<rt>し</rt></ruby><ruby>役所<rt>やくしょ</rt></ruby>2<ruby>階<rt>かい</rt></ruby>の<ruby>市民<rt>しみん</rt></ruby><ruby>課<rt>か</rt></ruby>へ<ruby>来<rt>き</rt></ruby>てください。<ruby>電話<rt>でんわ</rt></ruby>では<ruby>申<rt>もう</rt></ruby>し<ruby>込<rt>こ</rt></ruby>めません。"
+       ]
+      ]
+     },
+     {
+      "catatan": [
+       "<ruby>食<rt>た</rt></ruby>べ<ruby>物<rt>もの</rt></ruby>を<ruby>売<rt>う</rt></ruby>ることはできません。"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "n4-sport",
+   "format": "jadwal",
+   "judul": "スポーツセンターの教室",
+   "tema_id": "Jadwal kelas sport center",
+   "isi": {
+    "blok": [
+     {
+      "judul": "さくら市スポーツセンター　4月の教室"
+     },
+     {
+      "tabel": {
+       "kolom": [
+        "教室",
+        "曜日・時間",
+        "だれが",
+        "1か月"
+       ],
+       "baris": [
+        [
+         "ヨガ",
+         "火・金　19:00〜20:00",
+         "16歳以上",
+         "3,000円"
+        ],
+        [
+         "テニス",
+         "土　9:00〜11:00",
+         "中学生以上",
+         "4,000円"
+        ],
+        [
+         "水泳",
+         "水　16:00〜17:00",
+         "小学生",
+         "2,500円"
+        ],
+        [
+         "バドミントン",
+         "日　13:00〜15:00",
+         "だれでも",
+         "2,000円"
+        ]
+       ]
+      }
+     },
+     {
+      "catatan": [
+       "はじめての人は、1回目だけ無料で体験できます。",
+       "申し込みは受付でしてください。"
+      ]
+     }
+    ]
+   },
+   "terjemahan": "Kelas bulan April: yoga Selasa & Jumat 19–20 (16 tahun ke atas, 3.000 yen), tenis Sabtu 9–11 (SMP ke atas, 4.000 yen), renang Rabu 16–17 (anak SD, 2.500 yen), bulu tangkis Minggu 13–15 (semua umur, 2.000 yen). Pertemuan pertama gratis untuk peserta baru.",
+   "kotoba": [
+    {
+     "kata": "教室",
+     "arti": "kelas / kursus"
+    },
+    {
+     "kata": "以上",
+     "arti": "ke atas"
+    },
+    {
+     "kata": "体験",
+     "arti": "mencoba (uji coba)"
+    }
+   ],
+   "soal": [
+    {
+     "t": "わたし（20歳）は、小学生の弟といっしょに同じ教室に入りたいです。どの教室がいいですか。",
+     "pilihan": [
+      "ヨガ",
+      "テニス",
+      "水泳",
+      "バドミントン"
+     ],
+     "jawab": 3,
+     "bahas": "Yoga 16 tahun ke atas dan tenis SMP ke atas, jadi adik yang masih SD tidak bisa ikut. Renang khusus anak SD, jadi aku tidak bisa ikut. Yang bisa untuk semua umur (だれでも) cuma bulu tangkis.",
+     "t_furi": "わたし（20<ruby>歳<rt>さい</rt></ruby>）は、<ruby>小学<rt>しょうがく</rt></ruby><ruby>生<rt>せい</rt></ruby>の<ruby>弟<rt>おとうと</rt></ruby>といっしょに<ruby>同<rt>おな</rt></ruby>じ<ruby>教室<rt>きょうしつ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>りたいです。どの<ruby>教室<rt>きょうしつ</rt></ruby>がいいですか。"
+    },
+    {
+     "t": "田中さん（35歳）は、仕事が午後6時に終わります。平日の夜に運動したいです。どの教室がいいですか。",
+     "pilihan": [
+      "ヨガ",
+      "テニス",
+      "水泳",
+      "バドミントン"
+     ],
+     "jawab": 0,
+     "bahas": "Kelas malam di hari kerja hanya yoga (Selasa & Jumat 19:00). Renang jam 16:00 dan khusus anak SD.",
+     "t_furi": "<ruby>田中<rt>たなか</rt></ruby>さん（35<ruby>歳<rt>さい</rt></ruby>）は、<ruby>仕事<rt>しごと</rt></ruby>が<ruby>午後<rt>ごご</rt></ruby>6<ruby>時<rt>じ</rt></ruby>に<ruby>終<rt>お</rt></ruby>わります。<ruby>平日<rt>へいじつ</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>に<ruby>運動<rt>うんどう</rt></ruby>したいです。どの<ruby>教室<rt>きょうしつ</rt></ruby>がいいですか。"
+    }
+   ],
+   "judul_furi": "スポーツセンターの<ruby>教室<rt>きょうしつ</rt></ruby>",
+   "isi_furi": {
+    "blok": [
+     {
+      "judul": "さくら<ruby>市<rt>し</rt></ruby>スポーツセンター　4<ruby>月<rt>がつ</rt></ruby>の<ruby>教室<rt>きょうしつ</rt></ruby>"
+     },
+     {
+      "tabel": {
+       "kolom": [
+        "<ruby>教室<rt>きょうしつ</rt></ruby>",
+        "<ruby>曜日<rt>ようび</rt></ruby>・<ruby>時間<rt>じかん</rt></ruby>",
+        "だれが",
+        "1か<ruby>月<rt>げつ</rt></ruby>"
+       ],
+       "baris": [
+        [
+         "ヨガ",
+         "<ruby>火<rt>か</rt></ruby>・<ruby>金<rt>きん</rt></ruby>　19:00〜20:00",
+         "16<ruby>歳<rt>さい</rt></ruby><ruby>以上<rt>いじょう</rt></ruby>",
+         "3,000<ruby>円<rt>えん</rt></ruby>"
+        ],
+        [
+         "テニス",
+         "<ruby>土<rt>ど</rt></ruby>　9:00〜11:00",
+         "<ruby>中学<rt>ちゅうがく</rt></ruby><ruby>生<rt>せい</rt></ruby><ruby>以上<rt>いじょう</rt></ruby>",
+         "4,000<ruby>円<rt>えん</rt></ruby>"
+        ],
+        [
+         "<ruby>水泳<rt>すいえい</rt></ruby>",
+         "<ruby>水<rt>すい</rt></ruby>　16:00〜17:00",
+         "<ruby>小学<rt>しょうがく</rt></ruby><ruby>生<rt>せい</rt></ruby>",
+         "2,500<ruby>円<rt>えん</rt></ruby>"
+        ],
+        [
+         "バドミントン",
+         "<ruby>日<rt>にち</rt></ruby>　13:00〜15:00",
+         "だれでも",
+         "2,000<ruby>円<rt>えん</rt></ruby>"
+        ]
+       ]
+      }
+     },
+     {
+      "catatan": [
+       "はじめての<ruby>人<rt>ひと</rt></ruby>は、1<ruby>回<rt>かい</rt></ruby><ruby>目<rt>め</rt></ruby>だけ<ruby>無料<rt>むりょう</rt></ruby>で<ruby>体験<rt>たいけん</rt></ruby>できます。",
+       "<ruby>申<rt>もう</rt></ruby>し<ruby>込<rt>こ</rt></ruby>みは<ruby>受付<rt>うけつけ</rt></ruby>でしてください。"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "n4-bus",
+   "format": "jadwal",
+   "judul": "空港バスの時刻表",
+   "tema_id": "Jadwal bus bandara",
+   "isi": {
+    "blok": [
+     {
+      "judul": "駅前 → 空港　空港バス"
+     },
+     {
+      "tabel": {
+       "kolom": [
+        "駅前を出る",
+        "空港に着く"
+       ],
+       "baris": [
+        [
+         "6:30",
+         "7:20"
+        ],
+        [
+         "7:15",
+         "8:05"
+        ],
+        [
+         "8:00",
+         "9:00"
+        ],
+        [
+         "9:00",
+         "9:50"
+        ]
+       ]
+      }
+     },
+     {
+      "catatan": [
+       "料金：大人 1,200円　子ども 600円",
+       "飛行機に乗る人は、出発の1時間前までに空港に着いてください。"
+      ]
+     }
+    ]
+   },
+   "terjemahan": "Bus bandara dari depan stasiun: berangkat 6.30, 7.15, 8.00, 9.00, tiba sekitar 50–60 menit kemudian. Tarif dewasa 1.200 yen, anak 600 yen. Penumpang pesawat diminta tiba di bandara paling lambat 1 jam sebelum keberangkatan.",
+   "kotoba": [
+    {
+     "kata": "時刻表",
+     "arti": "jadwal"
+    },
+    {
+     "kata": "料金",
+     "arti": "tarif"
+    },
+    {
+     "kata": "出発",
+     "arti": "keberangkatan"
+    }
+   ],
+   "soal": [
+    {
+     "t": "飛行機は9時40分に出発します。いちばん遅いバスはどれですか。",
+     "pilihan": [
+      "6:30",
+      "7:15",
+      "8:00",
+      "9:00"
+     ],
+     "jawab": 1,
+     "bahas": "Harus tiba di bandara 1 jam sebelumnya, yaitu jam 8:40. Bus 7:15 tiba 8:05. Bus 8:00 baru tiba 9:00, terlambat.",
+     "t_furi": "<ruby>飛行<rt>ひこう</rt></ruby><ruby>機<rt>き</rt></ruby>は9<ruby>時<rt>じ</rt></ruby>40<ruby>分<rt>ふん</rt></ruby>に<ruby>出発<rt>しゅっぱつ</rt></ruby>します。いちばん<ruby>遅<rt>おそ</rt></ruby>いバスはどれですか。"
+    },
+    {
+     "t": "大人2人と子ども1人でバスに乗ります。全部でいくらですか。",
+     "pilihan": [
+      "1,800円",
+      "2,400円",
+      "3,000円",
+      "3,600円"
+     ],
+     "jawab": 2,
+     "bahas": "1.200 × 2 + 600 = 3.000 yen.",
+     "t_furi": "<ruby>大人<rt>おとな</rt></ruby>2<ruby>人<rt>にん</rt></ruby>と<ruby>子<rt>こ</rt></ruby>ども1<ruby>人<rt>にん</rt></ruby>でバスに<ruby>乗<rt>の</rt></ruby>ります。<ruby>全部<rt>ぜんぶ</rt></ruby>でいくらですか。"
+    }
+   ],
+   "judul_furi": "<ruby>空港<rt>くうこう</rt></ruby>バスの<ruby>時刻<rt>じこく</rt></ruby><ruby>表<rt>ひょう</rt></ruby>",
+   "isi_furi": {
+    "blok": [
+     {
+      "judul": "<ruby>駅前<rt>えきまえ</rt></ruby> → <ruby>空港<rt>くうこう</rt></ruby>　<ruby>空港<rt>くうこう</rt></ruby>バス"
+     },
+     {
+      "tabel": {
+       "kolom": [
+        "<ruby>駅前<rt>えきまえ</rt></ruby>を<ruby>出<rt>で</rt></ruby>る",
+        "<ruby>空港<rt>くうこう</rt></ruby>に<ruby>着<rt>つ</rt></ruby>く"
+       ],
+       "baris": [
+        [
+         "6:30",
+         "7:20"
+        ],
+        [
+         "7:15",
+         "8:05"
+        ],
+        [
+         "8:00",
+         "9:00"
+        ],
+        [
+         "9:00",
+         "9:50"
+        ]
+       ]
+      }
+     },
+     {
+      "catatan": [
+       "<ruby>料金<rt>りょうきん</rt></ruby>：<ruby>大人<rt>おとな</rt></ruby> 1,200<ruby>円<rt>えん</rt></ruby>　<ruby>子<rt>こ</rt></ruby>ども 600<ruby>円<rt>えん</rt></ruby>",
+       "<ruby>飛行<rt>ひこう</rt></ruby><ruby>機<rt>き</rt></ruby>に<ruby>乗<rt>の</rt></ruby>る<ruby>人<rt>ひと</rt></ruby>は、<ruby>出発<rt>しゅっぱつ</rt></ruby>の1<ruby>時間<rt>じかん</rt></ruby><ruby>前<rt>まえ</rt></ruby>までに<ruby>空港<rt>くうこう</rt></ruby>に<ruby>着<rt>つ</rt></ruby>いてください。"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "N3": [
+  {
+   "id": "n3-email",
+   "format": "email",
+   "judul": "交流会の場所の変更",
+   "tema_id": "Email pemberitahuan perubahan tempat",
+   "isi": {
+    "kepala": [
+     [
+      "送信者",
+      "国際交流センター　佐藤"
+     ],
+     [
+      "宛先",
+      "交流会参加者の皆様"
+     ],
+     [
+      "件名",
+      "【変更】今週の交流会の場所について"
+     ]
+    ],
+    "blok": [
+     {
+      "p": "交流会に参加予定の皆様\nいつもお世話になっております。国際交流センターの佐藤です。"
+     },
+     {
+      "p": "今週土曜日の交流会ですが、予定していた3階の会議室が工事のため使えなくなりました。そのため、場所を1階のホールに変更いたします。時間は変わらず、午後2時から4時までです。"
+     },
+     {
+      "p": "また、当日は飲み物を用意しますが、食べ物は各自でお持ちください。"
+     },
+     {
+      "p": "参加を取り消す場合は、金曜日の正午までにこのメールに返信してください。それ以降は、センターの受付（03-1234-5678）にお電話をお願いします。"
+     },
+     {
+      "ttd": "国際交流センター　佐藤"
+     }
+    ]
+   },
+   "terjemahan": "Ruang rapat lantai 3 sedang direnovasi, jadi acara pertukaran budaya hari Sabtu pindah ke aula lantai 1. Jamnya tetap 14.00–16.00. Minuman disediakan, makanan bawa sendiri. Pembatalan dikirim lewat balasan email ini sampai Jumat jam 12 siang. Setelah itu harus lewat telepon ke resepsionis.",
+   "kotoba": [
+    {
+     "kata": "変更",
+     "arti": "perubahan"
+    },
+    {
+     "kata": "各自",
+     "arti": "masing-masing"
+    },
+    {
+     "kata": "取り消す",
+     "arti": "membatalkan"
+    }
+   ],
+   "soal": [
+    {
+     "t": "交流会について、正しいものはどれか。",
+     "pilihan": [
+      "時間が午後2時から4時に変わった。",
+      "場所が3階から1階に変わった。",
+      "食べ物も飲み物もセンターが用意する。",
+      "工事のため中止になった。"
+     ],
+     "jawab": 1,
+     "bahas": "Yang berubah hanya tempatnya (3階の会議室 → 1階のホール). Jam tetap (時間は変わらず), makanan bawa sendiri, dan acaranya tidak batal.",
+     "t_furi": "<ruby>交流<rt>こうりゅう</rt></ruby><ruby>会<rt>かい</rt></ruby>について、<ruby>正<rt>ただ</rt></ruby>しいものはどれか。"
+    },
+    {
+     "t": "金曜日の夕方、急に参加できなくなった。どうすればいいか。",
+     "pilihan": [
+      "このメールに返信する。",
+      "センターの受付に電話する。",
+      "土曜日にホールで伝える。",
+      "何もしなくていい。"
+     ],
+     "jawab": 1,
+     "bahas": "Balas email hanya berlaku sampai Jumat jam 12 siang (正午). Sore hari sudah lewat, jadi harus telepon resepsionis (それ以降は…お電話を).",
+     "t_furi": "<ruby>金曜<rt>きんよう</rt></ruby><ruby>日<rt>び</rt></ruby>の<ruby>夕方<rt>ゆうがた</rt></ruby>、<ruby>急<rt>きゅう</rt></ruby>に<ruby>参加<rt>さんか</rt></ruby>できなくなった。どうすればいいか。"
+    }
+   ],
+   "judul_furi": "<ruby>交流<rt>こうりゅう</rt></ruby><ruby>会<rt>かい</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby>の<ruby>変更<rt>へんこう</rt></ruby>",
+   "isi_furi": {
+    "kepala": [
+     [
+      "<ruby>送信<rt>そうしん</rt></ruby><ruby>者<rt>しゃ</rt></ruby>",
+      "<ruby>国際<rt>こくさい</rt></ruby><ruby>交流<rt>こうりゅう</rt></ruby>センター　<ruby>佐藤<rt>さとう</rt></ruby>"
+     ],
+     [
+      "<ruby>宛先<rt>あてさき</rt></ruby>",
+      "<ruby>交流<rt>こうりゅう</rt></ruby><ruby>会<rt>かい</rt></ruby><ruby>参加<rt>さんか</rt></ruby><ruby>者<rt>しゃ</rt></ruby>の<ruby>皆<rt>みな</rt></ruby><ruby>様<rt>さま</rt></ruby>"
+     ],
+     [
+      "<ruby>件名<rt>けんめい</rt></ruby>",
+      "【<ruby>変更<rt>へんこう</rt></ruby>】<ruby>今週<rt>こんしゅう</rt></ruby>の<ruby>交流<rt>こうりゅう</rt></ruby><ruby>会<rt>かい</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby>について"
+     ]
+    ],
+    "blok": [
+     {
+      "p": "<ruby>交流<rt>こうりゅう</rt></ruby><ruby>会<rt>かい</rt></ruby>に<ruby>参加<rt>さんか</rt></ruby><ruby>予定<rt>よてい</rt></ruby>の<ruby>皆<rt>みな</rt></ruby><ruby>様<rt>さま</rt></ruby>\nいつもお<ruby>世話<rt>せわ</rt></ruby>になっております。<ruby>国際<rt>こくさい</rt></ruby><ruby>交流<rt>こうりゅう</rt></ruby>センターの<ruby>佐藤<rt>さとう</rt></ruby>です。"
+     },
+     {
+      "p": "<ruby>今週<rt>こんしゅう</rt></ruby><ruby>土曜<rt>どよう</rt></ruby><ruby>日<rt>び</rt></ruby>の<ruby>交流<rt>こうりゅう</rt></ruby><ruby>会<rt>かい</rt></ruby>ですが、<ruby>予定<rt>よてい</rt></ruby>していた3<ruby>階<rt>かい</rt></ruby>の<ruby>会議<rt>かいぎ</rt></ruby><ruby>室<rt>しつ</rt></ruby>が<ruby>工事<rt>こうじ</rt></ruby>のため<ruby>使<rt>つか</rt></ruby>えなくなりました。そのため、<ruby>場所<rt>ばしょ</rt></ruby>を1<ruby>階<rt>かい</rt></ruby>のホールに<ruby>変更<rt>へんこう</rt></ruby>いたします。<ruby>時間<rt>じかん</rt></ruby>は<ruby>変<rt>か</rt></ruby>わらず、<ruby>午後<rt>ごご</rt></ruby>2<ruby>時<rt>じ</rt></ruby>から4<ruby>時<rt>じ</rt></ruby>までです。"
+     },
+     {
+      "p": "また、<ruby>当日<rt>とうじつ</rt></ruby>は<ruby>飲<rt>の</rt></ruby>み<ruby>物<rt>もの</rt></ruby>を<ruby>用意<rt>ようい</rt></ruby>しますが、<ruby>食<rt>た</rt></ruby>べ<ruby>物<rt>もの</rt></ruby>は<ruby>各自<rt>かくじ</rt></ruby>でお<ruby>持<rt>も</rt></ruby>ちください。"
+     },
+     {
+      "p": "<ruby>参加<rt>さんか</rt></ruby>を<ruby>取<rt>と</rt></ruby>り<ruby>消<rt>け</rt></ruby>す<ruby>場合<rt>ばあい</rt></ruby>は、<ruby>金曜<rt>きんよう</rt></ruby><ruby>日<rt>び</rt></ruby>の<ruby>正午<rt>しょうご</rt></ruby>までにこのメールに<ruby>返信<rt>へんしん</rt></ruby>してください。それ<ruby>以降<rt>いこう</rt></ruby>は、センターの<ruby>受付<rt>うけつけ</rt></ruby>（03-1234-5678）にお<ruby>電話<rt>でんわ</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いします。"
+     },
+     {
+      "ttd": "<ruby>国際<rt>こくさい</rt></ruby><ruby>交流<rt>こうりゅう</rt></ruby>センター　<ruby>佐藤<rt>さとう</rt></ruby>"
+     }
+    ]
+   }
+  },
+  {
+   "id": "n3-poster",
+   "format": "poster",
+   "judul": "防災訓練のお知らせ",
+   "tema_id": "Poster latihan bencana di apartemen",
+   "isi": {
+    "blok": [
+     {
+      "judul": "さくらマンション　防災訓練のお知らせ"
+     },
+     {
+      "daftar": [
+       [
+        "日時",
+        "10月20日（日）午前10時〜11時半\n※小雨の場合は行います。大雨の場合は27日（日）に延期します。"
+       ],
+       [
+        "集合場所",
+        "マンション前の駐車場"
+       ],
+       [
+        "内容",
+        "①消火器の使い方　②非常階段を使った避難　③非常食の試食"
+       ],
+       [
+        "持ち物",
+        "タオル、運動しやすい靴"
+       ]
+      ]
+     },
+     {
+      "catatan": [
+       "参加者には、非常用の水（2リットル）を1本差し上げます。",
+       "当日参加できない方は、10月15日までに管理人室で非常食セットを受け取ってください（1世帯1つ）。"
+      ]
+     },
+     {
+      "ttd": "さくらマンション管理組合"
+     }
+    ]
+   },
+   "terjemahan": "Latihan tanggap bencana tanggal 20 Oktober (Minggu) jam 10.00–11.30 di parkiran depan apartemen. Kalau gerimis tetap jalan, kalau hujan deras diundur ke 27 Oktober. Peserta dapat air minum darurat 2 liter. Yang tidak bisa ikut diminta mengambil paket makanan darurat di ruang pengelola paling lambat 15 Oktober.",
+   "kotoba": [
+    {
+     "kata": "防災訓練",
+     "arti": "latihan tanggap bencana"
+    },
+    {
+     "kata": "延期",
+     "arti": "pengunduran jadwal"
+    },
+    {
+     "kata": "世帯",
+     "arti": "rumah tangga"
+    }
+   ],
+   "soal": [
+    {
+     "t": "当日の朝、小雨が降っていた。訓練はどうなるか。",
+     "pilihan": [
+      "予定どおり20日に行われる。",
+      "27日に延期される。",
+      "中止になる。",
+      "管理人室で行われる。"
+     ],
+     "jawab": 0,
+     "bahas": "「小雨の場合は行います」: kalau cuma gerimis, latihan tetap jalan sesuai jadwal. Yang diundur hanya kalau hujan deras.",
+     "t_furi": "<ruby>当日<rt>とうじつ</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>、<ruby>小雨<rt>こさめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>っていた。<ruby>訓練<rt>くんれん</rt></ruby>はどうなるか。"
+    },
+    {
+     "t": "20日に仕事がある人は、どうすればいいか。",
+     "pilihan": [
+      "27日の訓練に参加する。",
+      "15日までに管理人室で非常食セットを受け取る。",
+      "20日に非常用の水を受け取る。",
+      "管理組合に電話する。"
+     ],
+     "jawab": 1,
+     "bahas": "Untuk yang tidak bisa ikut di hari H: 「10月15日までに管理人室で非常食セットを受け取ってください」. Air 2 liter hanya untuk peserta.",
+     "t_furi": "<ruby>20日<rt>はつか</rt></ruby>に<ruby>仕事<rt>しごと</rt></ruby>がある<ruby>人<rt>ひと</rt></ruby>は、どうすればいいか。"
+    }
+   ],
+   "judul_furi": "<ruby>防災<rt>ぼうさい</rt></ruby><ruby>訓練<rt>くんれん</rt></ruby>のお<ruby>知<rt>し</rt></ruby>らせ",
+   "isi_furi": {
+    "blok": [
+     {
+      "judul": "さくらマンション　<ruby>防災<rt>ぼうさい</rt></ruby><ruby>訓練<rt>くんれん</rt></ruby>のお<ruby>知<rt>し</rt></ruby>らせ"
+     },
+     {
+      "daftar": [
+       [
+        "<ruby>日時<rt>にちじ</rt></ruby>",
+        "10<ruby>月<rt>がつ</rt></ruby><ruby>20日<rt>はつか</rt></ruby>（<ruby>日<rt>にち</rt></ruby>）<ruby>午前<rt>ごぜん</rt></ruby>10<ruby>時<rt>じ</rt></ruby>〜11<ruby>時<rt>じ</rt></ruby><ruby>半<rt>はん</rt></ruby>\n※<ruby>小雨<rt>こさめ</rt></ruby>の<ruby>場合<rt>ばあい</rt></ruby>は<ruby>行<rt>おこな</rt></ruby>います。<ruby>大雨<rt>おおあめ</rt></ruby>の<ruby>場合<rt>ばあい</rt></ruby>は27<ruby>日<rt>にち</rt></ruby>（<ruby>日<rt>にち</rt></ruby>）に<ruby>延期<rt>えんき</rt></ruby>します。"
+       ],
+       [
+        "<ruby>集合<rt>しゅうごう</rt></ruby><ruby>場所<rt>ばしょ</rt></ruby>",
+        "マンション<ruby>前<rt>まえ</rt></ruby>の<ruby>駐車<rt>ちゅうしゃ</rt></ruby><ruby>場<rt>じょう</rt></ruby>"
+       ],
+       [
+        "<ruby>内容<rt>ないよう</rt></ruby>",
+        "①<ruby>消火<rt>しょうか</rt></ruby><ruby>器<rt>き</rt></ruby>の<ruby>使<rt>つか</rt></ruby>い<ruby>方<rt>かた</rt></ruby>　②<ruby>非常<rt>ひじょう</rt></ruby><ruby>階段<rt>かいだん</rt></ruby>を<ruby>使<rt>つか</rt></ruby>った<ruby>避難<rt>ひなん</rt></ruby>　③<ruby>非<rt>ひ</rt></ruby><ruby>常食<rt>じょうしょく</rt></ruby>の<ruby>試食<rt>ししょく</rt></ruby>"
+       ],
+       [
+        "<ruby>持<rt>も</rt></ruby>ち<ruby>物<rt>もの</rt></ruby>",
+        "タオル、<ruby>運動<rt>うんどう</rt></ruby>しやすい<ruby>靴<rt>くつ</rt></ruby>"
+       ]
+      ]
+     },
+     {
+      "catatan": [
+       "<ruby>参加<rt>さんか</rt></ruby><ruby>者<rt>しゃ</rt></ruby>には、<ruby>非常<rt>ひじょう</rt></ruby><ruby>用<rt>よう</rt></ruby>の<ruby>水<rt>みず</rt></ruby>（2リットル）を1<ruby>本<rt>ぽん</rt></ruby><ruby>差<rt>さ</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げます。",
+       "<ruby>当日<rt>とうじつ</rt></ruby><ruby>参加<rt>さんか</rt></ruby>できない<ruby>方<rt>かた</rt></ruby>は、10<ruby>月<rt>がつ</rt></ruby>15<ruby>日<rt>にち</rt></ruby>までに<ruby>管理<rt>かんり</rt></ruby><ruby>人<rt>にん</rt></ruby><ruby>室<rt>しつ</rt></ruby>で<ruby>非<rt>ひ</rt></ruby><ruby>常食<rt>じょうしょく</rt></ruby>セットを<ruby>受<rt>う</rt></ruby>け<ruby>取<rt>と</rt></ruby>ってください（1<ruby>世帯<rt>せたい</rt></ruby>1つ）。"
+      ]
+     },
+     {
+      "ttd": "さくらマンション<ruby>管理<rt>かんり</rt></ruby><ruby>組合<rt>くみあい</rt></ruby>"
+     }
+    ]
+   }
+  },
+  {
+   "id": "n3-sport",
+   "format": "jadwal",
+   "judul": "市民体育館の利用案内",
+   "tema_id": "Panduan pemakaian gedung olahraga",
+   "isi": {
+    "blok": [
+     {
+      "judul": "市民体育館　個人利用のご案内（予約不要）"
+     },
+     {
+      "tabel": {
+       "kolom": [
+        "種目",
+        "曜日",
+        "時間",
+        "料金（2時間）"
+       ],
+       "baris": [
+        [
+         "バスケットボール",
+         "月・木",
+         "18:00〜21:00",
+         "大人300円／高校生以下150円"
+        ],
+        [
+         "卓球",
+         "火・金",
+         "10:00〜21:00",
+         "大人200円／高校生以下100円"
+        ],
+        [
+         "トレーニング室",
+         "毎日（水曜休館）",
+         "9:00〜21:00",
+         "大人400円（16歳未満は利用不可）"
+        ]
+       ]
+      }
+     },
+     {
+      "catatan": [
+       "料金は2時間ごとです。2時間を超える場合は、もう一度料金を払ってください。",
+       "第3日曜日は大会のため、個人利用はできません。"
+      ]
+     }
+    ]
+   },
+   "terjemahan": "Pemakaian perorangan tanpa reservasi: basket Senin & Kamis 18–21, tenis meja Selasa & Jumat 10–21, ruang latihan setiap hari kecuali Rabu 9–21 (di bawah 16 tahun tidak boleh). Tarif dihitung per 2 jam; lewat 2 jam bayar lagi. Minggu ketiga tiap bulan dipakai turnamen.",
+   "kotoba": [
+    {
+     "kata": "種目",
+     "arti": "cabang olahraga"
+    },
+    {
+     "kata": "未満",
+     "arti": "kurang dari"
+    },
+    {
+     "kata": "超える",
+     "arti": "melebihi"
+    }
+   ],
+   "soal": [
+    {
+     "t": "高校生の兄と中学生の弟が、金曜日の夜にいっしょに卓球を3時間する。2人でいくら払うか。",
+     "pilihan": [
+      "200円",
+      "300円",
+      "400円",
+      "600円"
+     ],
+     "jawab": 2,
+     "bahas": "Tarif 高校生以下 100 yen per 2 jam. Main 3 jam berarti lewat 2 jam, jadi bayar 2 kali: 200 yen per orang. Untuk 2 orang, 400 yen.",
+     "t_furi": "<ruby>高校<rt>こうこう</rt></ruby><ruby>生<rt>せい</rt></ruby>の<ruby>兄<rt>あに</rt></ruby>と<ruby>中学<rt>ちゅうがく</rt></ruby><ruby>生<rt>せい</rt></ruby>の<ruby>弟<rt>おとうと</rt></ruby>が、<ruby>金曜<rt>きんよう</rt></ruby><ruby>日<rt>び</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>にいっしょに<ruby>卓球<rt>たっきゅう</rt></ruby>を3<ruby>時間<rt>じかん</rt></ruby>する。2<ruby>人<rt>にん</rt></ruby>でいくら<ruby>払<rt>はら</rt></ruby>うか。"
+    },
+    {
+     "t": "トレーニング室を利用できるのはだれか。",
+     "pilihan": [
+      "水曜日の夜に来た30歳の会社員",
+      "土曜日の午前に来た17歳の高校生",
+      "月曜日の夜9時半に来た大人",
+      "15歳の中学生"
+     ],
+     "jawab": 1,
+     "bahas": "Rabu tutup, ruang latihan tutup jam 21:00, dan di bawah 16 tahun tidak boleh. Yang memenuhi syarat cuma siswa SMA 17 tahun di hari Sabtu pagi.",
+     "t_furi": "トレーニング<ruby>室<rt>しつ</rt></ruby>を<ruby>利用<rt>りよう</rt></ruby>できるのはだれか。"
+    }
+   ],
+   "judul_furi": "<ruby>市民<rt>しみん</rt></ruby><ruby>体育<rt>たいいく</rt></ruby><ruby>館<rt>かん</rt></ruby>の<ruby>利用<rt>りよう</rt></ruby><ruby>案内<rt>あんない</rt></ruby>",
+   "isi_furi": {
+    "blok": [
+     {
+      "judul": "<ruby>市民<rt>しみん</rt></ruby><ruby>体育<rt>たいいく</rt></ruby><ruby>館<rt>かん</rt></ruby>　<ruby>個人<rt>こじん</rt></ruby><ruby>利用<rt>りよう</rt></ruby>のご<ruby>案内<rt>あんない</rt></ruby>（<ruby>予約<rt>よやく</rt></ruby><ruby>不要<rt>ふよう</rt></ruby>）"
+     },
+     {
+      "tabel": {
+       "kolom": [
+        "<ruby>種目<rt>しゅもく</rt></ruby>",
+        "<ruby>曜日<rt>ようび</rt></ruby>",
+        "<ruby>時間<rt>じかん</rt></ruby>",
+        "<ruby>料金<rt>りょうきん</rt></ruby>（2<ruby>時間<rt>じかん</rt></ruby>）"
+       ],
+       "baris": [
+        [
+         "バスケットボール",
+         "<ruby>月<rt>げつ</rt></ruby>・<ruby>木<rt>もく</rt></ruby>",
+         "18:00〜21:00",
+         "<ruby>大人<rt>おとな</rt></ruby>300<ruby>円<rt>えん</rt></ruby>／<ruby>高校<rt>こうこう</rt></ruby><ruby>生<rt>せい</rt></ruby><ruby>以下<rt>いか</rt></ruby>150<ruby>円<rt>えん</rt></ruby>"
+        ],
+        [
+         "<ruby>卓球<rt>たっきゅう</rt></ruby>",
+         "<ruby>火<rt>か</rt></ruby>・<ruby>金<rt>きん</rt></ruby>",
+         "10:00〜21:00",
+         "<ruby>大人<rt>おとな</rt></ruby>200<ruby>円<rt>えん</rt></ruby>／<ruby>高校<rt>こうこう</rt></ruby><ruby>生<rt>せい</rt></ruby><ruby>以下<rt>いか</rt></ruby>100<ruby>円<rt>えん</rt></ruby>"
+        ],
+        [
+         "トレーニング<ruby>室<rt>しつ</rt></ruby>",
+         "<ruby>毎日<rt>まいにち</rt></ruby>（<ruby>水曜<rt>すいよう</rt></ruby><ruby>休館<rt>きゅうかん</rt></ruby>）",
+         "9:00〜21:00",
+         "<ruby>大人<rt>おとな</rt></ruby>400<ruby>円<rt>えん</rt></ruby>（16<ruby>歳<rt>さい</rt></ruby><ruby>未満<rt>みまん</rt></ruby>は<ruby>利用<rt>りよう</rt></ruby><ruby>不可<rt>ふか</rt></ruby>）"
+        ]
+       ]
+      }
+     },
+     {
+      "catatan": [
+       "<ruby>料金<rt>りょうきん</rt></ruby>は2<ruby>時間<rt>じかん</rt></ruby>ごとです。2<ruby>時間<rt>じかん</rt></ruby>を<ruby>超<rt>こ</rt></ruby>える<ruby>場合<rt>ばあい</rt></ruby>は、もう<ruby>一<rt>いち</rt></ruby><ruby>度<rt>ど</rt></ruby><ruby>料金<rt>りょうきん</rt></ruby>を<ruby>払<rt>はら</rt></ruby>ってください。",
+       "<ruby>第<rt>だい</rt></ruby>3<ruby>日曜<rt>にちよう</rt></ruby><ruby>日<rt>び</rt></ruby>は<ruby>大会<rt>たいかい</rt></ruby>のため、<ruby>個人<rt>こじん</rt></ruby><ruby>利用<rt>りよう</rt></ruby>はできません。"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "n3-kereta",
+   "format": "jadwal",
+   "judul": "電車の時刻表",
+   "tema_id": "Jadwal kereta dan jenis kereta",
+   "isi": {
+    "blok": [
+     {
+      "judul": "みなみ線　さくら駅 → 中央駅（平日）"
+     },
+     {
+      "tabel": {
+       "kolom": [
+        "さくら駅発",
+        "種別",
+        "中央駅着"
+       ],
+       "baris": [
+        [
+         "7:02",
+         "普通",
+         "7:48"
+        ],
+        [
+         "7:10",
+         "快速",
+         "7:39"
+        ],
+        [
+         "7:21",
+         "普通",
+         "8:07"
+        ],
+        [
+         "7:30",
+         "快速",
+         "7:59"
+        ],
+        [
+         "7:45",
+         "特急",
+         "8:05"
+        ]
+       ]
+      }
+     },
+     {
+      "catatan": [
+       "特急に乗る場合は、運賃のほかに特急券（500円）が必要です。",
+       "快速と特急は、途中の森の宮駅には止まりません。"
+      ]
+     }
+    ]
+   },
+   "terjemahan": "Jadwal kereta hari kerja dari Stasiun Sakura ke Stasiun Chuo. Kereta ekspres terbatas (特急) perlu tiket tambahan 500 yen. Kereta cepat (快速) dan 特急 tidak berhenti di Stasiun Morinomiya.",
+   "kotoba": [
+    {
+     "kata": "種別",
+     "arti": "jenis kereta"
+    },
+    {
+     "kata": "快速",
+     "arti": "kereta cepat"
+    },
+    {
+     "kata": "特急券",
+     "arti": "tiket ekspres terbatas"
+    }
+   ],
+   "soal": [
+    {
+     "t": "中央駅に8時までに着きたいが、特急券は買いたくない。いちばん遅く出発できる電車はどれか。",
+     "pilihan": [
+      "7:10",
+      "7:21",
+      "7:30",
+      "7:45"
+     ],
+     "jawab": 2,
+     "bahas": "Tanpa 特急: kereta 7:30 (快速) tiba 7:59. Kereta 7:21 baru tiba 8:07, dan 7:45 itu 特急.",
+     "t_furi": "<ruby>中央<rt>ちゅうおう</rt></ruby><ruby>駅<rt>えき</rt></ruby>に8<ruby>時<rt>じ</rt></ruby>までに<ruby>着<rt>つ</rt></ruby>きたいが、<ruby>特急<rt>とっきゅう</rt></ruby><ruby>券<rt>けん</rt></ruby>は<ruby>買<rt>か</rt></ruby>いたくない。いちばん<ruby>遅<rt>おそ</rt></ruby>く<ruby>出発<rt>しゅっぱつ</rt></ruby>できる<ruby>電車<rt>でんしゃ</rt></ruby>はどれか。"
+    },
+    {
+     "t": "森の宮駅で友達と会う約束をした。乗れる電車はどれか。",
+     "pilihan": [
+      "7:10の快速",
+      "7:21の普通",
+      "7:30の快速",
+      "7:45の特急"
+     ],
+     "jawab": 1,
+     "bahas": "快速 dan 特急 tidak berhenti di Morinomiya, jadi harus naik 普通 (kereta biasa).",
+     "t_furi": "<ruby>森<rt>もり</rt></ruby>の<ruby>宮<rt>みや</rt></ruby><ruby>駅<rt>えき</rt></ruby>で<ruby>友達<rt>ともだち</rt></ruby>と<ruby>会<rt>あ</rt></ruby>う<ruby>約束<rt>やくそく</rt></ruby>をした。<ruby>乗<rt>の</rt></ruby>れる<ruby>電車<rt>でんしゃ</rt></ruby>はどれか。"
+    }
+   ],
+   "judul_furi": "<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>時刻<rt>じこく</rt></ruby><ruby>表<rt>ひょう</rt></ruby>",
+   "isi_furi": {
+    "blok": [
+     {
+      "judul": "みなみ<ruby>線<rt>せん</rt></ruby>　さくら<ruby>駅<rt>えき</rt></ruby> → <ruby>中央<rt>ちゅうおう</rt></ruby><ruby>駅<rt>えき</rt></ruby>（<ruby>平日<rt>へいじつ</rt></ruby>）"
+     },
+     {
+      "tabel": {
+       "kolom": [
+        "さくら<ruby>駅<rt>えき</rt></ruby><ruby>発<rt>はつ</rt></ruby>",
+        "<ruby>種別<rt>しゅべつ</rt></ruby>",
+        "<ruby>中央<rt>ちゅうおう</rt></ruby><ruby>駅<rt>えき</rt></ruby><ruby>着<rt>ちゃく</rt></ruby>"
+       ],
+       "baris": [
+        [
+         "7:02",
+         "<ruby>普通<rt>ふつう</rt></ruby>",
+         "7:48"
+        ],
+        [
+         "7:10",
+         "<ruby>快速<rt>かいそく</rt></ruby>",
+         "7:39"
+        ],
+        [
+         "7:21",
+         "<ruby>普通<rt>ふつう</rt></ruby>",
+         "8:07"
+        ],
+        [
+         "7:30",
+         "<ruby>快速<rt>かいそく</rt></ruby>",
+         "7:59"
+        ],
+        [
+         "7:45",
+         "<ruby>特急<rt>とっきゅう</rt></ruby>",
+         "8:05"
+        ]
+       ]
+      }
+     },
+     {
+      "catatan": [
+       "<ruby>特急<rt>とっきゅう</rt></ruby>に<ruby>乗<rt>の</rt></ruby>る<ruby>場合<rt>ばあい</rt></ruby>は、<ruby>運賃<rt>うんちん</rt></ruby>のほかに<ruby>特急<rt>とっきゅう</rt></ruby><ruby>券<rt>けん</rt></ruby>（500<ruby>円<rt>えん</rt></ruby>）が<ruby>必要<rt>ひつよう</rt></ruby>です。",
+       "<ruby>快速<rt>かいそく</rt></ruby>と<ruby>特急<rt>とっきゅう</rt></ruby>は、<ruby>途中<rt>とちゅう</rt></ruby>の<ruby>森<rt>もり</rt></ruby>の<ruby>宮<rt>みや</rt></ruby><ruby>駅<rt>えき</rt></ruby>には<ruby>止<rt>と</rt></ruby>まりません。"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

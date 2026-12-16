@@ -27,8 +27,8 @@
 | 🔁 **Jadwal ulang (spaced repetition)** | tiap kata punya tingkat ulangan sendiri: **besok → 3 → 7 → 14 → 30 → 60 → 120 hari**. Benar & cepat = naik tingkat, benar tapi lambat = tingkatnya tetap, salah = mulai dari besok lagi |
 | ⚡ **Aturan jawaban lambat** | kata yang dijawab terlalu lama di kuis (**lebih dari 20 detik**, walau benar) otomatis masuk Review Kosakata — di halaman Review ambangnya bisa diganti dari 3 sampai 60 detik |
 | 📐 **Bunpou** | **129 pola tata bahasa** N3 — tiap pola ada **rumus sambung**, arti, contoh kalimat + terjemahan, bisa dicari & difilter per hari |
-| 🎓 **Kuiz Bunpou** | **310 soal** tata bahasa (10 soal per hari, 31 hari) — isian kalimat, arti pola, dan arah balik |
-| 🈶 **漢字 Kanji** | **1.197 kanji** (N5 168 · N4 220 · N3 437) — bacaan **音読み (onyomi)**, **訓読み (kunyomi)**, arti Bahasa Indonesia, jumlah goresan, level JLPT, dan **kosakata terkait** (mis. 中 → 集中, 中古) |
+| 🎓 **Kuiz Bunpou** | **330 soal** tata bahasa (10 soal per hari, 33 hari — semua 129 pola punya soal) — isian kalimat, arti pola, dan arah balik |
+| 🈶 **漢字 Kanji** | **1.197 kanji** (N5 168 · N4 220 · N3 419 · N2 154 · N1 218 · 18 di luar daftar JLPT) — bacaan **音読み (onyomi)**, **訓読み (kunyomi)**, arti Bahasa Indonesia, jumlah goresan, level JLPT, dan **kosakata terkait** (mis. 中 → 集中, 中古) |
 | 📝 **Kuis** | 13 soal pilihan ganda per hari (kanji→hiragana, hiragana→kanji, bunpou), timer per soal |
 | 🔁 **Review Kosakata** | kata yang **pernah salah** atau **jawabnya lambat** otomatis masuk daftar ulang, dan keluar lagi setelah dijawab benar sampai jadwal ulangnya tiba — cuma dari hari yang kuisnya sudah selesai; kartunya menampilkan *⚡ rata-rata waktu jawab* |
 | 🔊 **Dengar pengucapan** | tombol 🔊 di kartu & soal — membaca dengan suara Jepang (Web Speech API, kecepatan 0.85×) |
@@ -42,6 +42,21 @@
 **Aturan buka materi:** hari ke-1 dimulai di **tanggal kamu mulai** (catatan belajar pertama akunmu, bisa diganti lewat tombol *Atur tanggal*) — 1 hari = 1 materi baru, ganti hari jam 05.00. Materi lama tetap bisa dibuka kapan saja, dan ada tombol *Tampilkan semua* kalau mau mengintip ke depan.
 
 Semua jalan di HP **dan desktop**: tampilan responsif (satu kolom di HP, banyak kolom di layar lebar), data belajar tersimpan di server (bisa dibuka dari HP mana pun), dan ada antrean offline kalau internet sempat putus.
+
+---
+
+## 🆕 Yang baru (16 Desember 2026)
+
+- ✉️ **Dokkai Email & info** (情報検索 seperti di JLPT): di tab Dokkai ada pilihan baru berisi email, poster, jadwal sport center, dan jadwal kereta/bus — 4 bacaan per tingkat (N5 · N4 · N3), lengkap dengan furigana, tabel jadwal, dan soal mencari informasi. Selalu terbuka, tidak memengaruhi kartu tugas harian
+- 🎨 Tampilan dirapikan: ikon tab desktop seragam (暦 学 文 漢 読 動), tombol mode gelap & gaya berdampingan di banner, kotak statistik tidak ada yang tertinggal sendirian, tombol *Buka Quiz* di rel kiri tidak lagi terlihat seperti tab aktif
+- 🔑 Pop-up login dihapus: yang belum masuk langsung dibawa ke halaman **Masuk / Daftar**, lalu kembali ke halaman fitur asalnya setelah masuk
+- 🎓 **Kuiz Bunpou Hari 32–33**: 20 soal baru, jadi ke-10 pola terakhir (〜ことはない, 〜ところ, 〜によると, 〜一方, dll.) sekarang punya soal dan rumus sambung
+- ✏️ Contoh kalimat **〜そうにする** dan **〜よう** diganti (yang lama salah: artinya tertukar dan contohnya tidak memakai polanya)
+- 🈶 27 kanji yang belum punya **kosakata terkait** (円, 川, 側, 良, 求, 腹, dll.) sudah diisi; 18 kanji yang memang tidak ada di daftar JLPT kini ditandai *di luar daftar JLPT*
+- 🈁 **Furigana lengkap**: ±1.000 contoh kalimat (terutama N3 Hari 39–58) dan bacaan Dokkai N4/N5 yang tadinya tanpa furigana sekarang berfurigana; bacaan yang sering salah (曜日, 日本人, 一日, dll.) sudah dikoreksi
+- 📐 52 kartu tata bahasa N4/N5 (〜たい, 〜てみる, 〜すぎる, dll.) pindah ke tab **Bunpou** dan tidak lagi muncul di sesi kosakata
+- 🐛 Isi yang salah diperbaiki: kunci jawaban kuis N5 (mis. 「しずか（　）です」), contoh 〜かわりに / 〜ように見える / 〜ばかり yang tidak memakai polanya, kartu つき (kanjinya tertulis 付き), dan beberapa contoh kalimat yang tidak memuat katanya
+- 🧹 Data dirapikan: kolom `tingkat` kanji seragam berupa angka, kartu kosakata N4/N5 diberi `jenis: "kotoba"`, jumlah di README disesuaikan dengan isi data
 
 ---
 
@@ -121,8 +136,8 @@ kanji-svg.json        urutan goresan kanji (KanjiVG, CC BY-SA 3.0)
 data-n4.json          kosakata & materi N4 (958 entri) · data-n5.json (1.059 entri)
 dokkai-n3/n4/n5.json  bacaan + soal per tingkat · bunpou-note.json catatan bunpou
 tulis.html            latihan tulis kana & kanji (kartu hafalan + urutan goresan)
-bunpou_rumus.json     119 pola tata bahasa
-bunpou_quiz.json      310 soal bunpou (10 soal × 31 hari)
+bunpou_rumus.json     129 pola tata bahasa
+bunpou_quiz.json      330 soal bunpou (10 soal × 33 hari)
 dokkai.json           bacaan + soal pemahaman
 bikin_kuis_bunpou.py  pembuat bunpou_quiz.json
 og-image.png          gambar pratinjau link (1200×630)

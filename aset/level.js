@@ -78,9 +78,9 @@
 
     function berkasData() {
         const lv = level();
-        if (lv === "N5") return "../aset/data-n5.json?v=11";
-        if (lv === "N4") return "../aset/data-n4.json?v=11";
-        return "../aset/data.json?v=11";
+        if (lv === "N5") return "../aset/data-n5.json?v=12";
+        if (lv === "N4") return "../aset/data-n4.json?v=12";
+        return "../aset/data.json?v=12";
     }
 
     /* ---------- tampilan: judul ikut level, tab khusus N3 disembunyikan ---------- */

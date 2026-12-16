@@ -6,7 +6,7 @@
     <title>Belajar JLPT N5 — Hiragana, Katakana & Kosakata</title>
 <meta name="description" content="Belajar JLPT N3 tiap hari: kosakata, tata bahasa, kanji, dan bacaan — plus kuis harian, kartu hafalan, dan progres belajar yang kelihatan.">
 <meta name="theme-color" content="#4f46e5">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+<link rel="icon" type="image/svg+xml" href="../aset/logo.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="JLPT N3 Master">
 <meta property="og:title" content="JLPT N3 Master — belajar N3 tiap hari">
@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="../aset/style.css?v=50">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>try{if(localStorage.getItem("n3_tema")==="gelap")document.documentElement.classList.add("gelap")}catch(e){}</script>
-    <link rel="stylesheet" href="../aset/tema-baru.css?v=50">
+    <link rel="stylesheet" href="../aset/tema-baru.css?v=52">
 <link rel="canonical" href="https://rizkyemye.github.io/belajarN3/n5/">
 </head>
 <body>
@@ -34,7 +34,7 @@
             <!-- BANNER SAPA -->
             <div class="hero-banner">
                 <div class="hero-baris">
-                    <span class="hero-ikon">⚡</span>
+                    <span class="hero-ikon"><img src="../aset/logo.svg" alt="" width="40" height="40"></span>
                     <div style="min-width: 0;">
                         <div class="hero-judul">JLPT N3 Master</div>
                         <div id="sapaan" class="hero-sapaan"></div>
@@ -49,17 +49,17 @@
                 <a href="../fitur/dashboard.html" class="tombol-aksi">📊 Dashboard</a>
                 <a href="../fitur/review.html" class="tombol-aksi">🔁 Review</a>
                 <a href="../fitur/tulis.html?alat=tulis&amp;level=N5" class="tombol-aksi">✍️ Tulis Kana &amp; Kanji</a>
-                <button type="button" onclick="switchProfile()" class="tombol-aksi">👤 Ganti Profil</button>
+                <button type="button" onclick="switchProfile()" class="tombol-aksi">🚪 Keluar</button>
             </div>
         </div>
 
         <!-- TAB NAVIGATION -->
         <div class="tab-navigation">
-            <button class="tab-btn active" id="btnTabCalendar" onclick="switchTab('calendar')">📅 Kalender</button>
-            <button class="tab-btn" id="btnTabStudy" onclick="switchTab('study')">📖 Belajar</button>
-            <button class="tab-btn" id="btnTabBunpou" onclick="switchTab('bunpou')">📐 Bunpou</button>
-            <button class="tab-btn" id="btnTabKanji" onclick="switchTab('kanji')">漢字 Kanji</button>
-            <button class="tab-btn" id="btnTabDokkai" onclick="switchTab('dokkai')">📖 Dokkai</button>
+            <button class="tab-btn active" id="btnTabCalendar" onclick="switchTab('calendar')"><span class="tab-ikon" aria-hidden="true">暦</span>Kalender</button>
+            <button class="tab-btn" id="btnTabStudy" onclick="switchTab('study')"><span class="tab-ikon" aria-hidden="true">学</span>Belajar</button>
+            <button class="tab-btn" id="btnTabBunpou" onclick="switchTab('bunpou')"><span class="tab-ikon" aria-hidden="true">文</span>Bunpou</button>
+            <button class="tab-btn" id="btnTabKanji" onclick="switchTab('kanji')"><span class="tab-ikon" aria-hidden="true">漢</span>Kanji</button>
+            <button class="tab-btn" id="btnTabDokkai" onclick="switchTab('dokkai')"><span class="tab-ikon" aria-hidden="true">読</span>Dokkai</button>
         </div>
 
         <!-- TAB 1: KALENDER (AKUMULASI WAKTU & STATS) -->
@@ -243,18 +243,18 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
     <script src="../aset/supabase-config.js"></script>
     <script>window.N3_LEVEL="N5";</script>
-<script src="../aset/n3-auth.js?v=50"></script>
-<script src="../aset/level.js?v=50"></script>
+<script src="../aset/n3-auth.js?v=51"></script>
+<script src="../aset/level.js?v=51"></script>
 <script src="../aset/n3-srs.js?v=50"></script>
     <script src="../aset/n3-kunci.js?v=50"></script>
-    <script src="../aset/n3-kanji.js?v=50"></script>
-    <script src="../aset/n3-dokkai.js?v=50"></script>
-    <script src="../aset/app.js?v=50"></script>
+    <script src="../aset/n3-kanji.js?v=51"></script>
+    <script src="../aset/n3-dokkai.js?v=52"></script>
+    <script src="../aset/app.js?v=52"></script>
     <script src="../aset/sapaan.js?v=50"></script>
     <script src="../aset/dengar.js?v=50"></script>
 <footer class="kaki-app">
     <div class="ka-isi">
-        <span class="ka-merek">⚡ BelajarN3</span>
+        <span class="ka-merek"><img src="../aset/logo.svg" alt="" width="18" height="18"> BelajarN3</span>
         <span class="ka-sumber">Data: OpenJLPT &middot; JMdict &amp; KANJIDIC2 (EDRDG) &middot; Tatoeba</span>
         <a class="ka-taut" href="../fitur/kredit.html">Cara pakai &amp; kredit &rarr;</a>
     </div>

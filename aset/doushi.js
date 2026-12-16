@@ -220,7 +220,7 @@
         const acuan = document.getElementById("bunpouTabContent");
         if (!nav || !acuan) return;
 
-        const btn = el("button", "tab-btn", "動詞 Kata Kerja");
+        const btn = el("button", "tab-btn", '<span class="tab-ikon" aria-hidden="true">動</span>Kata Kerja');
         btn.type = "button"; btn.id = "btnTabDoushi";
         btn.setAttribute("onclick", "switchTab('doushi')");
         nav.appendChild(btn);

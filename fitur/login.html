@@ -6,7 +6,7 @@
 <title>Masuk / Daftar — JLPT Master</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#4F46E5">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+<link rel="icon" type="image/svg+xml" href="../aset/logo.svg">
 <link rel="stylesheet" href="../aset/style.css?v=50">
 <link rel="stylesheet" href="../aset/tema-baru.css?v=50">
 <style>
@@ -193,7 +193,7 @@ body.gerbang .n3-pesan{font-size:.88rem !important}
 </div>
 
 <script src="../aset/supabase-config.js"></script>
-<script src="../aset/n3-auth.js?v=50"></script>
+<script src="../aset/n3-auth.js?v=51"></script>
 <script>
 /* Satu halaman untuk MASUK & DAFTAR kotak isiannya dari n3-auth.js.
    · login.html?daftar=1  → kotak langsung terbuka di tab "Daftar Baru"
@@ -203,7 +203,17 @@ body.gerbang .n3-pesan{font-size:.88rem !important}
   var p = new URLSearchParams(location.search);
   var lv = (p.get("level") || "").toUpperCase();
   if (["N5", "N4", "N3"].indexOf(lv) < 0) lv = "";
-  var mauBuka = p.get("daftar") === "1" || !!lv;
+  var mauBuka = p.get("daftar") === "1" || !!lv || p.has("kembali");
+  /* halaman asal (hanya halaman /fitur/ di situs ini sendiri) untuk kembali setelah masuk */
+  var kembali = (function () {
+    var k = p.get("kembali") || "";
+    try {
+      var u = new URL(k, location.href);
+      if (k.charAt(0) !== "/" || k.charAt(1) === "/" || u.origin !== location.origin) return "";
+      if (!/\/fitur\/[a-z-]+\.html$/i.test(u.pathname) || /login\.html$/i.test(u.pathname)) return "";
+      return u.pathname + u.search;
+    } catch (e) { return ""; }
+  })();
   var mauDaftar = p.get("daftar") === "1" || !!lv;
 
   if (lv) {
@@ -259,7 +269,7 @@ body.gerbang .n3-pesan{font-size:.88rem !important}
       if (["N5", "N4", "N3"].indexOf(lv) < 0) lv = "N3";
       if (!sudahDialihkan) {
         sudahDialihkan = true;
-        try { location.replace("../" + lv.toLowerCase() + "/"); } catch (e) {}
+        try { location.replace(kembali || "../" + lv.toLowerCase() + "/"); } catch (e) {}
         /* kalau pengalihan diblokir, beri tombol supaya tidak mentok */
         var wadah2 = document.getElementById("kotakLogin");
         if (wadah2) {
@@ -297,6 +307,6 @@ body.gerbang .n3-pesan{font-size:.88rem !important}
   var pengulang = setInterval(function () { coba++; pindahkanKotak(); bereskan(); if (coba > 60) clearInterval(pengulang); }, 500);
 })();
 </script>
-<script src="../aset/nav-statis.js?v=50"></script>
+<script src="../aset/nav-statis.js?v=52"></script>
 </body>
 </html>

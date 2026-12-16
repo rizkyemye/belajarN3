@@ -107,7 +107,7 @@
                     '<div class="kanji-baris"><span class="kanji-label arti">Arti</span><span class="kanji-arti">' + esc((k.arti || []).join(" · ") || "—") + "</span></div>" +
                     '<div class="kanji-meta">' +
                         (k.tiang ? esc(k.tiang) + " goresan" : "") +
-                        (k.jlpt ? " · JLPT N" + esc(k.jlpt) : " · level tidak diketahui") +
+                        (k.jlpt ? " · JLPT N" + esc(k.jlpt) : " · di luar daftar JLPT") +
                         ((k.hari || []).length ? " · muncul di hari " + esc((k.hari || []).slice(0, 8).join(", ")) + ((k.hari || []).length > 8 ? "…" : "") : "") +
                     "</div>" +
                     (contoh ? '<div class="kanji-contoh">' + contoh + "</div>" : "") +

@@ -2082,3 +2082,182 @@ html.gelap .nb-item { color: var(--teks-lembut) !important; }
 html.gelap .nb-item.aktif { color: #c7d2fe !important; }
 html.gelap .nb-pil { background: #28305a !important; }
 html.gelap #customStudyExitModal > div { background: var(--kartu) !important; }
+
+/* ==========================================================================
+   RAPIKAN (Des 2026): tab, banner, statistik, rel, dan dokkai email/poster/jadwal
+   ========================================================================== */
+
+/* ikon tab desktop: huruf kanji dalam kotak kecil, sama dengan nav bawah di HP */
+.tab-btn .tab-ikon {
+    display: inline-grid; place-items: center; width: 1.8em; height: 1.8em; margin-right: .5em;
+    border-radius: 7px; background: rgba(79,70,229,.1); color: var(--utama);
+    font-weight: 800; font-size: .95em; line-height: 1; vertical-align: -.25em;
+}
+.tab-btn.active .tab-ikon { background: rgba(255,255,255,.22); color: #fff; }
+html.gelap .tab-btn .tab-ikon { background: rgba(199,210,254,.12); color: #c7d2fe; }
+html.gelap .tab-btn.active .tab-ikon { background: rgba(255,255,255,.2); color: #fff; }
+
+/* tombol mode gelap & gaya berdampingan di kanan banner (dulu saling dorong menjauh) */
+.hero-baris .tombol-tema + .tombol-tema { margin-left: 0; }
+
+/* statistik: baris lentur, kotak terakhir tidak tertinggal sendirian */
+.stats-bar, .stats-bar.tiga-kolom { display: flex !important; flex-wrap: wrap; }
+.stats-bar > * { flex: 1 1 calc(33.333% - 8px); min-width: 0; }          /* layar menengah: 3 + 2 */
+@media (min-width: 1100px) { .stats-bar > * { flex: 1 1 0; } }             /* layar lebar: satu baris */
+@media (max-width: 700px) { .stats-bar > * { flex: 1 1 calc(50% - 8px); } } /* HP: 2 + 2 + 1 penuh */
+
+/* rel kiri: "Buka Quiz" tetap menonjol tapi tidak terlihat seperti halaman yang sedang aktif */
+@media (min-width: 701px) {
+  .rail-alat .tombol-aksi.utama,
+  .rail-alat .tombol-aksi.utama:hover {
+    background: #EEF2FF !important; border-color: rgba(79,70,229,.22) !important; box-shadow: none !important;
+  }
+  .rail-alat .tombol-aksi.utama .ta-teks { color: #4F46E5 !important; }
+  html.gelap .rail-alat .tombol-aksi.utama,
+  html.gelap .rail-alat .tombol-aksi.utama:hover { background: #222a4d !important; border-color: #3a4475 !important; }
+  html.gelap .rail-alat .tombol-aksi.utama .ta-teks { color: #c7d2fe !important; }
+}
+
+/* ---------- dokkai: pilihan mode ---------- */
+.dokkai-mode {
+    display: inline-flex; gap: 4px; padding: 4px; margin: 4px 0 10px;
+    background: var(--bg); border: 1px solid var(--garis); border-radius: 999px;
+}
+.dokkai-mode button {
+    border: 0; background: transparent; color: var(--teks-lembut); cursor: pointer;
+    font: inherit; font-size: .84rem; font-weight: 700; padding: 8px 14px; border-radius: 999px; min-height: 38px;
+    transition: background .2s ease, color .2s ease;
+}
+.dokkai-mode button.aktif { background: var(--kartu); color: var(--utama); box-shadow: var(--bayang-kecil); }
+.dokkai-mode button:focus-visible { outline: 3px solid rgba(79,70,229,.4); outline-offset: 2px; }
+@media (max-width: 700px) {
+    .dokkai-mode { display: flex; }
+    .dokkai-mode button { flex: 1 1 0; font-size: .76rem; padding: 8px 6px; }
+}
+
+/* ---------- dokkai: dokumen email / poster / jadwal ---------- */
+.info-dok { color: var(--teks); line-height: 1.95; margin-top: 12px; }
+.info-dok.ukuran-kecil { font-size: .92rem; }
+.info-dok.ukuran-sedang { font-size: 1rem; }
+.info-dok.ukuran-besar { font-size: 1.14rem; }
+.info-dok ruby { ruby-position: over; }
+.info-dok rt { font-size: .5em; color: var(--teks-lembut); font-weight: 400; }
+.info-dok p { margin: 0 0 .7em; }
+.info-ttd { text-align: right; font-weight: 700; margin-top: .4em; }
+.info-catatan { list-style: none; margin: 12px 0 0; padding: 0; font-size: .9em; color: var(--teks-lembut); }
+.info-catatan li { position: relative; padding-left: 1.3em; }
+.info-catatan li::before { content: "※"; position: absolute; left: 0; }
+
+/* email: kepala surat seperti di aplikasi surel */
+.info-email { border: 1px solid var(--garis); border-radius: 14px; overflow: hidden; background: var(--kartu); }
+.info-email-kepala { background: var(--bg); border-bottom: 1px solid var(--garis); padding: 6px 14px; }
+.info-kepala-baris { display: grid; grid-template-columns: 5.2em 1fr; gap: 8px; padding: 4px 0; font-size: .92em; }
+.info-kepala-baris + .info-kepala-baris { border-top: 1px dashed var(--garis); }
+.info-label { color: var(--teks-lembut); font-weight: 700; }
+.info-email .info-badan { padding: 14px 16px 12px; }
+
+/* poster: kertas tertempel selotip */
+.info-poster {
+    position: relative; background: #fffdf4; border: 1px solid #efe3bf; border-radius: 6px;
+    padding: 26px 18px 18px; box-shadow: 0 2px 0 #efe3bf, var(--bayang-kecil);
+}
+.info-poster::before {
+    content: ""; position: absolute; top: -10px; left: 50%; width: 96px; height: 22px;
+    transform: translateX(-50%) rotate(-2.5deg); background: rgba(250, 204, 21, .5);
+    border-left: 2px dotted rgba(255,255,255,.6); border-right: 2px dotted rgba(255,255,255,.6);
+}
+.info-poster .info-judul {
+    text-align: center; font-size: 1.3em; font-weight: 800; line-height: 1.6;
+    padding-bottom: 10px; margin-bottom: 14px; border-bottom: 3px double #e7d8a6;
+}
+.info-daftar { margin: 0; display: grid; gap: 10px; }
+.info-daftar > div { display: grid; grid-template-columns: 7.5em 1fr; gap: 10px; align-items: start; }
+.info-daftar dt {
+    background: var(--utama); color: #fff; font-weight: 700; font-size: .82em; text-align: center;
+    border-radius: 999px; padding: 2px 8px; line-height: 2; margin-top: .25em;
+}
+.info-daftar dd { margin: 0; }
+.info-daftar dt rt { color: rgba(255,255,255,.85); }
+@media (max-width: 520px) {
+    .info-daftar > div { grid-template-columns: 1fr; gap: 2px; }
+    .info-daftar dt { justify-self: start; }
+}
+html.gelap .info-poster { background: #1d2138; border-color: #3a3f63; box-shadow: var(--bayang-kecil); }
+html.gelap .info-poster .info-judul { border-bottom-color: #4a4f78; }
+
+/* jadwal: papan jadwal dengan angka rata */
+.info-jadwal .info-judul { font-weight: 800; font-size: 1.12em; margin-bottom: 10px; }
+.info-tabel-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--garis); border-radius: 12px; }
+.info-tabel { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .92em; }
+.info-tabel th {
+    background: var(--utama); color: #fff; font-weight: 700; text-align: left;
+    padding: 8px 12px; white-space: nowrap; line-height: 2;
+}
+.info-tabel th rt { color: rgba(255,255,255,.85); }
+.info-tabel td { padding: 8px 12px; border-top: 1px solid var(--garis); vertical-align: top; line-height: 2; }
+.info-tabel tbody tr:nth-child(even) td { background: var(--bg); }
+.info-tabel td:first-child { font-weight: 700; white-space: nowrap; }
+.info-tabel td.waktu { white-space: nowrap; }
+@media (max-width: 520px) {
+    .info-tabel { font-size: .86em; }
+    .info-tabel th, .info-tabel td { padding: 6px 8px; }
+}
+
+/* nav bawah (pil mengambang) di HP: isi halaman memudar sebelum sampai ke nav, tidak lagi terlihat tembus di celahnya */
+@media (max-width: 700px) {
+    body:has(> .nav-bawah)::after {
+        content: ""; position: fixed; left: 0; right: 0; bottom: 0; z-index: 940; pointer-events: none;
+        height: calc(92px + env(safe-area-inset-bottom, 0px));
+        background: inherit;   /* warna latar body apa pun temanya */
+        -webkit-mask-image: linear-gradient(to bottom, transparent, #000 42%);
+        mask-image: linear-gradient(to bottom, transparent, #000 42%);
+    }
+    .fab-aksi { z-index: 945; }
+}
+
+/* ---------- logo sakura ---------- */
+.hero-ikon { background: none !important; padding: 0 !important; overflow: visible; }
+.hero-ikon img { width: 100%; height: 100%; display: block; border-radius: 12px; box-shadow: 0 0 0 2px rgba(255,255,255,.4); }
+@media (min-width: 701px) { .hero-ikon { display: none !important; } }   /* desktop: logo sudah ada di rel kiri */
+.rail-alat .rail-logo { background: none !important; position: relative; overflow: visible; }
+.rail-alat .rail-logo img { width: 100%; height: 100%; display: block; border-radius: 15px; }
+.logo-lv {
+    position: absolute; right: -7px; bottom: -6px; padding: 3px 6px; border-radius: 999px;
+    background: #fff; color: #4f46e5; font: 800 10px/1 system-ui, sans-serif; box-shadow: 0 2px 8px rgba(49,46,129,.25);
+}
+html.gelap .logo-lv { background: #e9ecff; color: #312e81; }
+.ka-merek img { vertical-align: -4px; border-radius: 5px; margin-right: 2px; }
+
+/* ---------- banner: selalu selebar konten + panel "Lanjut belajar" ---------- */
+@media (min-width: 701px) {
+    .header-container { display: block !important; width: 100% !important; }
+    .hero-banner { width: 100% !important; margin: 20px 0 18px !important; }
+}
+@media (min-width: 1000px) {   /* dua kolom hanya kalau kolom kiri masih lega */
+    .hero-banner {
+        display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(200px, 250px);
+        gap: 22px; align-items: center;
+    }
+}
+.banner-lanjut {
+    position: relative; z-index: 1; display: grid; gap: 2px; text-align: left; cursor: pointer;
+    padding: 14px 16px; border-radius: 18px; color: #fff; font: inherit;
+    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.34);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    transition: background .2s ease, transform .2s ease;
+}
+.banner-lanjut:hover { background: rgba(255,255,255,.22); transform: translateY(-2px); }
+.banner-lanjut:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.banner-lanjut .bl-label { font-size: .74rem; font-weight: 700; opacity: .85; }
+.banner-lanjut .bl-judul { font-size: 1.35rem; font-weight: 800; line-height: 1.2; }
+.banner-lanjut .bl-ket { font-size: .8rem; opacity: .9; line-height: 1.4; }
+.banner-lanjut .bl-aksi {
+    justify-self: start; margin-top: 8px; padding: 6px 14px; border-radius: 999px;
+    background: #fff; color: #4338ca; font-weight: 800; font-size: .82rem;
+}
+@media (max-width: 999px) {
+    .banner-lanjut { margin-top: 14px; width: 100%; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; }
+    .banner-lanjut .bl-label, .banner-lanjut .bl-judul, .banner-lanjut .bl-ket { grid-column: 1; }
+    .banner-lanjut .bl-aksi { grid-column: 2; grid-row: 1 / span 3; margin: 0; align-self: center; }
+}
+@media (prefers-reduced-motion: reduce) { .banner-lanjut { transition: none; } .banner-lanjut:hover { transform: none; } }

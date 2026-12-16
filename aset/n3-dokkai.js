@@ -7,6 +7,9 @@
 
     const KUNCI_HASIL = "n3_dokkai_hasil";     // {"5": {benar, total, tgl}}
     const KUNCI_TERAKHIR = "n3_dokkai_terakhir";
+    const KUNCI_HASIL_INFO = "n3_dokkai_info_hasil";  // {"n3-email": {benar, total, tgl}}
+    const IKON = { email: "✉️", poster: "📌", jadwal: "🗓️" };
+    const LABEL = { email: "Email", poster: "Poster", jadwal: "Jadwal" };
 
     let semua = null;
     let hariAktif = null;
@@ -16,12 +19,49 @@
     let jawaban = {};
     let diperiksa = false;
     let sudahMuat = false;
+    // mode "harian" = bacaan per hari (terkunci per hari) · "info" = email/poster/jadwal (情報検索), selalu terbuka
+    let mode = localStorage.getItem("n3_dokkai_mode") === "info" ? "info" : "harian";
+    let info = null;
+    let infoAktif = null;
 
     const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const $ = (s) => document.querySelector(s);
 
     function bacaHasil() { try { return JSON.parse(localStorage.getItem(kunciN3(KUNCI_HASIL)) || "{}"); } catch (e) { return {}; } }
     function simpanHasil(h) { try { localStorage.setItem(kunciN3(KUNCI_HASIL), JSON.stringify(h)); } catch (e) {} }
+    function bacaHasilInfo() { try { return JSON.parse(localStorage.getItem(kunciN3(KUNCI_HASIL_INFO)) || "{}"); } catch (e) { return {}; } }
+    function simpanHasilInfo(h) { try { localStorage.setItem(kunciN3(KUNCI_HASIL_INFO), JSON.stringify(h)); } catch (e) {} }
+    const levelHalaman = () => String(window.N3_LEVEL || "").toUpperCase()
+        || String(localStorage.getItem("n3_level") || "").toUpperCase() || "N3";
+    const itemAktif = () => (mode === "info" ? (info || []).find((x) => x.id === infoAktif) : semua && semua[hariAktif]);
+    const ikonInfo = (x) => (/kereta|bus/.test(x.id) ? "🚃" : IKON[x.format] || "📄");
+
+    function muatInfo() {
+        return fetch("../aset/dokkai-info.json?v=1")
+            .then((r) => (r.ok ? r.json() : {}))
+            .then((json) => { info = (json && json[levelHalaman()]) || []; if (!infoAktif && info.length) infoAktif = info[0].id; })
+            .catch(() => { info = []; });
+    }
+
+    /* isi email / poster / jadwal: string furigana sudah berupa <ruby> buatan sendiri, string polos di-escape */
+    function htmlInfo(item) {
+        const isi = pakaiFurigana ? item.isi_furi : item.isi;
+        const T = (s) => (pakaiFurigana ? String(s) : esc(s)).replace(/\n/g, "<br>");
+        const blok = isi.blok.map((b) => {
+            if (b.judul) return `<div class="info-judul">${T(b.judul)}</div>`;
+            if (b.p) return `<p>${T(b.p)}</p>`;
+            if (b.ttd) return `<div class="info-ttd">${T(b.ttd)}</div>`;
+            if (b.catatan) return `<ul class="info-catatan">${b.catatan.map((c) => `<li>${T(c)}</li>`).join("")}</ul>`;
+            if (b.daftar) return `<dl class="info-daftar">${b.daftar.map((r) => `<div><dt>${T(r[0])}</dt><dd>${T(r[1])}</dd></div>`).join("")}</dl>`;
+            if (b.tabel) return `<div class="info-tabel-wrap"><table class="info-tabel">
+                <thead><tr>${b.tabel.kolom.map((k) => `<th>${T(k)}</th>`).join("")}</tr></thead>
+                <tbody>${b.tabel.baris.map((r) => `<tr>${r.map((c) => `<td${/^[0-9:〜~\s]+$/.test(c) ? ' class="waktu"' : ""}>${T(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+            return "";
+        }).join("");
+        const kepala = isi.kepala ? `<div class="info-email-kepala">${isi.kepala.map((r) =>
+            `<div class="info-kepala-baris"><span class="info-label">${T(r[0])}</span><span>${T(r[1])}</span></div>`).join("")}</div>` : "";
+        return `<div class="info-dok info-${item.format} ukuran-${ukuran}">${kepala}<div class="info-badan">${blok}</div></div>`;
+    }
 
     function daftarHari() {
         return Object.keys(semua || {}).map(Number).sort((a, b) => a - b);
@@ -42,20 +82,32 @@
     function render() {
         const wrap = $("#isiDokkai");
         if (!wrap || !semua) return;
-        const hari = semua[hariAktif];
+        if (mode === "info" && !info) { muatInfo().then(render); return; }
+        const hari = itemAktif();
+        const infoMode = mode === "info";
         if (!hari) { wrap.innerHTML = '<div class="dokkai-kosong">Materi untuk hari ini belum ada 🙈</div>'; return; }
         const hasil = bacaHasil();
+        const hasilInfo = bacaHasilInfo();
         const hariList = daftarHariTerbuka();
         const terkunci = hariTerkunci();
 
         let html = `
         <div class="kartu dokkai-header">
             <h2>📖 読解 · Dokkai</h2>
-            <p class="catatan">Bacaan + soal pemahaman, temanya sama dengan tema kosakata hari itu.
-            Baca dulu tanpa lihat artinya, baru jawab 3 soal di bawah 👇</p>
+            <div class="dokkai-mode" role="tablist" aria-label="Jenis bacaan">
+                <button type="button" role="tab" data-mode="harian" aria-selected="${!infoMode}" class="${infoMode ? "" : "aktif"}">📖 Bacaan harian</button>
+                <button type="button" role="tab" data-mode="info" aria-selected="${infoMode}" class="${infoMode ? "aktif" : ""}">✉️ Email &amp; info</button>
+            </div>
+            <p class="catatan">${infoMode
+                ? "Latihan 情報検索 seperti di JLPT: email, poster, dan jadwal. Cari informasi yang ditanya, lalu jawab soalnya 👇"
+                : "Bacaan + soal pemahaman per hari. Baca dulu tanpa lihat artinya, baru jawab soal di bawah 👇"}</p>
             <div id="dokkaiKunci"></div>
             <div class="dokkai-chips">
-                ${hariList.map((d) => {
+                ${infoMode ? info.map((x) => {
+                    const selesai = hasilInfo[x.id];
+                    return `<button class="dokkai-chip ${x.id === infoAktif ? "aktif" : ""} ${selesai ? "selesai" : ""}" data-info="${esc(x.id)}">
+                        ${ikonInfo(x)} ${esc(LABEL[x.format] || "")}${selesai ? " ✓" : ""}<span class="dokkai-tema">${esc(x.judul)}</span></button>`;
+                }).join("") : hariList.map((d) => {
                     const h = semua[d];
                     const selesai = hasil[d];
                     return `<button class="dokkai-chip ${d === hariAktif ? "aktif" : ""} ${selesai ? "selesai" : ""}" data-hari="${d}">
@@ -91,8 +143,10 @@
 
         <div class="kartu dokkai-bacaan">
             <div class="dokkai-judul">${pakaiFurigana ? hari.judul_furi || esc(hari.judul) : esc(hari.judul)}</div>
-            <div class="catatan">Hari ${hari.day} · ${esc(hari.tema_jp)}（${esc(hari.tema_id)}）</div>
-            <div class="dokkai-teks ukuran-${ukuran}">${(pakaiFurigana && hari.furi ? hari.furi : esc(hari.teks)).replace(/\n\n/g, "</p><p>").replace(/^/, "<p>") + "</p>"}</div>
+            ${infoMode
+                ? `<div class="catatan">${ikonInfo(hari)} ${esc(hari.tema_id)}</div>${htmlInfo(hari)}`
+                : `<div class="catatan">Hari ${hari.day} · ${esc(hari.tema_jp)}（${esc(hari.tema_id)}）</div>
+            <div class="dokkai-teks ukuran-${ukuran}">${(pakaiFurigana && hari.furi ? hari.furi : esc(hari.teks)).replace(/\n\n/g, "</p><p>").replace(/^/, "<p>") + "</p>"}</div>`}
             ${hari.kotoba && hari.kotoba.length ? `<div class="dokkai-kotoba">
                 <div class="label-kecil">KATA PENTING</div>
                 ${hari.kotoba.map((k) => `<span class="dokkai-kata"><b>${esc(k.kata)}</b> ${esc(k.arti)}</span>`).join("")}
@@ -122,7 +176,7 @@
 
         wrap.innerHTML = html;
         const kotakKunci = $("#dokkaiKunci");
-        if (kotakKunci && window.N3Unlock) {
+        if (kotakKunci && window.N3Unlock && !infoMode) {
             const note = window.N3Unlock.catatan(terkunci.length ? terkunci[0] : 0, terkunci.length, () => {
                 if (!hariList.length) {
                     const baru = daftarHariTerbuka();
@@ -139,7 +193,17 @@
 
     function pasangAksi() {
         document.querySelectorAll("#isiDokkai .dokkai-chip").forEach((b) =>
-            b.addEventListener("click", () => pilihHari(Number(b.dataset.hari))));
+            b.addEventListener("click", () => {
+                if (b.dataset.info) { infoAktif = b.dataset.info; jawaban = {}; diperiksa = false; render(); }
+                else pilihHari(Number(b.dataset.hari));
+            }));
+        document.querySelectorAll("#isiDokkai .dokkai-mode button").forEach((b) =>
+            b.addEventListener("click", () => {
+                if (b.dataset.mode === mode) return;
+                mode = b.dataset.mode; jawaban = {}; diperiksa = false;
+                try { localStorage.setItem("n3_dokkai_mode", mode); } catch (e) {}
+                render();
+            }));
 
         const bf = $("#btnFurigana");
         if (bf) bf.addEventListener("click", () => { pakaiFurigana = !pakaiFurigana; render(); });
@@ -166,7 +230,7 @@
     }
 
     function periksa() {
-        const hari = semua[hariAktif];
+        const hari = itemAktif();
         if (!hari) return;
         if (Object.keys(jawaban).length < hari.soal.length) {
             alert(`Masih ada soal yang belum dijawab (${Object.keys(jawaban).length}/${hari.soal.length}) 💪`);
@@ -193,21 +257,24 @@
         });
 
         const total = hari.soal.length;
-        const hasil = bacaHasil();
-        const lama = hasil[hariAktif];
-        if (!lama || benar > lama.benar) hasil[hariAktif] = { benar, total, tgl: new Date().toISOString().slice(0, 10) };
-        simpanHasil(hasil);
+        const infoMode = mode === "info";
+        const kunci = infoMode ? hari.id : hariAktif;
+        const hasil = infoMode ? bacaHasilInfo() : bacaHasil();
+        const lama = hasil[kunci];
+        if (!lama || benar > lama.benar) hasil[kunci] = { benar, total, tgl: new Date().toISOString().slice(0, 10) };
+        (infoMode ? simpanHasilInfo : simpanHasil)(hasil);
 
         const skor = $("#dokkai-skor");
         if (skor) {
             const persen = Math.round((benar / total) * 100);
             skor.innerHTML = `<div class="dokkai-skor">
                 <b>${benar}/${total} (${persen}%)</b>
-                ${benar === total ? "🎉 Sempurna! Bacaan ini sudah kamu kuasai." : benar >= 2 ? "Bagus! Baca ulang bagian yang salah ya." : "Belum apa-apa — baca pelan-pelan lagi, lalu coba ulang 🙂"}
-                <div class="catatan">Skor terbaikmu untuk Hari ${hariAktif} disimpan di HP ini.</div>
+                ${benar === total ? "🎉 Sempurna! Bacaan ini sudah kamu kuasai." : benar * 2 >= total ? "Bagus! Baca ulang bagian yang salah ya." : "Belum apa-apa — baca pelan-pelan lagi, lalu coba ulang 🙂"}
+                <div class="catatan">Skor terbaikmu untuk ${infoMode ? esc(hari.judul) : "Hari " + hariAktif} disimpan di HP ini.</div>
             </div>`;
         }
-        const chip = document.querySelector(`#isiDokkai .dokkai-chip[data-hari="${hariAktif}"]`);
+        const chip = document.querySelector(infoMode ? `#isiDokkai .dokkai-chip[data-info="${hari.id}"]`
+            : `#isiDokkai .dokkai-chip[data-hari="${hariAktif}"]`);
         if (chip && !chip.classList.contains("selesai")) { chip.classList.add("selesai"); chip.innerHTML += " ✓"; }
         // kartu tugas harian di bawah kalender ikut diperbarui
         if (typeof window.renderTugasHari === "function") { window.renderTugasHari(); }
@@ -218,9 +285,9 @@
         fetch((function () {                       /* berkas bacaan mengikuti tingkat halaman */
         const lv = String(window.N3_LEVEL || "").toUpperCase()
             || String(localStorage.getItem("n3_level") || "").toUpperCase() || "N3";
-        return lv === "N5" ? "../aset/dokkai-n5.json?v=1"
-             : lv === "N4" ? "../aset/dokkai-n4.json?v=1"
-             : "../aset/dokkai.json?v=12";
+        return lv === "N5" ? "../aset/dokkai-n5.json?v=3"
+             : lv === "N4" ? "../aset/dokkai-n4.json?v=3"
+             : "../aset/dokkai.json?v=14";
     })())
             .then((r) => (r.ok ? r.json() : {}))
             .then((json) => {

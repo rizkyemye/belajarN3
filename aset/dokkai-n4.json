@@ -5,7 +5,7 @@
   "tema_id": "Keluarga dan Oleh-oleh",
   "judul": "おみやげとおいわい",
   "teks": "このごろ、アメリカからアジアへアルバイトに来る若い人が多いです。わたしのうちにも、アフリカから来たおじょうさんがいます。あの人はとてもうまい日本語を話しますが、ときどきおかしいことを言います。\n\nきのう、その人はガラスのおもちゃとケーキをおみやげにくださいました。あかちゃんがいるので、おいわいもいっしょにあげました。おかげで、うちの中は花やカーテンでいっぱいです。うれしいです。",
-  "furi": "",
+  "furi": "このごろ、アメリカからアジアへアルバイトに<ruby>来<rt>く</rt></ruby>る<ruby>若<rt>わか</rt></ruby>い<ruby>人<rt>ひと</rt></ruby>が<ruby>多<rt>おお</rt></ruby>いです。わたしのうちにも、アフリカから<ruby>来<rt>き</rt></ruby>たおじょうさんがいます。あの<ruby>人<rt>ひと</rt></ruby>はとてもうまい<ruby>日本<rt>にほん</rt></ruby><ruby>語<rt>ご</rt></ruby>を<ruby>話<rt>はな</rt></ruby>しますが、ときどきおかしいことを<ruby>言<rt>い</rt></ruby>います。\n\nきのう、その<ruby>人<rt>ひと</rt></ruby>はガラスのおもちゃとケーキをおみやげにくださいました。あかちゃんがいるので、おいわいもいっしょにあげました。おかげで、うちの<ruby>中<rt>なか</rt></ruby>は<ruby>花<rt>はな</rt></ruby>やカーテンでいっぱいです。うれしいです。",
   "terjemahan": "Belakangan ini, banyak orang muda yang datang dari Amerika ke Asia untuk bekerja paruh waktu. Di rumah saya juga ada seorang anak perempuan yang datang dari Afrika. Orang itu berbicara bahasa Jepang dengan sangat mahir, tetapi kadang-kadang mengatakan hal yang aneh.\n\nKemarin, orang itu memberi saya mainan dari kaca dan kue sebagai oleh-oleh. Karena ada bayi, saya juga memberikan ucapan selamat bersamanya. Berkat itu, di dalam rumah penuh dengan bunga dan tirai. Saya senang.",
   "soal": [
    {
@@ -18,7 +18,7 @@
     ],
     "jawab": 1,
     "bahas": "Teks menyebutkan 'アメリカからアジアへアルバイトに来る若い人が多い' (banyak orang muda datang dari Amerika ke Asia untuk kerja paruh waktu).",
-    "t_furi": ""
+    "t_furi": "このごろ、どこからアジアへアルバイトに<ruby>来<rt>く</rt></ruby>る<ruby>若<rt>わか</rt></ruby>い<ruby>人<rt>ひと</rt></ruby>が<ruby>多<rt>おお</rt></ruby>いですか。"
    },
    {
     "t": "その人はどんな日本語を話しますか。",
@@ -30,7 +30,7 @@
     ],
     "jawab": 1,
     "bahas": "Teks menyebutkan 'あの人はとてもうまい日本語を話します' (orang itu berbicara bahasa Jepang dengan sangat mahir).",
-    "t_furi": ""
+    "t_furi": "その<ruby>人<rt>ひと</rt></ruby>はどんな<ruby>日本<rt>にほん</rt></ruby><ruby>語<rt>ご</rt></ruby>を<ruby>話<rt>はな</rt></ruby>しますか。"
    },
    {
     "t": "その人は何をおみやげにくださいましたか。",
@@ -42,9 +42,10 @@
     ],
     "jawab": 2,
     "bahas": "Teks menyebutkan 'ガラスのおもちゃとケーキをおみやげにくださいました' (memberi mainan kaca dan kue sebagai oleh-oleh).",
-    "t_furi": ""
+    "t_furi": "その<ruby>人<rt>ひと</rt></ruby>は<ruby>何<rt>なに</rt></ruby>をおみやげにくださいましたか。"
    }
-  ]
+  ],
+  "judul_furi": "おみやげとおいわい"
  },
  "2": {
   "day": 2,
@@ -52,7 +53,7 @@
   "tema_id": "Akhir pekan bersama teman",
   "judul": "すばらしい週末",
   "teks": "これから、わたしの週末について話します。土曜日に、友だちとコンサートに行くつもりです。それに、前からすばらしいステーキを食べたいと思っていました。それで、コンサートのあとで、レストランへ行きます。\n\nさっき、友だちに電話しました。すると、友だちは「サンドイッチとサラダも食べよう」と言いました。なるほど、いい考えです。でも、わたしはサンダルをはいていましたから、しっかり歩けるか心配です。しばらくテニスをしていませんから、ぜんぜん運動していません。だから、そろそろ運動するつもりです。ぜひ、いっしょに来てください。",
-  "furi": "",
+  "furi": "これから、わたしの<ruby>週末<rt>しゅうまつ</rt></ruby>について<ruby>話<rt>はな</rt></ruby>します。<ruby>土曜<rt>どよう</rt></ruby><ruby>日<rt>び</rt></ruby>に、<ruby>友<rt>とも</rt></ruby>だちとコンサートに<ruby>行<rt>い</rt></ruby>くつもりです。それに、<ruby>前<rt>まえ</rt></ruby>からすばらしいステーキを<ruby>食<rt>た</rt></ruby>べたいと<ruby>思<rt>おも</rt></ruby>っていました。それで、コンサートのあとで、レストランへ<ruby>行<rt>い</rt></ruby>きます。\n\nさっき、<ruby>友<rt>とも</rt></ruby>だちに<ruby>電話<rt>でんわ</rt></ruby>しました。すると、<ruby>友<rt>とも</rt></ruby>だちは「サンドイッチとサラダも<ruby>食<rt>た</rt></ruby>べよう」と<ruby>言<rt>い</rt></ruby>いました。なるほど、いい<ruby>考<rt>かんが</rt></ruby>えです。でも、わたしはサンダルをはいていましたから、しっかり<ruby>歩<rt>ある</rt></ruby>けるか<ruby>心配<rt>しんぱい</rt></ruby>です。しばらくテニスをしていませんから、ぜんぜん<ruby>運動<rt>うんどう</rt></ruby>していません。だから、そろそろ<ruby>運動<rt>うんどう</rt></ruby>するつもりです。ぜひ、いっしょに<ruby>来<rt>き</rt></ruby>てください。",
   "terjemahan": "Mulai sekarang, saya akan bercerita tentang akhir pekan saya. Pada hari Sabtu, saya berencana pergi ke konser bersama teman. Selain itu, sejak dulu saya ingin makan steak yang luar biasa. Karena itu, setelah konser, kami akan pergi ke restoran.\n\nTadi saya menelepon teman. Ternyata, teman saya berkata, \"Ayo makan sandwich dan salad juga.\" Benar juga, ide yang bagus. Tetapi, karena saya memakai sandal, saya khawatir apakah bisa berjalan dengan mantap. Sudah lama saya tidak bermain tenis, jadi sama sekali tidak berolahraga. Karena itu, sudah waktunya saya berencana berolahraga. Tolong, datanglah bersama saya.",
   "soal": [
    {
@@ -65,7 +66,7 @@
     ],
     "jawab": 1,
     "bahas": "Teks menyebutkan '土曜日に、友だちとコンサートに行くつもりです' (Sabtu berencana pergi ke konser bersama teman), jadi jawabannya konser.",
-    "t_furi": ""
+    "t_furi": "この<ruby>人<rt>ひと</rt></ruby>は<ruby>土曜<rt>どよう</rt></ruby><ruby>日<rt>び</rt></ruby>に<ruby>何<rt>なに</rt></ruby>をしますか。"
    },
    {
     "t": "友だちは何を食べようと言いましたか。",
@@ -77,7 +78,7 @@
     ],
     "jawab": 2,
     "bahas": "Teman berkata 'サンドイッチとサラダも食べよう' (ayo makan sandwich dan salad juga), jadi jawabannya sandwich dan salad.",
-    "t_furi": ""
+    "t_furi": "<ruby>友<rt>とも</rt></ruby>だちは<ruby>何<rt>なに</rt></ruby>を<ruby>食<rt>た</rt></ruby>べようと<ruby>言<rt>い</rt></ruby>いましたか。"
    },
    {
     "t": "この人は今、どんな状態ですか。",
@@ -89,9 +90,10 @@
     ],
     "jawab": 1,
     "bahas": "Teks menyebutkan 'ぜんぜん運動していません' (sama sekali tidak berolahraga), jadi jawabannya sama sekali tidak berolahraga.",
-    "t_furi": ""
+    "t_furi": "この<ruby>人<rt>ひと</rt></ruby>は<ruby>今<rt>いま</rt></ruby>、どんな<ruby>状態<rt>じょうたい</rt></ruby>ですか。"
    }
-  ]
+  ],
+  "judul_furi": "すばらしい<ruby>週末<rt>しゅうまつ</rt></ruby>"
  },
  "3": {
   "day": 3,
@@ -99,7 +101,7 @@
   "tema_id": "Kehidupan dan Pekerjaan",
   "judul": "はじめてのパート",
   "teks": "田中さんは、あんしんして働ける ビル で パート をしています。まいにち パソコン や ファックス を つかって、いっしょうけんめい はたらきます。ゆうべ は あめ で ぬれて、のど も いたく なりましたが、あさ は もうすぐ はじまる 会議 の ため に、やっと 会社 へ いきました。\n\nきのう、おかあさんから ぶどう と きれいな ハンドバッグ を もらいました。ピアノ を ひく とき、その ハンドバッグ を つかいます。もし ひま なら、いちど うち へ きて、いっしょに れんしゅう しましょう。もちろん、ひげ を そった あとで、レジ で はらう の も わすれないで ください。",
-  "furi": "",
+  "furi": "<ruby>田中<rt>たなか</rt></ruby>さんは、あんしんして<ruby>働<rt>はたら</rt></ruby>ける ビル で パート をしています。まいにち パソコン や ファックス を つかって、いっしょうけんめい はたらきます。ゆうべ は あめ で ぬれて、のど も いたく なりましたが、あさ は もうすぐ はじまる <ruby>会議<rt>かいぎ</rt></ruby> の ため に、やっと <ruby>会社<rt>かいしゃ</rt></ruby> へ いきました。\n\nきのう、おかあさんから ぶどう と きれいな ハンドバッグ を もらいました。ピアノ を ひく とき、その ハンドバッグ を つかいます。もし ひま なら、いちど うち へ きて、いっしょに れんしゅう しましょう。もちろん、ひげ を そった あとで、レジ で はらう の も わすれないで ください。",
   "terjemahan": "Tanaka bekerja paruh waktu di sebuah gedung tempat ia bisa bekerja dengan tenang. Setiap hari ia menggunakan komputer dan faks, dan bekerja dengan sungguh-sungguh. Tadi malam hujan dan ia basah kuyup, tenggorokannya juga menjadi sakit, tetapi pagi ini demi rapat yang akan segera dimulai, ia akhirnya pergi ke kantor.\n\nKemarin, ia menerima anggur dan sebuah tas tangan yang cantik dari ibunya. Saat bermain piano, ia menggunakan tas tangan itu. Kalau kamu punya waktu luang, sekali saja datanglah ke rumahku, mari kita berlatih bersama. Tentu saja, setelah mencukur kumis, jangan lupa juga untuk membayar di kasir.",
   "soal": [
    {
@@ -112,7 +114,7 @@
     ],
     "jawab": 0,
     "bahas": "Teks menyebutkan '田中さんは、あんしんして働ける ビル で パート をしています' (Tanaka bekerja paruh waktu di gedung tempat ia bisa bekerja dengan tenang).",
-    "t_furi": ""
+    "t_furi": "<ruby>田中<rt>たなか</rt></ruby>さんは どこで パート を していますか。"
    },
    {
     "t": "田中さんは きのう なに を もらいましたか。",
@@ -124,7 +126,7 @@
     ],
     "jawab": 2,
     "bahas": "Teks menyebutkan 'きのう、おかあさんから ぶどう と きれいな ハンドバッグ を もらいました' (Kemarin ia menerima anggur dan tas tangan yang cantik dari ibunya).",
-    "t_furi": ""
+    "t_furi": "<ruby>田中<rt>たなか</rt></ruby>さんは きのう なに を もらいましたか。"
    },
    {
     "t": "この 人は どうして あさ 会社 へ いきましたか。",
@@ -136,9 +138,10 @@
     ],
     "jawab": 1,
     "bahas": "Teks menyebutkan 'あさ は もうすぐ はじまる 会議 の ため に、やっと 会社 へ いきました' (Pagi ini demi rapat yang akan segera dimulai, ia akhirnya pergi ke kantor).",
-    "t_furi": ""
+    "t_furi": "この <ruby>人<rt>ひと</rt></ruby>は どうして あさ <ruby>会社<rt>かいしゃ</rt></ruby> へ いきましたか。"
    }
-  ]
+  ],
+  "judul_furi": "はじめてのパート"
  },
  "4": {
   "day": 4,
@@ -146,7 +149,7 @@
   "tema_id": "Kehidupan Apartemen dan Akhir Pekan",
   "judul": "わたしのげしゅく生活",
   "teks": "わたしは駅のちかくのアパートにすんでいます。へやには小さいおしいれがあって、そのおくにしたぎをおいてあります。まいあさ、おくじょうにのぼって、うんどうをします。くもの多い日は、とおくの山がよく見えます。\n\nせんしゅう、かいぎしつでかちょうとかいわをしました。かいぎは一時間すぎて、とてもつかれました。よる、かいがんをまわって、しおのにおいをかむと、よろこぶきもちになります。たのしみは、ひらいた店でかんたんなごはんをたべることです。",
-  "furi": "",
+  "furi": "わたしは<ruby>駅<rt>えき</rt></ruby>のちかくのアパートにすんでいます。へやには<ruby>小<rt>ちい</rt></ruby>さいおしいれがあって、そのおくにしたぎをおいてあります。まいあさ、おくじょうにのぼって、うんどうをします。くもの<ruby>多<rt>おお</rt></ruby>い<ruby>日<rt>ひ</rt></ruby>は、とおくの<ruby>山<rt>やま</rt></ruby>がよく<ruby>見<rt>み</rt></ruby>えます。\n\nせんしゅう、かいぎしつでかちょうとかいわをしました。かいぎは<ruby>一<rt>いち</rt></ruby><ruby>時間<rt>じかん</rt></ruby>すぎて、とてもつかれました。よる、かいがんをまわって、しおのにおいをかむと、よろこぶきもちになります。たのしみは、ひらいた<ruby>店<rt>みせ</rt></ruby>でかんたんなごはんをたべることです。",
   "terjemahan": "Saya tinggal di apartemen dekat stasiun. Di kamar ada lemari kecil, dan di bagian dalamnya saya menyimpan pakaian dalam. Setiap pagi saya naik ke atap dan berolahraga. Pada hari yang banyak awan, gunung di kejauhan terlihat jelas.\n\nMinggu lalu, saya berbicara dengan kepala bagian di ruang rapat. Rapat berlangsung lebih dari satu jam, dan saya sangat lelah. Pada malam hari, saat berkeliling di pantai dan menggigit (merasakan) aroma laut, perasaan saya menjadi senang. Kegembiraan saya adalah makan makanan sederhana di toko yang buka.",
   "soal": [
    {
@@ -159,7 +162,7 @@
     ],
     "jawab": 1,
     "bahas": "Teks menyebutkan 'まいあさ、おくじょうにのぼって、うんどうをします' (setiap pagi naik ke atap dan berolahraga), jadi jawabannya おくじょうで.",
-    "t_furi": ""
+    "t_furi": "この<ruby>人<rt>ひと</rt></ruby>はまいあさ、どこでうんどうをしますか。"
    },
    {
     "t": "せんしゅう、この人はだれとかいわをしましたか。",
@@ -171,7 +174,7 @@
     ],
     "jawab": 2,
     "bahas": "Teks menyebutkan 'かいぎしつでかちょうとかいわをしました' (berbicara dengan kepala bagian di ruang rapat), jadi jawabannya かちょうと.",
-    "t_furi": ""
+    "t_furi": "せんしゅう、この<ruby>人<rt>ひと</rt></ruby>はだれとかいわをしましたか。"
    },
    {
     "t": "この人のたのしみは何ですか。",
@@ -183,9 +186,10 @@
     ],
     "jawab": 1,
     "bahas": "Teks menyebutkan 'たのしみは、ひらいた店でかんたんなごはんをたべることです' (kegembiraannya adalah makan makanan sederhana di toko yang buka), jadi jawabannya pilihan kedua.",
-    "t_furi": ""
+    "t_furi": "この<ruby>人<rt>ひと</rt></ruby>のたのしみは<ruby>何<rt>なん</rt></ruby>ですか。"
    }
-  ]
+  ],
+  "judul_furi": "わたしのげしゅく<ruby>生活<rt>せいかつ</rt></ruby>"
  },
  "5": {
   "day": 5,
@@ -193,7 +197,7 @@
   "tema_id": "Perjalanan Musim dan Perasaan",
   "judul": "ひさしぶりの きしゃの たび",
   "teks": "ひさしぶりに きしゃに のって、きんじょの ともだちと たびに いきました。きせつは あきで、まどの そとの けしきは とても きれいでした。でも、きゅうこうに のりおくれて、いそいで えきを はしりました。\n\nきゃくは おおくて、くうきが にがい においでした。わたしは きもちが わるくなり、ぐあいが あく ように みえました。ともだちは 「きみの ために いのるよ」と いって、わたしを おこして くれました。その やさしさに おどろき、きょうみを もちました。",
-  "furi": "",
+  "furi": "ひさしぶりに きしゃに のって、きんじょの ともだちと たびに いきました。きせつは あきで、まどの そとの けしきは とても きれいでした。でも、きゅうこうに のりおくれて、いそいで えきを はしりました。\n\nきゃくは おおくて、くうきが にがい においでした。わたしは きもちが わるくなり、ぐあいが あく ように みえました。ともだちは 「きみの ために いのるよ」と いって、わたしを おこして くれました。その やさしさに おどろき、きょうみを もちました。",
   "terjemahan": "Setelah lama tidak naik kereta, saya pergi bertamasya dengan teman dari lingkungan sekitar. Musimnya musim gugur, dan pemandangan di luar jendela sangat indah. Tetapi, saya ketinggalan kereta cepat dan berlari tergesa-gesa di stasiun.\n\nPenumpangnya banyak, dan udaranya berbau pahit. Saya merasa tidak enak badan, dan tampak kondisi saya memburuk. Teman saya berkata, \"Aku akan mendoakanmu,\" dan membangunkan saya. Saya terkejut dengan kebaikan itu, dan menjadi tertarik.",
   "soal": [
    {
@@ -232,7 +236,8 @@
     "bahas": "Teks menyebutkan わたしを おこして くれました (membangunkan saya), jadi jawabannya おこして くれた.",
     "t_furi": "ともだちは この ひとに なにを しましたか。"
    }
-  ]
+  ],
+  "judul_furi": "ひさしぶりの きしゃの たび"
  },
  "6": {
   "day": 6,
@@ -240,7 +245,7 @@
   "tema_id": "Kota Industri dan Pelabuhan",
   "judul": "ちちの こうじょう",
   "teks": "ちちは こうむいんです。まいにち こうつうで みなとに むかいます。みなとの ちかくに こうじょうが たくさん あります。\n\nこんや、ちちは こうぎを おこないます。こうぎは こうがいの こうこうせいも さんかします。さいきん、こうぎょうの こしょうが おおくて、みんなで かんがえています。",
-  "furi": "",
+  "furi": "ちちは こうむいんです。まいにち こうつうで みなとに むかいます。みなとの ちかくに こうじょうが たくさん あります。\n\nこんや、ちちは こうぎを おこないます。こうぎは こうがいの こうこうせいも さんかします。さいきん、こうぎょうの こしょうが おおくて、みんなで かんがえています。",
   "terjemahan": "Ayah saya adalah pegawai negeri. Setiap hari ia pergi ke pelabuhan dengan transportasi umum. Di dekat pelabuhan ada banyak pabrik.\n\nMalam ini, ayah akan mengadakan ceramah. Ceramah itu juga diikuti oleh siswa SMA di pinggiran kota. Akhir-akhir ini, kerusakan di industri banyak, jadi semua orang sedang memikirkannya.",
   "soal": [
    {
@@ -277,9 +282,10 @@
     ],
     "jawab": 1,
     "bahas": "Teks menyebutkan 'こんや、ちちは こうぎを おこないます' (malam ini ayah mengadakan ceramah).",
-    "t_furi": ""
+    "t_furi": "こんや、ちちは なにを おこないますか。"
    }
-  ]
+  ],
+  "judul_furi": "ちちの こうじょう"
  },
  "7": {
   "day": 7,
@@ -287,7 +293,7 @@
   "tema_id": "Cita-cita dan kehidupan sehari-hari",
   "judul": "しょうらいのゆめ",
   "teks": "わたしは毎日、しょうがっこうで べんきょうしています。しゅみは じゅうどうで、まいにち れんしゅうして、しあいに かつために がんばっています。でも、この しゅうかんは しけんが あって、とても いそがしいです。\n\nしょうらい、わたしは はいしゃに なりたいです。そのために、しゅっせきを たいせつにして、じゅんびを しっかり します。もし しっぱいしても、すぐに あやまって、また がんばります。ちちは じむしょで はたらいていて、わたしの ゆめを おうえんして くれます。",
-  "furi": "",
+  "furi": "わたしは<ruby>毎日<rt>まいにち</rt></ruby>、しょうがっこうで べんきょうしています。しゅみは じゅうどうで、まいにち れんしゅうして、しあいに かつために がんばっています。でも、この しゅうかんは しけんが あって、とても いそがしいです。\n\nしょうらい、わたしは はいしゃに なりたいです。そのために、しゅっせきを たいせつにして、じゅんびを しっかり します。もし しっぱいしても、すぐに あやまって、また がんばります。ちちは じむしょで はたらいていて、わたしの ゆめを おうえんして くれます。",
   "terjemahan": "Saya setiap hari belajar di sekolah dasar. Hobi saya adalah judo, dan saya berlatih setiap hari, berusaha keras untuk menang dalam pertandingan. Tetapi, minggu ini ada ujian, jadi saya sangat sibuk.\n\nDi masa depan, saya ingin menjadi dokter gigi. Untuk itu, saya menghargai kehadiran dan mempersiapkan diri dengan baik. Jika pun gagal, saya akan segera meminta maaf dan berusaha lagi. Ayah saya bekerja di kantor, dan mendukung cita-cita saya.",
   "soal": [
    {
@@ -326,7 +332,8 @@
     "bahas": "Teks menyebutkan 'しょうらい、わたしは はいしゃに なりたいです' (di masa depan, saya ingin menjadi dokter gigi).",
     "t_furi": "この ひとの しょうらいの ゆめは なんですか。"
    }
-  ]
+  ],
+  "judul_furi": "しょうらいのゆめ"
  },
  "8": {
   "day": 8,
@@ -334,7 +341,7 @@
   "tema_id": "Kehidupan dan Hati di Masa Lalu",
   "judul": "むかしの いえと せいかつ",
   "teks": "むかし、日本の いえには たたみが ありました。たたみの へやには にんぎょうや はなを かざる ことが おおかったです。ちいさい あかんぼうが いる ばあい、おやは とても しんせつに せわを しました。\n\nその じだい、せいかつは いまより たいへんでしたが、こころは ふかく、人と 人との つながりが ありました。人々は じんじゃに のぼって、ほしに いのりました。せかいが すすむ 中で、むかしの ただしい こころを わすれない ことが たいせつです。",
-  "furi": "",
+  "furi": "むかし、<ruby>日本<rt>にほん</rt></ruby>の いえには たたみが ありました。たたみの へやには にんぎょうや はなを かざる ことが おおかったです。ちいさい あかんぼうが いる ばあい、おやは とても しんせつに せわを しました。\n\nその じだい、せいかつは いまより たいへんでしたが、こころは ふかく、<ruby>人<rt>ひと</rt></ruby>と <ruby>人<rt>ひと</rt></ruby>との つながりが ありました。<ruby>人々<rt>ひとびと</rt></ruby>は じんじゃに のぼって、ほしに いのりました。せかいが すすむ <ruby>中<rt>なか</rt></ruby>で、むかしの ただしい こころを わすれない ことが たいせつです。",
   "terjemahan": "Dahulu, di rumah-rumah Jepang terdapat tatami. Di kamar tatami, seringkali dipajang boneka dan bunga. Dalam kasus ada bayi kecil, orang tua merawatnya dengan sangat baik.\n\nPada zaman itu, kehidupan lebih sulit daripada sekarang, tetapi hatinya dalam, dan ada hubungan antar manusia. Orang-orang naik ke kuil untuk berdoa kepada bintang. Di tengah dunia yang terus maju, penting untuk tidak melupakan hati yang benar dari masa lalu.",
   "soal": [
    {
@@ -347,7 +354,7 @@
     ],
     "jawab": 1,
     "bahas": "Teks menyebutkan 'むかし、日本の いえには たたみが ありました' (Dahulu, di rumah Jepang ada tatami). Jadi jawabannya たたみ.",
-    "t_furi": ""
+    "t_furi": "むかしの <ruby>日本<rt>にほん</rt></ruby>の いえには <ruby>何<rt>なに</rt></ruby>が ありましたか。"
    },
    {
     "t": "ちいさい あかんぼうが いる ばあい、おやは どう しましたか。",
@@ -373,7 +380,8 @@
     "bahas": "Paragraf terakhir menyatakan 'むかしの ただしい こころを わすれない ことが たいせつです' (penting untuk tidak melupakan hati yang benar dari masa lalu). Jadi jawabannya pilihan ke-2.",
     "t_furi": "この ぶんしょうの ないようと あうものは どれですか。"
    }
-  ]
+  ],
+  "judul_furi": "むかしの いえと せいかつ"
  },
  "9": {
   "day": 9,
@@ -381,7 +389,7 @@
   "tema_id": "Keluarga dan Hal yang Penting",
   "judul": "そふとそぼの おくりもの",
   "teks": "わたしの そふと そぼは ちゅうがっこうの せんせいでした。せんそうの あと、たいへんな ときも ありましたが、いつも ていねいに せつめいして くれました。そふは だんせいで、そぼは きものを つくるのが じょうずでした。\n\nひるやすみに ともだちと そうだんして、たいふうの ひは たいいんした せんぱいに おくりものを おくる ことに しました。ちゅうしゃじょうの ちかくで くさを さがして、むしを 見つけました。その 日は だいぶ さわぎましたが、とても だいじな 一日に なりました。",
-  "furi": "",
+  "furi": "わたしの そふと そぼは ちゅうがっこうの せんせいでした。せんそうの あと、たいへんな ときも ありましたが、いつも ていねいに せつめいして くれました。そふは だんせいで、そぼは きものを つくるのが じょうずでした。\n\nひるやすみに ともだちと そうだんして、たいふうの ひは たいいんした せんぱいに おくりものを おくる ことに しました。ちゅうしゃじょうの ちかくで くさを さがして、むしを <ruby>見<rt>み</rt></ruby>つけました。その <ruby>日<rt>ひ</rt></ruby>は だいぶ さわぎましたが、とても だいじな <ruby>一日<rt>いちにち</rt></ruby>に なりました。",
   "terjemahan": "Kakek dan nenek saya adalah guru SMP. Setelah perang, ada juga masa-masa sulit, tetapi mereka selalu menjelaskan dengan sopan. Kakek adalah seorang pria, dan nenek pandai membuat kimono.\n\nSaat istirahat siang, saya berdiskusi dengan teman, dan memutuskan untuk mengirim hadiah kepada senior yang dirawat inap pada hari topan. Di dekat tempat parkir, saya mencari rumput dan menemukan serangga. Hari itu cukup ramai, tetapi menjadi hari yang sangat penting.",
   "soal": [
    {
@@ -394,7 +402,7 @@
     ],
     "jawab": 1,
     "bahas": "Teks menyebutkan 'そふと そぼは ちゅうがっこうの せんせいでした' (kakek dan nenek adalah guru SMP).",
-    "t_furi": ""
+    "t_furi": "そふと そぼは <ruby>何<rt>なん</rt></ruby>の せんせいでしたか。"
    },
    {
     "t": "せんぱいに 何を おくりますか。",
@@ -406,7 +414,7 @@
     ],
     "jawab": 2,
     "bahas": "Teks menyebutkan 'せんぱいに おくりものを おくる ことに しました' (memutuskan mengirim hadiah kepada senior).",
-    "t_furi": ""
+    "t_furi": "せんぱいに <ruby>何<rt>なに</rt></ruby>を おくりますか。"
    },
    {
     "t": "むしを どこで 見つけましたか。",
@@ -418,9 +426,10 @@
     ],
     "jawab": 0,
     "bahas": "Teks menyebutkan 'ちゅうしゃじょうの ちかくで くさを さがして、むしを 見つけました' (di dekat tempat parkir mencari rumput dan menemukan serangga).",
-    "t_furi": ""
+    "t_furi": "むしを どこで <ruby>見<rt>み</rt></ruby>つけましたか。"
    }
-  ]
+  ],
+  "judul_furi": "そふとそぼの おくりもの"
  },
  "10": {
   "day": 10,
@@ -428,7 +437,7 @@
   "tema_id": "Kebun Binatang dan Kota Tradisional",
   "judul": "にちようびの でんぽう",
   "teks": "にちようび、わたしは どうぶつえんへ 行きました。とちゅうで とっきゅうに のって、えきで おりました。どうぶつえんでは めずらしい どうぐを つかった てんらんかいが ありました。てんいんが ゆっくり はつおんして、こたえを つたえて くれました。\n\nその あと、いなかの しまへ 行って、でんとうの まつりを はいけんしました。どろぼうが かみを ぬすんで にげましたが、けいさつが すぐ つかまえました。てんきよほうでは あめが ふると 言いましたから、わたしは かさを つけて、うちへ とまりました。",
-  "furi": "",
+  "furi": "にちようび、わたしは どうぶつえんへ <ruby>行<rt>い</rt></ruby>きました。とちゅうで とっきゅうに のって、えきで おりました。どうぶつえんでは めずらしい どうぐを つかった てんらんかいが ありました。てんいんが ゆっくり はつおんして、こたえを つたえて くれました。\n\nその あと、いなかの しまへ <ruby>行<rt>い</rt></ruby>って、でんとうの まつりを はいけんしました。どろぼうが かみを ぬすんで にげましたが、けいさつが すぐ つかまえました。てんきよほうでは あめが ふると <ruby>言<rt>い</rt></ruby>いましたから、わたしは かさを つけて、うちへ とまりました。",
   "terjemahan": "Pada hari Minggu, saya pergi ke kebun binatang. Di tengah perjalanan saya naik kereta ekspres khusus, lalu turun di stasiun. Di kebun binatang ada pameran yang menggunakan alat langka. Pramuniaga mengucapkan dengan perlahan dan menyampaikan jawabannya kepada saya.\n\nSetelah itu, saya pergi ke pulau di pedesaan dan melihat festival tradisional. Seorang pencuri mencuri kertas dan melarikan diri, tetapi polisi segera menangkapnya. Ramalan cuaca mengatakan akan turun hujan, jadi saya memasang payung dan menginap di rumah.",
   "soal": [
    {
@@ -441,7 +450,7 @@
     ],
     "jawab": 1,
     "bahas": "Teks menyebutkan 'とっきゅうに のって' (naik kereta ekspres khusus), jadi jawabannya adalah naik tokkyuu.",
-    "t_furi": ""
+    "t_furi": "わたしは どうやって どうぶつえんへ <ruby>行<rt>い</rt></ruby>きましたか。"
    },
    {
     "t": "てんらんかいで 何を つかいましたか。",
@@ -453,7 +462,7 @@
     ],
     "jawab": 1,
     "bahas": "Teks menyebutkan 'めずらしい どうぐを つかった てんらんかい', jadi yang digunakan adalah alat langka.",
-    "t_furi": ""
+    "t_furi": "てんらんかいで <ruby>何<rt>なに</rt></ruby>を つかいましたか。"
    },
    {
     "t": "てんきよほうは 何と 言いましたか。",
@@ -465,9 +474,10 @@
     ],
     "jawab": 2,
     "bahas": "Teks menyebutkan 'てんきよほうでは あめが ふると 言いました', jadi ramalan cuaca mengatakan akan hujan.",
-    "t_furi": ""
+    "t_furi": "てんきよほうは <ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いましたか。"
    }
-  ]
+  ],
+  "judul_furi": "にちようびの でんぽう"
  },
  "11": {
   "day": 11,
@@ -475,7 +485,7 @@
   "tema_id": "Budaya dan Kehidupan",
   "judul": "びじゅつかんの一日",
   "teks": "ぼくはかのじょとびじゅつかんへ行きました。かのじょはうつくしいえを見て、ひじょうにうれしそうでした。でも、ぼくはふくざつなえより、ぶんかの本がすきです。\n\nそのあと、かれらとひこうじょうへ行きました。ぶちょうは「ひつようなしなものはかならずかばんにいれてください」と言いました。ぼくはわすれものをしないように、ふとんの上でかたづけました。",
-  "furi": "",
+  "furi": "ぼくはかのじょとびじゅつかんへ<ruby>行<rt>い</rt></ruby>きました。かのじょはうつくしいえを<ruby>見<rt>み</rt></ruby>て、ひじょうにうれしそうでした。でも、ぼくはふくざつなえより、ぶんかの<ruby>本<rt>ほん</rt></ruby>がすきです。\n\nそのあと、かれらとひこうじょうへ<ruby>行<rt>い</rt></ruby>きました。ぶちょうは「ひつようなしなものはかならずかばんにいれてください」と<ruby>言<rt>い</rt></ruby>いました。ぼくはわすれものをしないように、ふとんの<ruby>上<rt>うえ</rt></ruby>でかたづけました。",
   "terjemahan": "Aku pergi ke museum seni bersama pacarku. Dia terlihat sangat senang melihat lukisan yang indah. Tetapi, aku lebih suka buku budaya daripada lukisan yang rumit.\n\nSetelah itu, aku pergi ke bandara bersama mereka. Kepala departemen berkata, \"Barang yang diperlukan harus selalu dimasukkan ke dalam tas.\" Agar tidak lupa barang, aku merapikan di atas kasur.",
   "soal": [
    {
@@ -500,7 +510,7 @@
     ],
     "jawab": 1,
     "bahas": "Teks menyebutkan 'ひつようなしなものはかならずかばんにいれてください', jadi jawabannya adalah memasukkan barang yang diperlukan ke dalam tas.",
-    "t_furi": ""
+    "t_furi": "ぶちょうは<ruby>何<rt>なん</rt></ruby>と<ruby>言<rt>い</rt></ruby>いましたか。"
    },
    {
     "t": "ぼくはどこでかたづけましたか。",
@@ -514,7 +524,8 @@
     "bahas": "Teks menyebutkan 'ふとんの上でかたづけました', jadi jawabannya adalah di atas kasur.",
     "t_furi": "ぼくはどこでかたづけましたか。"
    }
-  ]
+  ],
+  "judul_furi": "びじゅつかんの<ruby>一日<rt>いちにち</rt></ruby>"
  },
  "12": {
   "day": 12,
@@ -522,7 +533,7 @@
   "tema_id": "Keluarga dan Budaya Tradisional",
   "judul": "ちちのはなし",
   "teks": "ちちはわかいとき、ほんやくのしごとをしていました。そして、まんがをよむのがすきで、よくみそのあじのりょうりをたべながら、よしゅうをしていました。あした、ちちはむすめとりょかんへいきます。りょかんでは、はやしのおとでおどりをおどるよていです。\n\nちちは「やくそくをまもるのは、やくにたつ」といつもいいます。そのわけは、ちいさいときから、もめんのけをたてるしごとをてつだったからです。よる、れいぼうがひえると、ちちはすぐにねむくなり、ゆめをみます。あそびにいくじかんがなくなるのはむりですが、りょうほうをりようするよういをしています。",
-  "furi": "",
+  "furi": "ちちはわかいとき、ほんやくのしごとをしていました。そして、まんがをよむのがすきで、よくみそのあじのりょうりをたべながら、よしゅうをしていました。あした、ちちはむすめとりょかんへいきます。りょかんでは、はやしのおとでおどりをおどるよていです。\n\nちちは「やくそくをまもるのは、やくにたつ」といつもいいます。そのわけは、ちいさいときから、もめんのけをたてるしごとをてつだったからです。よる、れいぼうがひえると、ちちはすぐにねむくなり、ゆめをみます。あそびにいくじかんがなくなるのはむりですが、りょうほうをりようするよういをしています。",
   "terjemahan": "Ayah saya ketika muda bekerja sebagai penerjemah. Dan, dia suka membaca manga, sering sambil makan masakan berasa miso, dia belajar persiapan. Besok, ayah akan pergi ke ryokan bersama putrinya. Di ryokan, rencananya akan menari tarian dengan iringan musik hayashi.\n\nAyah selalu berkata, \"Menepati janji itu berguna.\" Alasannya adalah karena sejak kecil, dia membantu pekerjaan menenun wol kapas. Malam, ketika pendingin ruangan menjadi dingin, ayah langsung mengantuk, dan bermimpi. Waktu untuk pergi bermain menjadi hilang memang tidak mungkin, tetapi dia bersiap untuk memanfaatkan keduanya.",
   "soal": [
    {
@@ -535,7 +546,7 @@
     ],
     "jawab": 1,
     "bahas": "Teks menyebutkan 'ちちはわかいとき、ほんやくのしごとをしていました' (Ayah ketika muda bekerja sebagai penerjemah).",
-    "t_furi": ""
+    "t_furi": "ちちはわかいとき、どんなしごとをしていましたか。"
    },
    {
     "t": "あした、ちちはだれとりょかんへいきますか。",
@@ -547,7 +558,7 @@
     ],
     "jawab": 2,
     "bahas": "Teks menyebutkan 'あした、ちちはむすめとりょかんへいきます' (Besok, ayah pergi ke ryokan bersama putrinya).",
-    "t_furi": ""
+    "t_furi": "あした、ちちはだれとりょかんへいきますか。"
    },
    {
     "t": "ちちがいつもいっていることはどれですか。",
@@ -561,7 +572,8 @@
     "bahas": "Teks menyebutkan 'ちちは「やくそくをまもるのは、やくにたつ」といつもいいます' (Ayah selalu berkata 'Menepati janji itu berguna').",
     "t_furi": "ちちがいつもいっていることはどれですか。"
    }
-  ]
+  ],
+  "judul_furi": "ちちのはなし"
  },
  "13": {
   "day": 13,
@@ -569,7 +581,7 @@
   "tema_id": "Petualangan dan Kehidupan",
   "judul": "山の探検と毎日の生活",
   "teks": "来月、私は友だちと山に登ります。山の道を確認してから、ゆっくり探検します。けがしないように、あいさつするときも、かっこうに気をつけます。\n\nさ来週はレポートを書きます。コンピュータを使いますが、けれども、ときどき紙にも書きます。税金や就職のことも、やはり考えなければなりません。芸術も勉強したいけれども、お金を増やすのは難しいです。",
-  "furi": "",
+  "furi": "<ruby>来月<rt>らいげつ</rt></ruby>、<ruby>私<rt>わたし</rt></ruby>は<ruby>友<rt>とも</rt></ruby>だちと<ruby>山<rt>やま</rt></ruby>に<ruby>登<rt>のぼ</rt></ruby>ります。<ruby>山<rt>やま</rt></ruby>の<ruby>道<rt>みち</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>してから、ゆっくり<ruby>探検<rt>たんけん</rt></ruby>します。けがしないように、あいさつするときも、かっこうに<ruby>気<rt>き</rt></ruby>をつけます。\n\nさ<ruby>来週<rt>らいしゅう</rt></ruby>はレポートを<ruby>書<rt>か</rt></ruby>きます。コンピュータを<ruby>使<rt>つか</rt></ruby>いますが、けれども、ときどき<ruby>紙<rt>かみ</rt></ruby>にも<ruby>書<rt>か</rt></ruby>きます。<ruby>税金<rt>ぜいきん</rt></ruby>や<ruby>就職<rt>しゅうしょく</rt></ruby>のことも、やはり<ruby>考<rt>かんが</rt></ruby>えなければなりません。<ruby>芸術<rt>げいじゅつ</rt></ruby>も<ruby>勉強<rt>べんきょう</rt></ruby>したいけれども、お<ruby>金<rt>かね</rt></ruby>を<ruby>増<rt>ふ</rt></ruby>やすのは<ruby>難<rt>むずか</rt></ruby>しいです。",
   "terjemahan": "Bulan depan, saya akan mendaki gunung bersama teman. Setelah memeriksa jalur gunung, kami akan menjelajah dengan santai. Agar tidak cedera, saat memberi salam pun, saya memperhatikan penampilan.\n\nDua minggu lagi saya akan menulis laporan. Saya menggunakan komputer, tetapi kadang-kadang menulis di kertas juga. Soal pajak dan mencari pekerjaan, tetap harus saya pikirkan. Saya juga ingin belajar seni, tetapi menambah uang itu sulit.",
   "soal": [
    {
@@ -582,7 +594,7 @@
     ],
     "jawab": 0,
     "bahas": "Teks menyebut '来月、私は友だちと山に登ります' sehingga jawabannya adalah mendaki gunung bersama teman.",
-    "t_furi": ""
+    "t_furi": "<ruby>来月<rt>らいげつ</rt></ruby>、<ruby>何<rt>なに</rt></ruby>をしますか。"
    },
    {
     "t": "さ来週、何をしますか。",
@@ -594,7 +606,7 @@
     ],
     "jawab": 2,
     "bahas": "Teks menyebut 'さ来週はレポートを書きます' sehingga jawabannya adalah menulis laporan.",
-    "t_furi": ""
+    "t_furi": "さ<ruby>来週<rt>らいしゅう</rt></ruby>、<ruby>何<rt>なに</rt></ruby>をしますか。"
    },
    {
     "t": "この人は何を難しいと思っていますか。",
@@ -606,9 +618,10 @@
     ],
     "jawab": 1,
     "bahas": "Teks menyebut 'お金を増やすのは難しいです' sehingga jawabannya adalah menambah uang.",
-    "t_furi": ""
+    "t_furi": "この<ruby>人<rt>ひと</rt></ruby>は<ruby>何<rt>なに</rt></ruby>を<ruby>難<rt>むずか</rt></ruby>しいと<ruby>思<rt>おも</rt></ruby>っていますか。"
    }
-  ]
+  ],
+  "judul_furi": "<ruby>山<rt>やま</rt></ruby>の<ruby>探検<rt>たんけん</rt></ruby>と<ruby>毎日<rt>まいにち</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby>"
  },
  "14": {
   "day": 14,
@@ -616,7 +629,7 @@
   "tema_id": "Kenangan di Kota",
   "judul": "坂道の試し",
   "teks": "私の家は駅の近くの三丁目にあります。毎朝、学校へ行く途中で、長い坂道を通ります。坂道の上に小さな売店があって、よく友だちの田中君とジュースを買います。\n\n去年の夏、海水浴に行きました。途中で信号を確認して、道を渡りました。観客がたくさんいた講演を聞いた後、植木を見学しました。予想より楽しかったです。来年もまた訪れたいです。",
-  "furi": "",
+  "furi": "<ruby>私<rt>わたし</rt></ruby>の<ruby>家<rt>いえ</rt></ruby>は<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くの<ruby>三<rt>さん</rt></ruby><ruby>丁目<rt>ちょうめ</rt></ruby>にあります。<ruby>毎朝<rt>まいあさ</rt></ruby>、<ruby>学校<rt>がっこう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>く<ruby>途中<rt>とちゅう</rt></ruby>で、<ruby>長<rt>なが</rt></ruby>い<ruby>坂道<rt>さかみち</rt></ruby>を<ruby>通<rt>とお</rt></ruby>ります。<ruby>坂道<rt>さかみち</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>に<ruby>小<rt>ちい</rt></ruby>さな<ruby>売店<rt>ばいてん</rt></ruby>があって、よく<ruby>友<rt>とも</rt></ruby>だちの<ruby>田中<rt>たなか</rt></ruby><ruby>君<rt>くん</rt></ruby>とジュースを<ruby>買<rt>か</rt></ruby>います。\n\n<ruby>去年<rt>きょねん</rt></ruby>の<ruby>夏<rt>なつ</rt></ruby>、<ruby>海水<rt>かいすい</rt></ruby><ruby>浴<rt>よく</rt></ruby>に<ruby>行<rt>い</rt></ruby>きました。<ruby>途中<rt>とちゅう</rt></ruby>で<ruby>信号<rt>しんごう</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>して、<ruby>道<rt>みち</rt></ruby>を<ruby>渡<rt>わた</rt></ruby>りました。<ruby>観客<rt>かんきゃく</rt></ruby>がたくさんいた<ruby>講演<rt>こうえん</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いた<ruby>後<rt>あと</rt></ruby>、<ruby>植木<rt>うえき</rt></ruby>を<ruby>見学<rt>けんがく</rt></ruby>しました。<ruby>予想<rt>よそう</rt></ruby>より<ruby>楽<rt>たの</rt></ruby>しかったです。<ruby>来年<rt>らいねん</rt></ruby>もまた<ruby>訪<rt>おとず</rt></ruby>れたいです。",
   "terjemahan": "Rumah saya berada di 3-chome dekat stasiun. Setiap pagi, dalam perjalanan ke sekolah, saya melewati jalan menanjak yang panjang. Di atas jalan menanjak itu ada kios kecil, dan saya sering membeli jus dengan teman saya, Tanaka-kun.\n\nMusim panas tahun lalu, saya pergi ke pantai untuk berenang di laut. Di tengah jalan, saya memeriksa lampu lalu lintas dan menyeberang jalan. Setelah mendengar ceramah yang banyak penontonnya, saya mengamati tanaman hias. Itu lebih menyenangkan dari yang saya perkirakan. Tahun depan saya ingin mengunjunginya lagi.",
   "soal": [
    {
@@ -629,7 +642,7 @@
     ],
     "jawab": 0,
     "bahas": "Teks menyebutkan '私の家は駅の近くの三丁目にあります' (rumah saya ada di 3-chome dekat stasiun).",
-    "t_furi": ""
+    "t_furi": "<ruby>私<rt>わたし</rt></ruby>の<ruby>家<rt>いえ</rt></ruby>はどこにありますか。"
    },
    {
     "t": "坂道の上に何がありますか。",
@@ -641,7 +654,7 @@
     ],
     "jawab": 2,
     "bahas": "Teks menyebutkan '坂道の上に小さな売店があって' (di atas jalan menanjak ada kios kecil).",
-    "t_furi": ""
+    "t_furi": "<ruby>坂道<rt>さかみち</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>に<ruby>何<rt>なに</rt></ruby>がありますか。"
    },
    {
     "t": "去年の夏、何をしましたか。",
@@ -653,9 +666,10 @@
     ],
     "jawab": 1,
     "bahas": "Teks menyebutkan '去年の夏、海水浴に行きました' (musim panas tahun lalu, pergi berenang di laut).",
-    "t_furi": ""
+    "t_furi": "<ruby>去年<rt>きょねん</rt></ruby>の<ruby>夏<rt>なつ</rt></ruby>、<ruby>何<rt>なに</rt></ruby>をしましたか。"
    }
-  ]
+  ],
+  "judul_furi": "<ruby>坂道<rt>さかみち</rt></ruby>の<ruby>試<rt>ため</rt></ruby>し"
  },
  "15": {
   "day": 15,
@@ -663,7 +677,7 @@
   "tema_id": "Hari ke-15",
   "judul": "梅雨の日の通勤",
   "teks": "今日は朝から梅雨の雨がひどくて、通勤の電車が遅れました。急に会社に着いたとき、打ち合わせに遅刻してしまい、とても申し訳ない気持ちになりました。課長は私の話を聞いて、うけいれてくれましたが、私は自分の失敗をうまく打ち消すことができませんでした。\n\n昼休みに台所でお弁当を食べながら、経験者の同僚が「うっかりミスは誰でもあるよ」と言ってくれました。その言葉で少し落ち込む気持ちに諦めがつき、午後は掃除機で掃除をして、洗濯機の洗濯も手伝いました。家に帰って冷蔵庫から飲み物を出すとき、紅葉の写真を見て、静かな気持ちになりました。",
-  "furi": "",
+  "furi": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>朝<rt>あさ</rt></ruby>から<ruby>梅雨<rt>つゆ</rt></ruby>の<ruby>雨<rt>あめ</rt></ruby>がひどくて、<ruby>通勤<rt>つうきん</rt></ruby>の<ruby>電車<rt>でんしゃ</rt></ruby>が<ruby>遅<rt>おく</rt></ruby>れました。<ruby>急<rt>きゅう</rt></ruby>に<ruby>会社<rt>かいしゃ</rt></ruby>に<ruby>着<rt>つ</rt></ruby>いたとき、<ruby>打<rt>う</rt></ruby>ち<ruby>合<rt>あ</rt></ruby>わせに<ruby>遅刻<rt>ちこく</rt></ruby>してしまい、とても<ruby>申<rt>もう</rt></ruby>し<ruby>訳<rt>わけ</rt></ruby>ない<ruby>気持<rt>きも</rt></ruby>ちになりました。<ruby>課長<rt>かちょう</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いて、うけいれてくれましたが、<ruby>私<rt>わたし</rt></ruby>は<ruby>自分<rt>じぶん</rt></ruby>の<ruby>失敗<rt>しっぱい</rt></ruby>をうまく<ruby>打<rt>う</rt></ruby>ち<ruby>消<rt>け</rt></ruby>すことができませんでした。\n\n<ruby>昼休<rt>ひるやす</rt></ruby>みに<ruby>台所<rt>だいどころ</rt></ruby>でお<ruby>弁当<rt>べんとう</rt></ruby>を<ruby>食<rt>た</rt></ruby>べながら、<ruby>経験<rt>けいけん</rt></ruby><ruby>者<rt>しゃ</rt></ruby>の<ruby>同僚<rt>どうりょう</rt></ruby>が「うっかりミスは<ruby>誰<rt>だれ</rt></ruby>でもあるよ」と<ruby>言<rt>い</rt></ruby>ってくれました。その<ruby>言葉<rt>ことば</rt></ruby>で<ruby>少<rt>すこ</rt></ruby>し<ruby>落<rt>お</rt></ruby>ち<ruby>込<rt>こ</rt></ruby>む<ruby>気持<rt>きも</rt></ruby>ちに<ruby>諦<rt>あきら</rt></ruby>めがつき、<ruby>午後<rt>ごご</rt></ruby>は<ruby>掃除<rt>そうじ</rt></ruby><ruby>機<rt>き</rt></ruby>で<ruby>掃除<rt>そうじ</rt></ruby>をして、<ruby>洗濯<rt>せんたく</rt></ruby><ruby>機<rt>き</rt></ruby>の<ruby>洗濯<rt>せんたく</rt></ruby>も<ruby>手伝<rt>てつだ</rt></ruby>いました。<ruby>家<rt>いえ</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>って<ruby>冷蔵<rt>れいぞう</rt></ruby><ruby>庫<rt>こ</rt></ruby>から<ruby>飲<rt>の</rt></ruby>み<ruby>物<rt>もの</rt></ruby>を<ruby>出<rt>だ</rt></ruby>すとき、<ruby>紅葉<rt>こうよう</rt></ruby>の<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>見<rt>み</rt></ruby>て、<ruby>静<rt>しず</rt></ruby>かな<ruby>気持<rt>きも</rt></ruby>ちになりました。",
   "terjemahan": "Hari ini hujan musim hujan deras sejak pagi, dan kereta untuk perjalanan ke kantor terlambat. Saat tiba tiba-tiba di kantor, saya terlambat untuk rapat, dan saya merasa sangat menyesal. Manajer bagian mendengarkan cerita saya dan menerimanya, tetapi saya tidak bisa menghapus kesalahan saya dengan baik.\n\nSaat makan siang di dapur sambil makan bekal, rekan kerja yang berpengalaman berkata, \"Kesalahan karena kelalaian pasti dialami siapa saja.\" Dengan kata-kata itu, perasaan sedih saya sedikit bisa menerima kenyataan, dan sore harinya saya menyapu dengan penyedot debu dan membantu mencuci dengan mesin cuci. Saat pulang ke rumah dan mengeluarkan minuman dari kulkas, saya melihat foto daun musim gugur dan perasaan saya menjadi tenang.",
   "soal": [
    {
@@ -676,7 +690,7 @@
     ],
     "jawab": 0,
     "bahas": "Teks menyebutkan 梅雨の雨がひどくて、通勤の電車が遅れました, jadi penyebabnya adalah hujan musim hujan yang membuat kereta terlambat.",
-    "t_furi": ""
+    "t_furi": "<ruby>今日<rt>きょう</rt></ruby>、<ruby>筆者<rt>ひっしゃ</rt></ruby>はなぜ<ruby>遅刻<rt>ちこく</rt></ruby>しましたか。"
    },
    {
     "t": "昼休みに同僚は何と言いましたか。",
@@ -688,7 +702,7 @@
     ],
     "jawab": 1,
     "bahas": "Teks menyebutkan 経験者の同僚が「うっかりミスは誰でもあるよ」と言ってくれました, jadi jawabannya jelas.",
-    "t_furi": ""
+    "t_furi": "<ruby>昼休<rt>ひるやす</rt></ruby>みに<ruby>同僚<rt>どうりょう</rt></ruby>は<ruby>何<rt>なん</rt></ruby>と<ruby>言<rt>い</rt></ruby>いましたか。"
    },
    {
     "t": "午後、筆者は何をしましたか。",
@@ -700,9 +714,10 @@
     ],
     "jawab": 2,
     "bahas": "Teks menyebutkan 午後は掃除機で掃除をして、洗濯機の洗濯も手伝いました, jadi pekerjaan sore hari adalah membantu bersih-bersih dan mencuci.",
-    "t_furi": ""
+    "t_furi": "<ruby>午後<rt>ごご</rt></ruby>、<ruby>筆者<rt>ひっしゃ</rt></ruby>は<ruby>何<rt>なに</rt></ruby>をしましたか。"
    }
-  ]
+  ],
+  "judul_furi": "<ruby>梅雨<rt>つゆ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>の<ruby>通勤<rt>つうきん</rt></ruby>"
  },
  "16": {
   "day": 16,
@@ -710,7 +725,7 @@
   "tema_id": "Pindah rumah dan kehidupan baru",
   "judul": "新しい町での生活",
   "teks": "先月、私は家族と一緒に新しい町に引っ越しをしました。引っ越しの日、電車に乗り遅れずに、朝早く起きて荷物を運びおわりました。新しい家は案外広くて、窓から山が近くに見えます。\n\n妹は足首が少し鈍いですが、毎日真面目に学校へ通って、友だちとお互いに助けています。私はまだ町の人に慣れていませんが、父が迎えに行くと言ってくれたので、改めて安心しました。恐らく来月には、この町の生活にも慣れて、もっと頑張れると望んでいます。",
-  "furi": "",
+  "furi": "<ruby>先月<rt>せんげつ</rt></ruby>、<ruby>私<rt>わたし</rt></ruby>は<ruby>家族<rt>かぞく</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>新<rt>あたら</rt></ruby>しい<ruby>町<rt>まち</rt></ruby>に<ruby>引<rt>ひ</rt></ruby>っ<ruby>越<rt>こ</rt></ruby>しをしました。<ruby>引<rt>ひ</rt></ruby>っ<ruby>越<rt>こ</rt></ruby>しの<ruby>日<rt>ひ</rt></ruby>、<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>り<ruby>遅<rt>おく</rt></ruby>れずに、<ruby>朝<rt>あさ</rt></ruby><ruby>早<rt>はや</rt></ruby>く<ruby>起<rt>お</rt></ruby>きて<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>運<rt>はこ</rt></ruby>びおわりました。<ruby>新<rt>あたら</rt></ruby>しい<ruby>家<rt>いえ</rt></ruby>は<ruby>案外<rt>あんがい</rt></ruby><ruby>広<rt>ひろ</rt></ruby>くて、<ruby>窓<rt>まど</rt></ruby>から<ruby>山<rt>やま</rt></ruby>が<ruby>近<rt>ちか</rt></ruby>くに<ruby>見<rt>み</rt></ruby>えます。\n\n<ruby>妹<rt>いもうと</rt></ruby>は<ruby>足首<rt>あしくび</rt></ruby>が<ruby>少<rt>すこ</rt></ruby>し<ruby>鈍<rt>にぶ</rt></ruby>いですが、<ruby>毎日<rt>まいにち</rt></ruby><ruby>真面目<rt>まじめ</rt></ruby>に<ruby>学校<rt>がっこう</rt></ruby>へ<ruby>通<rt>かよ</rt></ruby>って、<ruby>友<rt>とも</rt></ruby>だちとお<ruby>互<rt>たが</rt></ruby>いに<ruby>助<rt>たす</rt></ruby>けています。<ruby>私<rt>わたし</rt></ruby>はまだ<ruby>町<rt>まち</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に<ruby>慣<rt>な</rt></ruby>れていませんが、<ruby>父<rt>ちち</rt></ruby>が<ruby>迎<rt>むか</rt></ruby>えに<ruby>行<rt>い</rt></ruby>くと<ruby>言<rt>い</rt></ruby>ってくれたので、<ruby>改<rt>あらた</rt></ruby>めて<ruby>安心<rt>あんしん</rt></ruby>しました。<ruby>恐<rt>おそ</rt></ruby>らく<ruby>来月<rt>らいげつ</rt></ruby>には、この<ruby>町<rt>まち</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby>にも<ruby>慣<rt>な</rt></ruby>れて、もっと<ruby>頑張<rt>がんば</rt></ruby>れると<ruby>望<rt>のぞ</rt></ruby>んでいます。",
   "terjemahan": "Bulan lalu, saya pindah ke kota baru bersama keluarga. Pada hari pindahan, saya tidak ketinggalan kereta, bangun pagi-pagi dan selesai mengangkut barang-barang. Rumah baru ternyata luas, dan dari jendela gunung terlihat dekat.\n\nAdik saya kakinya agak lambat, tetapi setiap hari dia rajin pergi ke sekolah dan saling membantu dengan teman-temannya. Saya masih belum terbiasa dengan orang-orang di kota ini, tetapi karena ayah berkata akan menjemput saya, saya kembali merasa tenang. Mungkin bulan depan, saya pun akan terbiasa dengan kehidupan di kota ini, dan berharap bisa lebih berusaha lagi.",
   "soal": [
    {
@@ -723,7 +738,7 @@
     ],
     "jawab": 1,
     "bahas": "Teks menyebut 'tidak ketinggalan kereta, bangun pagi dan selesai mengangkut barang', jadi jawaban yang benar adalah pilihan kedua.",
-    "t_furi": ""
+    "t_furi": "<ruby>引<rt>ひ</rt></ruby>っ<ruby>越<rt>こ</rt></ruby>しの<ruby>日<rt>ひ</rt></ruby>、<ruby>筆者<rt>ひっしゃ</rt></ruby>はどうしましたか。"
    },
    {
     "t": "妹について正しいものはどれですか。",
@@ -735,7 +750,7 @@
     ],
     "jawab": 2,
     "bahas": "Teks menyebut adik 'rajin pergi ke sekolah dan saling membantu dengan teman', sehingga pilihan ketiga benar.",
-    "t_furi": ""
+    "t_furi": "<ruby>妹<rt>いもうと</rt></ruby>について<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。"
    },
    {
     "t": "筆者は今、どんな気持ちですか。",
@@ -747,9 +762,10 @@
     ],
     "jawab": 1,
     "bahas": "Teks menyebut 'masih belum terbiasa' tetapi 'merasa tenang' dan 'berharap bisa lebih berusaha', jadi pilihan kedua paling sesuai.",
-    "t_furi": ""
+    "t_furi": "<ruby>筆者<rt>ひっしゃ</rt></ruby>は<ruby>今<rt>いま</rt></ruby>、どんな<ruby>気持<rt>きも</rt></ruby>ちですか。"
    }
-  ]
+  ],
+  "judul_furi": "<ruby>新<rt>あたら</rt></ruby>しい<ruby>町<rt>まち</rt></ruby>での<ruby>生活<rt>せいかつ</rt></ruby>"
  },
  "17": {
   "day": 17,
@@ -757,7 +773,7 @@
   "tema_id": "Pekerjaan dan Keselamatan Hidup",
   "judul": "田中さんの一日",
   "teks": "田中さんは今年から会社で働いています。毎日、給料のために残業をしたり、貯金をしたりしています。先週、面接を受けて、履歴書を出してみました。でも、仕事は思ったほど簡単ではありません。\n\nある日、田中さんは案内所で道を聞いてみました。踏切の近くに消防署があって、駐車違反の車も見ました。ビルの中では非常口と消火器を確認しました。友だちが「気をつけてね」と言ってくれたので、田中さんはうれしがりました。会議は延期になったまま、彼は少し安心しました。",
-  "furi": "",
+  "furi": "<ruby>田中<rt>たなか</rt></ruby>さんは<ruby>今年<rt>ことし</rt></ruby>から<ruby>会社<rt>かいしゃ</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>いています。<ruby>毎日<rt>まいにち</rt></ruby>、<ruby>給料<rt>きゅうりょう</rt></ruby>のために<ruby>残業<rt>ざんぎょう</rt></ruby>をしたり、<ruby>貯金<rt>ちょきん</rt></ruby>をしたりしています。<ruby>先週<rt>せんしゅう</rt></ruby>、<ruby>面接<rt>めんせつ</rt></ruby>を<ruby>受<rt>う</rt></ruby>けて、<ruby>履歴<rt>りれき</rt></ruby><ruby>書<rt>しょ</rt></ruby>を<ruby>出<rt>だ</rt></ruby>してみました。でも、<ruby>仕事<rt>しごと</rt></ruby>は<ruby>思<rt>おも</rt></ruby>ったほど<ruby>簡単<rt>かんたん</rt></ruby>ではありません。\n\nある<ruby>日<rt>ひ</rt></ruby>、<ruby>田中<rt>たなか</rt></ruby>さんは<ruby>案内<rt>あんない</rt></ruby><ruby>所<rt>しょ</rt></ruby>で<ruby>道<rt>みち</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いてみました。<ruby>踏切<rt>ふみきり</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くに<ruby>消防<rt>しょうぼう</rt></ruby><ruby>署<rt>しょ</rt></ruby>があって、<ruby>駐車<rt>ちゅうしゃ</rt></ruby><ruby>違反<rt>いはん</rt></ruby>の<ruby>車<rt>くるま</rt></ruby>も<ruby>見<rt>み</rt></ruby>ました。ビルの<ruby>中<rt>なか</rt></ruby>では<ruby>非常<rt>ひじょう</rt></ruby><ruby>口<rt>ぐち</rt></ruby>と<ruby>消火<rt>しょうか</rt></ruby><ruby>器<rt>き</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>しました。<ruby>友<rt>とも</rt></ruby>だちが「<ruby>気<rt>き</rt></ruby>をつけてね」と<ruby>言<rt>い</rt></ruby>ってくれたので、<ruby>田中<rt>たなか</rt></ruby>さんはうれしがりました。<ruby>会議<rt>かいぎ</rt></ruby>は<ruby>延期<rt>えんき</rt></ruby>になったまま、<ruby>彼<rt>かれ</rt></ruby>は<ruby>少<rt>すこ</rt></ruby>し<ruby>安心<rt>あんしん</rt></ruby>しました。",
   "terjemahan": "Tanaka bekerja di perusahaan mulai tahun ini. Setiap hari, demi gaji, dia lembur dan menabung. Minggu lalu, dia mengikuti wawancara dan mencoba menyerahkan riwayat hidup. Tetapi, pekerjaan tidak semudah yang dia pikirkan.\n\nSuatu hari, Tanaka mencoba bertanya jalan di pusat informasi. Di dekat perlintasan kereta ada pemadam kebakaran, dan dia juga melihat mobil yang melanggar parkir. Di dalam gedung, dia memeriksa pintu darurat dan alat pemadam api. Karena temannya berkata \"hati-hati ya\", Tanaka merasa senang. Rapat ditunda begitu saja, dan dia sedikit merasa tenang.",
   "soal": [
    {
@@ -770,7 +786,7 @@
     ],
     "jawab": 1,
     "bahas": "Teks menyebut '給料のために残業をしたり' yang berarti lembur demi gaji.",
-    "t_furi": ""
+    "t_furi": "<ruby>田中<rt>たなか</rt></ruby>さんは<ruby>何<rt>なん</rt></ruby>のために<ruby>残業<rt>ざんぎょう</rt></ruby>をしていますか。"
    },
    {
     "t": "田中さんは案内所で何をしてみましたか。",
@@ -782,7 +798,7 @@
     ],
     "jawab": 1,
     "bahas": "Teks menyebut '案内所で道を聞いてみました' yang berarti mencoba bertanya jalan di pusat informasi.",
-    "t_furi": ""
+    "t_furi": "<ruby>田中<rt>たなか</rt></ruby>さんは<ruby>案内<rt>あんない</rt></ruby><ruby>所<rt>しょ</rt></ruby>で<ruby>何<rt>なに</rt></ruby>をしてみましたか。"
    },
    {
     "t": "会議はどうなりましたか。",
@@ -794,9 +810,10 @@
     ],
     "jawab": 0,
     "bahas": "Teks menyebut '会議は延期になったまま' yang berarti rapat menjadi ditunda.",
-    "t_furi": ""
+    "t_furi": "<ruby>会議<rt>かいぎ</rt></ruby>はどうなりましたか。"
    }
-  ]
+  ],
+  "judul_furi": "<ruby>田中<rt>たなか</rt></ruby>さんの<ruby>一日<rt>いちにち</rt></ruby>"
  },
  "18": {
   "day": 18,
@@ -804,7 +821,7 @@
   "tema_id": "Hari ke-18: Telepon dan Kunjungan",
   "judul": "はじめてのお使い",
   "teks": "今日は母の誕生日なので、私はスーパーへお使いに行きました。店で母の好きなケーキを買って、家に帰る途中で友達の田中さんに会いました。田中さんは「お先に失礼します」と言って、急いで帰りました。\n\n次の日、田中さんから電話がありました。「もしもし、昨日はお待たせしました。今からお邪魔します」と田中さんが言いました。私は「かしこまりました。おかまいなく」と答えました。田中さんは母に「おめにかかるのは久しぶりです」とお世辞を言いました。母は安心して、詳しい話をしました。",
-  "furi": "",
+  "furi": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>母<rt>はは</rt></ruby>の<ruby>誕生<rt>たんじょう</rt></ruby><ruby>日<rt>び</rt></ruby>なので、<ruby>私<rt>わたし</rt></ruby>はスーパーへお<ruby>使<rt>つか</rt></ruby>いに<ruby>行<rt>い</rt></ruby>きました。<ruby>店<rt>みせ</rt></ruby>で<ruby>母<rt>はは</rt></ruby>の<ruby>好<rt>す</rt></ruby>きなケーキを<ruby>買<rt>か</rt></ruby>って、<ruby>家<rt>いえ</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>る<ruby>途中<rt>とちゅう</rt></ruby>で<ruby>友達<rt>ともだち</rt></ruby>の<ruby>田中<rt>たなか</rt></ruby>さんに<ruby>会<rt>あ</rt></ruby>いました。<ruby>田中<rt>たなか</rt></ruby>さんは「お<ruby>先<rt>さき</rt></ruby>に<ruby>失礼<rt>しつれい</rt></ruby>します」と<ruby>言<rt>い</rt></ruby>って、<ruby>急<rt>いそ</rt></ruby>いで<ruby>帰<rt>かえ</rt></ruby>りました。\n\n<ruby>次<rt>つぎ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>、<ruby>田中<rt>たなか</rt></ruby>さんから<ruby>電話<rt>でんわ</rt></ruby>がありました。「もしもし、<ruby>昨日<rt>きのう</rt></ruby>はお<ruby>待<rt>ま</rt></ruby>たせしました。<ruby>今<rt>いま</rt></ruby>からお<ruby>邪魔<rt>じゃま</rt></ruby>します」と<ruby>田中<rt>たなか</rt></ruby>さんが<ruby>言<rt>い</rt></ruby>いました。<ruby>私<rt>わたし</rt></ruby>は「かしこまりました。おかまいなく」と<ruby>答<rt>こた</rt></ruby>えました。<ruby>田中<rt>たなか</rt></ruby>さんは<ruby>母<rt>はは</rt></ruby>に「おめにかかるのは<ruby>久<rt>ひさ</rt></ruby>しぶりです」とお<ruby>世辞<rt>せじ</rt></ruby>を<ruby>言<rt>い</rt></ruby>いました。<ruby>母<rt>はは</rt></ruby>は<ruby>安心<rt>あんしん</rt></ruby>して、<ruby>詳<rt>くわ</rt></ruby>しい<ruby>話<rt>はなし</rt></ruby>をしました。",
   "terjemahan": "Karena hari ini ulang tahun ibu, saya pergi ke supermarket untuk berbelanja (urusan). Di toko saya membeli kue kesukaan ibu, dan di tengah jalan pulang saya bertemu teman, Tanaka. Tanaka berkata \"Permisi, saya duluan\" lalu bergegas pulang.\n\nKeesokan harinya, ada telepon dari Tanaka. \"Halo, maaf membuat Anda menunggu kemarin. Mulai sekarang saya akan bertamu,\" kata Tanaka. Saya menjawab, \"Baik, mengerti. Jangan repot-repot.\" Tanaka berkata kepada ibu, \"Sudah lama tidak bertemu Anda\" sebagai pujian. Ibu merasa tenang, dan berbicara tentang hal-hal yang detail.",
   "soal": [
    {
@@ -817,7 +834,7 @@
     ],
     "jawab": 1,
     "bahas": "Teks menyebutkan '私はスーパーへお使いに行きました' (saya pergi berbelanja ke supermarket), jadi jawabannya スーパー.",
-    "t_furi": ""
+    "t_furi": "<ruby>私<rt>わたし</rt></ruby>はどこへお<ruby>使<rt>つか</rt></ruby>いに<ruby>行<rt>い</rt></ruby>きましたか。"
    },
    {
     "t": "田中さんは電話で何と言いましたか。",
@@ -829,7 +846,7 @@
     ],
     "jawab": 2,
     "bahas": "Dalam teks tertulis '田中さんから電話がありました。「もしもし、昨日はお待たせしました...」', jadi Tanaka mengatakan お待たせしました.",
-    "t_furi": ""
+    "t_furi": "<ruby>田中<rt>たなか</rt></ruby>さんは<ruby>電話<rt>でんわ</rt></ruby>で<ruby>何<rt>なん</rt></ruby>と<ruby>言<rt>い</rt></ruby>いましたか。"
    },
    {
     "t": "田中さんは母に何を言いましたか。",
@@ -841,17 +858,18 @@
     ],
     "jawab": 1,
     "bahas": "Teks menyebutkan '田中さんは母に「おめにかかるのは久しぶりです」とお世辞を言いました', jadi Tanaka mengatakan pujian (お世辞).",
-    "t_furi": ""
+    "t_furi": "<ruby>田中<rt>たなか</rt></ruby>さんは<ruby>母<rt>はは</rt></ruby>に<ruby>何<rt>なに</rt></ruby>を<ruby>言<rt>い</rt></ruby>いましたか。"
    }
-  ]
+  ],
+  "judul_furi": "はじめてのお<ruby>使<rt>つか</rt></ruby>い"
  },
  "19": {
   "day": 19,
   "tema_jp": "おもてなしと生活",
   "tema_id": "Pelayanan dan Kehidupan Sehari-hari",
   "judul": "アルバイトとおもてなし",
-  "teks": "ある日、私は平日の夕方にアルバイトを始めました。締め切りまでにレポートを提出しなければならないので、週末はいつも図書館で勉強しています。いつの間にか、私はお客様に「いらっしゃいませ」ときちんと挨拶できるようになりました。おかげで、少し自信がつきました。\n\n先週、お客様が財布を忘れてしまって、かわいそうでした。私はすぐに店長に伺って、お客様に電話しました。お互いに助けることが大切だと思います。おもてなしの心を育つのは楽ではありませんが、能力が上がって、かえって嬉しいです。差し支えなければ、来月も続けたいです。",
-  "furi": "",
+  "teks": "ある日、私は平日の夕方にアルバイトを始めました。締め切りまでにレポートを提出しなければならないので、週末はいつも図書館で勉強しています。いつの間にか、私はお客様に「いらっしゃいませ」ときちんと挨拶できるようになりました。おかげで、少し自信がつきました。\n\n先週、お客様が財布を忘れてしまって、かわいそうでした。私はすぐに店長に伺って、お客様に電話しました。お互いに助けることが大切だと思います。おもてなしの心を育てるのは楽ではありませんが、能力が上がって、かえって嬉しいです。差し支えなければ、来月も続けたいです。",
+  "furi": "ある<ruby>日<rt>ひ</rt></ruby>、<ruby>私<rt>わたし</rt></ruby>は<ruby>平日<rt>へいじつ</rt></ruby>の<ruby>夕方<rt>ゆうがた</rt></ruby>にアルバイトを<ruby>始<rt>はじ</rt></ruby>めました。<ruby>締<rt>し</rt></ruby>め<ruby>切<rt>き</rt></ruby>りまでにレポートを<ruby>提出<rt>ていしゅつ</rt></ruby>しなければならないので、<ruby>週末<rt>しゅうまつ</rt></ruby>はいつも<ruby>図書<rt>としょ</rt></ruby><ruby>館<rt>かん</rt></ruby>で<ruby>勉強<rt>べんきょう</rt></ruby>しています。いつの<ruby>間<rt>あいだ</rt></ruby>にか、<ruby>私<rt>わたし</rt></ruby>はお<ruby>客<rt>きゃく</rt></ruby><ruby>様<rt>さま</rt></ruby>に「いらっしゃいませ」ときちんと<ruby>挨拶<rt>あいさつ</rt></ruby>できるようになりました。おかげで、<ruby>少<rt>すこ</rt></ruby>し<ruby>自信<rt>じしん</rt></ruby>がつきました。\n\n<ruby>先週<rt>せんしゅう</rt></ruby>、お<ruby>客<rt>きゃく</rt></ruby><ruby>様<rt>さま</rt></ruby>が<ruby>財布<rt>さいふ</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れてしまって、かわいそうでした。<ruby>私<rt>わたし</rt></ruby>はすぐに<ruby>店長<rt>てんちょう</rt></ruby>に<ruby>伺<rt>うかが</rt></ruby>って、お<ruby>客<rt>きゃく</rt></ruby><ruby>様<rt>さま</rt></ruby>に<ruby>電話<rt>でんわ</rt></ruby>しました。お<ruby>互<rt>たが</rt></ruby>いに<ruby>助<rt>たす</rt></ruby>けることが<ruby>大切<rt>たいせつ</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>います。おもてなしの<ruby>心<rt>こころ</rt></ruby>を<ruby>育<rt>そだ</rt></ruby>てるのは<ruby>楽<rt>らく</rt></ruby>ではありませんが、<ruby>能力<rt>のうりょく</rt></ruby>が<ruby>上<rt>あ</rt></ruby>がって、かえって<ruby>嬉<rt>うれ</rt></ruby>しいです。<ruby>差<rt>さ</rt></ruby>し<ruby>支<rt>つか</rt></ruby>えなければ、<ruby>来月<rt>らいげつ</rt></ruby>も<ruby>続<rt>つづ</rt></ruby>けたいです。",
   "terjemahan": "Suatu hari, saya mulai bekerja paruh waktu di sore hari di hari kerja. Karena harus menyerahkan laporan sebelum tenggat waktu, akhir pekan saya selalu belajar di perpustakaan. Tanpa terasa, saya sudah bisa memberi salam \"selamat datang\" dengan baik kepada pelanggan. Berkat itu, saya sedikit lebih percaya diri.\n\nMinggu lalu, ada pelanggan yang lupa dompetnya, dan saya merasa kasihan. Saya segera bertanya kepada kepala toko, lalu menelepon pelanggan tersebut. Saya pikir saling membantu itu penting. Menumbuhkan semangat pelayanan memang tidak mudah, tetapi kemampuan saya meningkat, dan sebaliknya saya merasa senang. Jika tidak keberatan, bulan depan saya ingin melanjutkan.",
   "soal": [
    {
@@ -864,7 +882,7 @@
     ],
     "jawab": 1,
     "bahas": "Teks menyebut '平日の夕方にアルバイトを始めました', jadi jawabannya adalah sore hari di hari kerja.",
-    "t_furi": ""
+    "t_furi": "<ruby>筆者<rt>ひっしゃ</rt></ruby>はいつアルバイトをしていますか。"
    },
    {
     "t": "先週、お客様は何を忘れましたか。",
@@ -876,7 +894,7 @@
     ],
     "jawab": 1,
     "bahas": "Teks menyebut 'お客様が財布を忘れてしまって', jadi pelanggan lupa dompet.",
-    "t_furi": ""
+    "t_furi": "<ruby>先週<rt>せんしゅう</rt></ruby>、お<ruby>客<rt>きゃく</rt></ruby><ruby>様<rt>さま</rt></ruby>は<ruby>何<rt>なに</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れましたか。"
    },
    {
     "t": "筆者は来月どうしたいと思っていますか。",
@@ -888,9 +906,10 @@
     ],
     "jawab": 2,
     "bahas": "Di akhir teks disebutkan '来月も続けたいです', jadi penulis ingin melanjutkan kerja paruh waktunya.",
-    "t_furi": ""
+    "t_furi": "<ruby>筆者<rt>ひっしゃ</rt></ruby>は<ruby>来月<rt>らいげつ</rt></ruby>どうしたいと<ruby>思<rt>おも</rt></ruby>っていますか。"
    }
-  ]
+  ],
+  "judul_furi": "アルバイトとおもてなし"
  },
  "20": {
   "day": 20,
@@ -898,7 +917,7 @@
   "tema_id": "Kesabaran dan Kepuasan",
   "judul": "私の大切な経験",
   "teks": "子供のとき、私はサッカーがとても好きでした。毎日、公園に集まって友だちとボールをふみながら遊びました。でも、試合でいつも負けて、とても我慢できませんでした。それでも、諦めが悪い私は、毎日練習を続けました。ある日、ボールが遠くへとんで、川にそそぐ道をはこぶ車の下にかくれて、みつかりませんでした。\n\n高校のとき、私はプロの選手に憧れて、クラブチームに入りました。コーチは私に「当たり前のことを毎日やることが大切だ」と言いました。私はボールをまわす練習をして、友だちとつながることができました。試合で相手を追い越すと、気持ちがゆれるほど嬉しかったです。今は大学でサッカーを続けて、ユニフォームを母に預けて、いつも感謝しています。相変わらず、練習の後は服がよごれますが、心は満足です。",
-  "furi": "",
+  "furi": "<ruby>子供<rt>こども</rt></ruby>のとき、<ruby>私<rt>わたし</rt></ruby>はサッカーがとても<ruby>好<rt>す</rt></ruby>きでした。<ruby>毎日<rt>まいにち</rt></ruby>、<ruby>公園<rt>こうえん</rt></ruby>に<ruby>集<rt>あつ</rt></ruby>まって<ruby>友<rt>とも</rt></ruby>だちとボールをふみながら<ruby>遊<rt>あそ</rt></ruby>びました。でも、<ruby>試合<rt>しあい</rt></ruby>でいつも<ruby>負<rt>ま</rt></ruby>けて、とても<ruby>我慢<rt>がまん</rt></ruby>できませんでした。それでも、<ruby>諦<rt>あきら</rt></ruby>めが<ruby>悪<rt>わる</rt></ruby>い<ruby>私<rt>わたし</rt></ruby>は、<ruby>毎日<rt>まいにち</rt></ruby><ruby>練習<rt>れんしゅう</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けました。ある<ruby>日<rt>ひ</rt></ruby>、ボールが<ruby>遠<rt>とお</rt></ruby>くへとんで、<ruby>川<rt>かわ</rt></ruby>にそそぐ<ruby>道<rt>みち</rt></ruby>をはこぶ<ruby>車<rt>くるま</rt></ruby>の<ruby>下<rt>した</rt></ruby>にかくれて、みつかりませんでした。\n\n<ruby>高校<rt>こうこう</rt></ruby>のとき、<ruby>私<rt>わたし</rt></ruby>はプロの<ruby>選手<rt>せんしゅ</rt></ruby>に<ruby>憧<rt>あこが</rt></ruby>れて、クラブチームに<ruby>入<rt>はい</rt></ruby>りました。コーチは<ruby>私<rt>わたし</rt></ruby>に「<ruby>当<rt>あ</rt></ruby>たり<ruby>前<rt>まえ</rt></ruby>のことを<ruby>毎日<rt>まいにち</rt></ruby>やることが<ruby>大切<rt>たいせつ</rt></ruby>だ」と<ruby>言<rt>い</rt></ruby>いました。<ruby>私<rt>わたし</rt></ruby>はボールをまわす<ruby>練習<rt>れんしゅう</rt></ruby>をして、<ruby>友<rt>とも</rt></ruby>だちとつながることができました。<ruby>試合<rt>しあい</rt></ruby>で<ruby>相手<rt>あいて</rt></ruby>を<ruby>追<rt>お</rt></ruby>い<ruby>越<rt>こ</rt></ruby>すと、<ruby>気持<rt>きも</rt></ruby>ちがゆれるほど<ruby>嬉<rt>うれ</rt></ruby>しかったです。<ruby>今<rt>いま</rt></ruby>は<ruby>大学<rt>だいがく</rt></ruby>でサッカーを<ruby>続<rt>つづ</rt></ruby>けて、ユニフォームを<ruby>母<rt>はは</rt></ruby>に<ruby>預<rt>あず</rt></ruby>けて、いつも<ruby>感謝<rt>かんしゃ</rt></ruby>しています。<ruby>相<rt>あい</rt></ruby><ruby>変<rt>か</rt></ruby>わらず、<ruby>練習<rt>れんしゅう</rt></ruby>の<ruby>後<rt>あと</rt></ruby>は<ruby>服<rt>ふく</rt></ruby>がよごれますが、<ruby>心<rt>こころ</rt></ruby>は<ruby>満足<rt>まんぞく</rt></ruby>です。",
   "terjemahan": "Saat kecil, saya sangat suka sepak bola. Setiap hari, saya berkumpul di taman dan bermain sambil menginjak bola dengan teman-teman. Tetapi, dalam pertandingan saya selalu kalah, dan saya sangat tidak bisa bersabar. Meskipun begitu, saya yang pantang menyerah terus berlatih setiap hari. Suatu hari, bola terbang jauh, tersembunyi di bawah mobil yang membawa jalan menuju sungai, dan tidak ditemukan.\n\nSaat SMA, saya mengagumi pemain profesional dan masuk klub. Pelatih berkata kepada saya, \"Penting untuk melakukan hal-hal yang wajar setiap hari.\" Saya berlatih memutar bola, dan bisa terhubung dengan teman-teman. Ketika menyalip lawan dalam pertandingan, saya sangat senang sampai perasaan saya goyah. Sekarang saya melanjutkan sepak bola di universitas, menitipkan seragam kepada ibu, dan selalu bersyukur. Seperti biasa, setelah latihan pakaian menjadi kotor, tetapi hati saya puas.",
   "soal": [
    {
@@ -911,7 +930,7 @@
     ],
     "jawab": 1,
     "bahas": "Teks menyebut '毎日、公園に集まって友だちとボールをふみながら遊びました' yang berarti berkumpul di taman dan bermain bola.",
-    "t_furi": ""
+    "t_furi": "<ruby>子供<rt>こども</rt></ruby>のとき、<ruby>筆者<rt>ひっしゃ</rt></ruby>は<ruby>何<rt>なに</rt></ruby>をしましたか。"
    },
    {
     "t": "コーチは何と言いましたか。",
@@ -923,7 +942,7 @@
     ],
     "jawab": 2,
     "bahas": "Teks menyebut 'コーチは私に「当たり前のことを毎日やることが大切だ」と言いました'.",
-    "t_furi": ""
+    "t_furi": "コーチは<ruby>何<rt>なん</rt></ruby>と<ruby>言<rt>い</rt></ruby>いましたか。"
    },
    {
     "t": "今、筆者の気持ちはどうですか。",
@@ -935,8 +954,75 @@
     ],
     "jawab": 2,
     "bahas": "Di akhir teks disebutkan '心は満足です' yang berarti hatinya puas.",
-    "t_furi": ""
+    "t_furi": "<ruby>今<rt>いま</rt></ruby>、<ruby>筆者<rt>ひっしゃ</rt></ruby>の<ruby>気持<rt>きも</rt></ruby>ちはどうですか。"
    }
-  ]
+  ],
+  "judul_furi": "<ruby>私<rt>わたし</rt></ruby>の<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>経験<rt>けいけん</rt></ruby>"
+ },
+ "21": {
+  "day": 21,
+  "tema_jp": "オノマトペ",
+  "tema_id": "Onomatope",
+  "judul": "雨の日曜日",
+  "teks": "日曜日の朝、外は雨がざあざあ降っていました。わたしはきのうの夜ぐっすり寝たので、元気でした。でも、おなかがぺこぺこだったので、すぐに台所へ行きました。\n\n母はにこにこしながら、ふわふわのパンケーキを作っていました。「今日は午後から晴れるそうよ」と母が言いました。わたしは午後、友だちと遊園地へ行く約束がありました。とてもわくわくしました。\n\n午後、雨がやんで、空がきらきら光っていました。ジェットコースターに乗る前は、胸がどきどきしましたが、乗ってみると、とても楽しかったです。",
+  "terjemahan": "Minggu pagi hujan deras. Penulis tidur nyenyak semalam jadi segar, tapi perutnya lapar sekali dan langsung ke dapur. Ibunya sambil tersenyum membuat pancake yang lembut, dan bilang sore nanti cerah. Penulis tidak sabar karena sore itu janjian ke taman hiburan. Sore harinya langit cerah berkilau. Sebelum naik roller coaster dia deg-degan, tapi ternyata seru sekali.",
+  "kotoba": [
+   {
+    "kata": "ざあざあ",
+    "arti": "deras (hujan)"
+   },
+   {
+    "kata": "ぺこぺこ",
+    "arti": "lapar sekali"
+   },
+   {
+    "kata": "わくわく",
+    "arti": "tidak sabar, senang"
+   },
+   {
+    "kata": "どきどき",
+    "arti": "deg-degan"
+   }
+  ],
+  "soal": [
+   {
+    "t": "朝、わたしはどうして台所へ行きましたか。",
+    "pilihan": [
+     "雨の音で目が覚めたから",
+     "おなかがすいていたから",
+     "母に呼ばれたから",
+     "パンケーキを作りたかったから"
+    ],
+    "jawab": 1,
+    "bahas": "「おなかがぺこぺこ」 artinya lapar sekali, karena itu dia langsung ke dapur.",
+    "t_furi": "<ruby>朝<rt>あさ</rt></ruby>、わたしはどうして<ruby>台所<rt>だいどころ</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きましたか。"
+   },
+   {
+    "t": "「わくわくしました」とありますが、どんな気持ちですか。",
+    "pilihan": [
+     "心配な気持ち",
+     "楽しみな気持ち",
+     "眠い気持ち",
+     "怒っている気持ち"
+    ],
+    "jawab": 1,
+    "bahas": "わくわく = berdebar senang karena menantikan sesuatu (楽しみ).",
+    "t_furi": "「わくわくしました」とありますが、どんな<ruby>気持<rt>きも</rt></ruby>ちですか。"
+   },
+   {
+    "t": "ジェットコースターについて、正しいものはどれですか。",
+    "pilihan": [
+     "乗る前は緊張したが、乗ると楽しかった",
+     "雨で乗れなかった",
+     "乗る前から少しも怖くなかった",
+     "母といっしょに乗った"
+    ],
+    "jawab": 0,
+    "bahas": "「胸がどきどきしましたが、…とても楽しかったです」: sebelumnya deg-degan (tegang), tapi ternyata seru.",
+    "t_furi": "ジェットコースターについて、<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。"
+   }
+  ],
+  "judul_furi": "<ruby>雨<rt>あめ</rt></ruby>の<ruby>日曜<rt>にちよう</rt></ruby><ruby>日<rt>び</rt></ruby>",
+  "furi": "<ruby>日曜<rt>にちよう</rt></ruby><ruby>日<rt>び</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>、<ruby>外<rt>そと</rt></ruby>は<ruby>雨<rt>あめ</rt></ruby>がざあざあ<ruby>降<rt>ふ</rt></ruby>っていました。わたしはきのうの<ruby>夜<rt>よる</rt></ruby>ぐっすり<ruby>寝<rt>ね</rt></ruby>たので、<ruby>元気<rt>げんき</rt></ruby>でした。でも、おなかがぺこぺこだったので、すぐに<ruby>台所<rt>だいどころ</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きました。\n\n<ruby>母<rt>はは</rt></ruby>はにこにこしながら、ふわふわのパンケーキを<ruby>作<rt>つく</rt></ruby>っていました。「<ruby>今日<rt>きょう</rt></ruby>は<ruby>午後<rt>ごご</rt></ruby>から<ruby>晴<rt>は</rt></ruby>れるそうよ」と<ruby>母<rt>はは</rt></ruby>が<ruby>言<rt>い</rt></ruby>いました。わたしは<ruby>午後<rt>ごご</rt></ruby>、<ruby>友<rt>とも</rt></ruby>だちと<ruby>遊園<rt>ゆうえん</rt></ruby><ruby>地<rt>ち</rt></ruby>へ<ruby>行<rt>い</rt></ruby>く<ruby>約束<rt>やくそく</rt></ruby>がありました。とてもわくわくしました。\n\n<ruby>午後<rt>ごご</rt></ruby>、<ruby>雨<rt>あめ</rt></ruby>がやんで、<ruby>空<rt>そら</rt></ruby>がきらきら<ruby>光<rt>ひか</rt></ruby>っていました。ジェットコースターに<ruby>乗<rt>の</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>は、<ruby>胸<rt>むね</rt></ruby>がどきどきしましたが、<ruby>乗<rt>の</rt></ruby>ってみると、とても<ruby>楽<rt>たの</rt></ruby>しかったです。"
  }
 }

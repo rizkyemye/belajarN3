@@ -843,6 +843,14 @@
         return g;
     }
 
+    /* Belum masuk: halaman selain login.html langsung dialihkan ke login.html (tanpa pop-up).
+       ?kembali= dipakai login.html untuk mengembalikan pengguna ke halaman fitur asalnya. */
+    function perluMasuk() {
+        if (/login\.html$/i.test(location.pathname)) { tampilkanGerbang(true); return; }
+        const ke = /\/(fitur|n[345])\//.test(location.pathname) ? "../fitur/login.html" : "fitur/login.html";
+        location.replace(ke + "?kembali=" + encodeURIComponent(location.pathname + location.search));
+    }
+
     function tampilkanGerbang(tampil) {
         const g = gerbang();
         if (!g) return;
@@ -924,12 +932,12 @@
                 await sinkronData();
                 await muatKataDariServer();
             } else {
-                tampilkanGerbang(true);
+                perluMasuk();
             }
             selesaiSiap();
         }).catch(function (e) {
             console.warn("[N3] gagal cek sesi:", e);
-            tampilkanGerbang(true);
+            perluMasuk();
             selesaiSiap();
         });
 

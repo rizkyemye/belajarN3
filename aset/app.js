@@ -32,14 +32,6 @@ function updateProfileDisplay() {
     if (profileEl) {
         profileEl.textContent = currentUser ? `👤 ${currentUser}` : '👤 belum masuk';
     }
-    // kalau online, tombol "Ganti Profil" berubah jadi "Keluar"
-    const btnGanti = document.querySelector('[onclick="switchProfile()"]');
-    if (btnGanti && currentUser) {
-        const teks = btnGanti.querySelector('.ta-teks');
-        if (teks) teks.textContent = 'Keluar'; else btnGanti.textContent = '👤 Keluar';
-        btnGanti.title = 'Keluar';
-        btnGanti.setAttribute('aria-label', 'Keluar');
-    }
 }
 
 // Panggil saat aplikasi pertama kali dijalankan
@@ -202,6 +194,7 @@ window.modeKana = modeKana;
 function isBunpouItem(item) {
     // entri tata bahasa di data.json selalu diawali tanda gelombang (〜 / ～)
     if (String(item.jenis || "") === "bunpou") return true;   // entri bunpou baru (N5/N4) belum tentu pakai 〜
+    if (String(item.jenis || "") === "kotoba") return false;  // akhiran seperti 〜君 tetap kosakata
     return /^[\u301c\uff5e〜～]/.test(String(item.front || "").trim());
 }
 
@@ -406,6 +399,27 @@ const BUNPOU_RUMUS = {
     "〜恐れがある": "名詞 + の ／ 動詞（辞書形）+ 恐れがある",
     "〜次第": "名詞 + 次第（で）",
     "〜気味": "名詞 ／ 動詞（ます形の語幹）+ 気味",
+    "〜ぶりに": "期間 + ぶりに",
+    "〜っけ": "普通形（だ・だった）+ っけ",
+    "〜ずに": "動詞（ない形）+ ずに　※する → せずに",
+    "〜ずつ": "数量 + ずつ",
+    "〜きれない": "動詞（ます形）+ きれない",
+    "〜あう": "動詞（ます形）+ あう",
+    "〜こむ": "動詞（ます形）+ こむ",
+    "〜なおす": "動詞（ます形）+ なおす",
+    "〜わけにはいかない": "動詞（辞書形・ない形）+ わけにはいかない",
+    "〜中": "名詞 + 中（ちゅう）",
+    "〜ほど〜ない": "名詞 + ほど + 形容詞・動詞（ない形）",
+    "〜ことはない": "動詞（辞書形）+ ことはない",
+    "〜そうにする": "動詞（ます形）／ い形（〜い）／ な形 + そうにする",
+    "〜ところ": "動詞（辞書形・ている形・た形）+ ところ",
+    "〜によると": "名詞 + によると",
+    "〜ばかりでなく": "名詞 ／ 動詞・い形（普通形）／ な形〜な + ばかりでなく",
+    "〜ものではない": "動詞（辞書形）+ ものではない",
+    "〜よう": "動詞（ます形）+ よう",
+    "〜ようになる": "動詞（辞書形・可能形・ない形）+ ようになる",
+    "〜わけではない": "動詞・い形（普通形）／ な形〜な ／ 名詞〜な + わけではない",
+    "〜一方": "動詞・い形（普通形）／ な形〜な・である ／ 名詞である + 一方（で）",
     "〜は": "Kata Benda + は",
     "〜の": "Kata Benda + の + Kata Benda",
     "〜に": "Tempat + に + あります/います",
@@ -589,7 +603,7 @@ function initBunpouUI() {
 (function muatDoushi() {
     if (window.__doushiDimuat) return;
     window.__doushiDimuat = true;
-    ["../aset/doushi-engine.js?v=50", "../aset/doushi.js?v=50"].forEach(function (src) {
+    ["../aset/doushi-engine.js?v=50", "../aset/doushi.js?v=51"].forEach(function (src) {
         const s = document.createElement("script");
         s.src = src; s.async = false;
         document.head.appendChild(s);
@@ -708,7 +722,9 @@ function pasangRailAlat() {
             rail.id = "railAlat";
             rail.className = "rail-alat";
             rail.setAttribute("aria-label", "Alat lain");
-            rail.innerHTML = '<span class="rail-logo" aria-hidden="true">⚡</span><span class="rail-garis" aria-hidden="true"></span>';
+            rail.innerHTML = '<span class="rail-logo"><img src="../aset/logo.svg" alt="BelajarN3" width="46" height="46">' +
+                '<span class="logo-lv" aria-hidden="true">' + escapeHtml(String(window.N3_LEVEL || "N3")) + '</span></span>' +
+                '<span class="rail-garis" aria-hidden="true"></span>';
             document.body.appendChild(rail);
         }
         if (grid.parentElement !== rail) rail.appendChild(grid);
@@ -1894,9 +1910,10 @@ function renderKotakAlat() {
     }
     const st = srsStat();
     const jatuh = st ? (Number(st.jatuhTempo) || 0) : 0;
-    const p3k = (window.N3SRS && N3SRS.palingSalah) ? (N3SRS.palingSalah(3) || []) : [];
+    const p3k = (window.N3SRS && N3SRS.palingSalah) ? (N3SRS.palingSalah(9999) || []) : [];
     const tahan = cariTertahan();
-    const daftarP3k = p3k.map(function (x) { return x.kata; }).join(" · ");
+    pasangLanjutBanner(tahan);
+    const daftarP3k = p3k.slice(0, 3).map(function (x) { return x.kata; }).join(" · ") + (p3k.length > 3 ? " …" : "");
 
     kotak.innerHTML =
         '<div class="ka-baris">' +
@@ -1927,7 +1944,10 @@ function renderKotakAlat() {
     const btnUtang = document.getElementById("kaUtang");
     if (btnUtang) btnUtang.onclick = function () { location.href = "../fitur/review.html"; };
     const btnP3k = document.getElementById("kaP3k");
-    if (btnP3k) btnP3k.onclick = function () { mulaiKilat(true); };
+    if (btnP3k) btnP3k.onclick = function () {
+        if (!p3k.length) { alert("Kotak P3K masih kosong ✓ Belum ada kata yang sering kamu salah jawab."); return; }
+        mulaiKilat(true);
+    };
     const btnKilat = document.getElementById("kaKilat");
     if (btnKilat) btnKilat.onclick = function () { mulaiKilat(false); };
     const btnHari = document.getElementById("kaKeHari");
@@ -1938,27 +1958,59 @@ function renderKotakAlat() {
 }
 window.renderKotakAlat = renderKotakAlat;
 
+/* ---------- banner: tombol "Lanjut belajar" ke langkah berikutnya ----------
+   Datanya sama dengan "Tertahan di Hari N": sesi → tab Belajar, bunpou/dokkai → tabnya, kuis → halaman kuis. */
+function pasangLanjutBanner(tahan) {
+    const banner = document.querySelector(".hero-banner");
+    if (!banner) return;
+    let el = document.getElementById("bannerLanjut");
+    if (!el) {
+        el = document.createElement("button");
+        el.type = "button";
+        el.id = "bannerLanjut";
+        el.className = "banner-lanjut";
+        banner.appendChild(el);
+    }
+    if (!tahan) {
+        el.innerHTML = '<span class="bl-label">Hari ini</span><b class="bl-judul">Semua beres ✓</b>' +
+            '<span class="bl-ket">Mau tambah? 10 soal acak, 2 menit</span><span class="bl-aksi">Latihan kilat</span>';
+        el.onclick = function () { mulaiKilat(false); };
+        return;
+    }
+    const sebab = String(tahan.sebab || "");
+    const ke = /^sesi/.test(sebab) ? "study" : /bunpou/.test(sebab) ? "bunpou" : /dokkai/.test(sebab) ? "dokkai" : "kuis";
+    el.innerHTML = '<span class="bl-label">Lanjut belajar</span><b class="bl-judul">Hari ' + tahan.hari + '</b>' +
+        '<span class="bl-ket">' + escapeHtml(sebab) + '</span><span class="bl-aksi">Mulai</span>';
+    el.onclick = function () {
+        if (ke === "kuis") { location.href = "../fitur/quiz.html"; return; }
+        switchTab(ke);
+        if (ke === "study") {
+            const sel = document.getElementById("directDaySelect");
+            if (sel) { sel.value = sel.dataset.dipilih = String(tahan.hari); onDayDropdownChange(); openStudySessions(); }
+        }
+    };
+}
+
 /* ---------- Latihan Kilat: 10 soal acak, 2 menit ---------- */
 let kilat = null;
 
 function kataKilat(dariP3K) {
     const maks = maksHariAlat();
+    let ketemu = [];
     if (dariP3K && window.N3SRS && N3SRS.palingSalah) {
-        const daftar = N3SRS.palingSalah(12) || [];
-        const ketemu = daftar.map(function (x) {
+        ketemu = (N3SRS.palingSalah(10) || []).map(function (x) {
             return allData.filter(function (d) { return d.front === x.kata; })[0];
         }).filter(Boolean);
-        if (ketemu.length >= 4) return ketemu.slice(0, 10);
     }
     const pool = allData.filter(function (d) {
-        return !isBunpouItem(d) && Number(d.day) <= maks && d.front && d.back;
+        return !isBunpouItem(d) && Number(d.day) <= maks && d.front && d.back && ketemu.indexOf(d) === -1;
     });
     /* acak sederhana */
     for (let i = pool.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         const t = pool[i]; pool[i] = pool[j]; pool[j] = t;
     }
-    return pool.slice(0, 10);
+    return ketemu.concat(pool.slice(0, 10 - ketemu.length));
 }
 
 function artiSingkat(item) {

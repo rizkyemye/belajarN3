@@ -307,9 +307,9 @@
         muatXp();
         fetch((function () {                       /* berkas soal mengikuti tingkat halaman */
         const lv = levelN3();
-        return lv === "N5" ? "../aset/bunpou_quiz-n5.json?v=2"
-             : lv === "N4" ? "../aset/bunpou_quiz-n4.json?v=2"
-             : "../aset/bunpou_quiz.json?v=2";
+        return lv === "N5" ? "../aset/bunpou_quiz-n5.json?v=3"
+             : lv === "N4" ? "../aset/bunpou_quiz-n4.json?v=3"
+             : "../aset/bunpou_quiz.json?v=3";
     })())
             .then(function (r) { return r.json(); })
             .then(function (data) {
