@@ -10,22 +10,21 @@
     let sudahMuat = false;
     let q = "";
     let filterHari = "all";
-    let hanyaN3 = false;
     let batas = 60;           // tampilkan bertahap biar HP tetap ringan
 
     // tingkat halaman (N5 / N4 / N3) — dipakai untuk menyaring kanji
     const LV = (function () {
         const s = String(window.N3_LEVEL || "").toUpperCase()
             || String((localStorage.getItem("n3_level") || "")).toUpperCase() || "N3";
-        return s === "N5" ? 5 : (s === "N4" ? 4 : 0);   // N3 = tampilkan semua (0 = tanpa batas)
+        return s === "N5" ? 5 : (s === "N4" ? 4 : 3);
     })();
 
     // kunci per hari (aturan sama dengan tab Belajar)
     function hariTerbuka(h) { return !window.N3Unlock || window.N3Unlock.terbuka(h); }
     // kanji yang tidak terikat hari mana pun selalu tampil
     function kanjiTerbuka(k) {
-        // tingkat: N5 hanya kanji N5 · N4 = N5+N4 · N3 = semua
-        if ((Number(k.jlpt) || 3) < LV) return false;
+        // tiap tingkat hanya kanjinya sendiri (sama dengan halaman Tulis)
+        if ((Number(k.jlpt) || 3) !== LV) return false;
         const daftar = k.hari || [];
         return daftar.length === 0 || daftar.some(hariTerbuka);
     }
@@ -53,9 +52,6 @@
         if (filterHari !== "all") {
             arr = arr.filter(function (k) { return (k.hari || []).indexOf(Number(filterHari)) !== -1; });
         }
-        if (hanyaN3) {
-            arr = arr.filter(function (k) { return Number(k.jlpt) === 3; });
-        }
         if (q.trim()) {
             const cari = q.trim().toLowerCase();
             arr = arr.filter(function (k) {
@@ -71,7 +67,6 @@
         if (info) {
             info.textContent = arr.length + " kanji" +
                 (filterHari === "all" ? " · semua hari" : " · Hari " + filterHari) +
-                (hanyaN3 ? " · hanya JLPT N3" : "") +
                 (q.trim() ? ' · cari: "' + q.trim() + '"' : "");
         }
 
@@ -99,7 +94,7 @@
             const contoh = (k.kata || []).map(function (x) {
                 return '<span class="kanji-kata"><b>' + esc(x.kata) + "</b> " + esc(x.arti) + "</span>";
             }).join("");
-            html += '<div class="kanji-item">' +
+            html += '<div class="kanji-item" data-kanji="' + esc(k.kanji) + '" role="button" tabindex="0" aria-expanded="false" title="Lihat cara menulis">' +
                 '<div class="kanji-badge">' + esc(k.kanji) + "</div>" +
                 '<div class="kanji-isi">' +
                     '<div class="kanji-baris"><span class="kanji-label on">音読み</span><span class="kanji-baca">' + esc(on) + "</span></div>" +
@@ -157,16 +152,63 @@
                 tampilkanDaftar();
             });
         }
-        const n3 = document.getElementById("kanjiN3");
-        if (n3 && !n3.dataset.wired) {
-            n3.dataset.wired = "1";
-            n3.addEventListener("change", function (e) {
-                hanyaN3 = e.target.checked;
-                batas = 60;
-                tampilkanDaftar();
-            });
-        }
     }
+
+    /* ---------- ketuk kartu → melebar, goresan digambar berulang (seperti GIF) ---------- */
+    let goresan = null;
+    function muatGoresan() {
+        if (!goresan) goresan = fetch("../aset/kanji-svg.json?v=2").then(function (r) { return r.json(); })
+            .catch(function (e) { goresan = null; throw e; });
+        return goresan;
+    }
+    /* garis bantu, bayangan huruf, tiap goresan merah saat ditulis lalu hitam, nomor urut */
+    function animasi(kotak, garis) {
+        const DETIK = 0.9, total = garis.length * DETIK + 1.5;
+        const t = function (x) { return (x / total).toFixed(4); };
+        const putar = function (tag, isi) { return "<" + tag + ' dur="' + total + 's" repeatCount="indefinite" ' + isi + "/>"; };
+        let tinta = "", nomor = "";
+        garis.forEach(function (d, i) {
+            const a = t(i * DETIK), b = t(i * DETIK + DETIK * 0.8), awal = /^M\s*([\d.]+)[ ,]([\d.]+)/.exec(d);
+            tinta += '<path class="tinta" pathLength="1" d="' + d + '">' +
+                putar("animate", 'attributeName="stroke-dashoffset" values="1.05;1.05;0;0" keyTimes="0;' + a + ";" + b + ';1"') +
+                putar("animate", 'attributeName="stroke" calcMode="discrete" values="#e11d48;#1f2740" keyTimes="0;' + t((i + 1) * DETIK) + '"') +
+                "</path>";
+            if (awal) nomor += '<text x="' + (awal[1] - 4) + '" y="' + (awal[2] - 4) + '" opacity="0">' + (i + 1) +
+                putar("animate", 'attributeName="opacity" calcMode="discrete" values="0;1" keyTimes="0;' + a + '"') + "</text>";
+        });
+        kotak.innerHTML = '<svg viewBox="0 0 109 109" aria-label="Urutan goresan">' +
+            '<path class="bantu" d="M54.5 3V106M3 54.5H106"/>' +
+            garis.map(function (d) { return '<path class="bayang" d="' + d + '"/>'; }).join("") +
+            tinta + nomor + "</svg>";
+    }
+    function bukaTutup(kartu) {
+        const lama = kartu.querySelector(".kanji-tulis");
+        document.querySelectorAll("#kanjiList .kanji-item.lebar").forEach(function (x) {
+            x.classList.remove("lebar"); x.setAttribute("aria-expanded", "false");
+            const k = x.querySelector(".kanji-tulis"); if (k) k.remove();
+        });
+        if (lama) return;
+        const kotak = document.createElement("div");
+        kotak.className = "kanji-tulis";
+        kotak.textContent = "memuat…";
+        kartu.appendChild(kotak);
+        kartu.classList.add("lebar");
+        kartu.setAttribute("aria-expanded", "true");
+        muatGoresan().then(function (d) {
+            const g = d[kartu.dataset.kanji];
+            if (g && g.s && g.s.length) animasi(kotak, g.s); else kotak.textContent = "Data goresan belum ada.";
+        }).catch(function () { kotak.textContent = "Gagal memuat goresan."; });
+        kartu.scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+    ["click", "keydown"].forEach(function (jenis) {
+        document.addEventListener(jenis, function (e) {
+            if (jenis === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+            const kartu = e.target.closest && e.target.closest("#kanjiList .kanji-item");
+            if (!kartu) return;
+            e.preventDefault();
+            bukaTutup(kartu);
+        });
+    });
 
     window.tambahKanji = function () { batas += 60; tampilkanDaftar(); };
 
@@ -180,7 +222,7 @@
             .then(function (d) {
                 /* LV itu ANGKA: 5 / 4 / 0 (0 = halaman N3). Kunci di ../aset/kanji-harian.json
                    berupa teks "N3"/"N4"/"N5", jadi harus diterjemahkan dulu. */
-                const t = d && (d["N" + (LV || 3)] || d[String(LV)]);
+                const t = d && (d["N" + LV] || d[String(LV)]);
                 if (!t || !t.hari) return;
                 const peta = {};
                 Object.keys(t.hari).forEach(function (nomor) {

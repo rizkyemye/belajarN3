@@ -614,7 +614,7 @@ function initBunpouUI() {
 /* ===== NAVIGASI BAWAH (HP) =====
    Dibangun otomatis dari tombol tab yang sudah ada, jadi tidak ada daftar ganda.
    Kalender sengaja TIDAK dimasukkan (maunya リズ). Desktop tidak memakai ini. */
-const IKON_NAV = { study: "学", bunpou: "文", doushi: "動", kanji: "漢", dokkai: "読" };
+const IKON_NAV = { calendar: "暦", study: "学", bunpou: "文", doushi: "動", kanji: "漢", dokkai: "読" };
 function pasangNavBawah() {
     const nav = document.querySelector(".tab-navigation");
     if (!nav) return null;
@@ -631,7 +631,7 @@ function pasangNavBawah() {
     nav.querySelectorAll("button.tab-btn").forEach(function (b) {
         const m = /switchTab\s*\(\s*['"]([a-z]+)['"]/.exec(b.getAttribute("onclick") || "");
         const kunci = m ? m[1] : "";
-        if (!kunci || kunci === "calendar") return;      // kalender tidak masuk nav bawah
+        if (!kunci) return;
         let teks = (b.textContent || "").replace(/[^A-Za-z\u3040-\u30ff\u4e00-\u9fff ]/g, "").trim();
         teks = teks.replace(/^[\u3040-\u30ff\u4e00-\u9fff]+\s*/, "").trim() || teks;   // buang kanji di depan (mis. "漢字 Kanji" -> "Kanji")
         tombol.push({ kunci: kunci, teks: teks });

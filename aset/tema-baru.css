@@ -2261,3 +2261,41 @@ html.gelap .logo-lv { background: #e9ecff; color: #312e81; }
     .banner-lanjut .bl-aksi { grid-column: 2; grid-row: 1 / span 3; margin: 0; align-self: center; }
 }
 @media (prefers-reduced-motion: reduce) { .banner-lanjut { transition: none; } .banner-lanjut:hover { transform: none; } }
+
+/* ====== SATU KERANGKA untuk halaman utama & halaman fitur ====== */
+a.tab-btn, a.nb-item { text-decoration: none; }
+a.tab-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+body > .aksi-grid:not([popover]) { display: none !important; }
+.header-container.header-kecil { margin: 0 0 14px; }
+.app-container > .study-hub-card { grid-column: 1 / -1; width: 100%; max-width: none !important; }
+body.dash .wrap { max-width: 720px; }
+body.dash .header-container h1 { margin: 0; }
+body.dash .header-title { display: flex; align-items: center; gap: 10px; }
+body.dash .wrap > .header-container, body.dash .wrap > .tab-navigation, body.dash .wrap > .topbar { grid-column: 1 / -1; }
+body:not(.gerbang):not(.dash) { align-items: flex-start; }
+body:not(.gerbang):not(.dash) > .app-container { width: 100%; }
+body .app-container > .tw-alat { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+@media (max-width: 700px) {
+  .nav-bawah { gap: 0; padding-left: 4px; padding-right: 4px; }
+  .nav-bawah .nb-item { padding-left: 1px; padding-right: 1px; }
+  .nav-bawah .nb-teks { font-size: .56rem; letter-spacing: -.01em; }
+}
+
+.tw-wrap > .tw-mode:first-child { grid-template-columns: repeat(3, minmax(0,1fr)) !important; }
+.bushu-masuk { display: flex; align-items: center; justify-content: center; min-height: 46px; margin: 0 0 10px; border-radius: 14px;
+  background: linear-gradient(135deg,#4f46e5,#db2777); color: #fff; font-weight: 800; text-decoration: none; }
+
+/* ====== kartu kanji: ketuk untuk melihat cara menulis ====== */
+.kanji-item[data-kanji] { cursor: pointer; }
+.kanji-item.lebar { grid-column: 1 / -1; flex-wrap: wrap; border-color: #4f46e5 !important; }
+.kanji-item.lebar:hover { transform: none !important; }
+.kanji-tulis { flex: 1 1 100%; display: flex; justify-content: center; color: var(--teks-lembut, #64748b); font-size: .85rem; }
+.kanji-tulis svg { width: min(100%, 280px); aspect-ratio: 1; border: 2px dashed #c7d2fe; border-radius: 16px; background: #fffdf7; }
+.kanji-tulis .bayang, .kanji-tulis .tinta { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.kanji-tulis .bayang { stroke: #e2e8f0; }
+.kanji-tulis .tinta { stroke: #1f2740; stroke-dasharray: 1 2; stroke-dashoffset: 1.05; }
+.kanji-tulis .bantu { fill: none; stroke: #c7d2fe; stroke-width: .5; stroke-dasharray: 2 2; }
+.kanji-tulis text { fill: #e11d48; font: 800 7px sans-serif; }
+.kanji-item.lebar { scroll-margin: 12px 0 100px; }
+.kanji-item.lebar .kanji-isi { flex: 1 1 0; min-width: 0; }
+.kanji-item.lebar .kanji-tulis { order: -1; }

@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="../aset/style.css?v=50">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>try{if(localStorage.getItem("n3_tema")==="gelap")document.documentElement.classList.add("gelap")}catch(e){}</script>
-    <link rel="stylesheet" href="../aset/tema-baru.css?v=52">
+    <link rel="stylesheet" href="../aset/tema-baru.css?v=56">
 <link rel="canonical" href="https://rizkyemye.github.io/belajarN3/n3/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"BelajarN3","url":"https://rizkyemye.github.io/belajarN3/n3/","applicationCategory":"EducationalApplication","inLanguage":"id","description":"Belajar JLPT N3, N4, dan N5 gratis — 2.350 kartu kosakata Bahasa Indonesia, kanji dengan urutan goresan, latihan tulis, kuis, dan jadwal ulang otomatis. Jalan di HP tanpa pasang aplikasi.","offers":{"@type":"Offer","price":"0","priceCurrency":"IDR"}}</script>
 </head>
@@ -48,6 +48,7 @@
             <div class="aksi-grid">
                 <a href="../fitur/quiz.html" class="tombol-aksi utama">📝 Buka Quiz</a>
                 <a href="../fitur/tulis.html?mode=kanji&amp;level=N3" class="tombol-aksi">✍️ Tulis Kanji</a>
+                <a href="../fitur/bushu.html" class="tombol-aksi">🧩 Bushu</a>
             <a href="../fitur/dashboard.html" class="tombol-aksi">📊 Dashboard</a>
                 <a href="../fitur/review.html" class="tombol-aksi">🔁 Review</a>
                 <button type="button" onclick="switchProfile()" class="tombol-aksi">🚪 Keluar</button>
@@ -180,9 +181,9 @@
         <div id="kanjiTabContent" class="tab-content" style="display: none;">
             <div class="kanji-header-card">
                 <h2>漢字 · Kanji</h2>
+                <a href="../fitur/bushu.html" class="bushu-masuk">🧩 Latihan Bushu (部首)</a>
                 <p class="kanji-sub" id="kanjiInfo">Memuat data kanji…</p>
                 <input type="text" id="kanjiCari" class="kanji-cari" placeholder="🔍 Cari kanji, bacaan, arti, atau kata…">
-                <label class="kanji-cek"><input type="checkbox" id="kanjiN3"> Hanya kanji JLPT N3</label>
                 <div class="kanji-chips" id="kanjiHari"></div>
                 <p class="kanji-legenda">
                     <b>音読み</b> = bacaan ala Cina (ditulis katakana) · <b>訓読み</b> = bacaan asli Jepang (hiragana)<br>
@@ -250,7 +251,7 @@
 <script src="../aset/level.js?v=51"></script>
 <script src="../aset/n3-srs.js?v=53"></script>
     <script src="../aset/n3-kunci.js?v=50"></script>
-    <script src="../aset/n3-kanji.js?v=51"></script>
+    <script src="../aset/n3-kanji.js?v=56"></script>
     <script src="../aset/n3-dokkai.js?v=52"></script>
     <script src="../aset/app.js?v=53"></script>
     <script src="../aset/sapaan.js?v=50"></script>

@@ -7,7 +7,7 @@
 <meta name="description" content="Latihan menulis hiragana dan katakana pakai jari di HP: contoh karakter, urutan goresan, dan papan tulis.">
 <link rel="icon" type="image/svg+xml" href="../aset/logo.svg">
 <link rel="stylesheet" href="../aset/style.css?v=50">
-<link rel="stylesheet" href="../aset/tema-baru.css?v=50">
+<link rel="stylesheet" href="../aset/tema-baru.css?v=54">
 <style>
     .tw-mode { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin: 0 0 14px; }
     .tw-mode button { min-height: 48px; border-radius: 14px; border: 2px solid #e2e8f0; background: #f8fafc;
@@ -75,14 +75,10 @@
 <body>
 <div class="app-container">
 
-    <div class="hero-banner" style="margin-bottom:14px">
-        <div class="hero-baris">
-            <span class="hero-ikon">✍️</span>
-            <div style="min-width:0">
-                <div class="hero-judul">Kana &amp; Kanji</div>
-                <div class="hero-sapaan">Hafalkan pakai kartu, tulis pakai jari — kana + kanji sesuai tingkatmu</div>
-                <div class="hero-pesan">Pilih <b>🃏 Kartu</b> untuk hafalan, <b>✍️ Tulis</b> untuk latihan goresan ♪</div>
-            </div>
+    <div class="header-container header-kecil">
+        <div class="header-title">
+            <span class="calendar-icon">✍️</span>
+            <h1>Tulis Kana &amp; Kanji</h1>
         </div>
     </div>
 
@@ -114,11 +110,7 @@
         <button type="button" data-mode="kata">カタカナ Katakana</button>
             <button type="button" data-mode="kanji">漢字 Kanji</button>
             </div>
-            <div class="tw-mode" id="twTingkat" style="display:none">
-            <button type="button" data-lv="N5">N5 · 410 kanji</button>
-            <button type="button" data-lv="N4">N4 · 716 kanji</button>
-            <button type="button" data-lv="N3">N3 · 1170 kanji</button>
-    </div>
+            <div id="twTingkat"></div>
 
     <div class="tw-papan">
         <div class="tw-atas">
@@ -158,7 +150,7 @@
     const KANJI_LV = { "N5": "中切味安少待意明本来気理画目真締習要見計足遠関雑会借入出利手料方書果業機段消登結者金開階頼事交人住全危台国地外天家文汚生社自警違難電風体分医疲病薬長大学宿徒授教校留知部題乗動口名土旅時物着窓符色行転遅道館好店引質返作新除上下仕休先同後日有冷所楽温短親重静問度立構公写持映音取室寝屋布廊掃暖洗濯熱狭玄近間堂弁当菜食一古売小座庫次紙財買勤号横歩荷車速達駅吹四夕寒差晴暑曇水紅葉雨雪勢吸呼欲痛肉院頭友夫婚白働子居春母父甘話誕赤聞言語辞広強番誌読園山木海渡火砂野鳥北点練図撮空七初太月花前困邪向覚背悪暗何暇歌菓絵去供嫌今使始姉止十女多置二半服便妹万夜両飴易飲右泳英鉛塩奥押黄夏灰皆角官漢眼机帰起喫牛魚橋鏡局銀九靴兄軽建犬元戸五午御厚降高黒左歳細咲昨皿三傘散死私歯字耳若弱酒秋終週緒章丈辛声西青千早走蔵族村貸脱棚誰弾男池茶昼朝町低庭弟鉄貼冬東答筒糖豚南賑乳猫年薄箱八煩飯晩飛鼻筆百瓶封並閉辺勉帽忘忙磨毎無鳴門遊郵曜洋卵涼緑隣零呂六", "N4": "中予係倒備内切力化単味増変失安定対将少待心必意慣慮戦敗明本束来気決済準理由画発目相真確簡約経絡締習表複要見計説談足通連遠選配関際集雑験争会借入典出利原合品因報場存手技投支料方書果業機段消特申界登研究競組結続者術規記調金開階頼事交人住全則危反台回国地外天家察展律捕政故文民汚治法注生産用社自警護違険難電震風体分医夢復疲病看眠神笑薬長不大学宿徒授教校留知科義育試課講部題乗光動口名土思急換旅時景案泊片物着移窓符色行転遅運道館割員好店引質返作受新送除障上下仕休先同後日有歴残議輩退進冷厳性悲所楽正温直短親重静喜寂怒恥泣謝驚付務問寄度立工構伝公写史持映普美音具取団宅室寝屋布廊房掃暖暮洗活濯熱狭玄畳落越近適間騒噌堂弁当漬菜食一古売小座庫払数次節紙財買込過釣勤号客席横歩荷踏車輸速達駅吹四夕妻季寒差晴暑曇水紅葉雨雪勢吸呼射欲痛肉血院頭優別友夫婚婦焼白途世働娘子守居息春母父甘祖祝話誕負赤丁寧打翻聞言訳語辞広強放番誌読園山岸木林森植海渡湖火珍砂草虫野鳥久勝北点練趣図念撮港空訪七初卒参太寺拝月祈祭花踊飾前困探替苦邪向指覚役深背悪暗以何暇歌菓介絵去供嫌考今使始姉止似周十女常星石線多代置致等二半服便包妹万命夜両飴易為飲右雲泳英鉛塩奥押黄億夏壊灰皆角掛滑噛乾官漢眼机帰汽起喫牛魚橋興鏡局銀九隅靴君兄形軽迎建懸犬絹元戸五午御厚郊降高黒左最歳細坂咲昨皿三傘散市枝死私糸歯字耳舎捨若弱酒首拾秋終舟週柔緒召承招章紹丈嬢触辛尋凄盛声西青昔折千浅早痩走蔵贈族村袋貸脱棚誰弾男池茶昼駐朝町低庭弟泥鉄貼田塗都冬島東盗湯灯答筒糖逃届豚南賑乳猫年倍薄箱八髪煩飯晩彼比非飛鼻筆百瓶怖舞封沸並閉米壁辺勉亡坊帽忘忙棒貿僕磨毎漫無鳴綿毛戻門遊郵揺曜洋卵覧裏涼緑輪隣例礼零呂六腕", "N3": "" };
     let tingkat = (function () {
         const q = new URLSearchParams(location.search).get("level");
-        return String(q || localStorage.getItem("n3_tulis_level") || localStorage.getItem("n3_level") || "N3").toUpperCase();
+        return String(q || localStorage.getItem("n3_level") || "N3").toUpperCase();
     })();
     if (!KANJI_LV[tingkat]) tingkat = "N3";
     const BATAS_LV = { "N5": [5], "N4": [4], "N3": [3] };   // HANYA tingkat itu sendiri (bukan kumulatif)
@@ -187,12 +179,6 @@
             if (batas.indexOf(tingkatKanji(it)) !== -1) (it.hari || []).forEach(function (h) { if (h > 0) set.add(Number(h)); });
         });
         return Array.from(set).sort(function (a, b) { return a - b; });
-    }
-    function jumlahKanjiTingkat(lv) {
-        const batas = BATAS_LV[lv] || [3];
-        return Object.keys(semuaKanji || {}).filter(function (k) {
-            return batas.indexOf(tingkatKanji(semuaKanji[k])) !== -1;
-        }).length;
     }
     /* ---- Sinkron dengan tab Kanji: jatah harian dari ../aset/kanji-harian.json ----
        N3 = 20 kanji/hari, N4 = 15, N5 = 10. `hari` asli (selaras kosakata) tetap
@@ -255,12 +241,6 @@
             kini = 0;
             gambarPanduan(); gambarDaftar(); siapkanDeck();
         };
-        /* label tingkat + kalimat di banner disesuaikan dengan jumlah kanji yang benar-benar dimuat */
-        document.querySelectorAll("#twTingkat button[data-lv]").forEach(function (b) {
-            const n = jumlahKanjiTingkat(b.dataset.lv);
-            if (n) b.textContent = b.dataset.lv + " · " + n + " kanji";
-        });
-        // (tulisan banner dibuat tetap — tanpa angka, biar tidak pernah basi)
     }
     const KATA = HIRA.map(function (c) { return String.fromCharCode(c.charCodeAt(0) + 0x60); });
     let data = null, mode = "hira", kini = 0, sudah = {};
@@ -384,9 +364,6 @@
     function daftarKini() { return mode === "hira" ? HIRA : (mode === "kata" ? KATA : daftarKanji()); }
 
     function tandaiTingkat() {
-        document.querySelectorAll("#twTingkat button").forEach(function (b) {
-            b.classList.toggle("aktif", b.dataset.lv === tingkat);
-        });
         /* hiragana & katakana hanya untuk N5 — N4/N3 disembunyikan */
         /* kanji: tidak pakai kartu hafalan, langsung latihan tulis */
         var btKartu = document.querySelector('.tw-alat button[data-alat="kartu"]');
@@ -395,6 +372,8 @@
             var btTulis = document.querySelector('.tw-alat button[data-alat="tulis"]');
             if (btTulis && !btTulis.classList.contains("aktif")) btTulis.click();
         }
+        /* selain N5 cuma ada kanji: baris berisi satu tombol ikut disembunyikan */
+        document.querySelectorAll(".tw-alat, .tw-wrap > .tw-mode").forEach(function (el) { el.style.display = (tingkat === "N5") ? "" : "none"; });
         const kana = document.querySelectorAll('.tw-mode button[data-mode="hira"], .tw-mode button[data-mode="kata"]');
         kana.forEach(function (b) { b.style.display = (tingkat === "N5") ? "" : "none"; });
         if (tingkat !== "N5" && (mode === "hira" || mode === "kata")) {
@@ -402,16 +381,6 @@
             if (bk) bk.click();
         }
     }
-    document.querySelectorAll("#twTingkat button").forEach(function (b) {
-        b.addEventListener("click", function () {
-            tingkat = b.dataset.lv; kini = 0; hariPilih = 0;
-            try { localStorage.setItem("n3_tulis_level", tingkat); } catch (e) {}
-            tandaiTingkat(); gambarPanduan();
-            muatJatahHarian().then(function () {          // ganti tingkat → jatah harian tingkat itu
-                pasangPilihHari(); gambarDaftar(); siapkanDeck();
-            });
-        });
-    });
 
     function gambarDaftar() {
         elDaftar.innerHTML = daftarKini().map(function (k, i) {
@@ -436,8 +405,6 @@
             b.classList.add("aktif");
             mode = b.dataset.mode; kini = 0;
             if (mode === "kanji") muatKanji();
-            var elT = document.getElementById("twTingkat");
-            if (elT) elT.style.display = (mode === "kanji") ? "" : "none";
             tandaiTingkat();
             gambarPanduan(); gambarDaftar(); siapkanDeck();
         });
@@ -589,6 +556,6 @@
     if (mUrl === "kanji") { const bk = document.querySelector('.tw-mode button[data-mode="kanji"]'); if (bk) bk.click(); }
 })();
 </script>
-<script src="../aset/nav-statis.js?v=52"></script>
+<script src="../aset/nav-statis.js?v=53"></script>
 </body>
 </html>
