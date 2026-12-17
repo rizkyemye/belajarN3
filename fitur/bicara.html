@@ -92,7 +92,7 @@
 <script src="../aset/n3-srs.js?v=53"></script>
 <script type="module" onerror="window.__bicaraGagal()">
 import * as B from "../aset/bicara.mjs";
-import { dengar } from "../aset/bicara-mic.mjs";
+import { dengar } from "../aset/bicara-mic.mjs?v=2";
 window.Bicara = Object.assign({}, B, { dengar: dengar });
 window.__bicaraSiap();
 </script>
@@ -187,6 +187,7 @@ function ringkas() {
 window.perbaruiRingkasan = ringkas;   // dipanggil n3-srs.js setelah sinkron
 
 function tampilSetup() {
+    if (micKini) { micKini.batal(); micKini = null; }
     tok++;
     $("bcMain").style.display = "none";
     $("bcSetup").style.display = "";
@@ -204,7 +205,9 @@ function mulai() {
 }
 
 /* ---------- layar latihan ---------- */
+let micKini = null;        // rekaman yang sedang jalan: ditutup kalau layar berganti
 function panel(html, fokus) {
+    if (micKini) { micKini.batal(); micKini = null; }
     tok++;
     hasilKini = null;
     $("bcPanel").innerHTML = html;
@@ -227,7 +230,7 @@ function render() {
     if (!x) return selesai();
     panel(kepala(x) +
         '<button type="button" class="action-btn-primary" id="bcMic" data-a="mic"' + (window.Bicara ? "" : " disabled") + ">Ketuk mic, lalu ngomong</button>" +
-        '<p class="bc-privasi">Suara dikirim ke layanan pengenal suara browser (Google di Chrome).</p>' +
+        '<p class="bc-privasi" id="bcInfoMic">Suara dikirim ke layanan pengenal suara browser (Google di Chrome).</p>' +
         '<div><button type="button" class="bc-link" data-a="manual">tidak bisa ngomong? nilai sendiri</button></div>' +
         '<p class="bc-catatan">' + (bisaCatat() ? "" : "Belum masuk: hasil tidak tersimpan") + "</p>" + SUDAHI, "bcMic");
 }
@@ -246,10 +249,15 @@ async function mic() {
     const x = daftar[idx], t = tok;
     if (!x || !window.Bicara) return;
     const m = $("bcMic");
-    m.disabled = true;
-    m.textContent = "Mendengarkan…";
-    const h = await window.Bicara.dengar();
+    const rekam = window.Bicara.dengar();
+    micKini = rekam;
+    // tidak berhenti sendiri saat diam: user yang menekan "Kirim voice"
+    m.dataset.a = "kirim";
+    m.textContent = "✅ Kirim voice";
+    $("bcInfoMic").textContent = "Mendengarkan… ngomong aja, diam sebentar nggak apa-apa. Tekan Kirim voice kalau sudah selesai.";
+    const h = await rekam;
     if (t !== tok) return;   // layar sudah ganti: buang
+    micKini = null;
     if (!h || h.tidakDukung || h.ditolak || h.gagal) return manual("Mic nggak bisa dipakai di sini, nilai sendiri aja ya");
     if (!h.teks) return hasil(x, null);
     hasil(x, window.Bicara.terbaik([h.teks].concat(h.alternatif || []), window.Bicara.entriCocok(x)));
@@ -293,6 +301,7 @@ $("bcPanel").addEventListener("click", function (e) {
     if (!b) return;
     const a = b.dataset.a, x = daftar[idx];
     if (a === "mic") mic();
+    else if (a === "kirim") { if (micKini) micKini.kirim(); b.disabled = true; b.textContent = "Memproses…"; }
     else if (a === "manual") manual();
     else if (a === "ulang") render();
     else if (a === "ucap") { if (x) ucap(x.jp); }
