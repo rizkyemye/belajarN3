@@ -246,9 +246,33 @@ let bunpouSembunyiSudah = false;     // true = sembunyikan pola yang sudah ditan
 let _selesaiBunpou = null;
 function selesaiBunpou() {
     if (!_selesaiBunpou && window.N3Selesai) {
-        _selesaiBunpou = N3Selesai.buka("bunpou", "n3_bunpou_dipelajari", function () { renderBunpou(); });
+        _selesaiBunpou = N3Selesai.buka("bunpou", "n3_bunpou_dipelajari", function () {
+            renderBunpou();
+            perbaruiChipBunpou();
+            if (typeof renderTugasHari === "function") renderTugasHari();    // data akun turun → kartu tugas ikut
+        });
     }
     return _selesaiBunpou;
+}
+/* pola dianggap sudah dibaca kalau pernah dibuka (catatan lama) ATAU sudah dicentang "dipelajari" */
+function polaSudahDibaca(pola, dibuka) {
+    const sb = selesaiBunpou();
+    return !!((dibuka && dibuka[pola]) || (sb && sb.ada(pola)));
+}
+/* "Hari N 3/4": isi angka di chip hari tanpa membangun ulang chip */
+function perbaruiChipBunpou() {
+    const chips = document.getElementById("bunpouDayChips");
+    const sb = selesaiBunpou();
+    if (!chips || !sb) return;
+    const groups = bunpouGroups();
+    chips.querySelectorAll(".bunpou-chip[data-day]").forEach(function (btn) {
+        const d = btn.dataset.day, n = btn.querySelector(".chip-n");
+        if (!n || d === "all") return;
+        const dalam = groups.filter(function (g) { return g.days.indexOf(Number(d)) !== -1; });
+        const sudah = dalam.filter(function (g) { return sb.ada(g.pattern); }).length;
+        n.textContent = sudah ? sudah + "/" + dalam.length : String(dalam.length);
+        btn.classList.toggle("beres", dalam.length > 0 && sudah === dalam.length);
+    });
 }
 let bunpouQuery = "";
 // Rumus/aturan sambung tiap pola, ditanam langsung di file ini
@@ -618,6 +642,7 @@ function initBunpouUI() {
     pasangPopupBunpou();
     buildBunpouFilters();
     renderBunpou();
+    perbaruiChipBunpou();
 }
 
 // mesin + tab 「動詞」 (dimuat dari sini biar tidak perlu ubah HTML tiap halaman)
@@ -1062,7 +1087,7 @@ function hitungHariTertinggal() {
             if (!tigaBeres) hasil.sesi++;
         } catch (e) {}
         const pola = daftarPolaHari(d);
-        if (pola.length && pola.filter(function (p) { return dibuka[p]; }).length < pola.length) hasil.bunpou++;
+        if (pola.length && pola.filter(function (p) { return polaSudahDibaca(p, dibuka); }).length < pola.length) hasil.bunpou++;
         if (hariDokkai.indexOf(d) >= 0 && !dokkaiSelesai(d)) hasil.dokkai++;
         if (!kuisSelesaiAkhir(d)) hasil.kuis++;
     }
@@ -1102,7 +1127,7 @@ function renderTugasHari() {
     const sesiBeres = ["pagi", "siang", "malam"].filter(function (s) { return isSessionCompleted(dayNum, s); });
     const pola = daftarPolaHari(dayNum);
     const dibuka = bunpouDibuka();
-    const polaBeres = pola.filter(function (p) { return dibuka[p]; });
+    const polaBeres = pola.filter(function (p) { return polaSudahDibaca(p, dibuka); });
     const adaDokkai = hariPunyaDokkai().indexOf(dayNum) !== -1;
     const dk = !adaDokkai || dokkaiSelesai(dayNum);
     const kuisBeres = kuisSelesaiAkhir(dayNum);
@@ -1879,6 +1904,8 @@ function pasangPopupBunpou() {
             const baru = !sb.ada(pola);
             if (baru) sb.catat(pola); else sb.hapus(pola);
             renderBunpou();                                // gambar ulang: jumlah, filter, dan tombol ikut konsisten
+            perbaruiChipBunpou();
+            renderTugasHari();                             // kartu tugas "Bunpou hari ini" ikut berubah
             return;
         }
         if (e.target.closest(".bunpou-sembunyi")) {
@@ -1924,7 +1951,7 @@ function cariTertahan() {
         const sesi = ["pagi", "siang", "malam"].filter(function (s) { return isSessionCompleted(d, s); }).length;
         if (sesi < 3) return { hari: d, sebab: "sesi " + (sesi + 1) + " dari 3 belum selesai" };
         const pola = daftarPolaHari(d), dibuka = bunpouDibuka();
-        const beres = pola.filter(function (p) { return dibuka[p]; }).length;
+        const beres = pola.filter(function (p) { return polaSudahDibaca(p, dibuka); }).length;
         if (pola.length && beres < pola.length) return { hari: d, sebab: "bunpou belum dibaca (" + beres + "/" + pola.length + ")" };
         if (hariPunyaDokkai().indexOf(d) >= 0 && !dokkaiSelesai(d)) return { hari: d, sebab: "dokkai belum dikerjakan" };
         if (!kuisSelesaiAkhir(d)) return { hari: d, sebab: "kuis harian belum dikerjakan" };

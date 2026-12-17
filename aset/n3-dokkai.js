@@ -157,6 +157,7 @@
                 ${hari.kotoba.map((k) => `<span class="dokkai-kata"><b>${esc(k.kata)}</b> ${esc(k.arti)}</span>`).join("")}
             </div>` : ""}
             ${tampilArti ? `<div class="dokkai-arti"><b>Inti bacaan:</b> ${esc(hari.terjemahan)}</div>` : ""}
+            <div class="dokkai-tandai" id="dokkaiTandai"></div>
         </div>
 
         <div class="kartu dokkai-soal">
@@ -180,6 +181,7 @@
         </div>`;
 
         wrap.innerHTML = html;
+        isiTandai();
         const kotakKunci = $("#dokkaiKunci");
         if (kotakKunci && window.N3Unlock && !infoMode) {
             const note = window.N3Unlock.catatan(terkunci.length ? terkunci[0] : 0, terkunci.length, () => {
@@ -194,6 +196,36 @@
             if (note) kotakKunci.appendChild(note);
         }
         pasangAksi();
+    }
+
+    /* tanda "sudah dibaca" manual: untuk bacaan yang dibaca tanpa menjawab soal.
+       Kalau soal sudah diperiksa, yang tampil skornya (tanda otomatis, tidak perlu dibatalkan). */
+    function kunciAktif() { return mode === "info" ? (itemAktif() || {}).id : hariAktif; }
+    function isiTandai() {
+        const kotak = $("#dokkaiTandai");
+        const k = kunciAktif();
+        if (!kotak || k == null) return;
+        const h = (mode === "info" ? bacaHasilInfo() : bacaHasil())[k];
+        if (h && h.benar != null) {
+            kotak.innerHTML = `<span class="dokkai-tandai-skor">✓ Sudah dikerjakan · skor terbaik ${h.benar}/${h.total}</span>`;
+        } else {
+            kotak.innerHTML = `<button type="button" class="dokkai-tandai-btn${h ? " aktif" : ""}" id="btnTandai">${h ? "✓ Sudah dibaca (ketuk untuk batal)" : "☐ Tandai sudah dibaca"}</button>`;
+            $("#btnTandai").addEventListener("click", ubahTandai);
+        }
+    }
+    function ubahTandai() {
+        const k = kunciAktif(), infoMode = mode === "info";
+        const akun = infoMode ? akunInfo : akunHarian;
+        if (k == null || !akun) return;
+        const sudah = !!(infoMode ? bacaHasilInfo() : bacaHasil())[k];
+        if (sudah) akun.hapus(k); else akun.catat(k, { benar: null, total: null });
+        isiTandai();
+        const chip = document.querySelector(infoMode ? `#isiDokkai .dokkai-chip[data-info="${k}"]` : `#isiDokkai .dokkai-chip[data-hari="${k}"]`);
+        if (chip) {
+            chip.classList.toggle("selesai", !sudah);
+            chip.innerHTML = sudah ? chip.innerHTML.replace(" ✓<span", "<span") : chip.innerHTML.replace("<span", " ✓<span");
+        }
+        if (typeof window.renderTugasHari === "function") window.renderTugasHari();
     }
 
     function pasangAksi() {
@@ -266,7 +298,7 @@
         const kunci = infoMode ? hari.id : hariAktif;
         const hasil = infoMode ? bacaHasilInfo() : bacaHasil();
         const lama = hasil[kunci];
-        if (!lama || benar > lama.benar) {
+        if (!lama || lama.benar == null || benar > lama.benar) {
             hasil[kunci] = { benar, total, tgl: new Date().toISOString().slice(0, 10) };
             (infoMode ? simpanHasilInfo : simpanHasil)(hasil);
             const akun = infoMode ? akunInfo : akunHarian;
@@ -284,7 +316,8 @@
         }
         const chip = document.querySelector(infoMode ? `#isiDokkai .dokkai-chip[data-info="${hari.id}"]`
             : `#isiDokkai .dokkai-chip[data-hari="${hariAktif}"]`);
-        if (chip && !chip.classList.contains("selesai")) { chip.classList.add("selesai"); chip.innerHTML += " ✓"; }
+        if (chip && !chip.classList.contains("selesai")) { chip.classList.add("selesai"); chip.innerHTML = chip.innerHTML.replace("<span", " ✓<span"); }
+        isiTandai();
         // kartu tugas harian di bawah kalender ikut diperbarui
         if (typeof window.renderTugasHari === "function") { window.renderTugasHari(); }
     }
