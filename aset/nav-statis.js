@@ -5,10 +5,19 @@
     if (window.__navStatis) return;
     window.__navStatis = true;
 
+    /* Gaya Hangat saja yang berlaku di halaman fitur (dipilih lewat panel 🎨 di beranda); dimuat terakhir. */
+    try {
+        if (localStorage.getItem("n3_gaya") === "hangat" && !document.querySelector("link[data-gaya]")) {
+            const g = document.createElement("link");
+            g.rel = "stylesheet"; g.setAttribute("data-gaya", "hangat"); g.href = "../aset/gaya-hangat.css?v=1";
+            document.head.appendChild(g);
+        }
+    } catch (e) {}
+
     const TAB = [["calendar", "暦", "Kalender"], ["study", "学", "Belajar"], ["bunpou", "文", "Bunpou"],
                  ["kanji", "漢", "Kanji"], ["dokkai", "読", "Dokkai"], ["doushi", "動", "Kata Kerja"]];
     const ALAT = [["quiz", "📝", "Buka Quiz"], ["tulis", "✍️", "Tulis Kanji"], ["bushu", "🧩", "Bushu"],
-                  ["dashboard", "📊", "Dashboard"], ["review", "🔁", "Review"]];
+                  ["dashboard", "📊", "Dashboard"], ["review", "🔁", "Review"], ["bicara", "🗣", "Bicara"]];
 
     function tingkat() {
         try {

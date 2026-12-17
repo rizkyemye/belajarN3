@@ -2226,7 +2226,8 @@ function pasangTombolTema() {
     const GAYA = [
         { k: "flat",    teks: "Flat (bawaan)", berkas: "" },
         { k: "minimal", teks: "Minimalis",     berkas: "gaya-minimal" + ".css" },
-        { k: "brutal",  teks: "Brutal",        berkas: "gaya-brutal" + ".css" }
+        { k: "brutal",  teks: "Brutal",        berkas: "gaya-brutal" + ".css" },
+        { k: "hangat",  teks: "Hangat",        berkas: "gaya-hangat" + ".css" }
     ];
     function folderAset() {
         const s = document.querySelector('script[src*="app.js"]');
