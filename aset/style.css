@@ -1402,6 +1402,8 @@ body {
     white-space: nowrap;
 }
 .bunpou-chip.active { background: #4f46e5; border-color: #4f46e5; color: #ffffff; }
+.bunpou-chip.beres:not(.active) { border-color: #16a34a; color: #15803d; }
+.bunpou-chip.beres .chip-n::before { content: "✓ "; }
 .bunpou-chip .chip-n { opacity: 0.65; font-weight: 500; }
 
 .bunpou-list { display: flex; flex-direction: column; gap: 12px; }
@@ -1863,3 +1865,12 @@ body {
     .dokkai-teks { font-size: 1rem; line-height: 2.25; }
     .dokkai-chip { font-size: 0.72rem; padding: 6px 10px; }
 }
+
+/* ---------- dokkai: tanda "sudah dibaca" ---------- */
+.dokkai-tandai { margin-top: 14px; }
+.dokkai-tandai-btn {
+    width: 100%; min-height: 44px; padding: 10px 14px; border-radius: 12px; cursor: pointer;
+    border: 1.5px solid #cbd5e1; background: transparent; color: inherit; font: inherit; font-size: 0.9rem; font-weight: 700;
+}
+.dokkai-tandai-btn.aktif { border-color: #16a34a; background: #16a34a; color: #ffffff; }
+.dokkai-tandai-skor { display: block; text-align: center; font-size: 0.9rem; font-weight: 700; color: #15803d; }
