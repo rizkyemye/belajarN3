@@ -240,6 +240,16 @@ function bunpouGroups() {
 }
 
 let bunpouFilterDay = "all";
+let bunpouSembunyiSudah = false;     // true = sembunyikan pola yang sudah ditandai dipelajari
+
+/* ceklis "sudah dipelajari" per pola — ikut akun (lihat ../aset/n3-selesai.js) */
+let _selesaiBunpou = null;
+function selesaiBunpou() {
+    if (!_selesaiBunpou && window.N3Selesai) {
+        _selesaiBunpou = N3Selesai.buka("bunpou", "n3_bunpou_dipelajari", function () { renderBunpou(); });
+    }
+    return _selesaiBunpou;
+}
 let bunpouQuery = "";
 // Rumus/aturan sambung tiap pola, ditanam langsung di file ini
 // (biar nggak perlu file terpisah + nggak bisa gagal load).
@@ -533,6 +543,11 @@ function renderBunpou() {
         groups = groups.filter(function (g) { return g.days.indexOf(bunpouFilterDay) !== -1; });
     }
 
+    const sb = selesaiBunpou();
+    const sudah = function (g) { return !!(sb && sb.ada(g.pattern)); };
+    const jmlSudah = groups.filter(sudah).length;
+    if (bunpouSembunyiSudah) groups = groups.filter(function (g) { return !sudah(g); });
+
     const q = bunpouQuery.trim().toLowerCase();
     if (q) {
         groups = groups.filter(function (g) {
@@ -541,9 +556,12 @@ function renderBunpou() {
     }
 
     if (countEl) {
-        countEl.textContent = "v4 · " + groups.length + " rumus bunpou" +
+        countEl.innerHTML = escapeHtml("v4 · " + groups.length + " rumus bunpou" +
             (bunpouFilterDay === "all" ? " · semua hari" : " · Hari " + bunpouFilterDay) +
-            (q ? " · cari: " + bunpouQuery.trim() : "");
+            (q ? " · cari: " + bunpouQuery.trim() : "")) +
+            (sb ? ' · <b class="bunpou-progres">✓ ' + jmlSudah + ' dipelajari</b>' +
+                  ' <button type="button" class="bunpou-sembunyi' + (bunpouSembunyiSudah ? " aktif" : "") + '">' +
+                  (bunpouSembunyiSudah ? "Tampilkan semua" : "Sembunyikan yang sudah") + "</button>" : "");
     }
 
     if (!groups.length) {
@@ -554,7 +572,7 @@ function renderBunpou() {
     let html = "";
     groups.forEach(function (g) {
         const rumus = rumusIndonesia(BUNPOU_RUMUS[g.pattern] || "");
-        html += '<div class="bunpou-item">' +
+        html += '<div class="bunpou-item' + (sudah(g) ? " dipelajari" : "") + '">' +
             '<div class="bunpou-days">Hari ' + g.days.join(" · ") + "</div>" +
             '<div class="bunpou-pattern">' + escapeHtml(g.pattern) + "</div>" +
             (rumus ? '<div class="bunpou-rumus"><span class="bunpou-rumus-label">Rumus</span><span class="bunpou-rumus-text">' + escapeHtml(rumus) + "</span></div>" : "") +
@@ -564,6 +582,8 @@ function renderBunpou() {
                 '<div class="bunpou-jp">' + escapeHtml(g.jp) + "</div>" +
                 (g.id ? '<div class="bunpou-id">' + escapeHtml(g.id) + "</div>" : "") +
             "</div>" : "") +
+            (sb ? '<button type="button" class="bunpou-tanda' + (sudah(g) ? " aktif" : "") + '" data-pola="' + escapeHtml(g.pattern) + '">' +
+                  (sudah(g) ? "✓ Sudah dipelajari" : "☐ Tandai sudah dipelajari") + "</button>" : "") +
         "</div>";
     });
     list.innerHTML = html;
@@ -1852,6 +1872,20 @@ function pasangPopupBunpou() {
     if (!list || list.dataset.popupSiap) return;
     list.dataset.popupSiap = "1";
     list.addEventListener("click", function (e) {
+        const tanda = e.target.closest(".bunpou-tanda");
+        if (tanda) {                                   // ceklis: jangan buka popup
+            const sb = selesaiBunpou(), pola = tanda.dataset.pola;
+            if (!sb) return;
+            const baru = !sb.ada(pola);
+            if (baru) sb.catat(pola); else sb.hapus(pola);
+            renderBunpou();                                // gambar ulang: jumlah, filter, dan tombol ikut konsisten
+            return;
+        }
+        if (e.target.closest(".bunpou-sembunyi")) {
+            bunpouSembunyiSudah = !bunpouSembunyiSudah;
+            renderBunpou();
+            return;
+        }
         const kartu = e.target.closest(".bunpou-item");
         if (kartu) {
             const elemen = kartu.querySelector(".bunpou-pattern");

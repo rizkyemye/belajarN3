@@ -24,6 +24,11 @@
     let info = null;
     let infoAktif = null;
 
+    /* hasil dokkai ikut disimpan di akun (../aset/n3-selesai.js), bukan cuma di HP ini */
+    const segar = () => { if (sudahMuat && semua) render(); if (typeof window.renderTugasHari === "function") window.renderTugasHari(); };
+    const akunHarian = window.N3Selesai ? N3Selesai.buka("dokkai", KUNCI_HASIL, segar) : null;
+    const akunInfo = window.N3Selesai ? N3Selesai.buka("dokkai-info", KUNCI_HASIL_INFO, segar) : null;
+
     const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const $ = (s) => document.querySelector(s);
 
@@ -261,8 +266,12 @@
         const kunci = infoMode ? hari.id : hariAktif;
         const hasil = infoMode ? bacaHasilInfo() : bacaHasil();
         const lama = hasil[kunci];
-        if (!lama || benar > lama.benar) hasil[kunci] = { benar, total, tgl: new Date().toISOString().slice(0, 10) };
-        (infoMode ? simpanHasilInfo : simpanHasil)(hasil);
+        if (!lama || benar > lama.benar) {
+            hasil[kunci] = { benar, total, tgl: new Date().toISOString().slice(0, 10) };
+            (infoMode ? simpanHasilInfo : simpanHasil)(hasil);
+            const akun = infoMode ? akunInfo : akunHarian;
+            if (akun) akun.catat(kunci, hasil[kunci]);
+        }
 
         const skor = $("#dokkai-skor");
         if (skor) {
@@ -270,7 +279,7 @@
             skor.innerHTML = `<div class="dokkai-skor">
                 <b>${benar}/${total} (${persen}%)</b>
                 ${benar === total ? "🎉 Sempurna! Bacaan ini sudah kamu kuasai." : benar * 2 >= total ? "Bagus! Baca ulang bagian yang salah ya." : "Belum apa-apa — baca pelan-pelan lagi, lalu coba ulang 🙂"}
-                <div class="catatan">Skor terbaikmu untuk ${infoMode ? esc(hari.judul) : "Hari " + hariAktif} disimpan di HP ini.</div>
+                <div class="catatan">Skor terbaikmu untuk ${infoMode ? esc(hari.judul) : "Hari " + hariAktif} disimpan di akunmu.</div>
             </div>`;
         }
         const chip = document.querySelector(infoMode ? `#isiDokkai .dokkai-chip[data-info="${hari.id}"]`

@@ -1426,6 +1426,21 @@ body {
     border: 1px solid #eef2f7;
     box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
 }
+.bunpou-item.dipelajari { border-color: #86efac; background: #f0fdf4; }
+.bunpou-tanda {
+    margin-top: 12px; padding: 8px 14px; border-radius: 10px; cursor: pointer;
+    border: 1.5px solid #cbd5e1; background: #ffffff; color: #475569;
+    font: inherit; font-size: 0.85rem; font-weight: 600;
+}
+.bunpou-tanda.aktif { border-color: #16a34a; background: #16a34a; color: #ffffff; }
+.bunpou-progres { color: #16a34a; }
+.bunpou-sembunyi {
+    margin-left: 6px; padding: 3px 10px; border-radius: 999px; cursor: pointer;
+    border: 1px solid #cbd5e1; background: #ffffff; color: #475569; font: inherit; font-size: 0.78rem;
+}
+.bunpou-sembunyi.aktif { background: #4f46e5; border-color: #4f46e5; color: #ffffff; }
+html.gelap .bunpou-item.dipelajari { background: #14291d; border-color: #166534; }
+html.gelap .bunpou-tanda:not(.aktif), html.gelap .bunpou-sembunyi:not(.aktif) { background: #1e293b; border-color: #334155; color: #cbd5e1; }
 .bunpou-pattern {
     font-size: 1.4rem;
     font-weight: 700;
