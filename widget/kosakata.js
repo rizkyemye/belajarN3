@@ -13,37 +13,50 @@
    2. Scriptable → tombol + → tempel seluruh isi file ini → beri nama "KosakataN3".
    3. Layar utama → tahan → + → Scriptable → pilih ukuran → Edit Widget →
       Script: KosakataN3.
-   OPSIONAL  kolom "Parameter" di Edit Widget:
-      (kosong) = semua kata · angka, mis. 5 = hanya kata Hari 5 ·
-      "1-10" = kata Hari 1 sampai 10
+   OPSIONAL  kolom "Parameter" di Edit Widget (boleh digabung, urutan bebas):
+      (kosong)   = kata N3, semua hari
+      N4 / N5    = pindah level (tiap level punya warna sendiri:
+                   N5 hijau-teal · N4 biru · N3 ungu-pink)
+      5          = hanya kata Hari 5        1-10 = kata Hari 1 sampai 10
+      contoh: "N4"   "N5 1-10"   "N4 7"
 
    Data diambil dari situs dan disimpan di iPhone (diperbarui seminggu sekali),
    jadi widget tetap jalan saat offline. Ketuk widget = buka situs di Safari.
    ============================================================================ */
 
 const SITUS = "https://rizkyemye.github.io/belajarN3/";
-const DATA = SITUS + "aset/data.json";
+const BERKAS = { N3: "data.json", N4: "data-n4.json", N5: "data-n5.json" };
 const UMUR_CACHE_HARI = 7;
 
-/* Tema warna: ganti-ganti tiap kata supaya widget tidak membosankan.
+/* Tema warna per level (tiap level 3 nuansa yang berganti tiap kata).
    a = warna atas, b = warna bawah, aksen = warna bacaan & hiasan */
-const TEMA = [
-  { a: "#2e1065", b: "#6d28d9", aksen: "#f9a8d4" },   // ungu malam
-  { a: "#7c2d12", b: "#ea580c", aksen: "#fde68a" },   // senja
-  { a: "#064e3b", b: "#0d9488", aksen: "#a7f3d0" },   // hutan
-  { a: "#172554", b: "#2563eb", aksen: "#bae6fd" },   // laut
-  { a: "#831843", b: "#db2777", aksen: "#fbcfe8" }    // sakura
-];
+const TEMA_LEVEL = {
+  N5: [   // hijau-teal: segar, untuk pemula
+    { a: "#064e3b", b: "#0d9488", aksen: "#a7f3d0" },
+    { a: "#14532d", b: "#16a34a", aksen: "#bbf7d0" },
+    { a: "#134e4a", b: "#0891b2", aksen: "#a5f3fc" }
+  ],
+  N4: [   // biru: tenang
+    { a: "#172554", b: "#2563eb", aksen: "#bae6fd" },
+    { a: "#1e3a8a", b: "#0284c7", aksen: "#e0f2fe" },
+    { a: "#312e81", b: "#3b82f6", aksen: "#c7d2fe" }
+  ],
+  N3: [   // ungu-pink: sakura
+    { a: "#2e1065", b: "#6d28d9", aksen: "#f9a8d4" },
+    { a: "#831843", b: "#db2777", aksen: "#fbcfe8" },
+    { a: "#3b0764", b: "#9333ea", aksen: "#f0abfc" }
+  ]
+};
 const PUTIH = Color.white();
 const REDUP = new Color("#ffffff", 0.72);
 const KACA = new Color("#ffffff", 0.14);              // panel kaca di atas gradien
 
 /* ---------- data ---------- */
 const fm = FileManager.local();
-const berkas = fm.joinPath(fm.documentsDirectory(), "belajarn3-kosakata.json");
+const berkasCache = (level) => fm.joinPath(fm.documentsDirectory(), "belajarn3-kosakata-" + level.toLowerCase() + ".json");
 
-function bacaCache() {
-  try { return fm.fileExists(berkas) ? JSON.parse(fm.readString(berkas)) : null; } catch (e) { return null; }
+function bacaCache(level) {
+  try { return fm.fileExists(berkasCache(level)) ? JSON.parse(fm.readString(berkasCache(level))) : null; } catch (e) { return null; }
 }
 
 function artiDari(x) {
@@ -61,26 +74,36 @@ function contohDari(x) {
 }
 
 function ringkas(semua) {
-  return semua.filter((x) => x.jenis === "kotoba" && (x.kata_kanji || x.front) && (x.kata_kana || ""))
+  return semua.filter((x) => x.jenis === "kotoba" && (x.kata_kanji || x.front))
     .map((x) => {
       const c = contohDari(x);
-      return { k: x.kata_kanji || x.front, y: x.kata_kana, a: artiDari(x), c: c.jp, ci: c.id, d: Number(x.day) || 0 };
+      const k = x.kata_kanji || x.front;
+      const y = x.kata_kana && x.kata_kana !== k ? x.kata_kana : "";   // kata tanpa kanji: tidak perlu bacaan ganda
+      return { k: k, y: y, a: artiDari(x), c: c.jp, ci: c.id, d: Number(x.day) || 0 };
     }).filter((x) => x.a);
 }
 
-async function muatKata() {
-  const lama = bacaCache();
+async function muatKata(level) {
+  const lama = bacaCache(level);
   const segar = lama && (Date.now() - lama.waktu) < UMUR_CACHE_HARI * 86400000 && lama.kata && lama.kata.length;
   if (segar) return lama.kata;
   try {
-    const r = new Request(DATA);
+    const r = new Request(SITUS + "aset/" + BERKAS[level]);
     const kata = ringkas(await r.loadJSON());
     if (kata.length) {
-      try { fm.writeString(berkas, JSON.stringify({ waktu: Date.now(), kata: kata })); } catch (e) {}
+      try { fm.writeString(berkasCache(level), JSON.stringify({ waktu: Date.now(), kata: kata })); } catch (e) {}
       return kata;
     }
   } catch (e) { /* offline: pakai simpanan lama */ }
   return lama && lama.kata ? lama.kata : [];
+}
+
+/* Parameter widget → {level, hari}: "N4" · "N5 1-10" · "7" · kosong (= N3, semua hari) */
+function bacaParam(param) {
+  const p = String(param || "");
+  const m = p.match(/\bN([345])\b/i);
+  const sisa = p.replace(/\bN[345]\b/i, "").trim();
+  return { level: m ? "N" + m[1] : "N3", hari: sisa };
 }
 
 /* "5" → Hari 5 · "1-10" → Hari 1..10 · kosong → semua */
@@ -187,18 +210,18 @@ function panel(induk, radius) {
   return s;
 }
 
-function kepala(w, tema, k, nomor, total) {
+function kepala(w, tema, k, nomor, level) {
   const atas = w.addStack();
   atas.centerAlignContent();
-  pil(atas, "🌸 単語 N3", tema);
+  pil(atas, "🌸 単語 " + level, tema);
   atas.addSpacer();
   if (k.d) pil(atas, "Hari " + k.d, tema);
   if (nomor) { atas.addSpacer(5); teks(atas, "#" + nomor, 10, REDUP, true); }
 }
 
-function bangun(kelas, daftar, kini, pesan) {
+function bangun(kelas, daftar, kini, level, pesan) {
   const w = new ListWidget();
-  w.url = SITUS + "n3/#study";
+  w.url = SITUS + level.toLowerCase() + "/#study";
   w.refreshAfterDate = new Date(Math.floor(kini.getTime() / 3600000) * 3600000 + 3600000);
 
   if (!daftar.length) {
@@ -210,22 +233,22 @@ function bangun(kelas, daftar, kini, pesan) {
 
   if (kelas === "accessoryCircular") { teks(w, k.k, 20, PUTIH, true); return w; }
   if (kelas === "accessoryRectangular" || kelas === "accessoryInline") {
-    teks(w, k.k + "  " + k.y, 14, PUTIH, true);
+    teks(w, k.y ? k.k + "  " + k.y : k.k, 14, PUTIH, true);
     teks(w, k.a, 12, REDUP);
     return w;
   }
 
   const benih = (k.k.charCodeAt(0) || 1) + k.d;
-  const tema = TEMA[benih % TEMA.length];
+  const tema = TEMA_LEVEL[level][benih % TEMA_LEVEL[level].length];
   const aksen = new Color(tema.aksen);
   w.backgroundImage = latar(kelas, tema, k, benih);
 
   if (kelas === "small") {
     w.setPadding(12, 12, 12, 12);
-    kepala(w, tema, { d: k.d });
+    kepala(w, tema, { d: k.d }, 0, level);
     w.addSpacer();
     const tengah = w.addStack(); tengah.layoutVertically();
-    teks(tengah, k.y, 13, aksen, true);
+    if (k.y) teks(tengah, k.y, 13, aksen, true);
     teks(tengah, k.k, ukuranKanji(k.k, [38, 32, 26, 20]), PUTIH, true);
     tengah.addSpacer(3);
     const arti = panel(tengah, 9); arti.setPadding(4, 8, 4, 8);
@@ -236,7 +259,7 @@ function bangun(kelas, daftar, kini, pesan) {
 
   if (kelas === "large") {
     w.setPadding(16, 16, 14, 16);
-    kepala(w, tema, { d: k.d });
+    kepala(w, tema, { d: k.d }, 0, level);
     w.addSpacer(10);
     daftar.slice(0, 4).forEach((x, i) => {
       const kartu = panel(w, 16);
@@ -244,7 +267,7 @@ function bangun(kelas, daftar, kini, pesan) {
       const baris = kartu.addStack(); baris.centerAlignContent();
       const kiri = baris.addStack(); kiri.layoutVertically();
       kiri.size = new Size(100, 0);                      // kolom kiri selebar tetap: kanan jadi rata
-      teks(kiri, x.y, 11, aksen, true);
+      if (x.y) teks(kiri, x.y, 11, aksen, true);
       teks(kiri, x.k, ukuranKanji(x.k, [30, 26, 21, 17]), PUTIH, true);
       baris.addSpacer(10);
       const kanan = baris.addStack(); kanan.layoutVertically();
@@ -257,13 +280,13 @@ function bangun(kelas, daftar, kini, pesan) {
 
   // medium
   w.setPadding(13, 16, 13, 16);
-  kepala(w, tema, k);
+  kepala(w, tema, k, 0, level);
   w.addSpacer(6);
   const isi = w.addStack(); isi.centerAlignContent();
   const kiri = isi.addStack(); kiri.layoutVertically();
   const fs = ukuranKanji(k.k, [42, 36, 29, 23]);
   kiri.size = new Size(Math.max(90, Math.ceil(Array.from(k.k).length * fs * 1.04)), 0);   // kanji dapat ruang penuh
-  teks(kiri, k.y, 14, aksen, true);
+  if (k.y) teks(kiri, k.y, 14, aksen, true);
   teks(kiri, k.k, fs, PUTIH, true);
   isi.addSpacer(14);
   const kanan = isi.addStack(); kanan.layoutVertically();
@@ -281,29 +304,40 @@ function bangun(kelas, daftar, kini, pesan) {
 /* ---------- jalan ---------- */
 async function main() {
   const kini = new Date();
-  const param = (args && args.widgetParameter) || "";
-  const kata = saringHari(await muatKata(), param);
 
   if (config.runsInWidget) {
+    const { level, hari } = bacaParam(args && args.widgetParameter);
+    const kata = saringHari(await muatKata(level), hari);
     const kelas = config.widgetFamily || "medium";
-    Script.setWidget(bangun(kelas, pilih(kata, kelas === "large" ? 4 : 1, kini), kini));
+    Script.setWidget(bangun(kelas, pilih(kata, kelas === "large" ? 4 : 1, kini), kini, level));
     return;
   }
 
+  // dibuka dari aplikasi Scriptable: pilih level, lalu ukuran pratinjau
+  const lv = new Alert();
+  lv.title = "BelajarN3 · Kosakata";
+  lv.message = "Pilih level (tiap level punya warna sendiri)";
+  ["N3 · ungu-pink", "N4 · biru", "N5 · hijau-teal"].forEach((x) => lv.addAction(x));
+  lv.addCancelAction("Tutup");
+  const iLevel = await lv.present();
+  if (iLevel < 0 || iLevel > 2) return;
+  const level = ["N3", "N4", "N5"][iLevel];
+
   const m = new Alert();
-  m.title = "BelajarN3 · Kosakata";
+  m.title = "Kosakata " + level;
   ["Pratinjau sedang", "Pratinjau kecil", "Pratinjau besar", "Muat ulang data kata"].forEach((x) => m.addAction(x));
   m.addCancelAction("Tutup");
   const pilihan = await m.present();
   if (pilihan === 3) {
-    if (fm.fileExists(berkas)) fm.remove(berkas);
-    const baru = await muatKata();
-    const a = new Alert(); a.title = baru.length ? baru.length + " kata dimuat ✓" : "Gagal memuat (cek internet)"; a.addAction("OK"); await a.present();
+    if (fm.fileExists(berkasCache(level))) fm.remove(berkasCache(level));
+    const baru = await muatKata(level);
+    const a = new Alert(); a.title = baru.length ? baru.length + " kata " + level + " dimuat ✓" : "Gagal memuat (cek internet)"; a.addAction("OK"); await a.present();
     return;
   }
   if (pilihan < 0 || pilihan > 2) return;
   const kelas = ["medium", "small", "large"][pilihan];
-  const w = bangun(kelas, pilih(kata, kelas === "large" ? 4 : 1, kini), kini);
+  const kata = await muatKata(level);
+  const w = bangun(kelas, pilih(kata, kelas === "large" ? 4 : 1, kini), kini, level);
   if (kelas === "small") await w.presentSmall();
   else if (kelas === "large") await w.presentLarge();
   else await w.presentMedium();
