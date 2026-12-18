@@ -4,7 +4,8 @@
 /* ============================================================================
    BelajarN3 — widget KOSAKATA (Scriptable, iPhone)
 
-   Hanya menampilkan kosakata N3: kanji besar, bacaan, arti, dan contoh kalimat.
+   Hanya menampilkan kosakata N3: kanji besar, bacaan, arti, dan contoh kalimat,
+   dengan latar gradien yang warnanya berganti tiap kata.
    Kata berganti tiap jam (sama di semua ukuran widget). Tanpa login.
 
    PASANG
@@ -24,10 +25,18 @@ const SITUS = "https://rizkyemye.github.io/belajarN3/";
 const DATA = SITUS + "aset/data.json";
 const UMUR_CACHE_HARI = 7;
 
-const WARNA = {
-  latar1: new Color("#1e1b4b"), latar2: new Color("#4f46e5"),
-  teks: Color.white(), redup: new Color("#c7d2fe"), aksen: new Color("#f9a8d4")
-};
+/* Tema warna: ganti-ganti tiap kata supaya widget tidak membosankan.
+   a = warna atas, b = warna bawah, aksen = warna bacaan & hiasan */
+const TEMA = [
+  { a: "#2e1065", b: "#6d28d9", aksen: "#f9a8d4" },   // ungu malam
+  { a: "#7c2d12", b: "#ea580c", aksen: "#fde68a" },   // senja
+  { a: "#064e3b", b: "#0d9488", aksen: "#a7f3d0" },   // hutan
+  { a: "#172554", b: "#2563eb", aksen: "#bae6fd" },   // laut
+  { a: "#831843", b: "#db2777", aksen: "#fbcfe8" }    // sakura
+];
+const PUTIH = Color.white();
+const REDUP = new Color("#ffffff", 0.72);
+const KACA = new Color("#ffffff", 0.14);              // panel kaca di atas gradien
 
 /* ---------- data ---------- */
 const fm = FileManager.local();
@@ -95,93 +104,175 @@ function pilih(kata, jumlah, kini) {
 }
 
 /* ---------- tampilan ---------- */
+function mix(c1, c2, t) {
+  const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+  const x = h(c1), y = h(c2);
+  return new Color("#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join(""));
+}
+
+/* Latar digambar sendiri: gradien + cahaya lembut + kelopak sakura + kanji raksasa yang pudar.
+   Ukurannya dibuat mirip bentuk widget; iOS menyesuaikan ke ukuran sebenarnya. */
+function latar(kelas, tema, kata, benih) {
+  const lebar = kelas === "medium" ? 1080 : 720;
+  const tinggi = kelas === "medium" ? 506 : (kelas === "large" ? 780 : 720);
+  const dc = new DrawContext();
+  dc.size = new Size(lebar, tinggi);
+  dc.opaque = true;
+  dc.respectScreenScale = false;
+
+  const jalur = 90;
+  for (let i = 0; i < jalur; i++) {                       // gradien atas → bawah
+    dc.setFillColor(mix(tema.a, tema.b, i / (jalur - 1)));
+    dc.fillRect(new Rect(0, Math.floor(i * tinggi / jalur), lebar, Math.ceil(tinggi / jalur) + 1));
+  }
+  const glow = (x, y, r, alfa) => {                       // cahaya lembut berlapis
+    for (let k = 5; k >= 1; k--) {
+      dc.setFillColor(new Color("#ffffff", alfa * (6 - k) / 5 * 0.5));
+      const rr = r * k / 5;
+      dc.fillEllipse(new Rect(x - rr, y - rr, rr * 2, rr * 2));
+    }
+  };
+  glow(lebar * 0.12, tinggi * 0.05, tinggi * 0.7, 0.16);
+  glow(lebar * 0.95, tinggi * 1.0, tinggi * 0.8, 0.12);
+
+  // kanji raksasa di sudut kanan bawah, nyaris transparan
+  const huruf = Array.from(kata.k)[0];
+  dc.setFont(Font.boldSystemFont(tinggi * 1.05));
+  dc.setTextColor(new Color("#ffffff", 0.08));
+  dc.setTextAlignedRight();
+  dc.drawTextInRect(huruf, new Rect(lebar * 0.38, tinggi * 0.12, lebar * 0.66, tinggi * 1.1));
+
+  // kelopak sakura melayang (posisi tetap per kata)
+  for (let i = 0; i < 7; i++) {
+    const r1 = ((benih * 9301 + i * 49297) % 233280) / 233280;
+    const r2 = ((benih * 7919 + i * 104729) % 233280) / 233280;
+    const u = tinggi * (0.035 + 0.05 * ((i * 37) % 5) / 5);
+    dc.setFillColor(new Color(tema.aksen, 0.10 + 0.14 * r2));
+    dc.fillEllipse(new Rect(lebar * (0.04 + 0.9 * r1), tinggi * (0.05 + 0.85 * r2), u * 1.5, u));
+  }
+  return dc.getImage();
+}
+
+/* kata panjang (うきうき, 何とか) dikecilkan supaya tidak terpotong */
+function ukuranKanji(k, besar) {
+  const n = Array.from(k).length;
+  const skala = besar; // [2 huruf, 3, 4, 5+]
+  return n <= 2 ? skala[0] : n === 3 ? skala[1] : n === 4 ? skala[2] : skala[3];
+}
+
 function teks(induk, isi, ukuran, warna, tebal, baris) {
   const t = induk.addText(String(isi));
-  t.font = tebal ? Font.boldSystemFont(ukuran) : Font.systemFont(ukuran);
-  t.textColor = warna || WARNA.teks;
+  t.font = tebal ? Font.heavySystemFont(ukuran) : Font.mediumSystemFont(ukuran);
+  t.textColor = warna || PUTIH;
   t.lineLimit = baris || 1;
   t.minimumScaleFactor = 0.6;
   return t;
 }
 
-function kepala(w, kini, ket) {
+function pil(induk, isi, tema, ukuran) {
+  const s = induk.addStack();
+  s.backgroundColor = KACA;
+  s.cornerRadius = 9;
+  s.setPadding(2, 7, 2, 7);
+  s.centerAlignContent();
+  teks(s, isi, ukuran || 10, PUTIH, true);
+  return s;
+}
+
+function panel(induk, radius) {
+  const s = induk.addStack();
+  s.layoutVertically();
+  s.backgroundColor = KACA;
+  s.cornerRadius = radius || 12;
+  return s;
+}
+
+function kepala(w, tema, k, nomor, total) {
   const atas = w.addStack();
   atas.centerAlignContent();
-  teks(atas, "BelajarN3 · 単語", 11, WARNA.aksen, true);
+  pil(atas, "🌸 単語 N3", tema);
   atas.addSpacer();
-  if (ket) teks(atas, ket, 10, WARNA.redup);
+  if (k.d) pil(atas, "Hari " + k.d, tema);
+  if (nomor) { atas.addSpacer(5); teks(atas, "#" + nomor, 10, REDUP, true); }
 }
 
 function bangun(kelas, daftar, kini, pesan) {
   const w = new ListWidget();
   w.url = SITUS + "n3/#study";
-  const jamBerikut = new Date(Math.floor(kini.getTime() / 3600000) * 3600000 + 3600000);
-  w.refreshAfterDate = jamBerikut;
+  w.refreshAfterDate = new Date(Math.floor(kini.getTime() / 3600000) * 3600000 + 3600000);
 
   if (!daftar.length) {
-    teks(w, "Kosakata belum termuat", 13, WARNA.teks, true);
-    teks(w, pesan || "Buka sekali dengan internet aktif.", 11, WARNA.redup, false, 2);
+    teks(w, "Kosakata belum termuat", 13, PUTIH, true);
+    teks(w, pesan || "Buka sekali dengan internet aktif.", 11, REDUP, false, 2);
     return w;
   }
   const k = daftar[0];
 
-  if (kelas === "accessoryCircular") {
-    teks(w, k.k, 20, WARNA.teks, true);
-    return w;
-  }
+  if (kelas === "accessoryCircular") { teks(w, k.k, 20, PUTIH, true); return w; }
   if (kelas === "accessoryRectangular" || kelas === "accessoryInline") {
-    teks(w, k.k + "  " + k.y, 14, WARNA.teks, true);
-    teks(w, k.a, 12, WARNA.redup);
+    teks(w, k.k + "  " + k.y, 14, PUTIH, true);
+    teks(w, k.a, 12, REDUP);
     return w;
   }
 
-  const g = new LinearGradient();
-  g.colors = [WARNA.latar1, WARNA.latar2];
-  g.locations = [0, 1];
-  w.backgroundGradient = g;
-  w.setPadding(14, 16, 12, 16);
+  const benih = (k.k.charCodeAt(0) || 1) + k.d;
+  const tema = TEMA[benih % TEMA.length];
+  const aksen = new Color(tema.aksen);
+  w.backgroundImage = latar(kelas, tema, k, benih);
+
+  if (kelas === "small") {
+    w.setPadding(12, 12, 12, 12);
+    kepala(w, tema, { d: k.d });
+    w.addSpacer();
+    const tengah = w.addStack(); tengah.layoutVertically();
+    teks(tengah, k.y, 13, aksen, true);
+    teks(tengah, k.k, ukuranKanji(k.k, [38, 32, 26, 20]), PUTIH, true);
+    tengah.addSpacer(3);
+    const arti = panel(tengah, 9); arti.setPadding(4, 8, 4, 8);
+    teks(arti, k.a, 12, PUTIH, true, 2);
+    w.addSpacer();
+    return w;
+  }
 
   if (kelas === "large") {
-    kepala(w, kini, "Hari " + (k.d || "-") + "+");
-    w.addSpacer(8);
-    daftar.slice(0, 5).forEach((x, i) => {
-      const baris = w.addStack();
-      baris.centerAlignContent();
+    w.setPadding(16, 16, 14, 16);
+    kepala(w, tema, { d: k.d });
+    w.addSpacer(10);
+    daftar.slice(0, 4).forEach((x, i) => {
+      const kartu = panel(w, 16);
+      kartu.setPadding(10, 12, 10, 12);
+      const baris = kartu.addStack(); baris.centerAlignContent();
       const kiri = baris.addStack(); kiri.layoutVertically();
-      teks(kiri, x.k, 24, WARNA.teks, true);
-      teks(kiri, x.y, 12, WARNA.aksen);
+      kiri.size = new Size(100, 0);                      // kolom kiri selebar tetap: kanan jadi rata
+      teks(kiri, x.y, 11, aksen, true);
+      teks(kiri, x.k, ukuranKanji(x.k, [30, 26, 21, 17]), PUTIH, true);
       baris.addSpacer(10);
       const kanan = baris.addStack(); kanan.layoutVertically();
-      teks(kanan, x.a, 14, WARNA.teks, true, 2);
-      if (x.c) teks(kanan, x.c, 10, WARNA.redup, false, 2);
-      if (i < 4) w.addSpacer(9);
+      teks(kanan, x.a, 14, PUTIH, true, 2);
+      if (x.c) teks(kanan, x.c, 10, REDUP, false, 2);
+      if (i < 3) w.addSpacer();                          // jarak melar rata, tidak ada ruang kosong di bawah
     });
-    w.addSpacer();
     return w;
   }
 
-  kepala(w, kini, k.d ? "Hari " + k.d : "");
-  w.addSpacer(kelas === "small" ? 6 : 4);
-  if (kelas === "small") {
-    teks(w, k.k, 34, WARNA.teks, true);
-    teks(w, k.y, 14, WARNA.aksen);
-    w.addSpacer(4);
-    teks(w, k.a, 13, WARNA.teks, true, 2);
-    w.addSpacer();
-    return w;
-  }
   // medium
-  const isi = w.addStack();
+  w.setPadding(13, 16, 13, 16);
+  kepala(w, tema, k);
+  w.addSpacer(6);
+  const isi = w.addStack(); isi.centerAlignContent();
   const kiri = isi.addStack(); kiri.layoutVertically();
-  teks(kiri, k.k, 38, WARNA.teks, true);
-  teks(kiri, k.y, 15, WARNA.aksen);
+  const fs = ukuranKanji(k.k, [42, 36, 29, 23]);
+  kiri.size = new Size(Math.max(90, Math.ceil(Array.from(k.k).length * fs * 1.04)), 0);   // kanji dapat ruang penuh
+  teks(kiri, k.y, 14, aksen, true);
+  teks(kiri, k.k, fs, PUTIH, true);
   isi.addSpacer(14);
   const kanan = isi.addStack(); kanan.layoutVertically();
-  teks(kanan, k.a, 16, WARNA.teks, true, 2);
+  teks(kanan, k.a, 17, PUTIH, true, 2);
+  w.addSpacer(8);
   if (k.c) {
-    kanan.addSpacer(4);
-    teks(kanan, k.c, 12, WARNA.redup, false, 2);
-    if (k.ci) teks(kanan, k.ci, 10, WARNA.redup, false, 2);
+    const contoh = panel(w, 12); contoh.setPadding(7, 10, 7, 10);
+    teks(contoh, k.c, 12, PUTIH, true, 1);
+    if (k.ci) { contoh.addSpacer(2); teks(contoh, k.ci, 10, REDUP, false, 1); }
   }
   w.addSpacer();
   return w;
@@ -195,7 +286,7 @@ async function main() {
 
   if (config.runsInWidget) {
     const kelas = config.widgetFamily || "medium";
-    Script.setWidget(bangun(kelas, pilih(kata, kelas === "large" ? 5 : 1, kini), kini));
+    Script.setWidget(bangun(kelas, pilih(kata, kelas === "large" ? 4 : 1, kini), kini));
     return;
   }
 
@@ -212,7 +303,7 @@ async function main() {
   }
   if (pilihan < 0 || pilihan > 2) return;
   const kelas = ["medium", "small", "large"][pilihan];
-  const w = bangun(kelas, pilih(kata, kelas === "large" ? 5 : 1, kini), kini);
+  const w = bangun(kelas, pilih(kata, kelas === "large" ? 4 : 1, kini), kini);
   if (kelas === "small") await w.presentSmall();
   else if (kelas === "large") await w.presentLarge();
   else await w.presentMedium();
