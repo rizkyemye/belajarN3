@@ -55,3 +55,26 @@ test('simpananLokal: localStorage tidak ada/melempar -> baca null, tulis diam', 
     Object.defineProperty(globalThis, 'localStorage', { configurable: true, writable: true, value: asli });
   }
 });
+
+import { langkahTerkunci, pintuMasuk } from './progres.mjs';
+const W3 = ['tes', 'sesi1', 'sesi2', 'sesi3', 'bunpou', 'kuis'], W1 = ['sesi1', 'sesi2', 'sesi3', 'kuis'];
+test('langkahTerkunci: sesi menunggu Tes kemarin, lalu sesi sebelumnya', () => {
+  assert.equal(langkahTerkunci('sesi1', W3, []), true);
+  assert.equal(langkahTerkunci('sesi1', W3, ['tes']), false);
+  assert.equal(langkahTerkunci('sesi2', W3, ['tes']), true);
+  assert.equal(langkahTerkunci('sesi2', W3, ['tes', 'sesi1']), false);
+  assert.equal(langkahTerkunci('sesi3', W3, ['tes', 'sesi1']), true);
+  assert.equal(langkahTerkunci('sesi3', W3, ['tes', 'sesi1', 'sesi2']), false);
+});
+test('langkahTerkunci: Hari 1-2 tanpa tes; bunpou, kuis, tes tidak pernah terkunci', () => {
+  assert.equal(langkahTerkunci('sesi1', W1, []), false);
+  assert.equal(langkahTerkunci('sesi2', W1, []), true);
+  for (const l of ['tes', 'bunpou', 'kuis']) assert.equal(langkahTerkunci(l, W3, []), false);
+});
+test('pintuMasuk: mengarahkan ke prasyarat pertama yang belum selesai', () => {
+  assert.equal(pintuMasuk('sesi3', W3, []), 'tes');
+  assert.equal(pintuMasuk('sesi3', W3, ['tes']), 'sesi1');
+  assert.equal(pintuMasuk('sesi3', W3, ['tes', 'sesi1']), 'sesi2');
+  assert.equal(pintuMasuk('sesi2', W1, ['sesi1']), 'sesi2');
+  assert.equal(pintuMasuk('kuis', W3, []), 'kuis');
+});

@@ -22,6 +22,19 @@ const URL_DASAR = `http://localhost:${server.address().port}`;
 
 const SUPABASE_PALSU = `window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:null}}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}}),signOut:async()=>({})},from:()=>({select:()=>Promise.resolve({data:[],error:null})})})};`;
 
+// Supabase palsu dengan sesi masuk dan tabel progres_v2 di memori (window.__tabel, window.__tulis).
+const supabaseAkun = ({ baris = [], gagalTulis = false }) => `
+window.__tabel = new Map(${JSON.stringify(baris)}.map((b) => [b.kunci, b.nilai])); window.__tulis = [];
+const kosong = () => { const q = new Proxy(function () {}, { get: (t, p) => (p === 'then' ? (ok) => ok({ data: [], error: null }) : p === 'single' ? () => Promise.resolve({ data: null, error: null }) : () => q), apply: () => q }); return q; };
+window.supabase = { createClient: () => ({
+  auth: { getSession: async () => ({ data: { session: { user: { id: 'u1', user_metadata: { username: 'tes', display_name: 'Tes', level: 'N3' } } } } }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }), signOut: async () => ({}) },
+  rpc: async () => ({ data: null, error: null }),
+  from: (t) => t !== 'progres_v2' ? kosong() : {
+    select: () => { const q = { eq: () => q, then: (ok) => ok({ data: [...window.__tabel].map(([kunci, nilai]) => ({ kunci, nilai })), error: null }) }; return q; },
+    upsert: async (rows) => { if (${gagalTulis}) return { error: { message: 'jaringan' } }; for (const r of rows) { window.__tabel.set(r.kunci, r.nilai); window.__tulis.push(r.kunci); } return { error: null }; },
+  },
+}) };`;
+
 const gagal = [];
 const cek = (nama, kondisi, info = '') => { if (!kondisi) gagal.push(nama + (info ? ' -> ' + info : '')); else console.log('ok  ', nama); };
 const teks = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -29,14 +42,19 @@ const efektif = () => new Date(Date.now() - 5 * 3600 * 1000);   // ganti hari ja
 
 const browser = await chromium.launch();
 
-async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false, hash = '', tanpaAuth = false, ukuran = { width: 390, height: 844 } } = {}) {
+async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false, hash = '', tanpaAuth = false, akun = null, ukuran = { width: 390, height: 844 } } = {}) {
   const ctx = await browser.newContext({ viewport: ukuran, serviceWorkers: 'block' });
   const page = await ctx.newPage();
   page.setDefaultTimeout(2500);
   const galat = [];
   page.on('pageerror', (e) => galat.push(e.message));
-  await page.route('**/supabase.js', (r) => r.fulfill({ contentType: 'text/javascript', body: SUPABASE_PALSU }));
-  await page.route('**/*supabase*.js*', (r) => r.fulfill({ contentType: 'text/javascript', body: r.request().url().includes('config') ? '' : SUPABASE_PALSU }));
+  if (akun) {
+    await page.route('**/supabase-config.js*', (r) => r.fulfill({ contentType: 'text/javascript', body: `window.N3_SUPABASE={url:'https://palsu.supabase.co',anonKey:'k'};` }));
+    await page.route('**/*supabase*.js*', (r) => { if (r.request().url().includes('config')) return r.fallback(); return r.fulfill({ contentType: 'text/javascript', body: supabaseAkun(akun) }); });
+  } else {
+    await page.route('**/supabase.js', (r) => r.fulfill({ contentType: 'text/javascript', body: SUPABASE_PALSU }));
+    await page.route('**/*supabase*.js*', (r) => r.fulfill({ contentType: 'text/javascript', body: r.request().url().includes('config') ? '' : SUPABASE_PALSU }));
+  }
   if (tanpaAuth) await page.route('**/n3-auth.js*', (r) => r.abort());
   if (gagalData) await page.route('**/aset/v2/**', (r) => r.fulfill({ status: 500, body: 'x' }));
   const mulai = efektif(); mulai.setDate(mulai.getDate() - mulaiHariLalu);
@@ -92,8 +110,11 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   await page.waitForSelector('.node', { timeout: 5000 }).catch(() => {});
   // gerbang: ketuk sesi pagi di lembar -> yang terbuka tetap Tes kemarin
   await page.click('[data-hari="3"]', { force: true });
-  await page.click('.langkah[data-langkah="sesi1"]');
-  cek('Alur: sesi pagi diarahkan ke Tes kemarin (gerbang)', /Tes kemarin/.test(await page.textContent('.alur h1')));
+  cek('Alur: sesi pagi terkunci sebelum Tes kemarin lulus', (await page.getAttribute('.langkah[data-langkah="sesi1"]', 'class')).includes('locked'));
+  await page.click('.langkah[data-langkah="sesi1"]', { force: true });
+  cek('Alur: ketuk baris terkunci tidak membuka apa-apa', !(await page.$('.alur')));
+  await page.click('#mulai-hari');
+  cek('Alur: tombol Mulai membuka Tes kemarin (gerbang)', /Tes kemarin/.test(await page.textContent('.alur h1')));
   await page.click('#mulai');
   const tipe = new Set();
   const jawab = async (betul) => {
@@ -139,6 +160,69 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   await page.waitForSelector('.node');
   cek('Peta: node Hari 3 hijau setelah beres', (await page.getAttribute('[data-hari="3"]', 'data-status')) === 'selesai');
   cek('Alur: tanpa galat JS', galat.length === 0, galat.join(' | '));
+  await ctx.close();
+}
+
+
+// --- Sesi berurutan: siang baru terbuka setelah pagi selesai, malam setelah siang (Hari 1, tanpa tes)
+{
+  const { page, ctx } = await buka('N3', { mulaiHariLalu: 0 });
+  page.setDefaultTimeout(4000);
+  await page.waitForSelector('.node', { timeout: 5000 }).catch(() => {});
+  await page.click('[data-hari="1"]', { force: true });
+  const kelas = (l) => page.getAttribute(`.langkah[data-langkah="${l}"]`, 'class');
+  cek('Sesi: pagi terbuka, siang dan malam terkunci', !(await kelas('sesi1')).includes('locked') && (await kelas('sesi2')).includes('locked') && (await kelas('sesi3')).includes('locked'));
+  await page.click('.langkah[data-langkah="sesi1"]');
+  await page.click('#mulai');
+  for (let i = 0; i < 10; i++) { await page.click('#balik'); await page.click('#ingat'); }
+  await page.click('#alur-tutup');                          // tutup di layar "Sesi pagi beres"
+  await page.waitForSelector('.node');
+  await page.click('[data-hari="1"]', { force: true });
+  cek('Sesi: setelah pagi selesai, siang terbuka, malam masih terkunci', !(await kelas('sesi2')).includes('locked') && (await kelas('sesi3')).includes('locked'));
+  await ctx.close();
+}
+
+
+// --- Sinkron akun (2B): tarik dari server, dorong perubahan, status di Profil
+{
+  const hariLalu = efektif(); hariLalu.setDate(hariLalu.getDate() - 5);
+  const { page, ctx, galat } = await buka('N3', { mulaiHariLalu: 2, akun: { baris: [{ kunci: 'hari:1', nilai: ['sesi1', 'sesi2'] }, { kunci: 'mulai', nilai: teks(hariLalu) }, { kunci: 'salah', nilai: ['猫'] }] } });
+  page.setDefaultTimeout(4000);
+  await page.waitForSelector('.node', { timeout: 5000 }).catch(() => {});
+  await page.waitForFunction(() => (localStorage.getItem('app_progres_v2:tes:N3') || '').includes('sesi2'), null, { timeout: 5000 }).catch(() => {});
+  const lok = await page.evaluate(() => ({ prog: JSON.parse(localStorage.getItem('app_progres_v2:tes:N3') || '{}'), mulai: localStorage.getItem('app_mulai_v2:tes:N3'), salah: JSON.parse(localStorage.getItem('app_salah_v2:tes:N3') || '[]') }));
+  cek('Sinkron: langkah dari akun masuk ke perangkat', lok.prog[1] && lok.prog[1].includes('sesi2'), JSON.stringify(lok.prog));
+  cek('Sinkron: tanggal mulai memakai yang paling awal', lok.mulai === teks(hariLalu), lok.mulai);
+  cek('Sinkron: kata salah dari akun ikut', lok.salah.includes('猫'));
+  const status = async () => { await page.click('.nav a[href="#profil"]'); return page.textContent('#catatan-sinkron'); };
+  cek('Profil: status "Tersimpan di akun"', /Tersimpan di akun/.test(await status()));
+  cek('Profil: tombol Keluar ada untuk akun masuk', !!(await page.$('#keluar')));
+  await page.click('.nav a[href="#peta"]');
+  await page.waitForSelector('.node');
+  // kuis Hari 1 bebas urutan: selesaikan lalu pastikan terkirim ke akun
+  await page.click('[data-hari="1"]', { force: true });
+  await page.click('.langkah[data-langkah="kuis"]');
+  await page.click('#mulai');
+  for (let i = 0; i < 10; i++) {
+    const b = await page.evaluate(() => { const e = document.querySelector('.soal'); return e ? Number(e.dataset.benar) : null; });
+    if (b === null) break;
+    await page.click(`.opsi[data-i="${b}"]`); await page.click('#lanjut-soal');
+  }
+  await page.click('#lanjut-hasil').catch(() => {});
+  await page.click('#alur-tutup').catch(() => {});
+  await page.waitForFunction(() => window.__tulis.includes('hari:1') && (window.__tabel.get('hari:1') || []).includes('kuis'), null, { timeout: 4000 }).catch(() => {});
+  const server = await page.evaluate(() => ({ hari1: window.__tabel.get('hari:1'), mulai: window.__tabel.get('mulai') }));
+  cek('Sinkron: kuis yang baru selesai terkirim ke akun', server.hari1 && server.hari1.includes('kuis') && server.hari1.includes('sesi1'), JSON.stringify(server));
+  cek('Sinkron: tanpa galat JS', galat.length === 0, galat.join(' | '));
+  await ctx.close();
+}
+{
+  const { page, ctx } = await buka('N3', { mulaiHariLalu: 2, akun: { baris: [], gagalTulis: true } });
+  await page.waitForSelector('.node', { timeout: 5000 }).catch(() => {});
+  await page.waitForTimeout(600);
+  await page.click('.nav a[href="#profil"]');
+  const t = await page.textContent('#catatan-sinkron');
+  cek('Profil: server menolak -> "Belum tersinkron", app tetap jalan', /Belum tersinkron/.test(t), t);
   await ctx.close();
 }
 

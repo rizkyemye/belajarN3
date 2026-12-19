@@ -1,0 +1,66 @@
+// Sinkron progres Peta ke akun (tabel progres_v2). Lokal didahulukan: gagal jaringan = tetap jalan,
+// perubahan dikirim pada kesempatan berikutnya. Keadaan = { mulai, hari:{n:[langkah]}, salah:[] }.
+
+const gabungDaftar = (a, b) => [...new Set([...(a || []), ...(b || [])])];
+
+/** Gabungkan keadaan lokal dan server. Langkah selesai tidak pernah hilang; tanggal mulai = yang paling awal. */
+export function gabung(lokal, jauh) {
+  const hari = {};
+  for (const n of new Set([...Object.keys(lokal.hari || {}), ...Object.keys(jauh.hari || {})])) {
+    const g = gabungDaftar(lokal.hari[n], jauh.hari[n]);
+    if (g.length) hari[n] = g;
+  }
+  const mulai = [lokal.mulai, jauh.mulai].filter(Boolean).sort()[0] || null;
+  const hasil = { mulai, hari, salah: gabungDaftar(lokal.salah, jauh.salah) };
+  const beda = (a, b) => JSON.stringify(norm(a)) !== JSON.stringify(norm(b));
+  return { hasil, berubahLokal: beda(hasil, lokal), perluDorong: beda(hasil, jauh) };
+}
+
+const norm = (s) => ({
+  mulai: s.mulai || null,
+  hari: Object.fromEntries(Object.keys(s.hari || {}).sort().map((n) => [n, [...s.hari[n]].sort()])),
+  salah: [...(s.salah || [])].sort(),
+});
+
+/** Keadaan -> baris tabel (tanpa user_id/level). Hari tanpa langkah dan daftar kosong tidak dikirim. */
+export function keBaris(s) {
+  const baris = [];
+  if (s.mulai) baris.push({ kunci: 'mulai', nilai: s.mulai });
+  for (const n of Object.keys(s.hari || {})) if (Array.isArray(s.hari[n]) && s.hari[n].length) baris.push({ kunci: 'hari:' + n, nilai: s.hari[n] });
+  if ((s.salah || []).length) baris.push({ kunci: 'salah', nilai: s.salah });
+  return baris;
+}
+
+export function dariBaris(baris) {
+  const s = { mulai: null, hari: {}, salah: [] };
+  for (const { kunci, nilai } of baris || []) {
+    if (kunci === 'mulai' && typeof nilai === 'string') s.mulai = nilai;
+    else if (kunci === 'salah' && Array.isArray(nilai)) s.salah = nilai;
+    else if (/^hari:\d+$/.test(kunci) && Array.isArray(nilai)) s.hari[kunci.slice(5)] = nilai;
+  }
+  return s;
+}
+
+export function bukaSinkron({ klien, userId, level, baca, tulis }) {
+  let terkirim = new Map();     // kunci -> JSON nilai yang sudah ada di server
+  const kirim = async () => {
+    const ubah = keBaris(baca()).filter((b) => terkirim.get(b.kunci) !== JSON.stringify(b.nilai));
+    if (!ubah.length) return;
+    const { error } = await klien.from('progres_v2').upsert(ubah.map((b) => ({ user_id: userId, level, ...b })), { onConflict: 'user_id,level,kunci' });
+    if (error) throw new Error(error.message || 'gagal menyimpan');
+    for (const b of ubah) terkirim.set(b.kunci, JSON.stringify(b.nilai));
+  };
+  return {
+    /** Ambil dari server, gabungkan ke lokal, dorong sisanya. Mengembalikan { berubah } = lokal diubah. */
+    async tarik() {
+      const { data, error } = await klien.from('progres_v2').select('kunci,nilai').eq('user_id', userId).eq('level', level);
+      if (error) throw new Error(error.message || 'gagal membaca');
+      terkirim = new Map((data || []).map((b) => [b.kunci, JSON.stringify(b.nilai)]));
+      const { hasil, berubahLokal } = gabung(baca(), dariBaris(data));
+      if (berubahLokal) tulis(hasil);
+      await kirim();
+      return { berubah: berubahLokal };
+    },
+    dorong: kirim,
+  };
+}

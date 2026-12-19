@@ -156,3 +156,5 @@ body.diam *{animation:none!important;transition:none!important}
 .sakura{position:absolute;top:-24px;width:14px;height:11px;border-radius:70% 0 70% 0;background:#ffb3cf;opacity:.9;animation:jatuh 3.4s linear infinite}
 @keyframes jatuh{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(24px,50vh) rotate(180deg)}100%{transform:translate(-14px,105vh) rotate(360deg)}}
 .langkah[role=button]{cursor:pointer}
+.langkah.locked{background:#f7f7f7;opacity:.7;cursor:default}
+.langkah.locked .no{font-size:13px;border-color:transparent;background:transparent}

@@ -8,6 +8,7 @@ import { renderPeta } from './layar-peta.mjs';
 import { bukaLembar, isiPanel } from './lembar-hari.mjs';
 import { mulaiAlur } from './layar-alur.mjs';
 import { bukaSalah } from './sesi.mjs';
+import { bukaSinkron } from './sinkron.mjs';
 import { renderPustaka, renderLatihan, renderProfil } from './layar-lain.mjs';
 
 const app = document.getElementById('app');
@@ -44,6 +45,36 @@ const progres = bukaProgres(simpananLokal(kunci('app_progres_v2')));
 let data = null;
 let hariDipilih = null;
 const salah = bukaSalah(simpananLokal(kunci('app_salah_v2')));
+
+// --- Sinkron ke akun (tabel progres_v2). Lokal tetap jadi sumber utama; gagal = jalan terus, coba lagi nanti.
+let sink = null, statusSinkron = 'lokal';          // lokal | ok | gagal
+const bacaJson = (k, awal) => { try { const v = JSON.parse(baca(k)); return v == null ? awal : v; } catch (e) { return awal; } };
+const keadaanLokal = () => ({ mulai: baca(kunci('app_mulai_v2')), hari: bacaJson(kunci('app_progres_v2'), {}), salah: bacaJson(kunci('app_salah_v2'), []) });
+const simpanKeadaan = (st) => {
+  if (st.mulai) { mulai = st.mulai; tulis(kunci('app_mulai_v2'), st.mulai); }
+  tulis(kunci('app_progres_v2'), JSON.stringify(st.hari));
+  tulis(kunci('app_salah_v2'), JSON.stringify(st.salah));
+};
+const setStatus = (st) => { if (st !== statusSinkron) { statusSinkron = st; if ((location.hash || '') === '#profil') render(); } };
+function dorongKeAkun() {
+  if (!sink) return Promise.resolve();
+  return sink.dorong().then(() => setStatus('ok'), (e) => { console.warn('[peta] sinkron gagal:', e); setStatus('gagal'); });
+}
+async function sinkronAkun() {
+  const N = window.N3;
+  if (!N || !N.tungguSiap) return;                  // n3-auth.js tidak termuat: mode lokal
+  await N.tungguSiap(8000);
+  const kl = N.klien && N.klien();
+  if (!N.pengguna || !kl) return;
+  sink = bukaSinkron({ klien: kl, userId: N.pengguna.id, level, baca: keadaanLokal, tulis: simpanKeadaan });
+  try {
+    const r = await sink.tarik();
+    setStatus('ok');
+    if (r.berubah) render();
+  } catch (e) { console.warn('[peta] sinkron gagal:', e); setStatus('gagal'); }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') dorongKeAkun(); });
+window.addEventListener('pagehide', dorongKeAkun);
 const lebarDesktop = window.matchMedia('(min-width: 900px)');
 
 const NAV = [['peta', 'Peta', '<path d="M12 21s-6-5.4-6-10a6 6 0 0112 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>'],
@@ -71,6 +102,8 @@ function render() {
   if (layar === 'profil') {
     return renderProfil(isi, {
       level, pengguna, suaraAktif: suaraAktif(), kurangiGerak: kurangiGerak(),
+      sinkron: statusSinkron, masukHref: '../fitur/login.html?kembali=' + encodeURIComponent(location.pathname + location.search),
+      keluar: () => (window.N3Keluar ? window.N3Keluar() : undefined),
       ubahSuara: (a) => tulis(KUNCI_SUARA, a ? '1' : '0'),
       ubahGerak: (a) => { tulis(KUNCI_GERAK, a ? '1' : '0'); terapkanGerak(); },
     });
@@ -86,6 +119,7 @@ function render() {
     mulai: async (h, dari) => {
       suara.bukaKunci();
       await mulaiAlur(app, { hari: h, dari, data, progres, jumlahHari: data.jumlahHari, suara, gerak: bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() }), salah });
+      dorongKeAkun();
       render();
     },
     bukaLembar: (hari) => {
@@ -108,6 +142,7 @@ async function mulaiApp() {
     return pesanGagal();
   }
   render();
+  sinkronAkun();
 }
 
 window.addEventListener('hashchange', render);
