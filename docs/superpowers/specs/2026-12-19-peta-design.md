@@ -13,7 +13,7 @@ Tujuan
 - Beranda berupa **Peta**: jalur dari Hari 1 sampai hari ujian, 1 node per hari (hijau beres, emas hari ini, oranye tertinggal, abu belum waktunya).
 - Tombol besar **"Lanjut hari ini"** memulai alur terpandu: sesi kosakata 1-3, bunpou, dokkai (bila ada), kuis (6 langkah).
 - **Fase ulang** setelah materi habis (Hari 81 sampai ujian untuk N3).
-- Berlaku untuk N5, N4, N3 (panjang peta = jumlah hari materi tiap level).
+- Berlaku **sama persis untuk N5, N4, dan N3**. Tiap level punya peta sendiri, ikut level yang sedang dipilih (`levelN3`), dengan progres terpisah: N5 = 34 hari materi, N4 = 31 hari, N3 = 80 hari. Fase ulang mulai tepat setelah hari materi terakhir level itu (N5 Hari 35, N4 Hari 32, N3 Hari 81) sampai hari ujian. Tanggal ujian sama untuk semua level.
 - Maskot **Mochi** dan tampilan terang ala Duolingo.
 - Nyaman di iPhone (layar kecil, satu tangan, bisa dipasang sebagai PWA).
 
@@ -46,7 +46,7 @@ Anti-tujuan (dianggap gagal walau jalan)
 - Tombol tebal dengan bayangan bawah, sudut sangat bulat, huruf besar mudah dibaca.
 - Mochi (kucing bulat putih, SVG buatan sendiri): senang (sesi beres), semangat (tombol "Lanjut hari ini"), ngantuk (ada hari tertinggal), pesta (ujung peta). Mockup revisi dibuat sebagai acuan sebelum implementasi.
 
-## 6. Fase ulang (setelah materi habis)
+## 6. Fase ulang (setelah materi habis, di semua level)
 - Setiap hari: kata/pola yang paling sering salah (SRS) ditambah 2-3 hari materi lama yang dijadwalkan ulang.
 - Checklist H-7 (kartu peserta, lokasi, alat tulis, jam tidur) muncul pada 7 hari terakhir.
 - Ditunda: simulasi ujian bertimer.
@@ -60,12 +60,12 @@ Anti-tujuan (dianggap gagal walau jalan)
 5. Peralihan: beranda mengarah ke app baru; halaman lama tetap tersedia lewat Pustaka sampai dipastikan aman.
 
 ## 8. Pengujian
-- Node test untuk `peta.mjs` (status node, tertinggal, fase ulang, hari ujian, N5/N4/N3).
+- Node test untuk `peta.mjs` (status node, tertinggal, fase ulang, hari ujian), dijalankan untuk ketiga level dengan panjang materi masing-masing. Dokkai hanya ada di N3 hari 1-32, jadi untuk N4/N5 dan hari tanpa dokkai langkahnya otomatis dilewati (hari N4/N5 = 5 langkah).
 - Playwright dengan Supabase palsu: peta dirender, ketuk node, alur 6 langkah, tandai selesai tersimpan dan terbaca ulang.
 - Belum bisa diuji dengan iPhone asli dan Supabase asli; pemilik mencoba tiap tahap di iPhone.
 
 ## 9. Keputusan saya (bisa dikoreksi)
-- Nama folder `app/`; satu hari = 6 langkah; node beres bila semua langkah beres; urutan langkah hanya saran.
+- Nama folder `app/`; satu hari = 6 langkah (5 bila hari itu tidak punya dokkai, termasuk semua hari N4/N5); node beres bila semua langkah beres; urutan langkah hanya saran.
 - Simulasi ujian ditunda ke setelah v1.
 - Cara persis memakai ulang logika sesi/kuis (modul langsung atau tampilan tertanam) ditentukan pembangun di tahap 2 setelah membaca `app.js`, dengan syarat tidak mengubah perilaku halaman lama.
 
