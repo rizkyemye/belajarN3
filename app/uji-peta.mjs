@@ -423,6 +423,23 @@ for (const tanpaAuth of [false, true]) {
   await ctx.close();
 }
 
+// --- Pembelajaran: kana hanya N5, kanji membawa level
+{
+  const { page, ctx, galat } = await buka('N5', { hash: '#belajar' });
+  await page.waitForSelector('.daftar .tautan');
+  const href = () => page.$$eval('.daftar .tautan', (a) => a.map((x) => x.getAttribute('href')));
+  const n5 = await href();
+  cek('Belajar N5: ada Kana', n5.some((h) => /tulis\.html\?level=N5$/.test(h)));
+  cek('Belajar: kanji membawa level dan mode', n5.some((h) => /level=N5&mode=kanji/.test(h)));
+  cek('Belajar: tidak ada tautan ke halaman yang tidak ada', !n5.some((h) => /fitur\/kanji\.html/.test(h)));
+  await ctx.close();
+  const b4 = await buka('N4', { hash: '#belajar' });
+  await b4.page.waitForSelector('.daftar .tautan');
+  const n4 = await b4.page.$$eval('.daftar .tautan', (a) => a.map((x) => x.textContent));
+  cek('Belajar N4: Kana tidak muncul', !n4.some((t) => /^Kana/.test(t)));
+  await b4.ctx.close();
+}
+
 // --- Data gagal dimuat -> pesan ramah
 {
   const { page, ctx } = await buka('N3', { gagalData: true });

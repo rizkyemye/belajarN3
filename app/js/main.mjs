@@ -9,7 +9,7 @@ import { bukaLembar, isiPanel } from './lembar-hari.mjs';
 import { mulaiAlur } from './layar-alur.mjs';
 import { bukaSalah } from './sesi.mjs';
 import { bukaSinkron } from './sinkron.mjs';
-import { renderLatihan, renderProfil } from './layar-lain.mjs';
+import { renderBelajar, renderLatihan, renderProfil } from './layar-lain.mjs';
 import { renderPustaka } from './pustaka.mjs';
 import { wajibHari } from './layar-peta.mjs';
 
@@ -83,6 +83,7 @@ const lebarDesktop = window.matchMedia('(min-width: 900px)');
 const NAV = [['peta', 'Peta', '<path d="M12 21s-6-5.4-6-10a6 6 0 0112 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>'],
   ['pustaka', 'Pustaka', '<path d="M12 6.5C10 5 7.5 4.6 4 4.8v13c3.5-.2 6 .2 8 1.7 2-1.5 4.5-1.9 8-1.7v-13c-3.5-.2-6 .2-8 1.7z"/><path d="M12 6.5v13"/>'],
   ['latihan', 'Latihan', '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/>'],
+  ['belajar', 'Belajar', '<path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M7 10.5v5c0 1.4 2.2 2.8 5 2.8s5-1.4 5-2.8v-5"/>'],
   ['profil', 'Profil', '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.6 3.4-5.5 7-5.5s6.4 1.9 7 5.5"/>']];
 
 function rangka(aktif) {
@@ -101,6 +102,7 @@ function render() {
   const layar = (location.hash || '#peta').slice(1);
   const isi = rangka(NAV.some(([h]) => h === layar) ? layar : 'peta');
   const hariBuka = Math.max(0, Math.min(data.jumlahHari, nomorHari(mulai, hariEfektifTeks())));
+  if (layar === 'belajar') return renderBelajar(isi, { level });
   if (layar === 'pustaka') return renderPustaka(isi, { data, sampai: hariBuka });
   if (layar === 'latihan') {
     return renderLatihan(isi, {
