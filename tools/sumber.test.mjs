@@ -25,6 +25,9 @@ for (const [nama, lv, jumlah] of BERKAS) {
     const baru = periksa([...lama, ...kartu.map((k) => ({ ...k, day: 1 }))], { perHari: null })
       .filter((m) => !dasar.has(m));
     assert.deepEqual(baru, []);
+    const bacaan = new Set(lama.flatMap((l) => [l.front, l.kata_kana].filter(Boolean)));
+    const bentrok = kartu.filter((k) => bacaan.has(k.kata_kana) || bacaan.has(k.front)).map((k) => k.front);
+    assert.deepEqual(bentrok, [], 'bacaan sama dengan kata yang sudah ada di data ' + lv);
   });
 }
 
