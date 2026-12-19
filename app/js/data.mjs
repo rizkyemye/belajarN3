@@ -12,14 +12,17 @@ export async function muatLevel(level, ambil, awal = '../aset/v2/') {
     throw new Error('Gagal memuat data ' + level);
   }
   const perHari = new Map();
+  const semua = [];
   let jumlahHari = 0;
   for (const k of kartu) {
     if (!perHari.has(k.day)) perHari.set(k.day, { kotoba: [], bunpou: [], adaDokkai: false });
     perHari.get(k.day)[k.jenis === 'bunpou' ? 'bunpou' : 'kotoba'].push(k);
+    if (k.jenis !== 'bunpou') semua.push(k);
     if (k.jenis === 'kotoba') jumlahHari = Math.max(jumlahHari, k.day);
   }
   return {
     jumlahHari,
+    semua,                       // seluruh kosakata level, bahan pengecoh soal
     hari: (n) => perHari.get(n) || { kotoba: [], bunpou: [], adaDokkai: false },
   };
 }

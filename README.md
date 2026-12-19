@@ -223,4 +223,4 @@ node --test 'app/js/*.test.mjs' 'tools/*.test.mjs'   # tes logika
 node app/uji-peta.mjs                                 # uji layar (butuh Playwright)
 ```
 
-Tahap ini baru menampilkan peta dan daftar langkah harian; alur terpandu, Tes kemarin, dan sinkron akun menyusul.
+**Alur belajar terpandu (Tahap 2A):** tombol "Lanjut hari ini" menjalankan satu hari penuh: Tes kemarin (mulai Hari 3; 20 soal, lulus >=14, ulang tanpa batas, jadi gerbang sesi), 3 sesi kartu kosakata (Ingat/Lupa), bunpou, kuis harian (10 soal), lalu perayaan hari beres. Soal memakai 5 jenis, diacak: Jepang→Indonesia, Indonesia→Jepang, kanji→hiragana, arti→kanji, kanji→arti (`app/js/soal.mjs`; jenis yang butuh kanji/kana hanya untuk kata yang punya datanya). Progres masih di HP ini (localStorage). Menyusul: login + sinkron akun (2B), fase ulang + checklist H-7 (2C), cerita dokkai.

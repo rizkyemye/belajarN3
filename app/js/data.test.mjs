@@ -35,3 +35,9 @@ test('muatLevel: hari di luar jangkauan memberi daftar kosong, bukan error', asy
   const d = await muatLevel('N3', ambilBagus());
   assert.deepEqual(d.hari(99), { kotoba: [], bunpou: [], adaDokkai: false });
 });
+
+test('muatLevel: semua = seluruh kosakata tanpa bunpou', async () => {
+  const d = await muatLevel('N3', ambilBagus());
+  assert.equal(d.semua.length, 60);
+  assert.ok(d.semua.every((k) => k.jenis === 'kotoba'));
+});

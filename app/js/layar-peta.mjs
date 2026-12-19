@@ -96,7 +96,7 @@ export function renderPeta(el, k) {
     if (st === 'terkunci' || st === 'ujian') return;
     klik(Number(b.dataset.hari), b);
   }));
-  el.querySelector('#lanjut').addEventListener('click', () => { k.suara.bunyi('klik'); k.bukaLembar(hariIni); });
+  el.querySelector('#lanjut').addEventListener('click', () => { k.suara.bunyi('klik'); if (hariIni > data.jumlahHari) k.bukaLembar(hariIni); else k.mulai(hariIni); });
 }
 
 function efek(node) {
