@@ -14,6 +14,8 @@ import { renderPustaka } from './pustaka.mjs';
 import { renderKana, idSelesai } from './layar-kana.mjs';
 import { paketKana } from './kana.mjs';
 import { mulaiTulis } from './layar-tulis.mjs';
+import { renderKanji, bukaRincian } from './layar-kanji.mjs';
+import { kanjiPerHari, rincianKanji, daftarTulis } from './kanji.mjs';
 import { wajibHari } from './layar-peta.mjs';
 
 const app = document.getElementById('app');
@@ -135,11 +137,36 @@ function tampilKana(isi) {
   }, () => { isi.innerHTML = '<div class="pesan"><h1>Gagal memuat pelajaran</h1><p>Cek koneksi internet, lalu coba lagi.</p></div>'; });
 }
 
+let kanjiData = null;
+const muatKanji = () => kanjiData ? Promise.resolve(kanjiData) : Promise.all(['kanji-harian', 'kanji-contoh', 'kanji', 'kanji-svg'].map((n) => fetch(`../aset/${n}.json`).then((r) => { if (!r.ok) throw new Error('status buruk'); return r.json(); })))
+  .then(([harian, contoh, kanji, svg]) => { kanjiData = { harian, contoh, kanji, svg }; return kanjiData; });
+
+function tampilKanji(isi) {
+  isi.innerHTML = '<p class="memuat">Memuat kanji…</p>';
+  muatKanji().then((kd) => {
+    if ((location.hash || '') !== '#kanji') return;
+    const info = (k) => rincianKanji(k, kd.contoh, kd.kanji);
+    const gerak = () => bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() });
+    const hari = kanjiPerHari(kd.harian, level);
+    const tulisKanji = (huruf, judul) => { const daftar = daftarTulis(huruf, kd.svg, info); if (daftar.length) mulaiTulis(app, { judul, daftar, suara, gerak: gerak() }); };
+    renderKanji(isi, {
+      level, hari, ada: (k) => !!(kd.svg[k] && kd.svg[k].s),
+      tulisHari: (n) => { suara.bukaKunci(); tulisKanji(hari.find((h) => h.hari === n).huruf, `Tulis kanji hari ${n}`); },
+      buka: (k) => {
+        suara.bukaKunci();
+        const rinci = info(k) || { k, kata: [] };
+        bukaRincian(app, { info: rinci, s: kd.svg[k] ? kd.svg[k].s : [], suara, gerak: gerak(), tulis: () => tulisKanji([k], 'Tulis ' + k) });
+      },
+    });
+  }, () => { isi.innerHTML = '<div class="pesan"><h1>Gagal memuat kanji</h1><p>Cek koneksi internet, lalu coba lagi.</p></div>'; });
+}
+
 function render() {
   if (!data) return;
   const layar = (location.hash || '#peta').slice(1);
-  const isi = rangka(layar === 'kana' ? 'belajar' : NAV.some(([h]) => h === layar) ? layar : 'peta');
+  const isi = rangka(layar === 'kana' || layar === 'kanji' ? 'belajar' : NAV.some(([h]) => h === layar) ? layar : 'peta');
   if (layar === 'kana') return tampilKana(isi);
+  if (layar === 'kanji') return tampilKanji(isi);
   const hariBuka = Math.max(0, Math.min(data.jumlahHari, nomorHari(mulai, hariEfektifTeks())));
   if (layar === 'belajar') {
     const kanaSelesai = level === 'N5' && kanaData ? idSelesai(kanaData.pelajaran, progresKana).length : 0;

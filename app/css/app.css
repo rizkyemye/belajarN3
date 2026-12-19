@@ -215,3 +215,12 @@ details.baris-kata .rumus,details.baris-kata .contoh,details.baris-kata .teks-ba
 .tulis .info{text-align:center}.tulis .info b{font-size:22px;display:block}.tulis .info small{color:var(--redup);font-weight:700}
 .umpan-tulis{min-height:44px;text-align:center;font-weight:800;padding:8px 12px;border-radius:12px}
 .umpan-tulis.ok{background:#d7ffb8;color:#3b7d00}.umpan-tulis.gagal{background:#ffdfe0;color:#b02a2a}
+/* Kanji */
+.kj-hari .baris{margin-bottom:8px}
+.kj-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.kj{aspect-ratio:1/1;font:inherit;font-size:26px;font-weight:700;border:2px solid var(--abu);box-shadow:0 3px 0 var(--abu);border-radius:14px;background:#fff;color:inherit;cursor:pointer}
+.kj:active{transform:translateY(2px);box-shadow:none}
+.kj-tulis{height:36px;padding:0 14px;font-size:13px}
+.kj-besar{display:grid;place-items:center}.kj-huruf{font-size:120px;font-weight:700;line-height:1.1}
+.kj-kata{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.kj-kata li{border:2px solid var(--abu);border-radius:12px;padding:8px 12px}.kj-kata li b{display:block;font-size:18px}.kj-kata li small{color:var(--redup);font-weight:700}
