@@ -240,3 +240,4 @@ details.baris-kata .rumus,details.baris-kata .contoh,details.baris-kata .teks-ba
 /* Runtun & mendengar */
 .runtun{font-weight:900;font-size:13px;color:var(--oranye-b);background:#fff4e0;border-radius:999px;padding:4px 10px;white-space:nowrap}
 .putar{height:44px;align-self:flex-start;width:auto;padding:0 18px}
+.tautan.dukung{background:#fff4cc;border-color:var(--emas);box-shadow:0 3px 0 var(--emas-b)}

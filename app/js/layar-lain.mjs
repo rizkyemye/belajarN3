@@ -48,6 +48,7 @@ export function renderProfil(el, { statistik = { hariBeres: 0, kata: 0, salah: 0
     ${pengingat ? `<div class="kartu" id="kartu-pengingat"><div class="redup">Pengingat harian</div>
       <div class="baris" style="justify-content:flex-start;gap:8px"><input type="time" id="jam-pengingat" value="${pengingat.jam}" aria-label="Jam pengingat"><button class="tombol" id="tambah-pengingat" type="button" style="height:44px">Tambah ke Kalender</button></div>
       <small class="redup">Acara berulang tiap hari sampai ${pengingat.sampai}, dengan alarm. Alarm berbunyi dari aplikasi Kalender di HP, jadi tidak perlu membuka situs ini.</small></div>` : ''}
+    <a class="tautan dukung" id="dukung" href="https://sociabuzz.com/ruang_kiki26" target="_blank" rel="noopener noreferrer">☕ Dukung BelajarN3<small>Suka dengan aplikasinya? Traktir lewat Sociabuzz. Gratis tetap gratis.</small></a>
     <label class="saklar"><input type="checkbox" id="saklar-suara" ${suaraAktif ? 'checked' : ''}> Suara nyala</label>
     <label class="saklar"><input type="checkbox" id="saklar-gerak" ${kurangiGerak ? 'checked' : ''}> Kurangi gerakan</label></div>`;
   const k = el.querySelector('#keluar');
