@@ -1,11 +1,437 @@
 [
-{"hari":18,"judul":"どようびの ごご","teks":"土曜日の午後は、曇りでした。河の近くで、自動車の練習を見ました。名前を書く鉛筆は、黄色です。この店は、畳を売ります。狭いですから、お手洗いが近いです。今年は、日曜日にも来ます。","arti":"Sabtu sore berawan. Di dekat sungai, saya melihat latihan mengemudi mobil. Pensil untuk menulis nama itu berwarna kuning. Toko ini menjual tatami. Karena sempit, toilet dekat. Tahun ini saya datang juga pada hari Minggu.","kata":["土曜日","午後","曇り","河","近い","自動車","練習","名前","鉛筆","黄色","畳","売る","狭い","お手洗い","今年","日曜日","来る"],"soal":[{"t":"Bagaimana cuaca Sabtu sore?","p":["Cerah","Hujan","Mendung","Berangin"],"b":2,"j":"Di teks: 土曜日の午後は、曇りでした (Sabtu sore mendung)."},{"t":"Apa yang dijual toko itu?","p":["Pensil","Tatami","Mobil","Kacamata"],"b":1,"j":"Di teks: この店は、畳を売ります (toko ini menjual tatami)."}]},
-{"hari":19,"judul":"アパートの ともだち","teks":"昨日は晴れでした。わたしのアパートは、エレベーターがとても早いです。左の部屋に、留学生がいます。先週、その人は病気でした。でも、今は元気です。食堂で、友だちを待ちます。テレビを見て、歯をみがいて、ごみを捨てます。","arti":"Kemarin cerah. Di apartemen saya, liftnya sangat cepat. Di kamar sebelah kiri ada pelajar asing. Minggu lalu, orang itu sakit. Tapi sekarang dia sehat. Saya menunggu teman di kantin. Saya menonton televisi, menyikat gigi, dan membuang sampah.","kata":["昨日","晴れ","アパート","エレベーター","とても","早い","左","留学生","先週","病気","でも","食堂","待つ","テレビ","歯","捨てる"],"soal":[{"t":"Apa yang cepat di apartemen penulis?","p":["Kereta","Lift","Bus","Mobil"],"b":1,"j":"Di teks: エレベーターがとても早いです (liftnya sangat cepat)."},{"t":"Siapa yang ada di kamar sebelah kiri?","p":["Guru","Teman lama","Pelajar asing","Paman"],"b":2,"j":"Di teks: 左の部屋に、留学生がいます (di kamar kiri ada pelajar asing)."}]},
-{"hari":20,"judul":"じんじゃへ","teks":"二十日に、お母さんと神社に行きました。町の神社です。冬休みですから、人が多いです。わたしは、財布を忘れました。何も買えません。母は、眼鏡が欲しいと言いました。この字の意味は、水です。","arti":"Tanggal dua puluh, saya pergi ke kuil bersama ibu. Kuil di kota. Karena libur musim dingin, banyak orang. Saya lupa membawa dompet. Saya tidak bisa membeli apa-apa. Ibu bilang ingin kacamata. Arti huruf ini adalah air.","kata":["二十日","お母さん","神社","町","冬休み","財布","忘れる","何","欲しい","眼鏡","意味","水"],"soal":[{"t":"Apa yang dilupakan penulis?","p":["Kacamata","Dompet","Tas","Payung"],"b":1,"j":"Di teks: 財布を忘れました (lupa dompet)."},{"t":"Apa yang diinginkan ibu?","p":["Kacamata","Dompet","Air","Buku"],"b":0,"j":"Di teks: 眼鏡が欲しいと言いました (ingin kacamata)."}]},
-{"hari":21,"judul":"ゆうがたの こえ","teks":"夕方、外で運動しました。おばさんの声が聞こえます。「晩御飯ですよ。どうぞ」。家に帰ります。白いセーターを着ます。テーブルに御飯があります。先生に質問して、先生が答えました。うそではありません。英語の文章を習います。","arti":"Sore hari, saya berolahraga di luar. Terdengar suara bibi. \"Makan malam sudah siap. Silakan.\" Saya pulang ke rumah. Saya memakai sweter putih. Di meja ada nasi. Saya bertanya kepada guru, dan guru menjawab. Itu bukan bohong. Saya belajar kalimat bahasa Inggris.","kata":["夕方","外","運動","おばさん","声","晩御飯","どうぞ","帰る","白い","セーター","テーブル","御飯","質問","答える","うそ","文章","習う"],"soal":[{"t":"Suara siapa yang terdengar?","p":["Ibu","Bibi","Guru","Nenek"],"b":1,"j":"Di teks: おばさんの声が聞こえます (terdengar suara bibi)."},{"t":"Apa warna sweter yang dipakai?","p":["Putih","Hitam","Merah","Biru"],"b":0,"j":"Di teks: 白いセーターを着ます (memakai sweter putih)."}]},
-{"hari":22,"judul":"らいげつの やくそく","teks":"来月の九日に、友だちに会います。明日は忙しいですから、今日、かばんに雑誌を入れます。門の前に立って、友だちを待ちます。初めて、辛い野菜を食べました。急ぐときは、電車を使います。布団で寝て、プールで泳ぎます。なぜですか。","arti":"Pada tanggal sembilan bulan depan, saya bertemu teman. Karena besok sibuk, hari ini saya memasukkan majalah ke tas. Saya berdiri di depan gerbang dan menunggu teman. Untuk pertama kalinya saya makan sayur pedas. Saat terburu-buru, saya memakai kereta. Saya tidur di futon dan berenang di kolam. Kenapa?","kata":["来月","九日","会う","明日","忙しい","かばん","雑誌","入れる","門","立つ","初めて","辛い","野菜","急ぐ","使う","布団","泳ぐ","なぜ"],"soal":[{"t":"Kapan penulis bertemu teman?","p":["Besok","Tanggal 9 bulan depan","Hari Jumat","Tahun depan"],"b":1,"j":"Di teks: 来月の九日に、友だちに会います (tanggal 9 bulan depan)."},{"t":"Apa yang dimakan penulis untuk pertama kali?","p":["Daging sapi","Ikan","Sayur pedas","Roti"],"b":2,"j":"Di teks: 初めて、辛い野菜を食べました (pertama kali makan sayur pedas)."}]},
-{"hari":23,"judul":"デパートで","teks":"昼に、友達とデパートへ行きました。駅の階段で、男の人が、首が痛いと言いました。薬を買いました。あなたは野球が好きですか。机の上に、本とお弁当があります。飲み物に砂糖を入れます。まだ、テストがあります。靴を脱ぎます。","arti":"Siang hari, saya pergi ke toko serba ada dengan teman. Di tangga stasiun, seorang pria bilang lehernya sakit. Saya membeli obat. Apakah kamu suka bisbol? Di atas meja ada buku dan bekal. Saya memasukkan gula ke minuman. Masih ada tes. Saya melepas sepatu.","kata":["昼","友達","デパート","駅","階段","男","首","薬","あなた","野球","机","本","お弁当","飲み物","砂糖","まだ","テスト","脱ぐ"],"soal":[{"t":"Apa yang dikatakan pria di tangga stasiun?","p":["Kakinya sakit","Lehernya sakit","Dia lapar","Dia tersesat"],"b":1,"j":"Di teks: 首が痛いと言いました (bilang lehernya sakit)."},{"t":"Apa yang ada di atas meja?","p":["Obat dan gula","Buku dan bekal","Majalah dan kopi","Tas dan topi"],"b":1,"j":"Di teks: 机の上に、本とお弁当があります (buku dan bekal di atas meja)."}]},
-{"hari":24,"judul":"しまの けっこん","teks":"来週、島の村で、友だちの結婚があります。村は賑やかです。わたしは電車を降りて、一人で行きます。予定は、まだ分かりません。ニュースを見て、英語で話します。肉に醤油をかけます。スプーンで食べます。本棚を開けます。大好きな本があります。","arti":"Minggu depan, ada pernikahan teman di desa di pulau. Desanya ramai. Saya turun dari kereta dan pergi sendirian. Rencananya belum jelas. Saya menonton berita dan berbicara dalam bahasa Inggris. Saya menuangkan kecap ke daging. Saya makan dengan sendok. Saya membuka rak buku. Ada buku yang sangat saya suka.","kata":["来週","島","村","結婚","賑やか","電車","降りる","一人","予定","ニュース","英語","話す","肉","醤油","スプーン","本棚","開ける","大好き"],"soal":[{"t":"Siapa yang akan menikah?","p":["Penulis","Teman penulis","Guru","Kakak"],"b":1,"j":"Di teks: 友だちの結婚があります (pernikahan teman)."},{"t":"Bagaimana keadaan desa itu?","p":["Sepi","Ramai","Dingin","Kotor"],"b":1,"j":"Di teks: 村は賑やかです (desanya ramai)."}]},
-{"hari":25,"judul":"もりと うみ","teks":"木曜日に、森と海へ行きます。春ですから、いい天気です。家で昼御飯を作って、丸いお弁当を並べます。電車は便利です。十日にも、友だちと遊びます。友だちは、泳ぐのが上手です。顔も、きれいです。わたしは泳ぎ方を教えます。歯を磨きます。","arti":"Hari Kamis, saya pergi ke hutan dan laut. Karena musim semi, cuacanya bagus. Di rumah saya membuat makan siang dan menjejerkan bekal yang bulat. Kereta itu praktis. Tanggal sepuluh juga, saya bermain dengan teman. Teman saya mahir berenang. Wajahnya juga cantik. Saya mengajarkan cara berenang. Saya menyikat gigi.","kata":["木曜日","森","海","春","家","昼御飯","丸い","並べる","便利","十日","遊ぶ","上手","顔","教える","磨く"],"soal":[{"t":"Kapan penulis pergi ke hutan dan laut?","p":["Hari Kamis","Hari Senin","Hari Minggu","Tanggal 10"],"b":0,"j":"Di teks: 木曜日に、森と海へ行きます (hari Kamis ke hutan dan laut)."},{"t":"Apa yang diajarkan penulis kepada teman?","p":["Cara memasak","Cara menyikat gigi","Cara berenang","Cara naik kereta"],"b":2,"j":"Di teks: 泳ぎ方を教えます (mengajarkan cara berenang)."}]},
-{"hari":26,"judul":"みなとの こうばん","teks":"家族と、南の港へ行きます。港の入口に、交番があります。ちょうど十時です。自分の作文を、先生に返します。万年筆を使って、少し書きました。美術館で、ギターの音楽を聞きます。頭が痛いです。シャワーをあびて、寝ます。","arti":"Saya pergi ke pelabuhan di selatan bersama keluarga. Di pintu masuk pelabuhan ada pos polisi. Tepat jam sepuluh. Saya mengembalikan karangan saya kepada guru. Dengan pena tinta, saya menulis sedikit. Di museum seni, saya mendengarkan musik gitar. Kepala saya sakit. Saya mandi lalu tidur.","kata":["家族","南","港","入口","交番","ちょうど","自分","作文","返す","万年筆","少し","美術館","ギター","痛い","シャワー","寝る"],"soal":[{"t":"Ada apa di pintu masuk pelabuhan?","p":["Toko","Pos polisi","Kantin","Museum"],"b":1,"j":"Di teks: 港の入口に、交番があります (di pintu masuk ada pos polisi)."},{"t":"Apa yang dilakukan penulis sebelum tidur?","p":["Makan malam","Menulis surat","Mandi (shower)","Berenang"],"b":2,"j":"Di teks: シャワーをあびて、寝ます (mandi lalu tidur)."}]}
+ {
+  "hari": 18,
+  "judul": "どようびの ごご",
+  "teks": "土曜日の午後は、曇りでした。河の近くで、自動車の練習を見ました。名前を書く鉛筆は、黄色です。この店は、畳を売ります。狭いですから、お手洗いが近いです。今年は、日曜日にも来ます。",
+  "arti": "Sabtu sore berawan. Di dekat sungai, saya melihat latihan mengemudi mobil. Pensil untuk menulis nama itu berwarna kuning. Toko ini menjual tatami. Karena sempit, toilet dekat. Tahun ini saya datang juga pada hari Minggu.",
+  "kata": [
+   "土曜日",
+   "午後",
+   "曇り",
+   "河",
+   "近い",
+   "自動車",
+   "練習",
+   "名前",
+   "鉛筆",
+   "黄色",
+   "畳",
+   "売る",
+   "狭い",
+   "お手洗い",
+   "今年",
+   "日曜日",
+   "来る"
+  ],
+  "soal": [
+   {
+    "t": "土曜日の午後の天気はどうですか。",
+    "p": [
+     "晴れ",
+     "雨",
+     "くもり",
+     "風"
+    ],
+    "b": 2,
+    "j": "本文に「土曜日の午後は、曇りでした」とあります。"
+   },
+   {
+    "t": "その店は何を売っていますか。",
+    "p": [
+     "えんぴつ",
+     "たたみ",
+     "車",
+     "めがね"
+    ],
+    "b": 1,
+    "j": "本文に「この店は、畳を売ります」とあります。"
+   }
+  ]
+ },
+ {
+  "hari": 19,
+  "judul": "アパートの ともだち",
+  "teks": "昨日は晴れでした。わたしのアパートは、エレベーターがとても早いです。左の部屋に、留学生がいます。先週、その人は病気でした。でも、今は元気です。食堂で、友だちを待ちます。テレビを見て、歯をみがいて、ごみを捨てます。",
+  "arti": "Kemarin cerah. Di apartemen saya, liftnya sangat cepat. Di kamar sebelah kiri ada pelajar asing. Minggu lalu, orang itu sakit. Tapi sekarang dia sehat. Saya menunggu teman di kantin. Saya menonton televisi, menyikat gigi, dan membuang sampah.",
+  "kata": [
+   "昨日",
+   "晴れ",
+   "アパート",
+   "エレベーター",
+   "とても",
+   "早い",
+   "左",
+   "留学生",
+   "先週",
+   "病気",
+   "でも",
+   "食堂",
+   "待つ",
+   "テレビ",
+   "歯",
+   "捨てる"
+  ],
+  "soal": [
+   {
+    "t": "マンションで速いものは何ですか。",
+    "p": [
+     "電車",
+     "エレベーター",
+     "バス",
+     "車"
+    ],
+    "b": 1,
+    "j": "本文に「エレベーターがとても早いです」とあります。"
+   },
+   {
+    "t": "左のへやにいるのはだれですか。",
+    "p": [
+     "先生",
+     "むかしの友だち",
+     "外国の学生",
+     "おじさん"
+    ],
+    "b": 2,
+    "j": "本文に「左の部屋に、留学生がいます」とあります。"
+   }
+  ]
+ },
+ {
+  "hari": 20,
+  "judul": "じんじゃへ",
+  "teks": "二十日に、お母さんと神社に行きました。町の神社です。冬休みですから、人が多いです。わたしは、財布を忘れました。何も買えません。母は、眼鏡が欲しいと言いました。この字の意味は、水です。",
+  "arti": "Tanggal dua puluh, saya pergi ke kuil bersama ibu. Kuil di kota. Karena libur musim dingin, banyak orang. Saya lupa membawa dompet. Saya tidak bisa membeli apa-apa. Ibu bilang ingin kacamata. Arti huruf ini adalah air.",
+  "kata": [
+   "二十日",
+   "お母さん",
+   "神社",
+   "町",
+   "冬休み",
+   "財布",
+   "忘れる",
+   "何",
+   "欲しい",
+   "眼鏡",
+   "意味",
+   "水"
+  ],
+  "soal": [
+   {
+    "t": "何を忘れましたか。",
+    "p": [
+     "めがね",
+     "さいふ",
+     "かばん",
+     "かさ"
+    ],
+    "b": 1,
+    "j": "本文に「財布を忘れました」とあります。"
+   },
+   {
+    "t": "お母さんがほしいものは何ですか。",
+    "p": [
+     "めがね",
+     "さいふ",
+     "水",
+     "本"
+    ],
+    "b": 0,
+    "j": "本文に「眼鏡が欲しいと言いました」とあります。"
+   }
+  ]
+ },
+ {
+  "hari": 21,
+  "judul": "ゆうがたの こえ",
+  "teks": "夕方、外で運動しました。おばさんの声が聞こえます。「晩御飯ですよ。どうぞ」。家に帰ります。白いセーターを着ます。テーブルに御飯があります。先生に質問して、先生が答えました。うそではありません。英語の文章を習います。",
+  "arti": "Sore hari, saya berolahraga di luar. Terdengar suara bibi. \"Makan malam sudah siap. Silakan.\" Saya pulang ke rumah. Saya memakai sweter putih. Di meja ada nasi. Saya bertanya kepada guru, dan guru menjawab. Itu bukan bohong. Saya belajar kalimat bahasa Inggris.",
+  "kata": [
+   "夕方",
+   "外",
+   "運動",
+   "おばさん",
+   "声",
+   "晩御飯",
+   "どうぞ",
+   "帰る",
+   "白い",
+   "セーター",
+   "テーブル",
+   "御飯",
+   "質問",
+   "答える",
+   "うそ",
+   "文章",
+   "習う"
+  ],
+  "soal": [
+   {
+    "t": "声が聞こえたのはだれですか。",
+    "p": [
+     "母",
+     "おばさん",
+     "先生",
+     "おばあさん"
+    ],
+    "b": 1,
+    "j": "本文に「おばさんの声が聞こえます」とあります。"
+   },
+   {
+    "t": "着ているセーターは何色ですか。",
+    "p": [
+     "白",
+     "黒",
+     "赤",
+     "青"
+    ],
+    "b": 0,
+    "j": "本文に「白いセーターを着ます」とあります。"
+   }
+  ]
+ },
+ {
+  "hari": 22,
+  "judul": "らいげつの やくそく",
+  "teks": "来月の九日に、友だちに会います。明日は忙しいですから、今日、かばんに雑誌を入れます。門の前に立って、友だちを待ちます。初めて、辛い野菜を食べました。急ぐときは、電車を使います。布団で寝て、プールで泳ぎます。なぜですか。",
+  "arti": "Pada tanggal sembilan bulan depan, saya bertemu teman. Karena besok sibuk, hari ini saya memasukkan majalah ke tas. Saya berdiri di depan gerbang dan menunggu teman. Untuk pertama kalinya saya makan sayur pedas. Saat terburu-buru, saya memakai kereta. Saya tidur di futon dan berenang di kolam. Kenapa?",
+  "kata": [
+   "来月",
+   "九日",
+   "会う",
+   "明日",
+   "忙しい",
+   "かばん",
+   "雑誌",
+   "入れる",
+   "門",
+   "立つ",
+   "初めて",
+   "辛い",
+   "野菜",
+   "急ぐ",
+   "使う",
+   "布団",
+   "泳ぐ",
+   "なぜ"
+  ],
+  "soal": [
+   {
+    "t": "友だちにいつ会いますか。",
+    "p": [
+     "あした",
+     "来月の9日",
+     "金曜日",
+     "来年"
+    ],
+    "b": 1,
+    "j": "本文に「来月の九日に、友だちに会います」とあります。"
+   },
+   {
+    "t": "初めて食べたものは何ですか。",
+    "p": [
+     "牛肉",
+     "魚",
+     "からいやさい",
+     "パン"
+    ],
+    "b": 2,
+    "j": "本文に「初めて、辛い野菜を食べました」とあります。"
+   }
+  ]
+ },
+ {
+  "hari": 23,
+  "judul": "デパートで",
+  "teks": "昼に、友達とデパートへ行きました。駅の階段で、男の人が、首が痛いと言いました。薬を買いました。あなたは野球が好きですか。机の上に、本とお弁当があります。飲み物に砂糖を入れます。まだ、テストがあります。靴を脱ぎます。",
+  "arti": "Siang hari, saya pergi ke toko serba ada dengan teman. Di tangga stasiun, seorang pria bilang lehernya sakit. Saya membeli obat. Apakah kamu suka bisbol? Di atas meja ada buku dan bekal. Saya memasukkan gula ke minuman. Masih ada tes. Saya melepas sepatu.",
+  "kata": [
+   "昼",
+   "友達",
+   "デパート",
+   "駅",
+   "階段",
+   "男",
+   "首",
+   "薬",
+   "あなた",
+   "野球",
+   "机",
+   "本",
+   "お弁当",
+   "飲み物",
+   "砂糖",
+   "まだ",
+   "テスト",
+   "脱ぐ"
+  ],
+  "soal": [
+   {
+    "t": "駅の階段で男の人は何と言いましたか。",
+    "p": [
+     "足が痛い",
+     "首が痛い",
+     "おなかがすいた",
+     "道にまよった"
+    ],
+    "b": 1,
+    "j": "本文に「首が痛いと言いました」とあります。"
+   },
+   {
+    "t": "テーブルの上に何がありますか。",
+    "p": [
+     "くすりと砂糖",
+     "本とお弁当",
+     "ざっしとコーヒー",
+     "かばんとぼうし"
+    ],
+    "b": 1,
+    "j": "本文に「机の上に、本とお弁当があります」とあります。"
+   }
+  ]
+ },
+ {
+  "hari": 24,
+  "judul": "しまの けっこん",
+  "teks": "来週、島の村で、友だちの結婚があります。村は賑やかです。わたしは電車を降りて、一人で行きます。予定は、まだ分かりません。ニュースを見て、英語で話します。肉に醤油をかけます。スプーンで食べます。本棚を開けます。大好きな本があります。",
+  "arti": "Minggu depan, ada pernikahan teman di desa di pulau. Desanya ramai. Saya turun dari kereta dan pergi sendirian. Rencananya belum jelas. Saya menonton berita dan berbicara dalam bahasa Inggris. Saya menuangkan kecap ke daging. Saya makan dengan sendok. Saya membuka rak buku. Ada buku yang sangat saya suka.",
+  "kata": [
+   "来週",
+   "島",
+   "村",
+   "結婚",
+   "賑やか",
+   "電車",
+   "降りる",
+   "一人",
+   "予定",
+   "ニュース",
+   "英語",
+   "話す",
+   "肉",
+   "醤油",
+   "スプーン",
+   "本棚",
+   "開ける",
+   "大好き"
+  ],
+  "soal": [
+   {
+    "t": "だれが結婚しますか。",
+    "p": [
+     "わたし",
+     "わたしの友だち",
+     "先生",
+     "姉"
+    ],
+    "b": 1,
+    "j": "本文に「友だちの結婚があります」とあります。"
+   },
+   {
+    "t": "その村はどうですか。",
+    "p": [
+     "しずか",
+     "にぎやか",
+     "寒い",
+     "きたない"
+    ],
+    "b": 1,
+    "j": "本文に「村は賑やかです」とあります。"
+   }
+  ]
+ },
+ {
+  "hari": 25,
+  "judul": "もりと うみ",
+  "teks": "木曜日に、森と海へ行きます。春ですから、いい天気です。家で昼御飯を作って、丸いお弁当を並べます。電車は便利です。十日にも、友だちと遊びます。友だちは、泳ぐのが上手です。顔も、きれいです。わたしは泳ぎ方を教えます。歯を磨きます。",
+  "arti": "Hari Kamis, saya pergi ke hutan dan laut. Karena musim semi, cuacanya bagus. Di rumah saya membuat makan siang dan menjejerkan bekal yang bulat. Kereta itu praktis. Tanggal sepuluh juga, saya bermain dengan teman. Teman saya mahir berenang. Wajahnya juga cantik. Saya mengajarkan cara berenang. Saya menyikat gigi.",
+  "kata": [
+   "木曜日",
+   "森",
+   "海",
+   "春",
+   "家",
+   "昼御飯",
+   "丸い",
+   "並べる",
+   "便利",
+   "十日",
+   "遊ぶ",
+   "上手",
+   "顔",
+   "教える",
+   "磨く"
+  ],
+  "soal": [
+   {
+    "t": "いつ森と海へ行きましたか。",
+    "p": [
+     "木曜日",
+     "月曜日",
+     "日曜日",
+     "10日"
+    ],
+    "b": 0,
+    "j": "本文に「木曜日に、森と海へ行きます」とあります。"
+   },
+   {
+    "t": "友だちに何を教えましたか。",
+    "p": [
+     "料理の作り方",
+     "歯のみがき方",
+     "泳ぎ方",
+     "電車の乗り方"
+    ],
+    "b": 2,
+    "j": "本文に「泳ぎ方を教えます」とあります。"
+   }
+  ]
+ },
+ {
+  "hari": 26,
+  "judul": "みなとの こうばん",
+  "teks": "家族と、南の港へ行きます。港の入口に、交番があります。ちょうど十時です。自分の作文を、先生に返します。万年筆を使って、少し書きました。美術館で、ギターの音楽を聞きます。頭が痛いです。シャワーをあびて、寝ます。",
+  "arti": "Saya pergi ke pelabuhan di selatan bersama keluarga. Di pintu masuk pelabuhan ada pos polisi. Tepat jam sepuluh. Saya mengembalikan karangan saya kepada guru. Dengan pena tinta, saya menulis sedikit. Di museum seni, saya mendengarkan musik gitar. Kepala saya sakit. Saya mandi lalu tidur.",
+  "kata": [
+   "家族",
+   "南",
+   "港",
+   "入口",
+   "交番",
+   "ちょうど",
+   "自分",
+   "作文",
+   "返す",
+   "万年筆",
+   "少し",
+   "美術館",
+   "ギター",
+   "痛い",
+   "シャワー",
+   "寝る"
+  ],
+  "soal": [
+   {
+    "t": "港の入口に何がありますか。",
+    "p": [
+     "店",
+     "交番",
+     "食堂",
+     "博物館"
+    ],
+    "b": 1,
+    "j": "本文に「港の入口に、交番があります」とあります。"
+   },
+   {
+    "t": "ねる前に何をしますか。",
+    "p": [
+     "晩ごはん",
+     "手紙を書く",
+     "シャワー",
+     "泳ぐ"
+    ],
+    "b": 2,
+    "j": "本文に「シャワーをあびて、寝ます」とあります。"
+   }
+  ]
+ }
 ]

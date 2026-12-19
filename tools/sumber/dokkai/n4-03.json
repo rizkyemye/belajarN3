@@ -1,362 +1,362 @@
 [
-{
-"hari": 14,
-"judul": "はなびの ひ",
-"teks": "大学生の帰り、坂の途中で、花火が見えました。市の競争で、やっと勝ちました。しばらく台所で休んで、冷房をつけました。もうすぐ、都の祭りです。失礼ですが、そんな話は、正しいですか。輸入の本を、見直して、棚に戻します。窓を飾って、とうとう終わりました。",
-"arti": "Dalam perjalanan pulang, mahasiswa melihat kembang api di tengah tanjakan. Dalam lomba tingkat kota, akhirnya saya menang. Saya beristirahat sebentar di dapur dan menyalakan pendingin ruangan. Sebentar lagi festival kota. Maaf, tapi apakah cerita seperti itu benar? Saya meninjau ulang buku impor dan mengembalikannya ke rak. Saya menghias jendela, dan akhirnya selesai.",
-"kata": [
-"大学生",
-"帰り",
-"坂",
-"途中で",
-"花火",
-"見える",
-"市",
-"競争",
-"やっと",
-"しばらく",
-"台所",
-"冷房",
-"もうすぐ",
-"都",
-"失礼",
-"そんな",
-"正しい",
-"輸入",
-"見直す",
-"戻す",
-"飾る",
-"とうとう"
-],
-"soal": [
-{
-"t": "Apa yang terlihat di tengah tanjakan?",
-"p": [
-"Bintang",
-"Pelangi",
-"Kembang api",
-"Bulan"
-],
-"b": 2,
-"j": "Di teks: 坂の途中で、花火が見えました (kembang api terlihat di tengah tanjakan)."
-},
-{
-"t": "Apa yang dinyalakan setelah beristirahat di dapur?",
-"p": [
-"Lampu",
-"Televisi",
-"Pemanas",
-"Pendingin ruangan"
-],
-"b": 3,
-"j": "Di teks: 冷房をつけました (menyalakan pendingin ruangan)."
-}
-]
-},
-{
-"hari": 15,
-"judul": "ひさしぶりの ゆうひ",
-"teks": "久しぶりに、君に会いました。教会の近くで、夕日を見ました。早起きして、運動して、復習しました。成績は、予想より、よかったです。恐らく、無理をしたからです。レポートを書いて、石のように堅いパンを焼きました。感激しました。支度をして、考えます。",
-"arti": "Setelah lama tak jumpa, saya bertemu denganmu. Di dekat gereja, saya melihat matahari terbenam. Saya bangun pagi, berolahraga, dan mengulang pelajaran. Nilainya lebih baik dari perkiraan. Mungkin karena saya memaksakan diri. Saya menulis laporan dan memanggang roti sekeras batu. Saya terharu. Saya bersiap-siap dan berpikir.",
-"kata": [
-"久しぶり",
-"君",
-"教会",
-"夕日",
-"早起き",
-"運動",
-"復習",
-"成績",
-"予想",
-"恐らく",
-"無理",
-"レポート",
-"石",
-"焼く",
-"感激",
-"支度",
-"考える"
-],
-"soal": [
-{
-"t": "Di mana penulis melihat matahari terbenam?",
-"p": [
-"Di pantai",
-"Di dekat gereja",
-"Di atap gedung",
-"Di sekolah"
-],
-"b": 1,
-"j": "Di teks: 教会の近くで、夕日を見ました (dekat gereja)."
-},
-{
-"t": "Bagaimana nilainya?",
-"p": [
-"Lebih baik dari perkiraan",
-"Lebih buruk dari perkiraan",
-"Sama saja",
-"Belum keluar"
-],
-"b": 0,
-"j": "Di teks: 成績は、予想より、よかったです (lebih baik dari perkiraan)."
-}
-]
-},
-{
-"hari": 16,
-"judul": "まけた しあい",
-"teks": "水泳の試合に負けて、がっかりしました。失敗は、思ったより大きかったです。屋上で、雲と虹を見て、安心しました。鏡を見て、意見を言いました。地下鉄で通って、講堂の非常口を探しました。ジャムを棚に置きました。先生に知らせて、断りました。",
-"arti": "Saya kalah dalam pertandingan renang dan kecewa. Kegagalannya lebih besar dari yang saya kira. Di atap gedung, saya melihat awan dan pelangi, lalu merasa tenang. Saya melihat cermin dan menyampaikan pendapat. Saya bolak-balik naik kereta bawah tanah dan mencari pintu darurat aula. Saya menaruh selai di rak. Saya memberi tahu guru dan menolak.",
-"kata": [
-"水泳",
-"負ける",
-"がっかり",
-"失敗",
-"思う",
-"屋上",
-"雲",
-"虹",
-"安心する",
-"鏡",
-"意見",
-"地下鉄",
-"通う",
-"講堂",
-"非常口",
-"ジャム",
-"棚",
-"知らせる",
-"断る"
-],
-"soal": [
-{
-"t": "Mengapa penulis kecewa?",
-"p": [
-"Kalah pertandingan renang",
-"Kehilangan dompet",
-"Tidak lulus ujian",
-"Bertengkar"
-],
-"b": 0,
-"j": "Di teks: 水泳の試合に負けて、がっかりしました (kalah pertandingan renang)."
-},
-{
-"t": "Dari mana penulis melihat awan dan pelangi?",
-"p": [
-"Dari jendela",
-"Dari atap gedung",
-"Dari kereta",
-"Dari taman"
-],
-"b": 1,
-"j": "Di teks: 屋上で、雲と虹を見て (di atap gedung)."
-}
-]
-},
-{
-"hari": 17,
-"judul": "こうこうせいの にっき",
-"teks": "高校生の日記です。研究の説明を、受付で聞いて、申し込みました。親が亡くなって、妻が痩せました。税金の割合を、説明しました。条件が悪くて、怒りました。迷惑をかけて、すみません。紅葉の下で、ごちそうを用意して、踊りました。",
-"arti": "Ini buku harian seorang siswa SMA. Saya mendengar penjelasan penelitian di resepsionis lalu mendaftar. Orang tua meninggal dan istri menjadi kurus. Saya menjelaskan rasio pajak. Syaratnya buruk, jadi saya marah. Maaf sudah merepotkan. Di bawah daun musim gugur, kami menyiapkan hidangan dan menari.",
-"kata": [
-"高校生",
-"日記",
-"研究",
-"説明",
-"受付",
-"申し込む",
-"親",
-"亡くなる",
-"妻",
-"痩せる",
-"税金",
-"割合",
-"条件",
-"怒る",
-"迷惑",
-"紅葉",
-"ごちそう",
-"用意",
-"踊る"
-],
-"soal": [
-{
-"t": "Apa yang dijelaskan penulis?",
-"p": [
-"Rasio pajak",
-"Cara memasak",
-"Jadwal kereta",
-"Isi buku"
-],
-"b": 0,
-"j": "Di teks: 税金の割合を、説明しました (menjelaskan rasio pajak)."
-},
-{
-"t": "Di bawah apa mereka menari?",
-"p": [
-"Pohon sakura",
-"Daun musim gugur yang memerah",
-"Atap gedung",
-"Payung"
-],
-"b": 1,
-"j": "Di teks: 紅葉の下で...踊りました (menari di bawah daun musim gugur)."
-}
-]
-},
-{
-"hari": 18,
-"judul": "しょうがつの てがみ",
-"teks": "正月に、祖母に手紙を送りました。祖母は、アジアの文化と文学が好きです。平日は、テレビの番組を見ます。おもてなしの心は、大切です。環境が安全かどうか、信号を確認します。あかちゃんは、母に似ています。泳ぎ方を教える代わりに、反対の意見を聞きました。なるほど。",
-"arti": "Saat Tahun Baru, saya mengirim surat kepada nenek. Nenek suka budaya dan sastra Asia. Pada hari kerja, dia menonton acara televisi. Hati yang ramah itu penting. Saya memastikan apakah lingkungan aman, dengan melihat lampu lalu lintas. Bayi itu mirip ibunya. Sebagai ganti mengajarkan cara berenang, saya mendengar pendapat yang berlawanan. Oh begitu.",
-"kata": [
-"正月",
-"送る",
-"祖母",
-"アジア",
-"文化",
-"文学",
-"平日",
-"番組",
-"おもてなし",
-"環境",
-"安全",
-"信号",
-"確認する",
-"あかちゃん",
-"似る",
-"泳ぎ方",
-"代わり",
-"反対",
-"なるほど"
-],
-"soal": [
-{
-"t": "Kepada siapa penulis mengirim surat saat Tahun Baru?",
-"p": [
-"Nenek",
-"Teman",
-"Guru",
-"Ibu"
-],
-"b": 0,
-"j": "Di teks: 祖母に手紙を送りました (mengirim surat kepada nenek)."
-},
-{
-"t": "Apa yang disukai nenek?",
-"p": [
-"Olahraga dan musik",
-"Budaya dan sastra Asia",
-"Masakan Barat",
-"Film aksi"
-],
-"b": 1,
-"j": "Di teks: アジアの文化と文学が好きです (suka budaya dan sastra Asia)."
-}
-]
-},
-{
-"hari": 19,
-"judul": "つゆの はいしゃ",
-"teks": "梅雨は、雨が止みません。課長は、歯医者に行きました。血が出て、怖かったです。寝不足で、くしゃみが出ます。特別な用事はありませんが、緊張しました。能力の平均は、簡単に分かりません。小鳥の声を聞いて、満足しました。残念ですが、遠慮します。入院は、危険です。お礼を言います。",
-"arti": "Musim hujan, hujan tidak berhenti. Kepala seksi pergi ke dokter gigi. Darah keluar dan itu menakutkan. Karena kurang tidur, saya bersin-bersin. Tidak ada urusan istimewa, tetapi saya gugup. Rata-rata kemampuan tidak mudah diketahui. Saya mendengar suara burung kecil dan merasa puas. Sayang sekali, tapi saya tidak ikut. Rawat inap itu berbahaya. Saya mengucapkan terima kasih.",
-"kata": [
-"梅雨",
-"止む",
-"課長",
-"歯医者",
-"血",
-"怖い",
-"寝不足",
-"くしゃみ",
-"特別",
-"用事",
-"緊張",
-"能力",
-"平均",
-"簡単",
-"小鳥",
-"満足",
-"残念",
-"遠慮する",
-"入院",
-"危険",
-"お礼"
-],
-"soal": [
-{
-"t": "Siapa yang pergi ke dokter gigi?",
-"p": [
-"Guru",
-"Kepala seksi",
-"Teman",
-"Penulis"
-],
-"b": 1,
-"j": "Di teks: 課長は、歯医者に行きました (kepala seksi ke dokter gigi)."
-},
-{
-"t": "Mengapa penulis bersin-bersin?",
-"p": [
-"Kurang tidur",
-"Alergi bunga",
-"Masuk angin",
-"Debu"
-],
-"b": 0,
-"j": "Di teks: 寝不足で、くしゃみが出ます (kurang tidur, bersin)."
-}
-]
-},
-{
-"hari": 20,
-"judul": "さいきんの こと",
-"teks": "最近、小学校の建物を、利用します。寂しい気分ですが、できるだけ人を助けます。美しい景色に、慣れました。紙を折って、両方を合計しました。原因は、湯の温度です。味噌を使って、台所を掃除しました。汽車の写真を写します。",
-"arti": "Akhir-akhir ini saya memakai gedung sekolah dasar. Suasana hati saya kesepian, tapi saya menolong orang sebisa mungkin. Saya sudah terbiasa dengan pemandangan indah. Saya melipat kertas dan menjumlahkan keduanya. Penyebabnya adalah suhu air panas. Saya memakai miso untuk membersihkan dapur. Saya memotret kereta uap.",
-"kata": [
-"最近",
-"小学校",
-"建てる",
-"利用",
-"寂しい",
-"気分",
-"できるだけ",
-"助ける",
-"美しい",
-"慣れる",
-"折る",
-"両方",
-"合計",
-"原因",
-"湯",
-"味噌",
-"掃除",
-"汽車",
-"写す"
-],
-"soal": [
-{
-"t": "Apa yang dilakukan penulis sebisa mungkin?",
-"p": [
-"Menolong orang",
-"Menabung uang",
-"Belajar bahasa asing",
-"Berolahraga"
-],
-"b": 0,
-"j": "Di teks: できるだけ人を助けます (menolong orang sebisa mungkin)."
-},
-{
-"t": "Apa penyebab yang disebut penulis?",
-"p": [
-"Suhu air panas",
-"Hujan deras",
-"Listrik padam",
-"Pintu rusak"
-],
-"b": 0,
-"j": "Di teks: 原因は、湯の温度です (penyebab: suhu air panas)."
-}
-]
-}
+ {
+  "hari": 14,
+  "judul": "はなびの ひ",
+  "teks": "大学生の帰り、坂の途中で、花火が見えました。市の競争で、やっと勝ちました。しばらく台所で休んで、冷房をつけました。もうすぐ、都の祭りです。失礼ですが、そんな話は、正しいですか。輸入の本を、見直して、棚に戻します。窓を飾って、とうとう終わりました。",
+  "arti": "Dalam perjalanan pulang, mahasiswa melihat kembang api di tengah tanjakan. Dalam lomba tingkat kota, akhirnya saya menang. Saya beristirahat sebentar di dapur dan menyalakan pendingin ruangan. Sebentar lagi festival kota. Maaf, tapi apakah cerita seperti itu benar? Saya meninjau ulang buku impor dan mengembalikannya ke rak. Saya menghias jendela, dan akhirnya selesai.",
+  "kata": [
+   "大学生",
+   "帰り",
+   "坂",
+   "途中で",
+   "花火",
+   "見える",
+   "市",
+   "競争",
+   "やっと",
+   "しばらく",
+   "台所",
+   "冷房",
+   "もうすぐ",
+   "都",
+   "失礼",
+   "そんな",
+   "正しい",
+   "輸入",
+   "見直す",
+   "戻す",
+   "飾る",
+   "とうとう"
+  ],
+  "soal": [
+   {
+    "t": "坂の途中で何が見えましたか。",
+    "p": [
+     "星",
+     "にじ",
+     "花火",
+     "月"
+    ],
+    "b": 2,
+    "j": "本文に「坂の途中で、花火が見えました」とあります。"
+   },
+   {
+    "t": "台所で休んだあと、何をつけましたか。",
+    "p": [
+     "電気",
+     "テレビ",
+     "ヒーター",
+     "エアコン"
+    ],
+    "b": 3,
+    "j": "本文に「冷房をつけました」とあります。"
+   }
+  ]
+ },
+ {
+  "hari": 15,
+  "judul": "ひさしぶりの ゆうひ",
+  "teks": "久しぶりに、君に会いました。教会の近くで、夕日を見ました。早起きして、運動して、復習しました。成績は、予想より、よかったです。恐らく、無理をしたからです。レポートを書いて、石のように堅いパンを焼きました。感激しました。支度をして、考えます。",
+  "arti": "Setelah lama tak jumpa, saya bertemu denganmu. Di dekat gereja, saya melihat matahari terbenam. Saya bangun pagi, berolahraga, dan mengulang pelajaran. Nilainya lebih baik dari perkiraan. Mungkin karena saya memaksakan diri. Saya menulis laporan dan memanggang roti sekeras batu. Saya terharu. Saya bersiap-siap dan berpikir.",
+  "kata": [
+   "久しぶり",
+   "君",
+   "教会",
+   "夕日",
+   "早起き",
+   "運動",
+   "復習",
+   "成績",
+   "予想",
+   "恐らく",
+   "無理",
+   "レポート",
+   "石",
+   "焼く",
+   "感激",
+   "支度",
+   "考える"
+  ],
+  "soal": [
+   {
+    "t": "どこで夕日を見ましたか。",
+    "p": [
+     "海岸",
+     "教会の近く",
+     "ビルの屋上",
+     "学校"
+    ],
+    "b": 1,
+    "j": "本文に「教会の近くで、夕日を見ました」とあります。"
+   },
+   {
+    "t": "成績はどうでしたか。",
+    "p": [
+     "思ったよりよかった",
+     "思ったより悪かった",
+     "同じだった",
+     "まだ出ていない"
+    ],
+    "b": 0,
+    "j": "本文に「成績は、予想より、よかったです」とあります。"
+   }
+  ]
+ },
+ {
+  "hari": 16,
+  "judul": "まけた しあい",
+  "teks": "水泳の試合に負けて、がっかりしました。失敗は、思ったより大きかったです。屋上で、雲と虹を見て、安心しました。鏡を見て、意見を言いました。地下鉄で通って、講堂の非常口を探しました。ジャムを棚に置きました。先生に知らせて、断りました。",
+  "arti": "Saya kalah dalam pertandingan renang dan kecewa. Kegagalannya lebih besar dari yang saya kira. Di atap gedung, saya melihat awan dan pelangi, lalu merasa tenang. Saya melihat cermin dan menyampaikan pendapat. Saya bolak-balik naik kereta bawah tanah dan mencari pintu darurat aula. Saya menaruh selai di rak. Saya memberi tahu guru dan menolak.",
+  "kata": [
+   "水泳",
+   "負ける",
+   "がっかり",
+   "失敗",
+   "思う",
+   "屋上",
+   "雲",
+   "虹",
+   "安心する",
+   "鏡",
+   "意見",
+   "地下鉄",
+   "通う",
+   "講堂",
+   "非常口",
+   "ジャム",
+   "棚",
+   "知らせる",
+   "断る"
+  ],
+  "soal": [
+   {
+    "t": "どうしてがっかりしましたか。",
+    "p": [
+     "水泳の試合に負けたから",
+     "さいふをなくしたから",
+     "試験に落ちたから",
+     "けんかしたから"
+    ],
+    "b": 0,
+    "j": "本文に「水泳の試合に負けて、がっかりしました」とあります。"
+   },
+   {
+    "t": "どこから雲とにじを見ましたか。",
+    "p": [
+     "窓から",
+     "ビルの屋上から",
+     "電車から",
+     "公園から"
+    ],
+    "b": 1,
+    "j": "本文に「屋上で、雲と虹を見て」とあります。"
+   }
+  ]
+ },
+ {
+  "hari": 17,
+  "judul": "こうこうせいの にっき",
+  "teks": "高校生の日記です。研究の説明を、受付で聞いて、申し込みました。親が亡くなって、妻が痩せました。税金の割合を、説明しました。条件が悪くて、怒りました。迷惑をかけて、すみません。紅葉の下で、ごちそうを用意して、踊りました。",
+  "arti": "Ini buku harian seorang siswa SMA. Saya mendengar penjelasan penelitian di resepsionis lalu mendaftar. Orang tua meninggal dan istri menjadi kurus. Saya menjelaskan rasio pajak. Syaratnya buruk, jadi saya marah. Maaf sudah merepotkan. Di bawah daun musim gugur, kami menyiapkan hidangan dan menari.",
+  "kata": [
+   "高校生",
+   "日記",
+   "研究",
+   "説明",
+   "受付",
+   "申し込む",
+   "親",
+   "亡くなる",
+   "妻",
+   "痩せる",
+   "税金",
+   "割合",
+   "条件",
+   "怒る",
+   "迷惑",
+   "紅葉",
+   "ごちそう",
+   "用意",
+   "踊る"
+  ],
+  "soal": [
+   {
+    "t": "筆者は何を説明しましたか。",
+    "p": [
+     "税金の割合",
+     "料理の作り方",
+     "電車の時間",
+     "本の内容"
+    ],
+    "b": 0,
+    "j": "本文に「税金の割合を、説明しました」とあります。"
+   },
+   {
+    "t": "何の下でおどりましたか。",
+    "p": [
+     "桜の木",
+     "紅葉",
+     "ビルの屋上",
+     "かさ"
+    ],
+    "b": 1,
+    "j": "本文に「紅葉の下で...踊りました」とあります。"
+   }
+  ]
+ },
+ {
+  "hari": 18,
+  "judul": "しょうがつの てがみ",
+  "teks": "正月に、祖母に手紙を送りました。祖母は、アジアの文化と文学が好きです。平日は、テレビの番組を見ます。おもてなしの心は、大切です。環境が安全かどうか、信号を確認します。あかちゃんは、母に似ています。泳ぎ方を教える代わりに、反対の意見を聞きました。なるほど。",
+  "arti": "Saat Tahun Baru, saya mengirim surat kepada nenek. Nenek suka budaya dan sastra Asia. Pada hari kerja, dia menonton acara televisi. Hati yang ramah itu penting. Saya memastikan apakah lingkungan aman, dengan melihat lampu lalu lintas. Bayi itu mirip ibunya. Sebagai ganti mengajarkan cara berenang, saya mendengar pendapat yang berlawanan. Oh begitu.",
+  "kata": [
+   "正月",
+   "送る",
+   "祖母",
+   "アジア",
+   "文化",
+   "文学",
+   "平日",
+   "番組",
+   "おもてなし",
+   "環境",
+   "安全",
+   "信号",
+   "確認する",
+   "あかちゃん",
+   "似る",
+   "泳ぎ方",
+   "代わり",
+   "反対",
+   "なるほど"
+  ],
+  "soal": [
+   {
+    "t": "お正月、だれに手紙を送りましたか。",
+    "p": [
+     "おばあさん",
+     "友だち",
+     "先生",
+     "母"
+    ],
+    "b": 0,
+    "j": "本文に「祖母に手紙を送りました」とあります。"
+   },
+   {
+    "t": "おばあさんがすきなものは何ですか。",
+    "p": [
+     "スポーツと音楽",
+     "アジアの文化と文学",
+     "西洋料理",
+     "アクション映画"
+    ],
+    "b": 1,
+    "j": "本文に「アジアの文化と文学が好きです」とあります。"
+   }
+  ]
+ },
+ {
+  "hari": 19,
+  "judul": "つゆの はいしゃ",
+  "teks": "梅雨は、雨が止みません。課長は、歯医者に行きました。血が出て、怖かったです。寝不足で、くしゃみが出ます。特別な用事はありませんが、緊張しました。能力の平均は、簡単に分かりません。小鳥の声を聞いて、満足しました。残念ですが、遠慮します。入院は、危険です。お礼を言います。",
+  "arti": "Musim hujan, hujan tidak berhenti. Kepala seksi pergi ke dokter gigi. Darah keluar dan itu menakutkan. Karena kurang tidur, saya bersin-bersin. Tidak ada urusan istimewa, tetapi saya gugup. Rata-rata kemampuan tidak mudah diketahui. Saya mendengar suara burung kecil dan merasa puas. Sayang sekali, tapi saya tidak ikut. Rawat inap itu berbahaya. Saya mengucapkan terima kasih.",
+  "kata": [
+   "梅雨",
+   "止む",
+   "課長",
+   "歯医者",
+   "血",
+   "怖い",
+   "寝不足",
+   "くしゃみ",
+   "特別",
+   "用事",
+   "緊張",
+   "能力",
+   "平均",
+   "簡単",
+   "小鳥",
+   "満足",
+   "残念",
+   "遠慮する",
+   "入院",
+   "危険",
+   "お礼"
+  ],
+  "soal": [
+   {
+    "t": "歯医者に行ったのはだれですか。",
+    "p": [
+     "先生",
+     "課長",
+     "友だち",
+     "筆者"
+    ],
+    "b": 1,
+    "j": "本文に「課長は、歯医者に行きました」とあります。"
+   },
+   {
+    "t": "どうしてくしゃみが出ますか。",
+    "p": [
+     "寝不足だから",
+     "花粉症だから",
+     "かぜだから",
+     "ほこりのせいだから"
+    ],
+    "b": 0,
+    "j": "本文に「寝不足で、くしゃみが出ます」とあります。"
+   }
+  ]
+ },
+ {
+  "hari": 20,
+  "judul": "さいきんの こと",
+  "teks": "最近、小学校の建物を、利用します。寂しい気分ですが、できるだけ人を助けます。美しい景色に、慣れました。紙を折って、両方を合計しました。原因は、湯の温度です。味噌を使って、台所を掃除しました。汽車の写真を写します。",
+  "arti": "Akhir-akhir ini saya memakai gedung sekolah dasar. Suasana hati saya kesepian, tapi saya menolong orang sebisa mungkin. Saya sudah terbiasa dengan pemandangan indah. Saya melipat kertas dan menjumlahkan keduanya. Penyebabnya adalah suhu air panas. Saya memakai miso untuk membersihkan dapur. Saya memotret kereta uap.",
+  "kata": [
+   "最近",
+   "小学校",
+   "建てる",
+   "利用",
+   "寂しい",
+   "気分",
+   "できるだけ",
+   "助ける",
+   "美しい",
+   "慣れる",
+   "折る",
+   "両方",
+   "合計",
+   "原因",
+   "湯",
+   "味噌",
+   "掃除",
+   "汽車",
+   "写す"
+  ],
+  "soal": [
+   {
+    "t": "筆者はできるだけ何をしていますか。",
+    "p": [
+     "人を助ける",
+     "お金をためる",
+     "外国語を勉強する",
+     "運動する"
+    ],
+    "b": 0,
+    "j": "本文に「できるだけ人を助けます」とあります。"
+   },
+   {
+    "t": "筆者が言う原因は何ですか。",
+    "p": [
+     "お湯の温度",
+     "大雨",
+     "停電",
+     "ドアの故障"
+    ],
+    "b": 0,
+    "j": "本文に「原因は、湯の温度です」とあります。"
+   }
+  ]
+ }
 ]

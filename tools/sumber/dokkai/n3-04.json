@@ -1,8 +1,386 @@
 [
-{"hari":17,"judul":"ていでんの よる","teks":"昨夜、雷で停電しました。ホテルの定食は、値段が高くて、惣菜も少なかったです。政府の案に基づいて、慎重に行動する目標です。現代の差別について、丁寧に書いた記事に感動しました。不採用の印を見ても、信じる気持ちを持ちます。血圧を測り、鉄の型を見ました。","arti":"Tadi malam listrik padam karena petir. Makan set di hotel harganya mahal dan lauknya sedikit. Sasarannya adalah bertindak hati-hati berdasarkan rencana pemerintah. Saya tersentuh oleh artikel yang ditulis dengan teliti tentang diskriminasi masa kini. Meski melihat tanda penolakan, saya tetap memegang keyakinan. Saya mengukur tekanan darah dan melihat cetakan besi.","kata":["雷","停電","ホテル","定食","値段","惣菜","政府","案","基づく","慎重","行動","目標","現代","差別","丁寧","感動","不採用","印","信じる","血圧","鉄","型"],"soal":[{"t":"Apa yang terjadi karena petir?","p":["Listrik padam","Kebakaran","Banjir","Kereta berhenti"],"b":0,"j":"Di teks: 雷で停電しました (listrik padam karena petir)."},{"t":"Mengapa makan set hotel mengecewakan?","p":["Mahal dan lauknya sedikit","Rasanya buruk","Pelayan kasar","Terlalu pedas"],"b":0,"j":"Di teks: 値段が高くて、惣菜も少なかった (mahal, lauk sedikit)."},{"t":"Apa yang menyentuh hati penulis?","p":["Artikel tentang diskriminasi masa kini","Konser","Film sedih","Surat dari teman"],"b":0,"j":"Di teks: 現代の差別について...記事に感動しました (tersentuh artikel tentang diskriminasi)."}]},
-{"hari":18,"judul":"いとこの ドライブ","teks":"従兄弟は、新品の車でドライブの旅に出ました。税金の問題を考えて、予定を訂正しました。停留所の近くで迷って、緊急の返信を送りました。販売店の提案は有利ですが、中身をよく確かめることが重要です。親友の教えは、簡潔でした。マーケットで、文句を言う金持ちを見ました。","arti":"Sepupu berangkat dalam perjalanan berkendara dengan mobil baru. Dia memikirkan masalah pajak dan merevisi jadwal. Dia tersesat dekat halte dan mengirim balasan darurat. Usulan dari toko penjualan menguntungkan, tapi memeriksa isinya dengan baik itu penting. Ajaran sahabat dekat ringkas padat. Di pasar, dia melihat orang kaya yang mengeluh.","kata":["従兄弟","新品","ドライブ","旅","税金","問題","予定","訂正","停留所","迷う","緊急","返信","販売","提案","有利","中身","重要","親友","教え","簡潔","マーケット","文句","金持ち"],"soal":[{"t":"Sepupu berangkat dengan apa?","p":["Mobil baru","Sepeda motor","Kereta","Bus"],"b":0,"j":"Di teks: 新品の車でドライブの旅に出ました (mobil baru)."},{"t":"Apa yang direvisi sepupu?","p":["Jadwal","Tiket","Harga","Rute"],"b":0,"j":"Di teks: 予定を訂正しました (merevisi jadwal)."},{"t":"Apa yang penting menurut teks?","p":["Memeriksa isinya dengan baik","Membeli cepat","Menawar harga","Membaca iklan"],"b":0,"j":"Di teks: 中身をよく確かめることが重要です (memeriksa isi itu penting)."}]},
-{"hari":19,"judul":"いいんの つとめ","teks":"委員の務めは、規定に従って、損害に対応することです。見本の家具は、本物ではなく、利益を上げる仕組みでした。秘密の人物が、わざと得点を移したようです。天気予報を見て、旬の野菜を買い、タオルをプラスしました。直ちに、典型的な対応をしました。","arti":"Tugas anggota panitia adalah menangani kerugian sesuai peraturan. Perabot contoh itu bukan barang asli, melainkan mekanisme untuk mencari untung. Sepertinya tokoh rahasia itu sengaja memindahkan poin. Setelah melihat ramalan cuaca, saya membeli sayur musim terbaik dan menambahkan handuk. Segera, saya melakukan penanganan yang tipikal.","kata":["委員","務め","規定","損害","対応","見本","家具","本物","利益","仕組み","秘密","人物","わざと","得点","移す","天気予報","旬","タオル","プラス","直ちに","典型"],"soal":[{"t":"Apa tugas panitia?","p":["Menangani kerugian sesuai aturan","Menjual perabot","Menulis laporan cuaca","Mengajar murid"],"b":0,"j":"Di teks: 規定に従って、損害に対応すること (menangani kerugian sesuai aturan)."},{"t":"Perabot contoh itu ternyata bagaimana?","p":["Barang asli","Bukan barang asli dan bagian dari mekanisme untung","Rusak","Barang antik"],"b":1,"j":"Di teks: 本物ではなく、利益を上げる仕組み (bukan asli, mekanisme mencari untung)."},{"t":"Apa yang dibeli sambil melihat ramalan cuaca?","p":["Sayur musim terbaik","Payung","Mebel","Roti"],"b":0,"j":"Di teks: 旬の野菜を買い (membeli sayur musim terbaik)."}]},
-{"hari":20,"judul":"グループの しんせい","teks":"グループの申請は、完成しましたが、ミスがやや多かったです。要点をまとめて、そのまま出しました。能力の高い人は、魅力があり、一斉に拍手が起きました。革の包みを開けて、毛布を取り出しました。労働の量は多く、治療のように疲れを感じます。","arti":"Aplikasi kelompok sudah selesai, tapi kesalahannya agak banyak. Intinya dirangkum dan diserahkan apa adanya. Orang berkemampuan tinggi punya daya tarik, dan tepuk tangan terdengar serentak. Saya membuka bungkusan kulit dan mengeluarkan selimut. Jumlah pekerjaannya banyak, dan rasanya lelah seperti perlu perawatan medis.","kata":["グループ","申請","完成","ミス","やや","要点","そのまま","能力","魅力","一斉に","拍手","革","包み","毛布","労働","量","治療","感じる"],"soal":[{"t":"Apa yang selesai tetapi banyak kesalahannya?","p":["Aplikasi kelompok","Laporan keuangan","Rumah","Mesin"],"b":0,"j":"Di teks: グループの申請は、完成しましたが、ミスがやや多かった (aplikasi selesai, kesalahan agak banyak)."},{"t":"Apa yang terjadi serentak?","p":["Tepuk tangan","Tangisan","Nyanyian","Tawa"],"b":0,"j":"Di teks: 一斉に拍手が起きました (tepuk tangan serentak)."},{"t":"Apa yang dikeluarkan dari bungkusan kulit?","p":["Selimut","Buku","Uang","Kunci"],"b":0,"j":"Di teks: 毛布を取り出しました (mengeluarkan selimut)."}]},
-{"hari":21,"judul":"ぶかを ほめる","teks":"上司は、部下を褒めて、ストレスが弱まると言いました。証明書に、生年月日を書いて、手続きを完了しました。交通が不便で、限界に気付き、清潔な水を浴びました。地球の天然の食品を、好みで分けて、粉にしました。学問に挑む連続の毎日です。","arti":"Atasan memuji bawahannya dan berkata stres akan melemah. Saya menulis tanggal lahir pada surat keterangan dan menyelesaikan prosedur. Transportasi tidak praktis, saya menyadari batas saya, dan mandi dengan air bersih. Bahan makanan alami bumi saya bagi sesuai selera dan dijadikan tepung. Hari-hari saya adalah serangkaian tantangan menghadapi ilmu pengetahuan.","kata":["部下","褒める","ストレス","弱まる","証明","生年月日","完了","交通","限界","気付く","清潔","浴びる","地球","天然","食品","好み","分ける","粉","学問","挑む","連続"],"soal":[{"t":"Siapa yang dipuji atasan?","p":["Bawahannya","Pelanggan","Temannya","Anaknya"],"b":0,"j":"Di teks: 部下を褒めて (memuji bawahan)."},{"t":"Apa yang ditulis pada surat keterangan?","p":["Tanggal lahir","Alamat","Gaji","Nomor telepon"],"b":0,"j":"Di teks: 生年月日を書いて (menulis tanggal lahir)."},{"t":"Apa yang dilakukan dengan bahan makanan alami?","p":["Dibagi sesuai selera dan dijadikan tepung","Dijual","Dibuang","Direbus"],"b":0,"j":"Di teks: 好みで分けて、粉にしました (dibagi sesuai selera dan dijadikan tepung)."}]},
-{"hari":22,"judul":"やまの ちょうじょう","teks":"夜明けに、独身の歌手が、山の頂上へ行きました。天候が悪く、生徒たちは慌てて、打ち合わせの範囲を変えました。審判は、観客を無視して、品物の供給を止めました。犯人が見つかると、嫉妬した人たちが、次々に誘いました。その上、劣る意見も出ました。","arti":"Saat fajar, penyanyi lajang pergi ke puncak gunung. Cuaca buruk, jadi para siswa panik dan mengubah cakupan rapat koordinasi. Wasit mengabaikan penonton dan menghentikan pasokan barang. Ketika pelaku ditemukan, orang-orang yang iri mengajak satu per satu. Selain itu, muncul juga pendapat yang lebih rendah mutunya.","kata":["夜明け","独身","歌手","頂上","天候","生徒","慌てる","打ち合わせ","範囲","審判","観客","無視","品物","供給","犯人","見つかる","嫉妬","次々","誘う","その上","劣る"],"soal":[{"t":"Siapa yang pergi ke puncak gunung saat fajar?","p":["Penyanyi lajang","Siswa","Wasit","Pelaku"],"b":0,"j":"Di teks: 独身の歌手が、山の頂上へ行きました (penyanyi lajang ke puncak)."},{"t":"Mengapa para siswa panik?","p":["Cuaca buruk","Kehilangan barang","Ujian","Terlambat"],"b":0,"j":"Di teks: 天候が悪く、生徒たちは慌てて (cuaca buruk, siswa panik)."},{"t":"Apa yang dihentikan wasit?","p":["Pasokan barang","Pertandingan","Musik","Rapat"],"b":0,"j":"Di teks: 品物の供給を止めました (menghentikan pasokan barang)."}]}
+ {
+  "hari": 17,
+  "judul": "ていでんの よる",
+  "teks": "昨夜、雷で停電しました。ホテルの定食は、値段が高くて、惣菜も少なかったです。政府の案に基づいて、慎重に行動する目標です。現代の差別について、丁寧に書いた記事に感動しました。不採用の印を見ても、信じる気持ちを持ちます。血圧を測り、鉄の型を見ました。",
+  "arti": "Tadi malam listrik padam karena petir. Makan set di hotel harganya mahal dan lauknya sedikit. Sasarannya adalah bertindak hati-hati berdasarkan rencana pemerintah. Saya tersentuh oleh artikel yang ditulis dengan teliti tentang diskriminasi masa kini. Meski melihat tanda penolakan, saya tetap memegang keyakinan. Saya mengukur tekanan darah dan melihat cetakan besi.",
+  "kata": [
+   "雷",
+   "停電",
+   "ホテル",
+   "定食",
+   "値段",
+   "惣菜",
+   "政府",
+   "案",
+   "基づく",
+   "慎重",
+   "行動",
+   "目標",
+   "現代",
+   "差別",
+   "丁寧",
+   "感動",
+   "不採用",
+   "印",
+   "信じる",
+   "血圧",
+   "鉄",
+   "型"
+  ],
+  "soal": [
+   {
+    "t": "雷のせいで何が起きましたか。",
+    "p": [
+     "停電",
+     "火事",
+     "洪水",
+     "電車が止まった"
+    ],
+    "b": 0,
+    "j": "本文に「雷で停電しました」とあります。"
+   },
+   {
+    "t": "ホテルの定食はどうしてがっかりでしたか。",
+    "p": [
+     "高いのにおかずが少ないから",
+     "まずいから",
+     "店員が乱暴だから",
+     "からすぎるから"
+    ],
+    "b": 0,
+    "j": "本文に「値段が高くて、惣菜も少なかった」とあります。"
+   },
+   {
+    "t": "筆者の心を打ったものは何ですか。",
+    "p": [
+     "今の差別についての記事",
+     "コンサート",
+     "悲しい映画",
+     "友だちの手紙"
+    ],
+    "b": 0,
+    "j": "本文に「現代の差別について...記事に感動しました」とあります。"
+   }
+  ]
+ },
+ {
+  "hari": 18,
+  "judul": "いとこの ドライブ",
+  "teks": "従兄弟は、新品の車でドライブの旅に出ました。税金の問題を考えて、予定を訂正しました。停留所の近くで迷って、緊急の返信を送りました。販売店の提案は有利ですが、中身をよく確かめることが重要です。親友の教えは、簡潔でした。マーケットで、文句を言う金持ちを見ました。",
+  "arti": "Sepupu berangkat dalam perjalanan berkendara dengan mobil baru. Dia memikirkan masalah pajak dan merevisi jadwal. Dia tersesat dekat halte dan mengirim balasan darurat. Usulan dari toko penjualan menguntungkan, tapi memeriksa isinya dengan baik itu penting. Ajaran sahabat dekat ringkas padat. Di pasar, dia melihat orang kaya yang mengeluh.",
+  "kata": [
+   "従兄弟",
+   "新品",
+   "ドライブ",
+   "旅",
+   "税金",
+   "問題",
+   "予定",
+   "訂正",
+   "停留所",
+   "迷う",
+   "緊急",
+   "返信",
+   "販売",
+   "提案",
+   "有利",
+   "中身",
+   "重要",
+   "親友",
+   "教え",
+   "簡潔",
+   "マーケット",
+   "文句",
+   "金持ち"
+  ],
+  "soal": [
+   {
+    "t": "いとこは何で出発しましたか。",
+    "p": [
+     "新しい車",
+     "バイク",
+     "電車",
+     "バス"
+    ],
+    "b": 0,
+    "j": "本文に「新品の車でドライブの旅に出ました」とあります。"
+   },
+   {
+    "t": "いとこは何を見直しましたか。",
+    "p": [
+     "予定",
+     "切符",
+     "値段",
+     "道"
+    ],
+    "b": 0,
+    "j": "本文に「予定を訂正しました」とあります。"
+   },
+   {
+    "t": "文章で大切なのはどんなことですか。",
+    "p": [
+     "中身をよく確かめること",
+     "早く買うこと",
+     "値切ること",
+     "広告を読むこと"
+    ],
+    "b": 0,
+    "j": "本文に「中身をよく確かめることが重要です」とあります。"
+   }
+  ]
+ },
+ {
+  "hari": 19,
+  "judul": "いいんの つとめ",
+  "teks": "委員の務めは、規定に従って、損害に対応することです。見本の家具は、本物ではなく、利益を上げる仕組みでした。秘密の人物が、わざと得点を移したようです。天気予報を見て、旬の野菜を買い、タオルをプラスしました。直ちに、典型的な対応をしました。",
+  "arti": "Tugas anggota panitia adalah menangani kerugian sesuai peraturan. Perabot contoh itu bukan barang asli, melainkan mekanisme untuk mencari untung. Sepertinya tokoh rahasia itu sengaja memindahkan poin. Setelah melihat ramalan cuaca, saya membeli sayur musim terbaik dan menambahkan handuk. Segera, saya melakukan penanganan yang tipikal.",
+  "kata": [
+   "委員",
+   "務め",
+   "規定",
+   "損害",
+   "対応",
+   "見本",
+   "家具",
+   "本物",
+   "利益",
+   "仕組み",
+   "秘密",
+   "人物",
+   "わざと",
+   "得点",
+   "移す",
+   "天気予報",
+   "旬",
+   "タオル",
+   "プラス",
+   "直ちに",
+   "典型"
+  ],
+  "soal": [
+   {
+    "t": "委員の仕事は何ですか。",
+    "p": [
+     "規則どおりに損害を処理すること",
+     "家具を売ること",
+     "天気予報を書くこと",
+     "生徒に教えること"
+    ],
+    "b": 0,
+    "j": "本文に「規定に従って、損害に対応すること」とあります。"
+   },
+   {
+    "t": "見本の家具は実際はどうでしたか。",
+    "p": [
+     "本物だった",
+     "本物ではなく、もうけのしくみの一部だった",
+     "こわれていた",
+     "骨董品だった"
+    ],
+    "b": 1,
+    "j": "本文に「本物ではなく、利益を上げる仕組み」とあります。"
+   },
+   {
+    "t": "天気予報を見ながら何を買いましたか。",
+    "p": [
+     "旬の野菜",
+     "かさ",
+     "家具",
+     "パン"
+    ],
+    "b": 0,
+    "j": "本文に「旬の野菜を買い」とあります。"
+   }
+  ]
+ },
+ {
+  "hari": 20,
+  "judul": "グループの しんせい",
+  "teks": "グループの申請は、完成しましたが、ミスがやや多かったです。要点をまとめて、そのまま出しました。能力の高い人は、魅力があり、一斉に拍手が起きました。革の包みを開けて、毛布を取り出しました。労働の量は多く、治療のように疲れを感じます。",
+  "arti": "Aplikasi kelompok sudah selesai, tapi kesalahannya agak banyak. Intinya dirangkum dan diserahkan apa adanya. Orang berkemampuan tinggi punya daya tarik, dan tepuk tangan terdengar serentak. Saya membuka bungkusan kulit dan mengeluarkan selimut. Jumlah pekerjaannya banyak, dan rasanya lelah seperti perlu perawatan medis.",
+  "kata": [
+   "グループ",
+   "申請",
+   "完成",
+   "ミス",
+   "やや",
+   "要点",
+   "そのまま",
+   "能力",
+   "魅力",
+   "一斉に",
+   "拍手",
+   "革",
+   "包み",
+   "毛布",
+   "労働",
+   "量",
+   "治療",
+   "感じる"
+  ],
+  "soal": [
+   {
+    "t": "終わったがまちがいが多かったものは何ですか。",
+    "p": [
+     "グループの申込書",
+     "決算書",
+     "家",
+     "機械"
+    ],
+    "b": 0,
+    "j": "本文に「グループの申請は、完成しましたが、ミスがやや多かった」とあります。"
+   },
+   {
+    "t": "いっせいに起きたことは何ですか。",
+    "p": [
+     "拍手",
+     "泣き声",
+     "歌",
+     "笑い"
+    ],
+    "b": 0,
+    "j": "本文に「一斉に拍手が起きました」とあります。"
+   },
+   {
+    "t": "革のつつみから何を出しましたか。",
+    "p": [
+     "毛布",
+     "本",
+     "お金",
+     "かぎ"
+    ],
+    "b": 0,
+    "j": "本文に「毛布を取り出しました」とあります。"
+   }
+  ]
+ },
+ {
+  "hari": 21,
+  "judul": "ぶかを ほめる",
+  "teks": "上司は、部下を褒めて、ストレスが弱まると言いました。証明書に、生年月日を書いて、手続きを完了しました。交通が不便で、限界に気付き、清潔な水を浴びました。地球の天然の食品を、好みで分けて、粉にしました。学問に挑む連続の毎日です。",
+  "arti": "Atasan memuji bawahannya dan berkata stres akan melemah. Saya menulis tanggal lahir pada surat keterangan dan menyelesaikan prosedur. Transportasi tidak praktis, saya menyadari batas saya, dan mandi dengan air bersih. Bahan makanan alami bumi saya bagi sesuai selera dan dijadikan tepung. Hari-hari saya adalah serangkaian tantangan menghadapi ilmu pengetahuan.",
+  "kata": [
+   "部下",
+   "褒める",
+   "ストレス",
+   "弱まる",
+   "証明",
+   "生年月日",
+   "完了",
+   "交通",
+   "限界",
+   "気付く",
+   "清潔",
+   "浴びる",
+   "地球",
+   "天然",
+   "食品",
+   "好み",
+   "分ける",
+   "粉",
+   "学問",
+   "挑む",
+   "連続"
+  ],
+  "soal": [
+   {
+    "t": "上司にほめられたのはだれですか。",
+    "p": [
+     "部下",
+     "お客さん",
+     "友だち",
+     "子ども"
+    ],
+    "b": 0,
+    "j": "本文に「部下を褒めて」とあります。"
+   },
+   {
+    "t": "証明書に何を書きましたか。",
+    "p": [
+     "生年月日",
+     "住所",
+     "給料",
+     "電話番号"
+    ],
+    "b": 0,
+    "j": "本文に「生年月日を書いて」とあります。"
+   },
+   {
+    "t": "自然の食材をどうしましたか。",
+    "p": [
+     "好みで分けて粉にした",
+     "売った",
+     "捨てた",
+     "ゆでた"
+    ],
+    "b": 0,
+    "j": "本文に「好みで分けて、粉にしました」とあります。"
+   }
+  ]
+ },
+ {
+  "hari": 22,
+  "judul": "やまの ちょうじょう",
+  "teks": "夜明けに、独身の歌手が、山の頂上へ行きました。天候が悪く、生徒たちは慌てて、打ち合わせの範囲を変えました。審判は、観客を無視して、品物の供給を止めました。犯人が見つかると、嫉妬した人たちが、次々に誘いました。その上、劣る意見も出ました。",
+  "arti": "Saat fajar, penyanyi lajang pergi ke puncak gunung. Cuaca buruk, jadi para siswa panik dan mengubah cakupan rapat koordinasi. Wasit mengabaikan penonton dan menghentikan pasokan barang. Ketika pelaku ditemukan, orang-orang yang iri mengajak satu per satu. Selain itu, muncul juga pendapat yang lebih rendah mutunya.",
+  "kata": [
+   "夜明け",
+   "独身",
+   "歌手",
+   "頂上",
+   "天候",
+   "生徒",
+   "慌てる",
+   "打ち合わせ",
+   "範囲",
+   "審判",
+   "観客",
+   "無視",
+   "品物",
+   "供給",
+   "犯人",
+   "見つかる",
+   "嫉妬",
+   "次々",
+   "誘う",
+   "その上",
+   "劣る"
+  ],
+  "soal": [
+   {
+    "t": "夜明けに山頂へ行ったのはだれですか。",
+    "p": [
+     "独身の歌手",
+     "生徒",
+     "審判",
+     "犯人"
+    ],
+    "b": 0,
+    "j": "本文に「独身の歌手が、山の頂上へ行きました」とあります。"
+   },
+   {
+    "t": "どうして生徒たちはあわてましたか。",
+    "p": [
+     "天気が悪かったから",
+     "物をなくしたから",
+     "試験があるから",
+     "遅れたから"
+    ],
+    "b": 0,
+    "j": "本文に「天候が悪く、生徒たちは慌てて」とあります。"
+   },
+   {
+    "t": "審判は何を止めましたか。",
+    "p": [
+     "品物の供給",
+     "試合",
+     "音楽",
+     "会議"
+    ],
+    "b": 0,
+    "j": "本文に「品物の供給を止めました」とあります。"
+   }
+  ]
+ }
 ]
