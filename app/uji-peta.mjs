@@ -660,6 +660,27 @@ for (const tanpaAuth of [false, true]) {
   await ctx.close();
 }
 
+// --- Pengingat harian: berkas kalender (.ics) dengan alarm, jam tersimpan
+{
+  const { page, ctx, galat } = await buka('N3', { hash: '#profil' });
+  await page.waitForSelector('#jam-pengingat');
+  cek('Pengingat: jam awal 19:00', (await page.inputValue('#jam-pengingat')) === '19:00');
+  await page.fill('#jam-pengingat', '06:45');
+  await page.dispatchEvent('#jam-pengingat', 'change');
+  const [unduh] = await Promise.all([page.waitForEvent('download'), page.click('#tambah-pengingat')]);
+  cek('Pengingat: nama berkas memuat tingkat', /pengingat-belajar-N3\.ics$/.test(unduh.suggestedFilename()), unduh.suggestedFilename());
+  const fs = await import('node:fs');
+  const isi = fs.readFileSync(await unduh.path(), 'utf8');
+  cek('Pengingat: ics berisi acara harian pukul 06:45', /BEGIN:VCALENDAR/.test(isi) && /DTSTART:\d{8}T064500/.test(isi) && /RRULE:FREQ=DAILY;UNTIL=\d{8}T235959/.test(isi), isi.slice(0, 200));
+  cek('Pengingat: ada alarm', /BEGIN:VALARM/.test(isi) && /TRIGGER:PT0S/.test(isi));
+  cek('Pengingat: jam tersimpan di perangkat', (await page.evaluate(() => localStorage.getItem('app_pengingat:tes:N3'))) === '06:45');
+  await page.reload();
+  await page.waitForSelector('#jam-pengingat');
+  cek('Pengingat: jam dipulihkan setelah muat ulang', (await page.inputValue('#jam-pengingat')) === '06:45');
+  cek('Pengingat: tanpa galat JS', galat.length === 0, galat.join(' | '));
+  await ctx.close();
+}
+
 // --- Data gagal dimuat -> pesan ramah
 {
   const { page, ctx } = await buka('N3', { gagalData: true });

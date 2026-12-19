@@ -34,7 +34,7 @@ const CATATAN_SINKRON = {
   lokal: '<b>Hanya di perangkat ini</b><small>Masuk dengan akun supaya progres ikut tersimpan di server.</small>',
 };
 
-export function renderProfil(el, { statistik = { hariBeres: 0, kata: 0, salah: 0 }, level, pengguna, sinkron = 'lokal', masukHref = '../fitur/login.html', keluar, suaraAktif, kurangiGerak, ubahSuara, ubahGerak }) {
+export function renderProfil(el, { statistik = { hariBeres: 0, kata: 0, salah: 0 }, level, pengguna, sinkron = 'lokal', masukHref = '../fitur/login.html', keluar, suaraAktif, kurangiGerak, ubahSuara, ubahGerak, pengingat }) {
   const chip = (lv) => `<a class="pil ${lv === level ? 'biru' : ''}" style="${lv === level ? '' : 'border:2px solid var(--abu)'}" href="?lv=${lv}#profil">${lv}</a>`;
   el.innerHTML = `<div class="kepala"><h1>Profil</h1></div><div class="daftar">
     <div class="kartu"><div class="redup">Akun</div><b>${pengguna ? pengguna : 'Belum masuk'}</b>
@@ -43,10 +43,18 @@ export function renderProfil(el, { statistik = { hariBeres: 0, kata: 0, salah: 0
     <div class="kartu" id="statistik"><div class="redup">Perjalananmu di ${level}</div>
       <div class="statistik"><div><b>${statistik.hariBeres}</b><small>hari beres</small></div><div><b>${statistik.kata}</b><small>kata dipelajari</small></div><div><b>${statistik.salah}</b><small>kata perlu diulang</small></div></div></div>
     <div class="kartu"><div class="redup">Tingkat</div><div class="baris" style="justify-content:flex-start;gap:8px">${['N5', 'N4', 'N3'].map(chip).join('')}</div></div>
+    ${pengingat ? `<div class="kartu" id="kartu-pengingat"><div class="redup">Pengingat harian</div>
+      <div class="baris" style="justify-content:flex-start;gap:8px"><input type="time" id="jam-pengingat" value="${pengingat.jam}" aria-label="Jam pengingat"><button class="tombol" id="tambah-pengingat" type="button" style="height:44px">Tambah ke Kalender</button></div>
+      <small class="redup">Acara berulang tiap hari sampai ${pengingat.sampai}, dengan alarm. Alarm berbunyi dari aplikasi Kalender di HP, jadi tidak perlu membuka situs ini.</small></div>` : ''}
     <label class="saklar"><input type="checkbox" id="saklar-suara" ${suaraAktif ? 'checked' : ''}> Suara nyala</label>
     <label class="saklar"><input type="checkbox" id="saklar-gerak" ${kurangiGerak ? 'checked' : ''}> Kurangi gerakan</label></div>`;
   const k = el.querySelector('#keluar');
   if (k && keluar) k.addEventListener('click', keluar);
   el.querySelector('#saklar-suara').addEventListener('change', (e) => ubahSuara(e.target.checked));
   el.querySelector('#saklar-gerak').addEventListener('change', (e) => ubahGerak(e.target.checked));
+  if (pengingat) {
+    const jam = el.querySelector('#jam-pengingat');
+    jam.addEventListener('change', () => pengingat.simpanJam(jam.value));
+    el.querySelector('#tambah-pengingat').addEventListener('click', () => pengingat.tambah(jam.value));
+  }
 }

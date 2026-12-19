@@ -15,12 +15,13 @@ import { renderKana, idSelesai } from './layar-kana.mjs';
 import { paketKana } from './kana.mjs';
 import { mulaiTulis } from './layar-tulis.mjs';
 import { renderKanji, bukaRincian } from './layar-kanji.mjs';
+import { buatIcs, parseJam } from './pengingat.mjs';
 import { mulaiUjian } from './layar-ujian.mjs';
 import { susunUjian } from './ujian.mjs';
 import { renderBicara, mulaiBicara } from './layar-bicara.mjs';
 import { siapkanKartu } from './bicara-app.mjs';
 import { kanjiPerHari, rincianKanji, daftarTulis } from './kanji.mjs';
-import { wajibHari } from './layar-peta.mjs';
+import { wajibHari, tglIndah } from './layar-peta.mjs';
 
 const app = document.getElementById('app');
 const baca = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
@@ -228,6 +229,24 @@ function render() {
       level, pengguna, suaraAktif: suaraAktif(), kurangiGerak: kurangiGerak(),
       sinkron: statusSinkron, masukHref: '../fitur/login.html?kembali=' + encodeURIComponent(location.pathname + location.search),
       keluar: () => (window.N3Keluar ? window.N3Keluar() : undefined),
+      pengingat: (() => {
+        const ujian = ujianBerikut(new Date());
+        return {
+          jam: baca(kunci('app_pengingat')) || '19:00', sampai: tglIndah(ujian),
+          simpanJam: (v) => { if (parseJam(v)) tulis(kunci('app_pengingat'), v); },
+          tambah: (v) => {
+            const j = parseJam(v); if (!j) return;
+            tulis(kunci('app_pengingat'), v);
+            const url = new URL('./?lv=' + level, location.href).href;
+            const ics = buatIcs({ ...j, mulai: new Date(), sampai: ujian, judul: 'Belajar ' + level + ' hari ini', url, uid: `${level}-${Date.now().toString(36)}` });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+            a.download = `pengingat-belajar-${level}.ics`;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+          },
+        };
+      })(),
       ubahSuara: (a) => tulis(KUNCI_SUARA, a ? '1' : '0'),
       ubahGerak: (a) => { tulis(KUNCI_GERAK, a ? '1' : '0'); terapkanGerak(); },
     });
