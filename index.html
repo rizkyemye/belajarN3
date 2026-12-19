@@ -4,15 +4,171 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#58cc02">
-<title>BelajarN3</title>
+<title>BelajarN3 — Belajar JLPT N5, N4, N3 satu hari satu langkah</title>
+<meta name="description" content="Peta belajar harian untuk JLPT N5, N4, dan N3: kosakata, tata bahasa, bacaan, kanji, latihan tulis, bicara, mendengar, dan simulasi ujian. Gratis, progres tersimpan di akun.">
+<link rel="canonical" href="https://rizkyemye.github.io/belajarN3/">
+<meta property="og:title" content="BelajarN3 — Belajar JLPT satu hari satu langkah">
+<meta property="og:description" content="Peta belajar harian untuk JLPT N5, N4, dan N3. Gratis.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rizkyemye.github.io/belajarN3/">
 <link rel="icon" type="image/svg+xml" href="aset/logo.svg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="aset/ikon-180.png">
-<meta http-equiv="refresh" content="0;url=app/">
-<link rel="canonical" href="app/">
-<script>location.replace('app/' + location.hash);</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--hijau:#58cc02;--hijau-b:#58a700;--biru:#1cb0f6;--biru-b:#1899d6;--emas:#ffc800;--emas-b:#e5b400;--oranye:#ff9600;--abu:#e5e5e5;--teks:#3c3c3c;--redup:#6b6b6b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--teks);background:#fff;font-family:"Zen Maru Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+.wadah{max-width:1040px;margin:0 auto;padding:0 20px}
+.tb{display:inline-block;text-align:center;text-decoration:none;font:inherit;font-weight:900;font-size:1rem;letter-spacing:.06em;text-transform:uppercase;padding:15px 26px;border-radius:16px;border:0;cursor:pointer;transition:transform .08s,box-shadow .08s}
+.tb.hijau{background:var(--hijau);color:#fff;box-shadow:0 5px 0 var(--hijau-b)}
+.tb.putih{background:#fff;color:var(--hijau-b);box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.tb.garis{background:rgba(255,255,255,.18);color:#fff;border:2px solid rgba(255,255,255,.7);box-shadow:0 4px 0 rgba(0,0,0,.14)}
+.tb.emas{background:#fff4cc;color:#7a5600;border:2px solid var(--emas);box-shadow:0 4px 0 var(--emas-b)}
+.tb:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.atas{position:absolute;top:0;left:0;right:0;z-index:5;padding:max(14px,env(safe-area-inset-top)) 0 0}
+.atas .wadah{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font-weight:900;font-size:1.15rem;text-shadow:0 2px 0 rgba(0,0,0,.12)}
+.logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#fff;color:var(--hijau-b);font-size:1.2rem;box-shadow:0 3px 0 rgba(0,0,0,.14)}
+.atas nav{display:flex;gap:6px;align-items:center}
+.atas nav a{color:#fff;text-decoration:none;font-weight:900;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;padding:9px 11px;border-radius:12px}
+.atas nav a.masuk{background:rgba(255,255,255,.22)}
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(180deg,#6bd908,#58cc02 55%,#49b300);padding:96px 0 0}
+.hero .wadah{display:grid;gap:8px;grid-template-columns:1fr;justify-items:center;text-align:center}
+.hero h1{margin:6px 0 0;font-size:clamp(2rem,7vw,3.3rem);line-height:1.15;font-weight:900;text-shadow:0 3px 0 rgba(0,0,0,.14)}
+.hero p{margin:12px 0 0;max-width:560px;font-size:1.08rem;line-height:1.65;font-weight:700}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+.chip-lv{display:flex;gap:8px;justify-content:center;margin-top:18px;font-weight:900;font-size:.82rem;letter-spacing:.08em}
+.chip-lv span{background:rgba(255,255,255,.22);padding:6px 12px;border-radius:999px}
+#ollie{margin-top:18px;line-height:0;animation:napas 4s ease-in-out infinite;filter:drop-shadow(0 12px 0 rgba(0,0,0,.12))}
+@keyframes napas{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.kelopak{position:absolute;top:-30px;width:14px;height:10px;border-radius:70% 0 70% 0;background:#ffd1e3;opacity:.9;animation:jatuh linear infinite}
+@keyframes jatuh{to{transform:translate(60px,640px) rotate(320deg);opacity:0}}
+.gelombang{display:block;width:100%;height:34px;margin-top:-2px}
+section{padding:56px 0}
+h2{margin:0 0 8px;font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.25;font-weight:900;text-align:center}
+.sub{margin:0 auto 30px;max-width:620px;text-align:center;color:var(--redup);font-weight:700;line-height:1.65}
+.langkah{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.kartu{border:2px solid var(--abu);border-radius:20px;padding:20px;box-shadow:0 4px 0 var(--abu);background:#fff}
+.kartu .no{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#ddf4ff;color:var(--biru-b);font-weight:900;margin-bottom:10px}
+.kartu h3{margin:0 0 6px;font-size:1.1rem;font-weight:900}
+.kartu p{margin:0;color:var(--redup);font-weight:700;line-height:1.6;font-size:.95rem}
+.fitur{background:#f7f7f7}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.grid .kartu .ik{font-size:1.9rem;line-height:1.1;margin-bottom:8px;font-weight:900;color:var(--hijau-b)}
+.level{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.level .kartu{text-align:center}
+.level .lv{font-size:2.4rem;font-weight:900;line-height:1}
+.level .n5 .lv{color:#58a700}.level .n4 .lv{color:#1899d6}.level .n3 .lv{color:#e58700}
+.level .kartu .tb{margin-top:14px;padding:12px 18px;font-size:.9rem}
+.ajak{background:linear-gradient(180deg,#6bd908,#49b300);color:#fff;text-align:center}
+.ajak h2{text-shadow:0 3px 0 rgba(0,0,0,.14)}.ajak .sub{color:#fff;margin-bottom:22px}
+.dukung{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;border:2px solid var(--emas);background:#fff9e0;border-radius:20px;padding:18px 22px;box-shadow:0 4px 0 var(--emas-b)}
+.dukung b{font-size:1.1rem}.dukung span{display:block;color:#7a5600;font-weight:700;font-size:.92rem;margin-top:2px}
+footer{padding:26px 0 max(26px,env(safe-area-inset-bottom));text-align:center;color:var(--redup);font-weight:700;font-size:.85rem;line-height:1.8}
+footer a{color:var(--biru-b);font-weight:900;text-decoration:none}
+@media (min-width:860px){
+  .hero{padding-top:110px}
+  .hero .wadah{grid-template-columns:1.1fr .9fr;text-align:left;justify-items:start;align-items:end;gap:20px}
+  .hero .teks{padding-bottom:70px}
+  .cta,.chip-lv{justify-content:flex-start}
+  #ollie{justify-self:center;margin-top:0}
+}
+@media (max-width:520px){.atas nav a:not(.masuk){display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;scroll-behavior:auto}}
+</style>
 </head>
-<body style="font-family:-apple-system,sans-serif;text-align:center;padding:40px">
-<p>Membuka peta belajar… <a href="app/">Klik di sini</a> kalau tidak berpindah.</p>
+<body>
+<header class="atas"><div class="wadah">
+  <a class="logo" href="./"><b>地</b> BelajarN3</a>
+  <nav><a href="#fitur">Fitur</a><a href="#tingkat">Tingkat</a><a class="masuk" id="nav-masuk" href="fitur/login.html">Masuk</a></nav>
+</div></header>
+
+<main>
+<div class="hero">
+  <span class="kelopak" style="left:8%;animation-duration:10s"></span><span class="kelopak" style="left:34%;animation-duration:13s;animation-delay:-5s"></span><span class="kelopak" style="left:62%;animation-duration:11s;animation-delay:-8s"></span><span class="kelopak" style="left:88%;animation-duration:14s;animation-delay:-2s"></span>
+  <div class="wadah">
+    <div class="teks">
+      <h1>Belajar Jepang, satu hari satu langkah.</h1>
+      <p>Peta belajar harian untuk JLPT. Tiap hari 30 kosakata, tata bahasa, bacaan, dan kuis, lalu simulasi ujian di akhir. Ditemani Ollie, burung kecil yang cerewet.</p>
+      <div class="cta"><a class="tb putih" id="cta-utama" href="fitur/login.html">Mulai gratis</a><a class="tb garis" href="app/">Lihat-lihat dulu</a></div>
+      <div class="chip-lv"><span>N5</span><span>N4</span><span>N3</span></div>
+    </div>
+    <div id="ollie" aria-hidden="true"></div>
+  </div>
+  <svg class="gelombang" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10V4C20 9 40 0 60 4s30 4 40 0v6z" fill="#fff"/></svg>
+</div>
+
+<section id="cara"><div class="wadah">
+  <h2>Cara kerjanya</h2>
+  <p class="sub">Tidak perlu memikirkan mau belajar apa. Peta menyusun semuanya sampai hari ujian.</p>
+  <div class="langkah">
+    <div class="kartu"><div class="no">1</div><h3>Ikuti peta harian</h3><p>Tiap hari satu simpul: tes kemarin, tiga sesi kosakata (pagi, siang, malam), tata bahasa dengan rumus, bacaan, dan kuis.</p></div>
+    <div class="kartu"><div class="no">2</div><h3>Ulang dengan cerdas</h3><p>Kata yang sering salah muncul lagi. Setelah materi habis, ada fase ulang dan checklist seminggu sebelum ujian.</p></div>
+    <div class="kartu"><div class="no">3</div><h3>Uji dirimu</h3><p>Simulasi ujian berwaktu: kosakata, tata bahasa, bacaan, dan mendengar, dengan batas lulus ala JLPT.</p></div>
+  </div>
+</div></section>
+
+<section class="fitur" id="fitur"><div class="wadah">
+  <h2>Semua yang kamu butuhkan</h2>
+  <p class="sub">Satu aplikasi untuk belajar, berlatih, dan mengukur kemampuan.</p>
+  <div class="grid">
+    <div class="kartu"><div class="ik">語</div><h3>Kosakata 5 jenis soal</h3><p>Jepang ke Indonesia, sebaliknya, kanji ke hiragana, arti ke kanji, dan kanji ke arti.</p></div>
+    <div class="kartu"><div class="ik">文</div><h3>Tata bahasa + rumus</h3><p>Setiap pola punya rumus pembentukan, contoh kalimat, dan soal isian.</p></div>
+    <div class="kartu"><div class="ik">読</div><h3>Dokkai</h3><p>Bacaan pendek memakai kata hari itu, dengan soal pemahaman berbahasa Jepang.</p></div>
+    <div class="kartu"><div class="ik">漢</div><h3>Kanji &amp; latihan tulis</h3><p>Goresan beranimasi bernomor, bacaan, contoh kata, lalu tulis dengan jari di layar.</p></div>
+    <div class="kartu"><div class="ik">あ</div><h3>Kursus Kana (N5)</h3><p>Hiragana, katakana, dakuten, dan huruf gabungan, lengkap dengan kuis dan latihan tulis.</p></div>
+    <div class="kartu"><div class="ik">話</div><h3>Bicara &amp; mendengar</h3><p>Ucapkan kalimat contoh lewat mic, dan latih telinga dengan soal dengar-lalu-pilih.</p></div>
+    <div class="kartu"><div class="ik">🔥</div><h3>Runtun &amp; pengingat</h3><p>Pantau hari beruntun dan pasang pengingat harian di Kalender HP.</p></div>
+    <div class="kartu"><div class="ik">📱</div><h3>Widget iPhone</h3><p>Lihat posisi peta dan kosakata hari ini dari layar utama lewat Scriptable.</p></div>
+    <div class="kartu"><div class="ik">☁️</div><h3>Progres tersimpan</h3><p>Masuk dengan akun, lanjutkan dari HP atau laptop mana pun.</p></div>
+  </div>
+</div></section>
+
+<section id="tingkat"><div class="wadah">
+  <h2>Pilih tingkatmu</h2>
+  <p class="sub">Tiap tingkat punya peta, kosakata, tata bahasa, dan bacaannya sendiri.</p>
+  <div class="level">
+    <div class="kartu n5"><div class="lv">N5</div><h3>Pemula</h3><p>Mulai dari kana dan kosakata dasar, lengkap dengan kursus huruf.</p><a class="tb hijau" href="fitur/login.html?level=N5">Mulai N5</a></div>
+    <div class="kartu n4"><div class="lv">N4</div><h3>Dasar</h3><p>Perluas kosakata dan pola kalimat untuk percakapan sehari-hari.</p><a class="tb hijau" href="fitur/login.html?level=N4">Mulai N4</a></div>
+    <div class="kartu n3"><div class="lv">N3</div><h3>Menengah</h3><p>Peta 80 hari menuju ujian, dengan bacaan dan soal yang lebih menantang.</p><a class="tb hijau" href="fitur/login.html?level=N3">Mulai N3</a></div>
+  </div>
+</div></section>
+
+<section class="ajak"><div class="wadah">
+  <h2>Siap mulai hari pertama?</h2>
+  <p class="sub">Gratis. Daftar cukup dengan username dan sandi.</p>
+  <a class="tb putih" id="cta-bawah" href="fitur/login.html">Mulai belajar</a>
+</div></section>
+
+<section style="padding:30px 0 10px"><div class="wadah">
+  <div class="dukung"><div><b>☕ Dukung BelajarN3</b><span>Dibuat dan dirawat sendiri. Kalau bermanfaat, traktir lewat Sociabuzz.</span></div>
+  <a class="tb emas" href="https://sociabuzz.com/ruang_kiki26" target="_blank" rel="noopener noreferrer">Dukung</a></div>
+</div></section>
+</main>
+
+<footer><div class="wadah">BelajarN3 · <a href="fitur/kredit.html">Cara pakai, sumber data &amp; kredit</a> · <a href="app/">Buka aplikasi</a></div></footer>
+
+<script>
+(function () {
+  // Aplikasi terpasang di layar utama: langsung buka app, tanpa halaman promosi.
+  var terpasang = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  if (terpasang) { location.replace('app/' + location.hash); return; }
+  try {
+    if (localStorage.getItem('n3_username')) {
+      ['cta-utama', 'cta-bawah'].forEach(function (id) { var a = document.getElementById(id); if (a) { a.textContent = 'Lanjut belajar'; a.href = 'app/'; } });
+      var m = document.getElementById('nav-masuk'); if (m) { m.textContent = 'Buka app'; m.href = 'app/'; }
+    }
+  } catch (e) {}
+})();
+</script>
+<script type="module">
+import { maskot } from "./app/js/maskot.mjs";
+const o = document.getElementById("ollie");
+if (o) o.innerHTML = maskot("party", 260);
+</script>
 </body>
 </html>
