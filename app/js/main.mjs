@@ -11,6 +11,8 @@ import { bukaSalah } from './sesi.mjs';
 import { bukaSinkron } from './sinkron.mjs';
 import { renderBelajar, renderLatihan, renderProfil } from './layar-lain.mjs';
 import { renderPustaka } from './pustaka.mjs';
+import { renderKana, idSelesai } from './layar-kana.mjs';
+import { paketKana } from './kana.mjs';
 import { wajibHari } from './layar-peta.mjs';
 
 const app = document.getElementById('app');
@@ -47,16 +49,19 @@ const progres = bukaProgres(simpananLokal(kunci('app_progres_v2')));
 let data = null;
 let hariDipilih = null;
 const salah = bukaSalah(simpananLokal(kunci('app_salah_v2')));
+const progresKana = bukaProgres(simpananLokal(kunci('app_kana_v2')));   // kursus Kana (N5): pelajaran -> langkah
+let kanaData = null;
 
 // --- Sinkron ke akun (tabel progres_v2). Lokal tetap jadi sumber utama; gagal = jalan terus, coba lagi nanti.
 let sink = null, statusSinkron = 'lokal';          // lokal | ok | gagal
 const bacaJson = (k, awal) => { try { const v = JSON.parse(baca(k)); return v == null ? awal : v; } catch (e) { return awal; } };
-const keadaanLokal = () => ({ mulai: baca(kunci('app_mulai_v2')), hari: bacaJson(kunci('app_progres_v2'), {}), salah: bacaJson(kunci('app_salah_v2'), []), cek: bacaJson(kunci('app_cek_v2'), []) });
+const keadaanLokal = () => ({ mulai: baca(kunci('app_mulai_v2')), hari: bacaJson(kunci('app_progres_v2'), {}), salah: bacaJson(kunci('app_salah_v2'), []), cek: bacaJson(kunci('app_cek_v2'), []), kana: bacaJson(kunci('app_kana_v2'), {}) });
 const simpanKeadaan = (st) => {
   if (st.mulai) { mulai = st.mulai; tulis(kunci('app_mulai_v2'), st.mulai); }
   tulis(kunci('app_progres_v2'), JSON.stringify(st.hari));
   tulis(kunci('app_salah_v2'), JSON.stringify(st.salah));
   tulis(kunci('app_cek_v2'), JSON.stringify(st.cek || []));
+  if (st.kana) tulis(kunci('app_kana_v2'), JSON.stringify(st.kana));
 };
 const setStatus = (st) => { if (st !== statusSinkron) { statusSinkron = st; if ((location.hash || '') === '#profil') render(); } };
 function dorongKeAkun() {
@@ -97,12 +102,41 @@ function pesanGagal() {
   app.querySelector('#coba').addEventListener('click', mulaiApp);
 }
 
+const muatKana = () => kanaData ? Promise.resolve(kanaData)
+  : fetch('../aset/v2/kana-n5.json').then((r) => { if (!r.ok) throw new Error('status buruk'); return r.json(); }).then((j) => { kanaData = j; return j; });
+
+function tampilKana(isi) {
+  if (level !== 'N5') { location.hash = '#belajar'; return; }
+  isi.innerHTML = '<p class="memuat">Memuat pelajaran…</p>';
+  muatKana().then((k) => {
+    if ((location.hash || '') !== '#kana') return;
+    renderKana(isi, {
+      pelajaran: k.pelajaran, progres: progresKana,
+      mulai: async (id) => {
+        suara.bukaKunci();
+        const pel = k.pelajaran.find((p) => p.id === id);
+        const hasil = await mulaiAlur(app, {
+          latihan: { judul: pel.judul, catatan: pel.catatan, kartu: pel.item, paket: paketKana(pel, 12) },
+          data, progres, jumlahHari: data.jumlahHari, suara, gerak: bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() }), salah: bukaSalah({ baca: () => '[]', tulis: () => {} }),
+        });
+        if (hasil && hasil.lulus) { progresKana.tandai(id, 'kuis'); dorongKeAkun(); }
+        render();
+      },
+    });
+  }, () => { isi.innerHTML = '<div class="pesan"><h1>Gagal memuat pelajaran</h1><p>Cek koneksi internet, lalu coba lagi.</p></div>'; });
+}
+
 function render() {
   if (!data) return;
   const layar = (location.hash || '#peta').slice(1);
-  const isi = rangka(NAV.some(([h]) => h === layar) ? layar : 'peta');
+  const isi = rangka(layar === 'kana' ? 'belajar' : NAV.some(([h]) => h === layar) ? layar : 'peta');
+  if (layar === 'kana') return tampilKana(isi);
   const hariBuka = Math.max(0, Math.min(data.jumlahHari, nomorHari(mulai, hariEfektifTeks())));
-  if (layar === 'belajar') return renderBelajar(isi, { level });
+  if (layar === 'belajar') {
+    const kanaSelesai = level === 'N5' && kanaData ? idSelesai(kanaData.pelajaran, progresKana).length : 0;
+    if (level === 'N5' && !kanaData) muatKana().then(() => { if ((location.hash || '') === '#belajar') render(); }, () => {});
+    return renderBelajar(isi, { level, kanaSelesai, kanaTotal: kanaData ? kanaData.pelajaran.length : 10 });
+  }
   if (layar === 'pustaka') return renderPustaka(isi, { data, sampai: hariBuka });
   if (layar === 'latihan') {
     return renderLatihan(isi, {

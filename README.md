@@ -231,3 +231,6 @@ node app/uji-peta.mjs                                 # uji layar (butuh Playwri
 - `widget/kosakata.js`: kata acak dari daftar v2 (30 kata/hari). Parameter: `N4`, `N5 1-10`, dst.
 - Widget membaca `aset/v2/ringkas.json`; buat ulang dengan `node tools/bangun-ringkas.mjs` setiap data v2 berubah (ada tes yang menjaga sinkron).
 - Salin ulang isi file ke Scriptable setiap widget diperbarui.
+
+## Kursus Kana (N5)
+Tab Belajar → Kana (hanya N5): 10 pelajaran berurutan. Hiragana 3 hari, dakuten & handakuten, gabungan kecil (きゃ, っ), katakana 3 hari, dakuten & handakuten katakana, dan katakana lanjutan (ファ, ティ, ー, ッ). Tiap pelajaran = kartu huruf (Ingat/Lupa) + kuis 12 soal (lulus ≥70%); pelajaran berikutnya terbuka setelah yang sebelumnya lulus. Progres disimpan lokal dan disinkron ke akun (kunci `kana:N` di `progres_v2`). Data dibangun dengan `node tools/bangun-kana.mjs` → `aset/v2/kana-n5.json`.

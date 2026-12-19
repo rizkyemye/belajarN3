@@ -429,7 +429,7 @@ for (const tanpaAuth of [false, true]) {
   await page.waitForSelector('.daftar .tautan');
   const href = () => page.$$eval('.daftar .tautan', (a) => a.map((x) => x.getAttribute('href')));
   const n5 = await href();
-  cek('Belajar N5: ada Kana', n5.some((h) => /tulis\.html\?level=N5$/.test(h)));
+  cek('Belajar N5: ada Kana', n5.includes('#kana'));
   cek('Belajar: kanji membawa level dan mode', n5.some((h) => /level=N5&mode=kanji/.test(h)));
   cek('Belajar: tidak ada tautan ke halaman yang tidak ada', !n5.some((h) => /fitur\/kanji\.html/.test(h)));
   await ctx.close();
@@ -437,6 +437,45 @@ for (const tanpaAuth of [false, true]) {
   await b4.page.waitForSelector('.daftar .tautan');
   const n4 = await b4.page.$$eval('.daftar .tautan', (a) => a.map((x) => x.textContent));
   cek('Belajar N4: Kana tidak muncul', !n4.some((t) => /^Kana/.test(t)));
+  await b4.ctx.close();
+}
+
+// --- Kursus Kana (N5): daftar berurutan, kartu huruf, kuis, buka pelajaran berikutnya
+{
+  const { page, ctx, galat } = await buka('N5', { hash: '#belajar' });
+  await page.waitForSelector('.daftar .tautan');
+  cek('Kana: kartu Kana di tab Belajar membuka #kana', (await page.$$eval('.daftar .tautan', (a) => a.map((x) => x.getAttribute('href')))).includes('#kana'));
+  await page.click('.daftar .tautan[href="#kana"]');
+  await page.waitForSelector('.pelajaran');
+  if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/kana-daftar.png` });
+  cek('Kana: 10 pelajaran', (await page.$$('.pelajaran')).length === 10);
+  cek('Kana: hanya pelajaran 1 yang terbuka', (await page.$$('.pelajaran:not(.terkunci)')).length === 1);
+  cek('Kana: nav Belajar tetap aktif', /Belajar/.test(await page.textContent('.nav a.aktif')));
+  await page.click('.pelajaran[data-id="1"]');
+  cek('Kana: pelajaran 1 membuka intro', /Hiragana 1/.test(await page.textContent('.alur h1')));
+  await page.click('#mulai');
+  for (let i = 0; i < 15; i++) {
+    if (i === 0 && process.env.FOTO) { await page.click('#balik'); await page.screenshot({ path: `${process.env.FOTO}/kana-kartu.png` }); await page.click('#ingat'); continue; }
+    await page.click('#balik'); await page.click('#ingat');
+  }
+  await page.waitForSelector('.soal');
+  cek('Kana: kuis tampil setelah 15 kartu', !!(await page.$('.soal')));
+  for (let i = 0; i < 12; i++) {
+    if (i === 0 && process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/kana-soal.png` });
+    const b = await page.evaluate(() => Number(document.querySelector('.soal').dataset.benar));
+    await page.click(`.opsi[data-i="${b}"]`); await page.click('#lanjut-soal');
+  }
+  cek('Kana: lulus kuis', /Lulus/.test(await page.textContent('.alur h1')));
+  await page.click('#selesai-latihan');
+  cek('Kana: pelajaran 1 ditandai selesai, 2 terbuka', (await page.$$('.pelajaran.beres')).length === 1 && (await page.$$('.pelajaran:not(.terkunci)')).length === 2);
+  const tersimpan = await page.evaluate(() => localStorage.getItem('app_kana_v2:tes:N5'));
+  cek('Kana: progres tersimpan lokal', /"1":\["kuis"\]/.test(tersimpan || ''), String(tersimpan));
+  cek('Kana: kata salah kosakata tidak tercemar huruf kana', !(await page.evaluate(() => localStorage.getItem('app_salah_v2:tes:N5'))));
+  cek('Kana: tanpa galat JS', galat.length === 0, galat.join(' | '));
+  await ctx.close();
+  const b4 = await buka('N4', { hash: '#kana' });
+  await b4.page.waitForTimeout(500);
+  cek('Kana: N4 diarahkan kembali ke Belajar', /#belajar/.test(b4.page.url()));
   await b4.ctx.close();
 }
 
