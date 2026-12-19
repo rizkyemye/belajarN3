@@ -11,6 +11,12 @@ export async function muatLevel(level, ambil, awal = '../aset/v2/') {
   } catch (e) {
     throw new Error('Gagal memuat data ' + level);
   }
+  let rumus = {};                                  // rumus bunpou; opsional, gagal muat tidak menghentikan app
+  try {
+    const r = await ambil(awal + 'rumus.json');
+    const j = r.ok ? await r.json() : null;
+    if (j && typeof j === 'object' && !Array.isArray(j)) rumus = j;
+  } catch (e) { /* tanpa rumus */ }
   const perHari = new Map();
   const semua = [];
   let jumlahHari = 0;
@@ -22,6 +28,7 @@ export async function muatLevel(level, ambil, awal = '../aset/v2/') {
   }
   return {
     jumlahHari,
+    rumus: (front) => rumus[front] || '',
     semua,                       // seluruh kosakata level, bahan pengecoh soal
     hari: (n) => perHari.get(n) || { kotoba: [], bunpou: [], adaDokkai: false },
   };

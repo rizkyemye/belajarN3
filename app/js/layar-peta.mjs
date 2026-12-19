@@ -9,6 +9,7 @@ const ULANG = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="c
 const BENDERA = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 5c4-2 6 2 10 0 2-1 3-1 4-.5v8c-1-.5-2-.5-4 .5-4 2-6-2-10 0"/></svg>';
 
 export const wajibHari = (data, hari) => {
+  if (hari > data.jumlahHari) return ['ulang'];          // fase ulang: satu langkah Ulang cerdas
   const d = data.hari(hari);
   return langkahWajib(hari, { adaBunpou: d.bunpou.length > 0, adaDokkai: d.adaDokkai });
 };
@@ -19,7 +20,7 @@ const tglIndah = (d) => new Intl.DateTimeFormat('id-ID', { weekday: 'short', day
 export function renderPeta(el, k) {
   const { data, progres, hariIni, hariUjianKe, level, ujian } = k;
   const selesai = [];
-  for (let h = 1; h <= data.jumlahHari; h++) if (progres.hariBeres(h, wajibHari(data, h))) selesai.push(h);
+  for (let h = 1; h <= Math.max(data.jumlahHari, hariUjianKe - 1); h++) if (progres.hariBeres(h, wajibHari(data, h))) selesai.push(h);
   const p = hitungPeta({ jumlahHari: data.jumlahHari, hariIni, hariUjianKe, selesai });
   const urut = [...p.node].reverse();                       // masa depan di atas
   const tinggi = ATAS * 2 + (urut.length - 1) * BARIS + 60;
@@ -96,7 +97,7 @@ export function renderPeta(el, k) {
     if (st === 'terkunci' || st === 'ujian') return;
     klik(Number(b.dataset.hari), b);
   }));
-  el.querySelector('#lanjut').addEventListener('click', () => { k.suara.bunyi('klik'); if (hariIni > data.jumlahHari) k.bukaLembar(hariIni); else k.mulai(hariIni); });
+  el.querySelector('#lanjut').addEventListener('click', () => { k.suara.bunyi('klik'); k.mulai(hariIni); });
 }
 
 function efek(node) {

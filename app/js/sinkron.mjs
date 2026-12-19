@@ -1,5 +1,5 @@
 // Sinkron progres Peta ke akun (tabel progres_v2). Lokal didahulukan: gagal jaringan = tetap jalan,
-// perubahan dikirim pada kesempatan berikutnya. Keadaan = { mulai, hari:{n:[langkah]}, salah:[] }.
+// perubahan dikirim pada kesempatan berikutnya. Keadaan = { mulai, hari:{n:[langkah]}, salah:[], cek:[] }.
 
 const gabungDaftar = (a, b) => [...new Set([...(a || []), ...(b || [])])];
 
@@ -11,7 +11,7 @@ export function gabung(lokal, jauh) {
     if (g.length) hari[n] = g;
   }
   const mulai = [lokal.mulai, jauh.mulai].filter(Boolean).sort()[0] || null;
-  const hasil = { mulai, hari, salah: gabungDaftar(lokal.salah, jauh.salah) };
+  const hasil = { mulai, hari, salah: gabungDaftar(lokal.salah, jauh.salah), cek: gabungDaftar(lokal.cek, jauh.cek) };
   const beda = (a, b) => JSON.stringify(norm(a)) !== JSON.stringify(norm(b));
   return { hasil, berubahLokal: beda(hasil, lokal), perluDorong: beda(hasil, jauh) };
 }
@@ -20,6 +20,7 @@ const norm = (s) => ({
   mulai: s.mulai || null,
   hari: Object.fromEntries(Object.keys(s.hari || {}).sort().map((n) => [n, [...s.hari[n]].sort()])),
   salah: [...(s.salah || [])].sort(),
+  cek: [...(s.cek || [])].sort(),
 });
 
 /** Keadaan -> baris tabel (tanpa user_id/level). Hari tanpa langkah dan daftar kosong tidak dikirim. */
@@ -28,14 +29,16 @@ export function keBaris(s) {
   if (s.mulai) baris.push({ kunci: 'mulai', nilai: s.mulai });
   for (const n of Object.keys(s.hari || {})) if (Array.isArray(s.hari[n]) && s.hari[n].length) baris.push({ kunci: 'hari:' + n, nilai: s.hari[n] });
   if ((s.salah || []).length) baris.push({ kunci: 'salah', nilai: s.salah });
+  if ((s.cek || []).length) baris.push({ kunci: 'cek', nilai: s.cek });
   return baris;
 }
 
 export function dariBaris(baris) {
-  const s = { mulai: null, hari: {}, salah: [] };
+  const s = { mulai: null, hari: {}, salah: [], cek: [] };
   for (const { kunci, nilai } of baris || []) {
     if (kunci === 'mulai' && typeof nilai === 'string') s.mulai = nilai;
     else if (kunci === 'salah' && Array.isArray(nilai)) s.salah = nilai;
+    else if (kunci === 'cek' && Array.isArray(nilai)) s.cek = nilai;
     else if (/^hari:\d+$/.test(kunci) && Array.isArray(nilai)) s.hari[kunci.slice(5)] = nilai;
   }
   return s;

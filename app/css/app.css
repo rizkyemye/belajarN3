@@ -158,3 +158,9 @@ body.diam *{animation:none!important;transition:none!important}
 .langkah[role=button]{cursor:pointer}
 .langkah.locked{background:#f7f7f7;opacity:.7;cursor:default}
 .langkah.locked .no{font-size:13px;border-color:transparent;background:transparent}
+.cek{display:flex;flex-direction:column;gap:8px;border:2px solid #84d8ff;background:#f1fbff;border-radius:16px;padding:12px 14px}
+.cek small{color:var(--redup);font-weight:700;font-size:12px;margin-top:-4px}
+.cek .saklar{padding:9px 12px;font-size:14px;font-weight:700;background:#fff}
+.kartu-kata .rumus{width:100%;background:#ddf4ff;border:2px solid #84d8ff;border-radius:14px;padding:8px 12px;font-size:16px;font-weight:900;color:#0b6fa4;line-height:1.5;text-align:left}
+.kartu-kata .rumus small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--biru-b);margin-bottom:2px}
+.saklar input{flex:none}

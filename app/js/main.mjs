@@ -49,11 +49,12 @@ const salah = bukaSalah(simpananLokal(kunci('app_salah_v2')));
 // --- Sinkron ke akun (tabel progres_v2). Lokal tetap jadi sumber utama; gagal = jalan terus, coba lagi nanti.
 let sink = null, statusSinkron = 'lokal';          // lokal | ok | gagal
 const bacaJson = (k, awal) => { try { const v = JSON.parse(baca(k)); return v == null ? awal : v; } catch (e) { return awal; } };
-const keadaanLokal = () => ({ mulai: baca(kunci('app_mulai_v2')), hari: bacaJson(kunci('app_progres_v2'), {}), salah: bacaJson(kunci('app_salah_v2'), []) });
+const keadaanLokal = () => ({ mulai: baca(kunci('app_mulai_v2')), hari: bacaJson(kunci('app_progres_v2'), {}), salah: bacaJson(kunci('app_salah_v2'), []), cek: bacaJson(kunci('app_cek_v2'), []) });
 const simpanKeadaan = (st) => {
   if (st.mulai) { mulai = st.mulai; tulis(kunci('app_mulai_v2'), st.mulai); }
   tulis(kunci('app_progres_v2'), JSON.stringify(st.hari));
   tulis(kunci('app_salah_v2'), JSON.stringify(st.salah));
+  tulis(kunci('app_cek_v2'), JSON.stringify(st.cek || []));
 };
 const setStatus = (st) => { if (st !== statusSinkron) { statusSinkron = st; if ((location.hash || '') === '#profil') render(); } };
 function dorongKeAkun() {
@@ -124,7 +125,16 @@ function render() {
     },
     bukaLembar: (hari) => {
       hariDipilih = hari;
-      const opsi = { hari, data, progres, jumlahHari: data.jumlahHari, suara, mulai: ctx.mulai };
+      const opsi = {
+        hari, data, progres, jumlahHari: data.jumlahHari, suara, mulai: ctx.mulai,
+        hariUjian: Math.max(ctx.hariUjianKe, data.jumlahHari + 1), cek: bacaJson(kunci('app_cek_v2'), []),
+        ubahCek: (id, aktif) => {
+          const a = bacaJson(kunci('app_cek_v2'), []).filter((x) => x !== id);
+          tulis(kunci('app_cek_v2'), JSON.stringify(aktif ? [...a, id] : a));
+          suara.bunyi('klik');
+          dorongKeAkun();
+        },
+      };
       if (!lebarDesktop.matches) return bukaLembar(app, { ...opsi, tutup: () => {} });
       isiPanel(app.querySelector('#panel'), opsi);       // desktop: panel kanan, tanpa tirai
       app.querySelectorAll('.node').forEach((n) => n.classList.toggle('dipilih', Number(n.dataset.hari) === hari));
