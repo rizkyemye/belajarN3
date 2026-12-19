@@ -72,3 +72,52 @@ test('bagiHari: 30 onomatope pada 80 hari -> 0 atau 1 per hari, total 30', () =>
   }
   assert.equal(total, 30);
 });
+
+import { periksa } from './cetak-ulang-lib.mjs';
+
+const sah = (front, kana, kanji = front) => ({
+  front, kata_kana: kana, kata_kanji: kanji, jenis: 'kotoba', day: 1,
+  back: `${kana} - arti\n\n【Contoh Kalimat】\n車が${front}。\n(Terjemahan.)`,
+  furi: `<ruby>車<rt>くるま</rt></ruby>が<ruby>${front}<rt>${kana}</rt></ruby>。`,
+});
+const dua = (a, b, c, d) => [{ ...a, day: 1 }, { ...b, day: 1 }, { ...c, day: 2 }, { ...d, day: 2 }];
+
+test('periksa: data sah -> tidak ada masalah', () => {
+  const k = dua(sah('回る', 'まわる'), sah('水', 'みず'), sah('山', 'やま'), sah('川', 'かわ'));
+  assert.deepEqual(periksa(k, { perHari: 2 }), []);
+});
+
+test('periksa: hari dengan jumlah salah dilaporkan beserta hari dan jumlahnya', () => {
+  const k = [{ ...sah('水', 'みず'), day: 1 }, { ...sah('山', 'やま'), day: 1 }, { ...sah('川', 'かわ'), day: 2 }];
+  const m = periksa(k, { perHari: 2 }).join('\n');
+  assert.match(m, /hari 2/);
+  assert.match(m, /1/);
+});
+
+test('periksa: kata kembar dilaporkan', () => {
+  const k = dua(sah('水', 'みず'), sah('水', 'みず'), sah('山', 'やま'), sah('川', 'かわ'));
+  assert.match(periksa(k, { perHari: 2 }).join('\n'), /kembar.*水/);
+});
+
+test('periksa: homofon beda kanji bukan kembar', () => {
+  const k = dua(sah('回る', 'まわる'), sah('周る', 'まわる'), sah('山', 'やま'), sah('川', 'かわ'));
+  assert.deepEqual(periksa(k, { perHari: 2 }), []);
+});
+
+test('periksa: furi berbeda dari kalimat contoh dilaporkan', () => {
+  const rusak = { ...sah('水', 'みず'), furi: '<ruby>犬<rt>いぬ</rt></ruby>が走る。' };
+  const k = dua(rusak, sah('山', 'やま'), sah('川', 'かわ'), sah('空', 'そら'));
+  assert.match(periksa(k, { perHari: 2 }).join('\n'), /furi.*水/);
+});
+
+test('periksa: hari tidak berurutan dari 1 dilaporkan', () => {
+  const k = [{ ...sah('水', 'みず'), day: 2 }, { ...sah('山', 'やま'), day: 2 }];
+  assert.match(periksa(k, { perHari: 2 }).join('\n'), /hari 1/);
+});
+
+test('periksa: kolom kosong dilaporkan; kata kana saja (tanpa kanji) tetap sah', () => {
+  const kosong = { ...sah('水', 'みず'), back: '' };
+  assert.match(periksa(dua(kosong, sah('山', 'やま'), sah('川', 'かわ'), sah('空', 'そら')), { perHari: 2 }).join('\n'), /kolom.*back/);
+  const kanaSaja = { ...sah('ふわふわ', 'ふわふわ', ''), furi: '<ruby>車<rt>くるま</rt></ruby>がふわふわ。', back: 'ふわふわ - empuk\n\n【Contoh Kalimat】\n車がふわふわ。\n(x)' };
+  assert.deepEqual(periksa(dua(kanaSaja, sah('山', 'やま'), sah('川', 'かわ'), sah('空', 'そら')), { perHari: 2 }), []);
+});
