@@ -237,7 +237,7 @@ function bangun(kelas, mm, st, kini) {
     const kanan = isi.addStack();
     kanan.layoutVertically();
     const b1 = kanan.addStack(); b1.spacing = 6;
-    tombol(b1, "地", "Peta", "app/?lv=" + LEVEL);
+    tombol(b1, "🗺", "Peta", "app/?lv=" + LEVEL);
     tombol(b1, "本", "Pustaka", "app/?lv=" + LEVEL + "#pustaka");
     kanan.addSpacer(6);
     const b2 = kanan.addStack(); b2.spacing = 6;

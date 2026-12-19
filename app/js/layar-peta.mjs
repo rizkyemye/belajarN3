@@ -65,7 +65,7 @@ export function renderPeta(el, k) {
   const ujianTeks = tglIndah(ujian);
   el.innerHTML = `
     <div class="kepala">
-      <div class="baris"><h1>地 Peta <span class="pil biru">${level}</span></h1><span class="runtun" id="runtun" title="Rekor ${rt.terbaik} hari">🔥 ${rt.sekarang} hari beruntun</span></div>
+      <div class="baris"><h1>🗺️ Peta <span class="pil biru">${level}</span></h1><span class="runtun" id="runtun" title="Rekor ${rt.terbaik} hari">🔥 ${rt.sekarang} hari beruntun</span></div>
       <div class="kartu">
         <div class="hitung">
           <div><span class="angka">${p.sisaHari}</span> <span class="redup">hari lagi</span></div>
