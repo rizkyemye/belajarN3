@@ -105,7 +105,7 @@
 - Create: `app/index.html`, `app/css/app.css`, `app/js/main.mjs`, `app/js/layar-peta.mjs`, `app/js/lembar-hari.mjs`, `app/js/layar-lain.mjs`, `app/uji-peta.mjs`
 
 **Interfaces:**
-- Consumes: Task 1-5; global `window.N3Unlock.hariKe()`, `window.kunciN3(nama)`, `window.levelN3()`, `window.N3.pengguna`.
+- Consumes: Task 1-5; global `window.N3Unlock.hariKe()`, `window.kunciN3(nama)`, `window.N3Level.level()`, `window.N3.pengguna`.
 - Produces: router hash `#peta` (default), `#pustaka`, `#latihan`, `#profil`; layar Peta persis mockup (kartu hitung mundur + bar progres, jalur zigzag dengan node berstatus, gelembung dan Ollie `cheer`/`sleepy` bila ada hari tertinggal, tombol "Lanjut hari ini" yang di tahap ini menampilkan lembar hari, navigasi bawah 4 tab); lembar hari (daftar langkah dengan status, tombol Mulai belum aktif dan berlabel "Segera hadir"); Profil dengan saklar Suara dan Kurangi gerakan (disimpan lewat `kunciN3('app_suara')`, `kunciN3('app_kurangi_gerak')`); Pustaka dan Latihan berisi tautan ke halaman lama; pesan ramah bila data gagal dimuat.
 - `app/uji-peta.mjs`: skrip Playwright (server statis kecil bawaan Node, Supabase/jaringan eksternal dipalsukan) yang memeriksa: peta tampil untuk N3 dengan hari 13 (node hari ini berlabel 13), N5 berjumlah 34 hari materi, ketuk node membuka lembar hari, tab Profil mengubah saklar dan tersimpan, tanpa progres tidak ada error konsol, data gagal dimuat menampilkan pesan.
 
