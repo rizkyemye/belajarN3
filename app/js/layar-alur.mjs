@@ -3,6 +3,7 @@ import { maskot } from './maskot.mjs';
 import { buatPaket, uraiKata } from './soal.mjs';
 import { bagiSesi, antrianKartu, lulus, kataTes } from './sesi.mjs';
 import { wajibHari } from './layar-peta.mjs';
+import { pintuMasuk } from './progres.mjs';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const TUTUP = Symbol('tutup');
@@ -154,10 +155,10 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
   const sudahBeres = !berikut();
   try {
     let l = dari && wajib.includes(dari) ? dari : berikut();
-    // Tes kemarin menjadi gerbang: sesi kosakata baru terbuka setelah lulus.
+    // Gerbang: sesi kosakata menunggu Tes kemarin, lalu berurutan pagi -> siang -> malam.
     for (;;) {
       if (!l) break;
-      if (/^sesi/.test(l) && wajib.includes('tes') && !sudah().includes('tes')) l = 'tes';
+      l = pintuMasuk(l, wajib, sudah());
       badan.innerHTML = `<div class="hasil">${ollie('cheer', 110)}<h1>${JUDUL[l]}</h1></div><div class="aksi2"><button class="tombol" id="mulai" type="button">Mulai</button></div>`;
       persen(0);
       await klik('#mulai');

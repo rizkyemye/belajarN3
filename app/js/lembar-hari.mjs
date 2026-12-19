@@ -1,6 +1,7 @@
 // Lembar tugas satu hari: daftar langkah dan statusnya (alur terpandu menyusul di Tahap 2).
 import { maskot } from './maskot.mjs';
 import { wajibHari } from './layar-peta.mjs';
+import { langkahTerkunci } from './progres.mjs';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -26,8 +27,9 @@ function isiHari({ hari, data, progres, jumlahHari }, denganTutup) {
     const info = ISI(hari, d);
     const berikut = wajib.find((l) => !sudah.includes(l));
     isi = wajib.map((l, i) => {
-      const kelas = sudah.includes(l) ? 'done' : l === berikut ? 'next' : '';
-      const nomor = kelas === 'done' ? '✓' : i + 1;
+      const kunciL = langkahTerkunci(l, wajib, sudah);
+      const kelas = sudah.includes(l) ? 'done' : kunciL ? 'locked' : l === berikut ? 'next' : '';
+      const nomor = kelas === 'done' ? '✓' : kelas === 'locked' ? '🔒' : i + 1;
       return `<div class="langkah ${kelas}" data-langkah="${l}"><span class="no">${nomor}</span><div><b>${info[l][0]}</b><small>${info[l][1]}</small></div></div>`;
     }).join('');
   }
@@ -49,7 +51,7 @@ export function isiPanel(el, opsi) {
 /** Pasang klik: baris langkah membuka langkah itu, tombol besar melanjutkan hari. */
 function pasang(el, { hari, mulai }) {
   if (!mulai) return;
-  el.querySelectorAll('.langkah').forEach((b) => { b.tabIndex = 0; b.setAttribute('role', 'button'); b.addEventListener('click', () => mulai(hari, b.dataset.langkah)); });
+  el.querySelectorAll('.langkah:not(.locked)').forEach((b) => { b.tabIndex = 0; b.setAttribute('role', 'button'); b.addEventListener('click', () => mulai(hari, b.dataset.langkah)); });
   const m = el.querySelector('#mulai-hari');
   if (m) m.addEventListener('click', () => mulai(hari));
 }

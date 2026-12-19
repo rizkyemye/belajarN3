@@ -303,7 +303,7 @@
         try {
             const j = location.pathname;
             if (/login\.html$/i.test(j)) { location.reload(); return; }        // sudah di halaman login
-            if (/\/fitur\//.test(j)) location.href = "../fitur/login.html";              // /fitur/xxx.html -> /fitur/login.html
+            if (/\/(fitur|app)\//.test(j)) location.href = "../fitur/login.html";         // /fitur/xxx.html, /app/ -> /fitur/login.html
             else if (/\/(n[345])\//.test(j)) location.href = "../fitur/login.html";  // /n5/ -> /fitur/login.html
             else location.href = "fitur/login.html";                            // pemilih tingkat / -> /fitur/login.html
         } catch (e) { location.reload(); }
@@ -847,7 +847,7 @@
        ?kembali= dipakai login.html untuk mengembalikan pengguna ke halaman fitur asalnya. */
     function perluMasuk() {
         if (/login\.html$/i.test(location.pathname)) { tampilkanGerbang(true); return; }
-        const ke = /\/(fitur|n[345])\//.test(location.pathname) ? "../fitur/login.html" : "fitur/login.html";
+        const ke = /\/(fitur|app|n[345])\//.test(location.pathname) ? "../fitur/login.html" : "fitur/login.html";
         location.replace(ke + "?kembali=" + encodeURIComponent(location.pathname + location.search));
     }
 

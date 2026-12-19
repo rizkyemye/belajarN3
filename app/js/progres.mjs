@@ -39,3 +39,21 @@ export function bukaProgres(simpan) {
     hariBeres: (hari, wajib) => wajib.every((l) => selesaiLangkah(hari).includes(l)),
   };
 }
+
+/** Sesi kosakata terkunci sampai Tes kemarin lulus (bila hari itu punya tes), lalu berurutan: siang setelah pagi, malam setelah siang. */
+export function langkahTerkunci(l, wajib, sudah) {
+  if (!/^sesi\d$/.test(l)) return false;
+  if (wajib.includes('tes') && !sudah.includes('tes')) return true;
+  const n = Number(l.slice(4));
+  return n > 1 && !sudah.includes('sesi' + (n - 1));
+}
+
+/** Langkah yang benar-benar dibuka saat `l` diminta: prasyarat pertama yang belum selesai, atau `l` sendiri. */
+export function pintuMasuk(l, wajib, sudah) {
+  let sekarang = l;
+  while (langkahTerkunci(sekarang, wajib, sudah)) {
+    if (wajib.includes('tes') && !sudah.includes('tes')) return 'tes';
+    sekarang = 'sesi' + (Number(sekarang.slice(4)) - 1);
+  }
+  return sekarang;
+}
