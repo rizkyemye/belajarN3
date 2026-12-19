@@ -14,3 +14,6 @@ for (const lv of ['n5', 'n4', 'n3']) {
 test('dokkai n5: semua 34 hari ada', () => {
   assert.equal(bangun('n5').hilang.length, 0);
 });
+test('dokkai n4: semua 33 hari ada', () => {
+  assert.equal(bangun('n4').hilang.length, 0);
+});
