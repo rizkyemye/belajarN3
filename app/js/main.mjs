@@ -13,6 +13,7 @@ import { renderBelajar, renderLatihan, renderProfil } from './layar-lain.mjs';
 import { renderPustaka } from './pustaka.mjs';
 import { renderKana, idSelesai } from './layar-kana.mjs';
 import { paketKana } from './kana.mjs';
+import { mulaiTulis } from './layar-tulis.mjs';
 import { wajibHari } from './layar-peta.mjs';
 
 const app = document.getElementById('app');
@@ -50,7 +51,7 @@ let data = null;
 let hariDipilih = null;
 const salah = bukaSalah(simpananLokal(kunci('app_salah_v2')));
 const progresKana = bukaProgres(simpananLokal(kunci('app_kana_v2')));   // kursus Kana (N5): pelajaran -> langkah
-let kanaData = null;
+let kanaData = null, kanaSvg = null;
 
 // --- Sinkron ke akun (tabel progres_v2). Lokal tetap jadi sumber utama; gagal = jalan terus, coba lagi nanti.
 let sink = null, statusSinkron = 'lokal';          // lokal | ok | gagal
@@ -108,10 +109,18 @@ const muatKana = () => kanaData ? Promise.resolve(kanaData)
 function tampilKana(isi) {
   if (level !== 'N5') { location.hash = '#belajar'; return; }
   isi.innerHTML = '<p class="memuat">Memuat pelajaran…</p>';
-  muatKana().then((k) => {
+  Promise.all([muatKana(), kanaSvg ? kanaSvg : fetch('../aset/kana-svg.json').then((r) => r.json()).then((j) => { kanaSvg = j; return j; }).catch(() => { kanaSvg = {}; return {}; })]).then(([k]) => {
     if ((location.hash || '') !== '#kana') return;
+    const huruf = (pel) => pel.item.filter((i) => kanaSvg && kanaSvg[i.k]).map((i) => ({ ...i, s: kanaSvg[i.k].s }));
     renderKana(isi, {
-      pelajaran: k.pelajaran, progres: progresKana,
+      pelajaran: k.pelajaran, progres: progresKana, bisaTulis: (pel) => huruf(pel).length > 0,
+      tulis: async (id) => {
+        suara.bukaKunci();
+        const pel = k.pelajaran.find((p) => p.id === id);
+        const hasil = await mulaiTulis(app, { judul: 'Tulis ' + pel.judul, daftar: huruf(pel), suara, gerak: bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() }) });
+        if (hasil && hasil.lengkap) { progresKana.tandai(id, 'tulis'); dorongKeAkun(); }
+        render();
+      },
       mulai: async (id) => {
         suara.bukaKunci();
         const pel = k.pelajaran.find((p) => p.id === id);
