@@ -42,7 +42,7 @@ const efektif = () => new Date(Date.now() - 5 * 3600 * 1000);   // ganti hari ja
 
 const browser = await chromium.launch();
 
-async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false, hash = '', tanpaAuth = false, akun = null, ukuran = { width: 390, height: 844 } } = {}) {
+async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false, hash = '', tanpaAuth = false, akun = null, sekarang = null, ukuran = { width: 390, height: 844 } } = {}) {
   const ctx = await browser.newContext({ viewport: ukuran, serviceWorkers: 'block' });
   const page = await ctx.newPage();
   page.setDefaultTimeout(2500);
@@ -57,7 +57,8 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   }
   if (tanpaAuth) await page.route('**/n3-auth.js*', (r) => r.abort());
   if (gagalData) await page.route('**/aset/v2/**', (r) => r.fulfill({ status: 500, body: 'x' }));
-  const mulai = efektif(); mulai.setDate(mulai.getDate() - mulaiHariLalu);
+  if (sekarang) await page.clock.install({ time: sekarang });
+  const mulai = sekarang ? new Date(sekarang.getTime() - 5 * 3600 * 1000) : efektif(); mulai.setDate(mulai.getDate() - mulaiHariLalu);
   await page.addInitScript(({ level, mulai, progres }) => {
     localStorage.setItem('n3_level', level);
     localStorage.setItem('n3_username', 'tes');
@@ -146,6 +147,8 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   // bunpou (bila hari 3 punya pola) lalu kuis
   while ((await page.textContent('.alur h1')).includes('Bunpou')) {
     await page.click('#mulai');
+    if (process.env.FOTO && !globalThis.__f2) { globalThis.__f2 = 1; await page.screenshot({ path: `${process.env.FOTO}/alur-bunpou.png` }); }
+    cek('Bunpou: rumus pola tampil', !!(await page.$('.kartu-kata .rumus')) && /\+/.test(await page.textContent('.kartu-kata .rumus')));
     while (await page.$('#paham')) await page.click('#paham');
     await page.click('#lanjut-hasil');
   }
@@ -223,6 +226,48 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   await page.click('.nav a[href="#profil"]');
   const t = await page.textContent('#catatan-sinkron');
   cek('Profil: server menolak -> "Belum tersinkron", app tetap jalan', /Belum tersinkron/.test(t), t);
+  await ctx.close();
+}
+
+
+// --- Fase ulang + checklist H-7 (N5, jam dibekukan 30 Jun 2027; ujian Minggu 4 Jul 2027 = 4 hari lagi)
+{
+  const { page, ctx, galat } = await buka('N5', { mulaiHariLalu: 39, sekarang: new Date(2027, 5, 30, 10, 0, 0) });   // Hari 40, materi N5 = 34 hari
+  page.setDefaultTimeout(4000);
+  await page.waitForSelector('.node', { timeout: 5000 }).catch(() => {});
+  cek('Ulang: node hari ini ada di fase ulang', (await page.getAttribute('[data-status="hari-ini"]', 'data-fase')) === 'ulang');
+  await page.click('[data-status="hari-ini"]', { force: true });
+  cek('Ulang: lembar memuat satu langkah Ulang cerdas', (await page.$$('.lembar .langkah')).length === 1 && /Ulang cerdas/.test(await page.textContent('.lembar .langkah')));
+  cek('H-7: checklist tampil di lembar', (await page.$$('#cek-h7 input')).length >= 5);
+  await page.check('#cek-h7 input[data-cek="kartu"]');
+  if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/ulang-h7.png` });
+  const tersimpan = await page.evaluate(() => JSON.parse(localStorage.getItem('app_cek_v2:tes:N5') || '[]'));
+  cek('H-7: centang tersimpan', tersimpan.includes('kartu'), JSON.stringify(tersimpan));
+  await page.click('#mulai-hari');
+  cek('Ulang: alur dibuka dengan Ulang cerdas', /Ulang cerdas/.test(await page.textContent('.alur h1')));
+  await page.click('#mulai');
+  const tipe = new Set();
+  for (let i = 0; i < 20; i++) {
+    const info = await page.evaluate(() => { const e = document.querySelector('.soal'); return e ? { b: Number(e.dataset.benar), t: e.dataset.tipe } : null; });
+    if (!info) break;
+    tipe.add(info.t);
+    await page.click(`.opsi[data-i="${info.b}"]`); await page.click('#lanjut-soal');
+  }
+  cek('Ulang: soal 5 jenis', tipe.size === 5, [...tipe].join(','));
+  await page.click('#lanjut-hasil');
+  cek('Ulang: hari ulang dirayakan', /Hari 40 beres/.test(await page.textContent('.alur h1')));
+  await page.click('#ke-peta');
+  await page.waitForSelector('.node');
+  cek('Ulang: node hari 40 hijau', (await page.getAttribute('[data-hari="40"]', 'data-status')) === 'selesai');
+  cek('Ulang: tanpa galat JS', galat.length === 0, galat.join(' | '));
+  await ctx.close();
+}
+// H-7 tidak muncul jauh dari ujian
+{
+  const { page, ctx } = await buka('N5', { mulaiHariLalu: 12 });
+  await page.waitForSelector('.node', { timeout: 5000 }).catch(() => {});
+  await page.click('[data-status="hari-ini"]', { force: true });
+  cek('H-7: tidak muncul saat ujian masih jauh', !(await page.$('#cek-h7')));
   await ctx.close();
 }
 

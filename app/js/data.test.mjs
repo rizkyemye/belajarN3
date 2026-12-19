@@ -23,7 +23,7 @@ test('muatLevel: URL sesuai level dan awalan', async () => {
   const url = [];
   await muatLevel('N3', ambilBagus(url));
   await muatLevel('N4', ambilBagus(url), '/x/');
-  assert.deepEqual(url, ['../aset/v2/data-n3.json', '/x/data-n4.json']);
+  assert.deepEqual(url.filter((u) => u.includes('data-')), ['../aset/v2/data-n3.json', '/x/data-n4.json']);
 });
 
 test('muatLevel: gagal muat melempar pesan jelas', async () => {
@@ -40,4 +40,15 @@ test('muatLevel: semua = seluruh kosakata tanpa bunpou', async () => {
   const d = await muatLevel('N3', ambilBagus());
   assert.equal(d.semua.length, 60);
   assert.ok(d.semua.every((k) => k.jenis === 'kotoba'));
+});
+
+test('muatLevel: rumus bunpou dibaca bila ada; gagal muat rumus tidak menggagalkan data', async () => {
+  const ambil = async (u) => (u.endsWith('rumus.json') ? { ok: true, json: async () => ({ '〜について': '名詞 + について' }) } : { ok: true, json: async () => isi });
+  const d = await muatLevel('N3', ambil);
+  assert.equal(d.rumus('〜について'), '名詞 + について');
+  assert.equal(d.rumus('tidak-ada'), '');
+  const ambil2 = async (u) => { if (u.endsWith('rumus.json')) throw new Error('mati'); return { ok: true, json: async () => isi }; };
+  const d2 = await muatLevel('N3', ambil2);
+  assert.equal(d2.jumlahHari, 2);
+  assert.equal(d2.rumus('〜について'), '');
 });

@@ -23,22 +23,22 @@ test('gabung: sama persis -> tidak ada yang berubah', () => {
 test('gabung: server kosong -> hasil = lokal, perlu dorong', () => {
   const l = { mulai: '2026-12-20', hari: { 1: ['sesi1'] }, salah: ['猫'] };
   const r = gabung(l, { mulai: null, hari: {}, salah: [] });
-  assert.deepEqual(r.hasil, l);
+  assert.deepEqual(r.hasil, { ...l, cek: [] });
   assert.equal(r.berubahLokal, false);
   assert.equal(r.perluDorong, true);
 });
 test('gabung: lokal kosong -> hasil = server, simpan ke lokal', () => {
   const j = { mulai: '2026-12-18', hari: { 2: ['tes'] }, salah: [] };
   const r = gabung({ mulai: null, hari: {}, salah: [] }, j);
-  assert.deepEqual(r.hasil, j);
+  assert.deepEqual(r.hasil, { ...j, cek: [] });
   assert.equal(r.berubahLokal, true);
   assert.equal(r.perluDorong, false);
 });
 
 test('keBaris / dariBaris saling berbalik', () => {
-  const s = { mulai: '2026-12-20', hari: { 1: ['sesi1'], 12: ['tes', 'kuis'] }, salah: ['猫'] };
+  const s = { mulai: '2026-12-20', hari: { 1: ['sesi1'], 12: ['tes', 'kuis'] }, salah: ['猫'], cek: ['kartu'] };
   const baris = keBaris(s);
-  assert.deepEqual(baris.map((b) => b.kunci).sort(), ['hari:1', 'hari:12', 'mulai', 'salah']);
+  assert.deepEqual(baris.map((b) => b.kunci).sort(), ['cek', 'hari:1', 'hari:12', 'mulai', 'salah']);
   assert.deepEqual(dariBaris(baris), s);
 });
 test('keBaris: hari tanpa langkah dan salah kosong tidak dikirim', () => {
@@ -47,7 +47,7 @@ test('keBaris: hari tanpa langkah dan salah kosong tidak dikirim', () => {
 });
 test('dariBaris: baris asing atau rusak diabaikan', () => {
   const s = dariBaris([{ kunci: 'hari:x', nilai: ['a'] }, { kunci: 'hari:2', nilai: 'bukan-array' }, { kunci: 'lain', nilai: 1 }, { kunci: 'salah', nilai: ['猫'] }]);
-  assert.deepEqual(s, { mulai: null, hari: {}, salah: ['猫'] });
+  assert.deepEqual(s, { mulai: null, hari: {}, salah: ['猫'], cek: [] });
 });
 
 // klien palsu meniru rantai supabase-js: from().select().eq().eq() dan from().upsert()
@@ -115,4 +115,13 @@ test('tarik gagal: melempar, data lokal tidak disentuh', async () => {
   const s = bukaSinkron({ klien: k, userId: 'u1', level: 'N3', baca: lok.baca, tulis: lok.tulis });
   await assert.rejects(s.tarik());
   assert.deepEqual(lok.ambil().hari, { 1: ['sesi1'] });
+});
+
+test('cek (checklist H-7): digabung seperti kata salah dan ikut dikirim/dibaca', () => {
+  const r = gabung({ mulai: null, hari: {}, salah: [], cek: ['kartu'] }, { mulai: null, hari: {}, salah: [], cek: ['lokasi'] });
+  assert.deepEqual(r.hasil.cek.sort(), ['kartu', 'lokasi']);
+  assert.equal(r.berubahLokal && r.perluDorong, true);
+  const baris = keBaris({ mulai: null, hari: {}, salah: [], cek: ['kartu'] });
+  assert.deepEqual(baris, [{ kunci: 'cek', nilai: ['kartu'] }]);
+  assert.deepEqual(dariBaris(baris).cek, ['kartu']);
 });

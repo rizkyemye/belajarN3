@@ -2,12 +2,13 @@
 import { maskot } from './maskot.mjs';
 import { buatPaket, uraiKata } from './soal.mjs';
 import { bagiSesi, antrianKartu, lulus, kataTes } from './sesi.mjs';
+import { kataUlang } from './ulang.mjs';
 import { wajibHari } from './layar-peta.mjs';
 import { pintuMasuk } from './progres.mjs';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const TUTUP = Symbol('tutup');
-const JUDUL = { tes: 'Tes kemarin', sesi1: 'Sesi pagi', sesi2: 'Sesi siang', sesi3: 'Sesi malam', bunpou: 'Bunpou', dokkai: 'Dokkai', kuis: 'Kuis harian' };
+const JUDUL = { tes: 'Tes kemarin', sesi1: 'Sesi pagi', sesi2: 'Sesi siang', sesi3: 'Sesi malam', bunpou: 'Bunpou', dokkai: 'Dokkai', kuis: 'Kuis harian', ulang: 'Ulang cerdas' };
 
 /** Jalankan alur hari `hari`, mulai dari `dari` (opsional). Selesai ketika ditutup atau hari beres. */
 export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, suara, gerak, salah, acak = Math.random }) {
@@ -71,6 +72,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
       const [arti, ...sisa] = String(b.back).split('\n\n');
       badan.innerHTML = `<div class="kartu-kata"><div class="kecil">Pola ${i + 1} dari ${daftar.length}</div>
           <div class="besar">${esc(b.front)}</div><div class="arti">${esc(arti)}</div>
+          ${data.rumus(b.front) ? `<div class="rumus"><small>Rumus</small>${esc(data.rumus(b.front))}</div>` : ''}
           <div class="contoh">${esc(sisa.join('\n').replace('【Contoh Kalimat】', '').trim()).replace(/\n/g, '<br>')}</div></div>
         <div class="aksi2"><button class="tombol" id="paham" type="button">Paham</button></div>`;
       await klik('#paham');
@@ -119,6 +121,18 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
     return { selesai: true };
   }
 
+  async function sesiUlang() {
+    const { bahan } = kataUlang(data, hari, salah.daftar());
+    const paket = buatPaket(bahan, 20, kolam, acak, salah.daftar());
+    if (!paket.length) return { selesai: true };
+    const h = await jalankanSoal(paket);
+    badan.innerHTML = `<div class="hasil">${ollie(h.benar / h.total >= 0.7 ? 'party' : 'happy', 120)}<h1>Ulang selesai</h1><p class="skor">${h.benar} dari ${h.total} benar</p><p class="redup">Kata yang salah akan muncul lagi di ulang berikutnya.</p></div>
+      <div class="aksi2"><button class="tombol" id="lanjut-hasil" type="button">Lanjut</button></div>`;
+    suara.bunyi('langkah');
+    await klik('#lanjut-hasil');
+    return { selesai: true };
+  }
+
   async function sesiTes() {
     for (;;) {
       const bahan = kataTes(data, hari);
@@ -142,6 +156,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
     if (l === 'sesi1' || l === 'sesi2' || l === 'sesi3') return sesiKartu(Number(l.slice(4)) - 1);
     if (l === 'bunpou') return sesiBunpou();
     if (l === 'kuis') return sesiKuis();
+    if (l === 'ulang') return sesiUlang();
     return { selesai: false };   // dokkai: belum ada
   }
 
@@ -176,7 +191,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
     if (sudahBeres) return;
     // hari beres
     suara.bunyi('hari');
-    badan.innerHTML = `${sakura()}<div class="hasil beres">${ollie('party', 140)}<h1>Hari ${hari} beres!</h1><p class="redup">Semua langkah hari ini selesai. Sampai besok!</p></div>
+    badan.innerHTML = `${sakura()}<div class="hasil beres">${ollie('party', 140)}<h1>Hari ${hari} beres!</h1><p class="redup">${hari > jumlahHari ? 'Ulangan hari ini selesai. Jaga ingatanmu sampai hari ujian!' : 'Semua langkah hari ini selesai. Sampai besok!'}</p></div>
       <div class="aksi2"><button class="tombol" id="ke-peta" type="button">Ke peta</button></div>`;
     persen(1);
     await klik('#ke-peta');
