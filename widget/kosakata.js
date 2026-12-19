@@ -25,7 +25,7 @@
    ============================================================================ */
 
 const SITUS = "https://rizkyemye.github.io/belajarN3/";
-const BERKAS = { N3: "data.json", N4: "data-n4.json", N5: "data-n5.json" };
+const BERKAS = { N3: "v2/data-n3.json", N4: "v2/data-n4.json", N5: "v2/data-n5.json" };   // daftar kata 30/hari yang sama dengan Peta
 const UMUR_CACHE_HARI = 7;
 
 /* Tema warna per level (tiap level 3 nuansa yang berganti tiap kata).
@@ -53,7 +53,7 @@ const KACA = new Color("#ffffff", 0.14);              // panel kaca di atas grad
 
 /* ---------- data ---------- */
 const fm = FileManager.local();
-const berkasCache = (level) => fm.joinPath(fm.documentsDirectory(), "belajarn3-kosakata-" + level.toLowerCase() + ".json");
+const berkasCache = (level) => fm.joinPath(fm.documentsDirectory(), "belajarn3-kosakata-v2-" + level.toLowerCase() + ".json");
 
 function bacaCache(level) {
   try { return fm.fileExists(berkasCache(level)) ? JSON.parse(fm.readString(berkasCache(level))) : null; } catch (e) { return null; }
@@ -221,7 +221,7 @@ function kepala(w, tema, k, nomor, level) {
 
 function bangun(kelas, daftar, kini, level, pesan) {
   const w = new ListWidget();
-  w.url = SITUS + level.toLowerCase() + "/#study";
+  w.url = SITUS + "app/?lv=" + level + "#pustaka";
   w.refreshAfterDate = new Date(Math.floor(kini.getTime() / 3600000) * 3600000 + 3600000);
 
   if (!daftar.length) {
