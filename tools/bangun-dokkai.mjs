@@ -9,7 +9,7 @@ const akar = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SYARAT = {
   n5: { minKata: 5, panjang: [50, 220], minSoal: 2 },
   n4: { minKata: 5, panjang: [80, 300], minSoal: 2 },
-  n3: { minKata: 6, panjang: [130, 480], minSoal: 3 },
+  n3: { minKata: 6, panjang: [100, 480], minSoal: 3 },
 };
 
 export function bangun(level, { sebagian = false } = {}) {

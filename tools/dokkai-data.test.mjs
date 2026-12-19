@@ -17,3 +17,6 @@ test('dokkai n5: semua 34 hari ada', () => {
 test('dokkai n4: semua 33 hari ada', () => {
   assert.equal(bangun('n4').hilang.length, 0);
 });
+test('dokkai n3: semua 80 hari ada', () => {
+  assert.equal(bangun('n3').hilang.length, 0);
+});
