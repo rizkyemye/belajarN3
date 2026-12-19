@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { kanjiPerHari, rincianKanji, daftarTulis } from './kanji.mjs';
+
+const harian = { N5: { hari: { 2: ['茶', '酒'], 1: ['川', '中'] } }, N4: { hari: {} } };
+
+test('kanjiPerHari mengurutkan hari secara numerik', () => {
+  assert.deepEqual(kanjiPerHari(harian, 'N5'), [{ hari: 1, huruf: ['川', '中'] }, { hari: 2, huruf: ['茶', '酒'] }]);
+});
+test('kanjiPerHari: tingkat tanpa data memberi daftar kosong', () => {
+  assert.deepEqual(kanjiPerHari(harian, 'N4'), []);
+  assert.deepEqual(kanjiPerHari(harian, 'N1'), []);
+  assert.deepEqual(kanjiPerHari(null, 'N5'), []);
+});
+test('rincianKanji memakai contoh lalu melengkapi dari kanji.json', () => {
+  const contoh = { 中: { on: 'チュウ', kun: 'なか・うち', artiKata: 'di dalam / tengah', kata: [{ w: '中学校', a: 'ちゅうがっこう - SMP' }] } };
+  const kanji = { 中: { on: ['チュウ'], kun: ['なか'], arti: ['di dalam'], tiang: 4 } };
+  const r = rincianKanji('中', contoh, kanji);
+  assert.deepEqual(r, { k: '中', on: 'チュウ', kun: 'なか・うち', arti: 'di dalam / tengah', tiang: 4, kata: [{ w: '中学校', a: 'ちゅうがっこう - SMP' }] });
+});
+test('rincianKanji jatuh ke kanji.json bila contoh tak ada', () => {
+  const r = rincianKanji('主', {}, { 主: { on: ['シュ', 'ス'], kun: ['ぬし'], arti: ['tuan', 'kepala'], tiang: 5, kata: [{ kata: '主張', arti: 'しゅちょう - Klaim' }] } });
+  assert.equal(r.on, 'シュ・ス'); assert.equal(r.arti, 'tuan / kepala');
+  assert.deepEqual(r.kata, [{ w: '主張', a: 'しゅちょう - Klaim' }]);
+});
+test('rincianKanji kanji tak dikenal -> null', () => { assert.equal(rincianKanji('龍', {}, {}), null); });
+test('daftarTulis hanya memuat kanji yang punya data goresan', () => {
+  const svg = { 中: { s: ['M0,0'] } };
+  const info = (k) => ({ k, arti: 'a-' + k });
+  const d = daftarTulis(['中', '龍'], svg, info);
+  assert.equal(d.length, 1); assert.equal(d[0].k, '中'); assert.deepEqual(d[0].s, ['M0,0']); assert.match(d[0].r, /中/);
+});

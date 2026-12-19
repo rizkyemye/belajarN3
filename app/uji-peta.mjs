@@ -430,8 +430,8 @@ for (const tanpaAuth of [false, true]) {
   const href = () => page.$$eval('.daftar .tautan', (a) => a.map((x) => x.getAttribute('href')));
   const n5 = await href();
   cek('Belajar N5: ada Kana', n5.includes('#kana'));
-  cek('Belajar: kanji membawa level dan mode', n5.some((h) => /level=N5&mode=kanji/.test(h)));
-  cek('Belajar: tidak ada tautan ke halaman yang tidak ada', !n5.some((h) => /fitur\/kanji\.html/.test(h)));
+  cek('Belajar: kanji dibuka di dalam app', n5.includes('#kanji'));
+  cek('Belajar: tidak ada tautan ke halaman lama untuk kanji/tulis', !n5.some((h) => /tulis\.html|fitur\/kanji\.html/.test(h)));
   await ctx.close();
   const b4 = await buka('N4', { hash: '#belajar' });
   await b4.page.waitForSelector('.daftar .tautan');
@@ -538,6 +538,35 @@ for (const tanpaAuth of [false, true]) {
   cek('Tulis: progres tersimpan', /tulis/.test((await page.evaluate(() => localStorage.getItem('app_kana_v2:tes:N5'))) || ''));
   cek('Tulis: tanpa galat JS', galat.length === 0, galat.join(' | '));
   await ctx.close();
+}
+
+// --- Kanji di dalam app: daftar per hari, rincian, latihan tulis
+{
+  const { page, ctx, galat } = await buka('N5', { hash: '#kanji' });
+  await page.waitForSelector('.kj');
+  cek('Kanji: 17 hari untuk N5', (await page.$$('.kj-hari')).length === 17);
+  cek('Kanji: hari 1 berisi 10 kanji', (await page.$$('.kj-hari:first-child .kj')).length === 10);
+  cek('Kanji: nav Belajar tetap aktif', /Belajar/.test(await page.textContent('.nav a.aktif')));
+  if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/kanji-daftar.png` });
+  await page.click('.kj[data-k="中"]');
+  await page.waitForSelector('.kj-besar .papan');
+  cek('Kanji: rincian menampilkan bacaan on dan contoh kata', /チュウ/.test(await page.textContent('.alur')) && (await page.$$('.kj-kata li')).length >= 1);
+  cek('Kanji: goresan bernomor', (await page.$$('.papan .nomor text')).length === 4);
+  if (process.env.FOTO) { await page.waitForTimeout(2200); await page.screenshot({ path: `${process.env.FOTO}/kanji-rincian.png` }); }
+  await page.click('#kj-tulis');
+  await page.waitForSelector('#mulai-tulis');
+  cek('Kanji: latihan tulis membuka demo goresan', (await page.$$('.papan .nomor text')).length === 4);
+  await page.click('.tutup');
+  cek('Kanji: tutup latihan kembali ke daftar', !!(await page.$('.kj-hari')) && !(await page.$('.alur')));
+  await page.click('.kj-tulis[data-hari="1"]');
+  await page.waitForSelector('#mulai-tulis');
+    await page.click('.tutup');
+  cek('Kanji: tanpa galat JS', galat.length === 0, galat.join(' | '));
+  await ctx.close();
+  const b3 = await buka('N3', { hash: '#kanji' });
+  await b3.page.waitForSelector('.kj');
+  cek('Kanji: N3 memuat 42 hari', (await b3.page.$$('.kj-hari')).length === 42);
+  await b3.ctx.close();
 }
 
 // --- Data gagal dimuat -> pesan ramah

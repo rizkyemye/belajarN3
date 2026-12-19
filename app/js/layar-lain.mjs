@@ -4,11 +4,9 @@ const tautan = (href, judul, sub) => `<a class="tautan" href="${href}">${judul}<
 
 /** Pembelajaran: kana (N5 saja), kanji, latihan tulis, dan bicara. Masih memakai halaman fitur lama, dibuka dengan level yang sama. */
 export function renderBelajar(el, { level, kanaSelesai = 0, kanaTotal = 10 }) {
-  const lv = encodeURIComponent(level);
   el.innerHTML = `<div class="kepala"><h1>Pembelajaran</h1></div><div class="daftar">
     ${level === 'N5' ? tautan('#kana', 'Kana', `Hiragana, katakana, dakuten, dan lanjutan · ${kanaSelesai}/${kanaTotal} pelajaran`) : ''}
-    ${tautan(`../fitur/tulis.html?level=${lv}&mode=kanji`, 'Kanji', `Kanji ${level}: urutan goresan dan contoh`)}
-    ${tautan(`../fitur/tulis.html?level=${lv}&alat=tulis`, 'Latihan tulis', level === 'N5' ? 'Tulis kana dan kanji dengan jari di layar' : 'Tulis kanji dengan jari di layar')}
+    ${tautan('#kanji', 'Kanji', `Kanji ${level}: urutan goresan, contoh kata, dan latihan tulis`)}
     ${tautan('../fitur/bicara.html', 'Bicara', 'Ngobrol dengan suara')}</div>`;
 }
 
