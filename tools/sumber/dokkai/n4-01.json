@@ -1,8 +1,273 @@
 [
-{"hari":1,"judul":"あにの だいがく","teks":"兄は、四月に大学に入学しました。科学と工業を勉強しています。運転の練習も頑張っています。ガソリンを入れるときは、いつも苦労します。先月の試験は延期になりました。社会の問題を調べて、空気の影響についてレポートを書きます。必ず出します。","arti":"Kakak masuk universitas pada bulan April. Dia belajar sains dan industri. Dia juga berusaha keras berlatih mengemudi. Saat mengisi bensin, dia selalu kesusahan. Ujian bulan lalu ditunda. Dia mencari tahu masalah masyarakat dan menulis laporan tentang pengaruh udara. Dia pasti mengumpulkannya.","kata":["入学","科学","工業","運転","頑張る","ガソリン","苦労","延期","社会","調べる","空気","影響","必ず"],"soal":[{"t":"Apa yang terjadi pada ujian bulan lalu?","p":["Dibatalkan","Ditunda","Dimajukan","Diulang"],"b":1,"j":"Di teks: 先月の試験は延期になりました (ujian bulan lalu ditunda)."},{"t":"Laporan kakak membahas tentang apa?","p":["Pengaruh udara","Harga bensin","Sejarah universitas","Cara mengemudi"],"b":0,"j":"Di teks: 空気の影響についてレポートを書きます (laporan tentang pengaruh udara)."}]},
-{"hari":2,"judul":"そぼの たいいん","teks":"祖母は先週、退院しました。背中が痛いので、わたしが、ステーキを切りました。昨日は、駐車場に車を止めて、駐車違反でお金を払いました。わたしは日本語の文法を一生懸命勉強して、試験の予定を先生に相談しました。","arti":"Nenek keluar dari rumah sakit minggu lalu. Karena punggungnya sakit, saya memotongkan steik. Kemarin, saya memarkir mobil di tempat parkir dan membayar denda pelanggaran parkir. Saya belajar tata bahasa Jepang dengan sekuat tenaga dan berkonsultasi dengan guru tentang jadwal ujian.","kata":["退院","背中","ステーキ","駐車場","駐車違反","払う","文法","一生懸命","試験","予定","相談する"],"soal":[{"t":"Kapan nenek keluar dari rumah sakit?","p":["Kemarin","Minggu lalu","Bulan lalu","Hari ini"],"b":1,"j":"Di teks: 祖母は先週、退院しました (nenek keluar RS minggu lalu)."},{"t":"Mengapa penulis membayar uang kemarin?","p":["Beli steik","Biaya ujian","Pelanggaran parkir","Tiket kereta"],"b":2,"j":"Di teks: 駐車違反でお金を払いました (membayar karena pelanggaran parkir)."}]},
-{"hari":3,"judul":"そふを みまいに","teks":"祖父が入院したので、明日、新幹線でお見舞いに行きます。わたしは、残業が多くて、動物園の見学には行けません。祖父は珍しい小説が好きです。売り場で小説を買って、届けます。祖父の目的は、早く退院することです。苦手な注射も、我慢しています。","arti":"Karena kakek masuk rumah sakit, besok saya pergi menjenguk naik Shinkansen. Saya banyak lembur, jadi tidak bisa ikut kunjungan ke kebun binatang. Kakek suka novel yang langka. Saya membeli novel di tempat penjualan dan mengantarkannya. Tujuan kakek adalah cepat keluar dari rumah sakit. Suntikan yang tidak disukainya pun dia tahan.","kata":["祖父","明日","新幹線","お見舞い","残業","動物園","見学","珍しい","小説","売り場","届ける","目的","苦手","我慢する"],"soal":[{"t":"Penulis pergi menjenguk dengan apa?","p":["Bus","Mobil","Shinkansen","Pesawat"],"b":2,"j":"Di teks: 新幹線でお見舞いに行きます (naik Shinkansen untuk menjenguk)."},{"t":"Apa yang dibeli di tempat penjualan?","p":["Novel","Bunga","Obat","Kue"],"b":0,"j":"Di teks: 売り場で小説を買って、届けます (membeli novel dan mengantarkannya)."}]},
-{"hari":4,"judul":"おちこんだ ひ","teks":"社長の御主人は、山に登るのが好きです。昨日、遅刻して、講義の席がありませんでした。落ち込みましたが、友だちから連絡があって、案外、気持ちが楽になりました。布団の中で、昔のことを思い出しました。成長した自分に、驚きます。電話が鳴りました。","arti":"Suami direktur suka mendaki gunung. Kemarin saya terlambat dan tidak mendapat kursi di kuliah. Saya sempat murung, tapi teman menghubungi, dan ternyata perasaan saya jadi lebih ringan. Di dalam futon, saya mengingat masa lalu. Saya terkejut melihat diri saya yang sudah tumbuh. Telepon berbunyi.","kata":["社長","御主人","登る","遅刻","講義","席","落ち込む","連絡","案外","気持ち","布団","思い出す","成長","鳴る"],"soal":[{"t":"Mengapa penulis murung?","p":["Ujiannya gagal","Terlambat dan tidak dapat kursi kuliah","Kehilangan dompet","Bertengkar dengan teman"],"b":1,"j":"Di teks: 遅刻して、講義の席がありませんでした (terlambat dan tak dapat kursi)."},{"t":"Apa yang berbunyi di akhir cerita?","p":["Alarm","Bel pintu","Telepon","Radio"],"b":2,"j":"Di teks: 電話が鳴りました (telepon berbunyi)."}]},
-{"hari":5,"judul":"こうがいの ばいてん","teks":"郊外の売店で、パートの仕事をしています。お客さんは、いっぱい集まります。いつの間にか、夕方になりました。景色がきれいで、アルコールを飲む人もいます。みんな騒いでいますが、わたしは笑顔で挨拶して、道を案内します。仕事が済んだら、友だちと別れて帰ります。","arti":"Saya bekerja paruh waktu di kios di pinggiran kota. Pelanggan banyak berkumpul. Tanpa terasa sudah sore. Pemandangannya indah, dan ada orang yang minum alkohol. Semua ribut, tapi saya menyapa dengan senyum dan memandu jalan. Kalau pekerjaan selesai, saya berpisah dengan teman dan pulang.","kata":["郊外","売店","パート","いっぱい","集まる","いつの間にか","景色","アルコール","騒ぐ","挨拶","案内する","済む","別れる"],"soal":[{"t":"Di mana penulis bekerja paruh waktu?","p":["Di kios pinggiran kota","Di restoran","Di bank","Di sekolah"],"b":0,"j":"Di teks: 郊外の売店で、パートの仕事をしています (kios di pinggiran kota)."},{"t":"Apa yang dilakukan penulis kepada pelanggan?","p":["Marah","Menyapa dan memandu jalan","Menjual alkohol","Mengusir mereka"],"b":1,"j":"Di teks: 笑顔で挨拶して、道を案内します (menyapa dan memandu jalan)."}]},
-{"hari":6,"judul":"コンサートの しょうたいじょう","teks":"彼から、コンサートの招待状が届きました。非常にうれしいです。ぜひ行きます。森の近くに泊まって、のんびりします。皆でお土産を頂きます。急に雷が鳴りました。それに、冷蔵庫の電気が消えました。","arti":"Dari dia, datang undangan konser. Saya sangat senang. Saya pasti pergi. Saya akan menginap di dekat hutan dan bersantai. Kami semua menerima oleh-oleh. Tiba-tiba petir menyambar. Selain itu, listrik kulkas padam.","kata":["彼","コンサート","招待状","非常に","ぜひ","森","泊まる","のんびり","皆","頂く","急","雷","それに","冷蔵庫"],"soal":[{"t":"Apa yang datang dari dia?","p":["Surat biasa","Undangan konser","Paket oleh-oleh","Tiket pesawat"],"b":1,"j":"Di teks: コンサートの招待状が届きました (undangan konser datang)."},{"t":"Apa yang terjadi tiba-tiba?","p":["Hujan salju","Gempa","Petir menyambar","Mobil mogok"],"b":2,"j":"Di teks: 急に雷が鳴りました (tiba-tiba petir berbunyi)."}]}
+ {
+  "hari": 1,
+  "judul": "あにの だいがく",
+  "teks": "兄は、四月に大学に入学しました。科学と工業を勉強しています。運転の練習も頑張っています。ガソリンを入れるときは、いつも苦労します。先月の試験は延期になりました。社会の問題を調べて、空気の影響についてレポートを書きます。必ず出します。",
+  "arti": "Kakak masuk universitas pada bulan April. Dia belajar sains dan industri. Dia juga berusaha keras berlatih mengemudi. Saat mengisi bensin, dia selalu kesusahan. Ujian bulan lalu ditunda. Dia mencari tahu masalah masyarakat dan menulis laporan tentang pengaruh udara. Dia pasti mengumpulkannya.",
+  "kata": [
+   "入学",
+   "科学",
+   "工業",
+   "運転",
+   "頑張る",
+   "ガソリン",
+   "苦労",
+   "延期",
+   "社会",
+   "調べる",
+   "空気",
+   "影響",
+   "必ず"
+  ],
+  "soal": [
+   {
+    "t": "先月の試験はどうなりましたか。",
+    "p": [
+     "中止になった",
+     "延期になった",
+     "早くなった",
+     "やり直しになった"
+    ],
+    "b": 1,
+    "j": "本文に「先月の試験は延期になりました」とあります。"
+   },
+   {
+    "t": "姉のレポートは何についてですか。",
+    "p": [
+     "空気の影響",
+     "ガソリンの値段",
+     "大学の歴史",
+     "運転のしかた"
+    ],
+    "b": 0,
+    "j": "本文に「空気の影響についてレポートを書きます」とあります。"
+   }
+  ]
+ },
+ {
+  "hari": 2,
+  "judul": "そぼの たいいん",
+  "teks": "祖母は先週、退院しました。背中が痛いので、わたしが、ステーキを切りました。昨日は、駐車場に車を止めて、駐車違反でお金を払いました。わたしは日本語の文法を一生懸命勉強して、試験の予定を先生に相談しました。",
+  "arti": "Nenek keluar dari rumah sakit minggu lalu. Karena punggungnya sakit, saya memotongkan steik. Kemarin, saya memarkir mobil di tempat parkir dan membayar denda pelanggaran parkir. Saya belajar tata bahasa Jepang dengan sekuat tenaga dan berkonsultasi dengan guru tentang jadwal ujian.",
+  "kata": [
+   "退院",
+   "背中",
+   "ステーキ",
+   "駐車場",
+   "駐車違反",
+   "払う",
+   "文法",
+   "一生懸命",
+   "試験",
+   "予定",
+   "相談する"
+  ],
+  "soal": [
+   {
+    "t": "おばあさんはいつ退院しましたか。",
+    "p": [
+     "きのう",
+     "先週",
+     "先月",
+     "今日"
+    ],
+    "b": 1,
+    "j": "本文に「祖母は先週、退院しました」とあります。"
+   },
+   {
+    "t": "どうしてきのうお金をはらいましたか。",
+    "p": [
+     "ステーキを買うため",
+     "試験の費用",
+     "駐車違反",
+     "電車の切符"
+    ],
+    "b": 2,
+    "j": "本文に「駐車違反でお金を払いました」とあります。"
+   }
+  ]
+ },
+ {
+  "hari": 3,
+  "judul": "そふを みまいに",
+  "teks": "祖父が入院したので、明日、新幹線でお見舞いに行きます。わたしは、残業が多くて、動物園の見学には行けません。祖父は珍しい小説が好きです。売り場で小説を買って、届けます。祖父の目的は、早く退院することです。苦手な注射も、我慢しています。",
+  "arti": "Karena kakek masuk rumah sakit, besok saya pergi menjenguk naik Shinkansen. Saya banyak lembur, jadi tidak bisa ikut kunjungan ke kebun binatang. Kakek suka novel yang langka. Saya membeli novel di tempat penjualan dan mengantarkannya. Tujuan kakek adalah cepat keluar dari rumah sakit. Suntikan yang tidak disukainya pun dia tahan.",
+  "kata": [
+   "祖父",
+   "明日",
+   "新幹線",
+   "お見舞い",
+   "残業",
+   "動物園",
+   "見学",
+   "珍しい",
+   "小説",
+   "売り場",
+   "届ける",
+   "目的",
+   "苦手",
+   "我慢する"
+  ],
+  "soal": [
+   {
+    "t": "お見舞いに何で行きましたか。",
+    "p": [
+     "バス",
+     "車",
+     "新幹線",
+     "飛行機"
+    ],
+    "b": 2,
+    "j": "本文に「新幹線でお見舞いに行きます」とあります。"
+   },
+   {
+    "t": "売り場で何を買いましたか。",
+    "p": [
+     "小説",
+     "花",
+     "薬",
+     "お菓子"
+    ],
+    "b": 0,
+    "j": "本文に「売り場で小説を買って、届けます」とあります。"
+   }
+  ]
+ },
+ {
+  "hari": 4,
+  "judul": "おちこんだ ひ",
+  "teks": "社長の御主人は、山に登るのが好きです。昨日、遅刻して、講義の席がありませんでした。落ち込みましたが、友だちから連絡があって、案外、気持ちが楽になりました。布団の中で、昔のことを思い出しました。成長した自分に、驚きます。電話が鳴りました。",
+  "arti": "Suami direktur suka mendaki gunung. Kemarin saya terlambat dan tidak mendapat kursi di kuliah. Saya sempat murung, tapi teman menghubungi, dan ternyata perasaan saya jadi lebih ringan. Di dalam futon, saya mengingat masa lalu. Saya terkejut melihat diri saya yang sudah tumbuh. Telepon berbunyi.",
+  "kata": [
+   "社長",
+   "御主人",
+   "登る",
+   "遅刻",
+   "講義",
+   "席",
+   "落ち込む",
+   "連絡",
+   "案外",
+   "気持ち",
+   "布団",
+   "思い出す",
+   "成長",
+   "鳴る"
+  ],
+  "soal": [
+   {
+    "t": "どうして落ちこんでいますか。",
+    "p": [
+     "試験に落ちたから",
+     "遅れて講義の席がなかったから",
+     "さいふをなくしたから",
+     "友だちとけんかしたから"
+    ],
+    "b": 1,
+    "j": "本文に「遅刻して、講義の席がありませんでした」とあります。"
+   },
+   {
+    "t": "話の最後に何が鳴りましたか。",
+    "p": [
+     "目覚まし時計",
+     "ドアのベル",
+     "電話",
+     "ラジオ"
+    ],
+    "b": 2,
+    "j": "本文に「電話が鳴りました」とあります。"
+   }
+  ]
+ },
+ {
+  "hari": 5,
+  "judul": "こうがいの ばいてん",
+  "teks": "郊外の売店で、パートの仕事をしています。お客さんは、いっぱい集まります。いつの間にか、夕方になりました。景色がきれいで、アルコールを飲む人もいます。みんな騒いでいますが、わたしは笑顔で挨拶して、道を案内します。仕事が済んだら、友だちと別れて帰ります。",
+  "arti": "Saya bekerja paruh waktu di kios di pinggiran kota. Pelanggan banyak berkumpul. Tanpa terasa sudah sore. Pemandangannya indah, dan ada orang yang minum alkohol. Semua ribut, tapi saya menyapa dengan senyum dan memandu jalan. Kalau pekerjaan selesai, saya berpisah dengan teman dan pulang.",
+  "kata": [
+   "郊外",
+   "売店",
+   "パート",
+   "いっぱい",
+   "集まる",
+   "いつの間にか",
+   "景色",
+   "アルコール",
+   "騒ぐ",
+   "挨拶",
+   "案内する",
+   "済む",
+   "別れる"
+  ],
+  "soal": [
+   {
+    "t": "どこでアルバイトをしていますか。",
+    "p": [
+     "郊外の売店",
+     "レストラン",
+     "銀行",
+     "学校"
+    ],
+    "b": 0,
+    "j": "本文に「郊外の売店で、パートの仕事をしています」とあります。"
+   },
+   {
+    "t": "お客さんに何をしますか。",
+    "p": [
+     "おこる",
+     "あいさつして道を案内する",
+     "お酒を売る",
+     "追い出す"
+    ],
+    "b": 1,
+    "j": "本文に「笑顔で挨拶して、道を案内します」とあります。"
+   }
+  ]
+ },
+ {
+  "hari": 6,
+  "judul": "コンサートの しょうたいじょう",
+  "teks": "彼から、コンサートの招待状が届きました。非常にうれしいです。ぜひ行きます。森の近くに泊まって、のんびりします。皆でお土産を頂きます。急に雷が鳴りました。それに、冷蔵庫の電気が消えました。",
+  "arti": "Dari dia, datang undangan konser. Saya sangat senang. Saya pasti pergi. Saya akan menginap di dekat hutan dan bersantai. Kami semua menerima oleh-oleh. Tiba-tiba petir menyambar. Selain itu, listrik kulkas padam.",
+  "kata": [
+   "彼",
+   "コンサート",
+   "招待状",
+   "非常に",
+   "ぜひ",
+   "森",
+   "泊まる",
+   "のんびり",
+   "皆",
+   "頂く",
+   "急",
+   "雷",
+   "それに",
+   "冷蔵庫"
+  ],
+  "soal": [
+   {
+    "t": "彼から何が届きましたか。",
+    "p": [
+     "ふつうの手紙",
+     "コンサートの招待状",
+     "お土産の小包",
+     "飛行機の切符"
+    ],
+    "b": 1,
+    "j": "本文に「コンサートの招待状が届きました」とあります。"
+   },
+   {
+    "t": "とつぜん何が起きましたか。",
+    "p": [
+     "雪がふった",
+     "地震が起きた",
+     "雷が落ちた",
+     "車がこわれた"
+    ],
+    "b": 2,
+    "j": "本文に「急に雷が鳴りました」とあります。"
+   }
+  ]
+ }
 ]
