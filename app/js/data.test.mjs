@@ -1,0 +1,37 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { muatLevel } from './data.mjs';
+
+const kartu = (front, day, jenis = 'kotoba') => ({ front, day, jenis, back: 'b', furi: 'f' });
+const isi = [
+  ...Array.from({ length: 30 }, (_, i) => kartu('a' + i, 1)),
+  ...Array.from({ length: 30 }, (_, i) => kartu('b' + i, 2)),
+  kartu('〜について', 1, 'bunpou'),
+];
+const ambilBagus = (dicatat = []) => async (url) => { dicatat.push(url); return { ok: true, json: async () => isi }; };
+
+test('muatLevel: jumlah hari, kotoba dan bunpou per hari', async () => {
+  const d = await muatLevel('N3', ambilBagus());
+  assert.equal(d.jumlahHari, 2);
+  assert.equal(d.hari(1).kotoba.length, 30);
+  assert.equal(d.hari(1).bunpou.length, 1);
+  assert.equal(d.hari(2).bunpou.length, 0);
+  assert.equal(d.hari(1).adaDokkai, false);
+});
+
+test('muatLevel: URL sesuai level dan awalan', async () => {
+  const url = [];
+  await muatLevel('N3', ambilBagus(url));
+  await muatLevel('N4', ambilBagus(url), '/x/');
+  assert.deepEqual(url, ['../aset/v2/data-n3.json', '/x/data-n4.json']);
+});
+
+test('muatLevel: gagal muat melempar pesan jelas', async () => {
+  await assert.rejects(muatLevel('N3', async () => ({ ok: false, json: async () => [] })), /Gagal memuat data N3/);
+  await assert.rejects(muatLevel('N5', async () => { throw new Error('offline'); }), /Gagal memuat data N5/);
+});
+
+test('muatLevel: hari di luar jangkauan memberi daftar kosong, bukan error', async () => {
+  const d = await muatLevel('N3', ambilBagus());
+  assert.deepEqual(d.hari(99), { kotoba: [], bunpou: [], adaDokkai: false });
+});

@@ -1,0 +1,98 @@
+// Cangkang aplikasi: router hash, status global, dan perangkaian modul.
+import { muatLevel } from './data.mjs';
+import { bukaProgres, simpananLokal } from './progres.mjs';
+import { ujianBerikut, nomorHari, selisihHari } from './peta.mjs';
+import { buatSuara } from './suara.mjs';
+import { bolehGerak } from './gerak.mjs';
+import { renderPeta } from './layar-peta.mjs';
+import { bukaLembar } from './lembar-hari.mjs';
+import { renderPustaka, renderLatihan, renderProfil } from './layar-lain.mjs';
+
+const app = document.getElementById('app');
+const baca = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const tulis = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* abaikan */ } };
+const pengguna = baca('n3_username');
+// Aturan sama dengan n3-auth.js (levelN3/kunciN3), dihitung sendiri supaya app tetap
+// memakai kunci yang sama walau n3-auth.js gagal dimuat (CDN mati, offline).
+const dariAlamat = /[?&]lv=(N[345])/i.exec(location.search);
+const level = String(window.N3_LEVEL || (dariAlamat && dariAlamat[1]) || baca('n3_level') || 'N3').toUpperCase();
+if (dariAlamat) tulis('n3_level', level);
+const kunci = (n) => n + ':' + (pengguna || '-') + ':' + level;
+
+const teks = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const hariEfektifTeks = () => (window.N3Unlock ? window.N3Unlock.hariEfektif() : teks(new Date(Date.now() - 5 * 3600 * 1000)));
+
+const KUNCI_SUARA = kunci('app_suara'), KUNCI_GERAK = kunci('app_kurangi_gerak');
+const suaraAktif = () => baca(KUNCI_SUARA) !== '0';
+const kurangiGerak = () => baca(KUNCI_GERAK) === '1';
+const sistemKurangi = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const suara = buatSuara({
+  aktif: suaraAktif,
+  buatKonteks: () => { const A = window.AudioContext || window.webkitAudioContext; return A ? new A() : null; },
+});
+const terapkanGerak = () => document.body.classList.toggle('diam', !bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() }));
+terapkanGerak();
+document.addEventListener('pointerdown', () => suara.bukaKunci(), { once: true });
+
+// Tanggal mulai khusus Peta v2: progres lama direset, jadi hitungan hari dimulai sendiri.
+let mulai = baca(kunci('app_mulai_v2'));
+if (!mulai) { mulai = hariEfektifTeks(); tulis(kunci('app_mulai_v2'), mulai); }
+const progres = bukaProgres(simpananLokal(kunci('app_progres_v2')));
+
+let data = null;
+
+const NAV = [['peta', 'Peta', '<path d="M12 21s-6-5.4-6-10a6 6 0 0112 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>'],
+  ['pustaka', 'Pustaka', '<path d="M12 6.5C10 5 7.5 4.6 4 4.8v13c3.5-.2 6 .2 8 1.7 2-1.5 4.5-1.9 8-1.7v-13c-3.5-.2-6 .2-8 1.7z"/><path d="M12 6.5v13"/>'],
+  ['latihan', 'Latihan', '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/>'],
+  ['profil', 'Profil', '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.6 3.4-5.5 7-5.5s6.4 1.9 7 5.5"/>']];
+
+function rangka(aktif) {
+  app.innerHTML = `<div class="layar"><div class="isi" id="isi"></div><nav class="nav" aria-label="Menu utama">${NAV.map(([h, n, p]) =>
+    `<a href="#${h}" class="${h === aktif ? 'aktif' : ''}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>${n}</a>`).join('')}</nav></div>`;
+  return app.querySelector('#isi');
+}
+
+function pesanGagal() {
+  app.innerHTML = '<div class="pesan"><h1>Gagal memuat data</h1><p>Cek koneksi internet, lalu coba lagi.</p><button class="tombol" id="coba" type="button" style="max-width:240px">Coba lagi</button></div>';
+  app.querySelector('#coba').addEventListener('click', mulaiApp);
+}
+
+function render() {
+  if (!data) return;
+  const layar = (location.hash || '#peta').slice(1);
+  const isi = rangka(NAV.some(([h]) => h === layar) ? layar : 'peta');
+  if (layar === 'pustaka') return renderPustaka(isi, { level });
+  if (layar === 'latihan') return renderLatihan(isi);
+  if (layar === 'profil') {
+    return renderProfil(isi, {
+      level, pengguna, suaraAktif: suaraAktif(), kurangiGerak: kurangiGerak(),
+      ubahSuara: (a) => tulis(KUNCI_SUARA, a ? '1' : '0'),
+      ubahGerak: (a) => { tulis(KUNCI_GERAK, a ? '1' : '0'); terapkanGerak(); },
+    });
+  }
+  const efektif = hariEfektifTeks();
+  const [y, m, d] = efektif.split('-').map(Number);
+  const sekarang = new Date(y, m - 1, d);
+  const ujian = ujianBerikut(sekarang);
+  const hariIni = nomorHari(mulai, efektif);
+  const ctx = {
+    level, data, progres, hariIni, ujian, suara, gerak: bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() }),
+    hariUjianKe: hariIni + selisihHari(sekarang, ujian),
+    bukaLembar: (hari) => bukaLembar(app, { hari, data, progres, jumlahHari: data.jumlahHari, suara, tutup: () => {} }),
+  };
+  renderPeta(isi, ctx);
+}
+
+async function mulaiApp() {
+  app.innerHTML = '<p class="memuat">Memuat peta…</p>';
+  try {
+    data = await muatLevel(level, (u) => fetch(u));
+  } catch (e) {
+    return pesanGagal();
+  }
+  render();
+}
+
+window.addEventListener('hashchange', render);
+mulaiApp();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('../sw.js').catch(() => {});
