@@ -431,6 +431,7 @@ for (const tanpaAuth of [false, true]) {
   const n5 = await href();
   cek('Belajar N5: ada Kana', n5.includes('#kana'));
   cek('Belajar: kanji dibuka di dalam app', n5.includes('#kanji'));
+  cek('Belajar: bicara dibuka di dalam app', n5.includes('#bicara') && !n5.some((h) => /bicara\.html/.test(h)));
   cek('Belajar: tidak ada tautan ke halaman lama untuk kanji/tulis', !n5.some((h) => /tulis\.html|fitur\/kanji\.html/.test(h)));
   await ctx.close();
   const b4 = await buka('N4', { hash: '#belajar' });
@@ -567,6 +568,35 @@ for (const tanpaAuth of [false, true]) {
   await b3.page.waitForSelector('.kj');
   cek('Kanji: N3 memuat 42 hari', (await b3.page.$$('.kj-hari')).length === 42);
   await b3.ctx.close();
+}
+
+// --- Bicara di dalam app: pilih hari, nilai sendiri (mic tidak ada di peramban uji), kata salah tercatat
+{
+  const { page, ctx, galat } = await buka('N5', { hash: '#bicara' });
+  await page.waitForSelector('#bc-hari');
+  cek('Bicara: nav Belajar tetap aktif', /Belajar/.test(await page.textContent('.nav a.aktif')));
+  cek('Bicara: tombol kata salah mati saat belum ada', await page.isDisabled('#bc-salah'));
+  await page.click('#bc-mulai-hari');
+  await page.waitForSelector('#bc-mic');
+  cek('Bicara: kartu menampilkan terjemahan dan kata target', /Pakai kata/.test(await page.textContent('.alur-badan')));
+  if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/bicara.png` });
+  await page.click('#bc-mic');
+  await page.click('#bc-manual');          // mic tak ada di peramban uji: pindah ke penilaian sendiri saat mendengarkan
+  await page.waitForSelector('#bc-belum');
+  cek('Bicara: tanpa mic jatuh ke penilaian sendiri dengan kalimat benar', !!(await page.$('.bc-benar')));
+  await page.click('#bc-belum');
+  for (let i = 0; i < 80 && !(await page.$('#bc-beres')); i++) {
+    await page.waitForSelector('#bc-manual, #bc-beres');
+    if (await page.$('#bc-beres')) break;
+    await page.click('#bc-manual'); await page.click('#bc-sudah');
+  }
+  cek('Bicara: layar selesai menampilkan ringkasan', /Selesai/.test(await page.textContent('.alur h1')) && /1<\/b> belum|belum/.test(await page.textContent('.hasil')));
+  await page.click('#bc-beres');
+  const salahTersimpan = await page.evaluate(() => localStorage.getItem('app_salah_v2:tes:N5'));
+  cek('Bicara: kata yang belum ingat masuk daftar salah', /\[".+"\]/.test(salahTersimpan || ''), String(salahTersimpan));
+  cek('Bicara: tombol kata salah aktif sekarang', !(await page.isDisabled('#bc-salah')));
+  cek('Bicara: tanpa galat JS', galat.length === 0, galat.join(' | '));
+  await ctx.close();
 }
 
 // --- Data gagal dimuat -> pesan ramah

@@ -7,7 +7,7 @@ export function renderBelajar(el, { level, kanaSelesai = 0, kanaTotal = 10 }) {
   el.innerHTML = `<div class="kepala"><h1>Pembelajaran</h1></div><div class="daftar">
     ${level === 'N5' ? tautan('#kana', 'Kana', `Hiragana, katakana, dakuten, dan lanjutan · ${kanaSelesai}/${kanaTotal} pelajaran`) : ''}
     ${tautan('#kanji', 'Kanji', `Kanji ${level}: urutan goresan, contoh kata, dan latihan tulis`)}
-    ${tautan('../fitur/bicara.html', 'Bicara', 'Ngobrol dengan suara')}</div>`;
+    ${tautan('#bicara', 'Bicara', 'Ucapkan kalimat contoh lewat mic')}</div>`;
 }
 
 /** Latihan: kuis dari kata yang sudah dibuka. `mulaiLatihan(opsi)` menjalankan kuis; `bahan(jenis, hari?)` memberi daftar kata. */

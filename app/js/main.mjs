@@ -15,6 +15,8 @@ import { renderKana, idSelesai } from './layar-kana.mjs';
 import { paketKana } from './kana.mjs';
 import { mulaiTulis } from './layar-tulis.mjs';
 import { renderKanji, bukaRincian } from './layar-kanji.mjs';
+import { renderBicara, mulaiBicara } from './layar-bicara.mjs';
+import { siapkanKartu } from './bicara-app.mjs';
 import { kanjiPerHari, rincianKanji, daftarTulis } from './kanji.mjs';
 import { wajibHari } from './layar-peta.mjs';
 
@@ -161,13 +163,34 @@ function tampilKanji(isi) {
   }, () => { isi.innerHTML = '<div class="pesan"><h1>Gagal memuat kanji</h1><p>Cek koneksi internet, lalu coba lagi.</p></div>'; });
 }
 
+let bicaraMod = null, kartuBicaraCache = null;
+const muatBicara = () => bicaraMod ? Promise.resolve(bicaraMod) : Promise.all([import('../../aset/bicara.mjs'), import('../../aset/bicara-mic.mjs')]).then(([a, b]) => { bicaraMod = { terbaik: a.terbaik, entriCocok: a.entriCocok, dengar: b.dengar }; return bicaraMod; });
+
+function tampilBicara(isi, hariBuka) {
+  isi.innerHTML = '<p class="memuat">Memuat…</p>';
+  muatBicara().then((B) => {
+    if ((location.hash || '') !== '#bicara') return;
+    kartuBicaraCache = kartuBicaraCache || siapkanKartu(data.semua.filter((e) => e.jenis === 'kotoba'));
+    renderBicara(isi, {
+      kartu: kartuBicaraCache, hariBuka, salahDaftar: () => salah.daftar(),
+      mulai: async (judul, daftar) => {
+        if (!daftar.length) return;
+        suara.bukaKunci();
+        await mulaiBicara(app, { judul, daftar, suara, B, catat: (kata, benar) => { if (!benar) salah.tambah(kata); } });
+        dorongKeAkun(); render();
+      },
+    });
+  }, () => { isi.innerHTML = '<div class="pesan"><h1>Gagal memuat Bicara</h1><p>Cek koneksi internet, lalu coba lagi.</p></div>'; });
+}
+
 function render() {
   if (!data) return;
   const layar = (location.hash || '#peta').slice(1);
-  const isi = rangka(layar === 'kana' || layar === 'kanji' ? 'belajar' : NAV.some(([h]) => h === layar) ? layar : 'peta');
+  const isi = rangka(layar === 'kana' || layar === 'kanji' || layar === 'bicara' ? 'belajar' : NAV.some(([h]) => h === layar) ? layar : 'peta');
   if (layar === 'kana') return tampilKana(isi);
   if (layar === 'kanji') return tampilKanji(isi);
   const hariBuka = Math.max(0, Math.min(data.jumlahHari, nomorHari(mulai, hariEfektifTeks())));
+  if (layar === 'bicara') return tampilBicara(isi, hariBuka);
   if (layar === 'belajar') {
     const kanaSelesai = level === 'N5' && kanaData ? idSelesai(kanaData.pelajaran, progresKana).length : 0;
     if (level === 'N5' && !kanaData) muatKana().then(() => { if ((location.hash || '') === '#belajar') render(); }, () => {});
