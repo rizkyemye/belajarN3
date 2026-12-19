@@ -15,6 +15,8 @@ import { renderKana, idSelesai } from './layar-kana.mjs';
 import { paketKana } from './kana.mjs';
 import { mulaiTulis } from './layar-tulis.mjs';
 import { renderKanji, bukaRincian } from './layar-kanji.mjs';
+import { mulaiUjian } from './layar-ujian.mjs';
+import { susunUjian } from './ujian.mjs';
 import { renderBicara, mulaiBicara } from './layar-bicara.mjs';
 import { siapkanKartu } from './bicara-app.mjs';
 import { kanjiPerHari, rincianKanji, daftarTulis } from './kanji.mjs';
@@ -199,7 +201,12 @@ function render() {
   if (layar === 'pustaka') return renderPustaka(isi, { data, sampai: hariBuka });
   if (layar === 'latihan') {
     return renderLatihan(isi, {
-      sampai: hariBuka, jumlahSalah: salah.daftar().length,
+      sampai: hariBuka, jumlahSalah: salah.daftar().length, level,
+      mulaiUjian: async () => {
+        suara.bukaKunci();
+        await mulaiUjian(app, { level, ujian: susunUjian(data, level, hariBuka), suara, salahkan: (k) => salah.tambah(k) });
+        dorongKeAkun(); render();
+      },
       bahan: (jenis, h) => {
         const kotoba = (n) => data.hari(n).kotoba;
         if (jenis === 'salah') { const s = new Set(salah.daftar()); return data.semua.filter((k) => s.has(k.front)); }
