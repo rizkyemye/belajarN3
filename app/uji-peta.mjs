@@ -171,6 +171,7 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   await page.click('#ke-peta');
   await page.waitForSelector('.node');
   cek('Peta: node Hari 3 hijau setelah beres', (await page.getAttribute('[data-hari="3"]', 'data-status')) === 'selesai');
+  cek('Peta: runtun harian tampil', /\d+ hari beruntun/.test(await page.textContent('#runtun')));
   cek('Alur: tanpa galat JS', galat.length === 0, galat.join(' | '));
   await ctx.close();
 }
@@ -616,8 +617,9 @@ for (const tanpaAuth of [false, true]) {
     await page.waitForSelector('#mulai-ujian');
     cek('Ujian: intro menyebut bagian dan syarat lulus', /Kosakata/.test(await page.textContent('.alur')) && /60%/.test(await page.textContent('.alur')));
     await page.click('#mulai-ujian');
-    for (let b = 0; b < 3; b++) {
-      await page.waitForSelector('#mulai-bagian');
+    for (let b = 0; ; b++) {
+      await page.waitForSelector('#mulai-bagian, #selesai-ujian');
+      if (await page.$('#selesai-ujian')) break;
       await page.click('#mulai-bagian');
       for (;;) {
         await page.waitForSelector('.soal');
@@ -633,7 +635,7 @@ for (const tanpaAuth of [false, true]) {
   await jalankan((b) => b);
   await page.waitForSelector('#selesai-ujian');
   cek('Ujian: semua benar = lulus simulasi', /Lulus simulasi/.test(await page.textContent('.alur h1')));
-  cek('Ujian: ringkasan per bagian', (await page.$$('.ujian-bagian li')).length === 3);
+  cek('Ujian: ringkasan per bagian', (await page.$$('.ujian-bagian li')).length >= 3);
   if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/ujian-hasil.png` });
   await page.click('#selesai-ujian');
   cek('Ujian: kembali ke menu', !!(await page.$('#lat-ujian')) && !(await page.$('.alur')));
@@ -678,6 +680,30 @@ for (const tanpaAuth of [false, true]) {
   await page.waitForSelector('#jam-pengingat');
   cek('Pengingat: jam dipulihkan setelah muat ulang', (await page.inputValue('#jam-pengingat')) === '06:45');
   cek('Pengingat: tanpa galat JS', galat.length === 0, galat.join(' | '));
+  await ctx.close();
+}
+
+// --- Latihan mendengar: kalimat diputar, pilih terjemahan; tanpa dukungan suara tombolnya mati
+{
+  const prog = {};
+  for (const h of [1, 2, 3, 4]) prog[h] = langkahWajib(h, { adaBunpou: true, adaDokkai: true });
+  const { page, ctx, galat } = await buka('N5', { mulaiHariLalu: 4, progres: prog, hash: '#latihan' });
+  await page.waitForSelector('#lat-dengar');
+  if (await page.isDisabled('#lat-dengar')) {
+    cek('Dengar: tanpa dukungan suara tombol mati dengan keterangan', /tidak didukung/.test(await page.textContent('#lat-dengar')));
+  } else {
+    await page.click('#lat-dengar');
+    await page.waitForSelector('.soal[data-tipe="dengar"]');
+    cek('Dengar: ada tombol putar dan teks Jepang tidak tampil di soal', !!(await page.$('#putar')) && !/です|ます/.test(await page.textContent('.tanya')));
+    if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/dengar.png` });
+    for (let i = 0; i < 10; i++) {
+      const b = await page.evaluate(() => Number(document.querySelector('.soal').dataset.benar));
+      await page.click(`.opsi[data-i="${b}"]`); await page.click('#lanjut-soal');
+    }
+    cek('Dengar: hasil tampil setelah 10 soal', /Latihan mendengar selesai/.test(await page.textContent('.alur h1')));
+    await page.click('#selesai-latihan');
+  }
+  cek('Dengar: tanpa galat JS', galat.length === 0, galat.join(' | '));
   await ctx.close();
 }
 

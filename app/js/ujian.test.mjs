@@ -57,3 +57,33 @@ test('sisaDetik tidak pernah negatif', () => {
   assert.equal(sisaDetik(1000, 60, 1000 + 20000), 40); assert.equal(sisaDetik(1000, 60, 1000 + 99000), 0);
   assert.ok(BATAS_BAGIAN > 0.31 && BATAS_BAGIAN < 0.32);
 });
+
+import { soalIsian } from './ujian.mjs';
+const bi = (front, jp, id = 'x') => ({ front, jenis: 'bunpou', day: 1, back: `arti\n\n【Contoh Kalimat】\n${jp}\n(${id})` });
+const kolamI = [bi('〜について', '日本の歴史について調べる。'), bi('〜べきだ', '約束は守るべきだ。'), bi('〜ように', '忘れないようにメモする。'), bi('〜ながら', '歌いながら歩く。'), bi('〜ので', '雨なので行かない。')];
+test('soalIsian: kalimat dengan bagian pola dikosongkan, pilihan berisi pola benar dan 3 pola yang tak cocok', () => {
+  const s = soalIsian(kolamI[0], kolamI, () => 0.4);
+  assert.equal(s.tipe, 'bunpou-isian'); assert.equal(s.tanya, '日本の歴史＿＿＿調べる。');
+  assert.equal(s.pilihan[s.benar], 'について'); assert.equal(new Set(s.pilihan).size, 4);
+  for (const p of s.pilihan) if (p !== 'について') assert.ok(!'日本の歴史について調べる。'.includes(p));
+  assert.equal(s.contoh, '日本の歴史について調べる。');
+});
+test('soalIsian: pola yang tak ditemukan di kalimat contoh -> null', () => {
+  assert.equal(soalIsian(bi('〜ばかり', '何も関係ない文。'), kolamI), null);
+});
+test('susunUjian: bagian tata bahasa memuat soal isian bila datanya mendukung', () => {
+  const d = dataPalsu(20);
+  const asli = d.hari;
+  d.hari = (n) => { const x = asli(n); return { ...x, bunpou: x.bunpou.map((b) => { const i = Number(b.front.replace(/\D/g, '')), kk = 'あいうえおかきくけこさしすせそたちつてと', f = kk[i % 20] + kk[(i * 7 + 3) % 20] + kk[(i * 3 + 5) % 20]; return { ...b, front: '〜' + f, back: b.back.replace(/JP (\S+)/, 'これは' + f + 'です。') }; }) }; };
+  const u = susunUjian(d, 'N3', 20);
+  assert.ok(u.bagian[1].paket.some((s) => s.tipe === 'bunpou-isian'));
+  assert.ok(u.bagian[1].paket.some((s) => s.tipe === 'bunpou'));
+});
+
+test('susunUjian: opsi dengar menambah bagian mendengar di akhir', () => {
+  const d = dataPalsu(20);
+  assert.equal(susunUjian(d, 'N3', 20).bagian.length, 3);
+  const u = susunUjian(d, 'N3', 20, Math.random, { dengar: true });
+  assert.deepEqual(u.bagian.map((b) => b.id), ['goi', 'bunpou', 'dokkai', 'dengar']);
+  assert.equal(u.bagian[3].detik, 720); assert.ok(u.bagian[3].paket.every((s) => s.tipe === 'dengar'));
+});
