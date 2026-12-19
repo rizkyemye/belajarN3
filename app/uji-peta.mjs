@@ -479,6 +479,67 @@ for (const tanpaAuth of [false, true]) {
   await b4.ctx.close();
 }
 
+// --- Latihan tulis kana: demo urutan, jiplak, tulis tanpa panduan, penilaian
+{
+  const { page, ctx, galat } = await buka('N5', { hash: '#kana' });
+  await page.waitForSelector('.pelajaran');
+  cek('Tulis: tombol tulis hanya di pelajaran yang terbuka', (await page.$$('.tulis-pel')).length === 1);
+  await page.click('.tulis-pel[data-id="1"]');
+  await page.waitForSelector('#mulai-tulis');
+  cek('Tulis: demo menampilkan goresan bernomor', (await page.$$('.papan .nomor text')).length >= 1 && /urutan/i.test(await page.textContent('.tulis .kecil')));
+  if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/tulis-demo.png` });
+  const gambar = async (acak) => {       // gambar tepat di atas panduan (atau coret-coret bila acak)
+    const goresan = await page.evaluate(() => {
+      const k = document.querySelector('#kanvas').getBoundingClientRect();
+      return [...document.querySelectorAll('.panduan path')].map((p) => {
+        const n = p.getTotalLength(), a = [];
+        for (let l = 0; l <= n; l += 3) { const t = p.getPointAtLength(l); a.push([k.left + (t.x / 109) * k.width, k.top + (t.y / 109) * k.height]); }
+        return a;
+      });
+    });
+    const pakai = acak ? [goresan[0].slice(0, 2)] : goresan;
+    for (const g of pakai) {
+      await page.mouse.move(g[0][0], g[0][1]); await page.mouse.down();
+      for (const [x, y] of g.slice(1)) await page.mouse.move(x, y);
+      if (acak) await page.mouse.move(g[0][0] + 1, g[0][1] + 1);
+      await page.mouse.up();
+    }
+  };
+  // percobaan gagal dulu: coretan pendek -> pesan jumlah goresan -> Lewati
+  await page.click('#mulai-tulis');
+  await page.waitForSelector('#kanvas');
+  await gambar(true);
+  await page.click('#periksa');
+  cek('Tulis: coretan asal ditolak dengan petunjuk', /Jumlah goresan|Kemiripan/.test(await page.textContent('#umpan-tulis')) && !!(await page.$('#lewati')));
+  if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/tulis-gagal.png` });
+  await page.click('#lewati');                         // huruf pertama dilewati -> hasil akhir "selesai", bukan "rapi"
+  for (let i = 1; i < 15; i++) {
+    await page.click('#mulai-tulis'); await page.waitForSelector('#kanvas');
+    await gambar(false); await page.click('#periksa');
+    if (i === 1) cek('Tulis: jiplak tepat lulus', /Bagus/.test(await page.textContent('#umpan-tulis')), await page.textContent('#umpan-tulis'));
+    await page.click('#lanjut-tulis');
+    await page.waitForSelector('#kanvas');
+    cek(`Tulis ${i}: putaran tanpa panduan menyembunyikan garis`, await page.isHidden('.panduan'));
+    await gambar(false); await page.click('#periksa'); await page.click('#lanjut-tulis');
+  }
+  cek('Tulis: huruf yang dilewati = latihan selesai (bukan rapi)', /Latihan selesai/.test(await page.textContent('.alur h1')));
+  await page.click('#selesai-tulis');
+  cek('Tulis: belum ditandai sudah karena ada yang dilewati', !(await page.$('.tulis-pel.beres')));
+  // ulang penuh dan lulus semua
+  await page.click('.tulis-pel[data-id="1"]');
+  for (let i = 0; i < 15; i++) {
+    await page.click('#mulai-tulis'); await page.waitForSelector('#kanvas');
+    await gambar(false); await page.click('#periksa'); await page.click('#lanjut-tulis'); await page.waitForSelector('#kanvas');
+    await gambar(false); await page.click('#periksa'); await page.click('#lanjut-tulis');
+  }
+  cek('Tulis: semua lulus = Tulisanmu rapi', /rapi/.test(await page.textContent('.alur h1')));
+  await page.click('#selesai-tulis');
+  cek('Tulis: pelajaran ditandai sudah ditulis', !!(await page.$('.tulis-pel.beres')));
+  cek('Tulis: progres tersimpan', /tulis/.test((await page.evaluate(() => localStorage.getItem('app_kana_v2:tes:N5'))) || ''));
+  cek('Tulis: tanpa galat JS', galat.length === 0, galat.join(' | '));
+  await ctx.close();
+}
+
 // --- Data gagal dimuat -> pesan ramah
 {
   const { page, ctx } = await buka('N3', { gagalData: true });

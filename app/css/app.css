@@ -200,3 +200,18 @@ details.baris-kata .rumus,details.baris-kata .contoh,details.baris-kata .teks-ba
 .pelajaran.beres .no{background:#d7ffb8;color:#58a700}
 .pelajaran.terkunci{opacity:.55;cursor:default}.pelajaran.terkunci .no{background:var(--abu)}
 .pelajaran .isi-pel b{display:block}.pelajaran .isi-pel small{color:var(--redup);font-weight:700}
+
+/* Latihan tulis kana */
+.baris-pel{display:flex;gap:8px;align-items:stretch}.baris-pel .pelajaran{flex:1;min-width:0}
+.tulis-pel{flex:none;width:64px;border:2px solid var(--abu);box-shadow:0 3px 0 var(--abu);border-radius:14px;background:#fff;font:inherit;font-size:20px;font-weight:900;color:var(--biru-b);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tulis-pel small{font-size:10px;color:var(--redup);font-weight:700}.tulis-pel.beres{background:#d7ffb8;border-color:#a5ed6e}
+.tulis{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:0}
+.papan{position:relative;width:min(100%,300px,42vh);aspect-ratio:1/1;border:2px dashed #c9d3e0;border-radius:20px;background:#fffdf8;flex:none}
+.papan svg,.papan canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:20px}
+.papan canvas{touch-action:none;z-index:3}
+.papan .panduan{z-index:1;pointer-events:none}.papan .panduan path{fill:none;stroke:#bcc8f5;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.papan .panduan.sembunyi{visibility:hidden}.papan .nomor{z-index:2;pointer-events:none}
+.papan .nomor circle{fill:#1cb0f6}.papan .nomor text{fill:#fff;font-size:5px;font-weight:800}
+.tulis .info{text-align:center}.tulis .info b{font-size:22px;display:block}.tulis .info small{color:var(--redup);font-weight:700}
+.umpan-tulis{min-height:44px;text-align:center;font-weight:800;padding:8px 12px;border-radius:12px}
+.umpan-tulis.ok{background:#d7ffb8;color:#3b7d00}.umpan-tulis.gagal{background:#ffdfe0;color:#b02a2a}

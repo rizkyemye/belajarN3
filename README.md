@@ -234,3 +234,4 @@ node app/uji-peta.mjs                                 # uji layar (butuh Playwri
 
 ## Kursus Kana (N5)
 Tab Belajar → Kana (hanya N5): 10 pelajaran berurutan. Hiragana 3 hari, dakuten & handakuten, gabungan kecil (きゃ, っ), katakana 3 hari, dakuten & handakuten katakana, dan katakana lanjutan (ファ, ティ, ー, ッ). Tiap pelajaran = kartu huruf (Ingat/Lupa) + kuis 12 soal (lulus ≥70%); pelajaran berikutnya terbuka setelah yang sebelumnya lulus. Progres disimpan lokal dan disinkron ke akun (kunci `kana:N` di `progres_v2`). Data dibangun dengan `node tools/bangun-kana.mjs` → `aset/v2/kana-n5.json`.
+Latihan tulis kana: tombol ✎ di tiap pelajaran Kana (hiragana/katakana dasar dan dakuten). Urutan goresan bernomor, jiplak panduan, lalu tulis sendiri tanpa panduan; dinilai dari kemiripan dengan garis panduan dan jumlah goresan (`app/js/tulis.mjs`). Pelajaran gabungan kecil dan katakana lanjutan belum punya data goresan.
