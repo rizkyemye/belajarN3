@@ -276,7 +276,7 @@ body.gerbang .n3-pesan{font-size:.88rem !important}
       if (["N5", "N4", "N3"].indexOf(lv) < 0) lv = "N3";
       if (!sudahDialihkan) {
         sudahDialihkan = true;
-        try { location.replace(kembali || "../" + lv.toLowerCase() + "/"); } catch (e) {}
+        try { location.replace(kembali || "../app/?lv=" + lv); } catch (e) {}
         /* kalau pengalihan diblokir, beri tombol supaya tidak mentok */
         var wadah2 = document.getElementById("kotakLogin");
         if (wadah2) {

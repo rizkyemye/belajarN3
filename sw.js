@@ -2,8 +2,8 @@
    Aturan: jaringan DULU (selalu ambil yang terbaru), simpanan hanya cadangan kalau offline.
    Jadi setelah situs diperbarui, tidak ada risiko tampil versi lama.
    Hanya GET satu situs; panggilan ke Supabase / CDN tidak disentuh. */
-const VERSI = 'belajarn3-v10';
-const INTI = ['./', './index.html', './beranda-lama.html', './n3/index.html', './app/index.html', './fitur/login.html', './aset/logo.svg', './manifest.webmanifest'];
+const VERSI = 'belajarn3-v11';
+const INTI = ['./', './index.html', './app/index.html', './fitur/login.html', './aset/logo.svg', './manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
@@ -32,6 +32,6 @@ self.addEventListener('fetch', (e) => {
         if (res && res.ok) { const salin = res.clone(); caches.open(VERSI).then((c) => c.put(req, salin)); }
         return res;
       })
-      .catch(() => caches.match(req).then((s) => s || (req.mode === 'navigate' ? caches.match('./n3/index.html') : Response.error())))
+      .catch(() => caches.match(req).then((s) => s || (req.mode === 'navigate' ? caches.match('./app/index.html') : Response.error())))
   );
 });

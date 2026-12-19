@@ -20,7 +20,7 @@
 | 🌸 **Banner & sapaan** | sapaan otomatis sesuai waktu (おはよう / こんにちは / こんばんは) + pesan harian; nama diambil dari halaman *Mulai dari sini* |
 | 📅 **Kalender** | hari konsisten (streak), jumlah hari belajar bulan ini, total jam, target 20 jam, hitung mundur ke JLPT berikutnya (Minggu pertama Juli / Desember, dihitung otomatis) |
 | 🗓️ **Strip hari & kartu tugas** | strip 7 hari yang bisa digeser (di HP) + **5 kartu tugas** hari ini: Sesi · Bunpou · Dokkai · **Kuis** · Motivasi; yang belum selesai berlatar merah, yang selesai hijau + centang ✓, dan kalau semua beres muncul **“✓ Hari ini sudah selesai!”**. Tiap kartu juga bilang *“masih ada N hari yang … belum dikerjakan”* |
-| 🎯 **Level terpisah** | waktu daftar wajib pilih **N5 / N4 / N3** — masing-masing punya halamannya sendiri (`n5/` · `n4/` · `n3/`), tersimpan di akun, dan tidak ada fitur ganti-ganti level |
+| 🎯 **Level terpisah** | waktu daftar wajib pilih **N5 / N4 / N3** — semuanya dibuka lewat satu aplikasi di `app/` (tingkat dipilih di tab Profil), tersimpan di akun, dan tidak ada fitur ganti-ganti level |
 | ✍️ **Tulis (kana & kanji)** | `tulis.html` — **(a) 🃏 Kartu hafalan kana** (khusus N5): 71 kana hiragana & katakana, ketuk untuk membalik, 🔁 Belum ingat / ✅ Sudah ingat + penghitung hafal; **(b) ✍️ Latihan tulis**: tulis pakai jari dengan panduan **urutan goresan** (KanjiVG), tombol *Cara tulis* (animasi), 🔊 dengar |
 | 🈳 **Tulis Kanji per tingkat** | kanji yang muncul **sesuai tingkat akun** (N5 168 · N4 220 · N3 437 kanji), ada **pemilih “Hari belajar”** supaya sama dengan tab 漢字 Kanji hari itu, lengkap **音読み / 訓読み / arti + kosakata terkait** |
 | 📖 **Belajar** | **2.350 kartu** dari 58 hari materi (31 hari tema harian + **Hari 32–38: set kosakata ujian N3, 50 kata per hari**) — kosakata + contoh kalimat **berfurigana**, 3 sesi per hari, tombol nilai *Belum ingat / Sudah ingat*, timer belajar otomatis |
@@ -114,7 +114,6 @@ Semua jalan di HP **dan desktop**: tampilan responsif (satu kolom di HP, banyak 
 
 ```
 index.html            pintu masuk: langsung mengarah ke app/ (peta belajar)
-beranda-lama.html     halaman utama lama (5 tab), masih bisa dibuka
 mulai.html            halaman "Mulai dari sini" (nama · target harian · tes 10 soal)
 kredit.html           cara pakai, sumber data & lisensi, keterangan data pribadi
 app.js                logika flashcard, bunpou, tab & kalender
@@ -155,7 +154,7 @@ schema-reset.sql      fungsi kode pemulihan (fitur lupa sandi)
 1. Buka **[rizkyemye.github.io/belajarN3](https://rizkyemye.github.io/belajarN3/)**
 2. Klik **Daftar Baru** — bikin username + sandi (nggak perlu email)
 3. **Simpan kode pemulihannya** (dikasih sekali waktu daftar) — buat jaga-jaga kalau lupa sandi
-4. Buka halaman **[Mulai dari sini](https://rizkyemye.github.io/belajarN3/fitur/mulai.html)** — isi nama, pilih target harian, kerjakan tes kecil 10 soal
+4. Buka **[aplikasinya](https://rizkyemye.github.io/belajarN3/app/)**, masuk atau daftar, lalu pilih tingkat dan mulai dari Hari 1
 5. Mulai belajar: 1 hari = 1 materi baru. Kuis jam 17:00, dan keesokan harinya cek **Review Kosakata** — kata yang lambat atau salah akan muncul di sana
 
 ---
