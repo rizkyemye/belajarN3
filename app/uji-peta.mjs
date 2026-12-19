@@ -72,7 +72,7 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
 // --- N3, hari 13, hari 10 tertinggal
 {
   const prog = {};
-  const wajib = (h) => langkahWajib(h, { adaBunpou: h <= 35, adaDokkai: false });
+  const wajib = (h) => langkahWajib(h, { adaBunpou: h <= 35, adaDokkai: true });
   for (const h of [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12]) prog[h] = wajib(h);
   const { page, ctx, galat } = await buka('N3', { progres: prog });
   await page.waitForSelector('.node', { timeout: 5000 }).catch(() => {});
@@ -88,7 +88,7 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   await page.click('[data-hari="13"]', { force: true });
   await page.waitForSelector('.lembar', { timeout: 3000 }).catch(() => {});
   cek('N3: ketuk node membuka lembar hari 13', /Hari 13/.test((await page.textContent('.lembar').catch(() => '')) || ''));
-  cek('N3: lembar berisi 6 langkah', (await page.locator('.lembar .langkah').count()) === 6, String(await page.locator('.lembar .langkah').count()));
+  cek('N3: lembar berisi 7 langkah', (await page.locator('.lembar .langkah').count()) === 7, String(await page.locator('.lembar .langkah').count()));
   cek('N3: tanpa error halaman dari app/', galat.filter((m) => !/supabase/i.test(m)).length === 0, galat.join(' | '));
   await ctx.close();
 }
@@ -151,6 +151,15 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
     cek('Bunpou: rumus pola tampil', !!(await page.$('.kartu-kata .rumus')) && /\+/.test(await page.textContent('.kartu-kata .rumus')));
     while (await page.$('#paham')) await page.click('#paham');
     await page.click('#lanjut-hasil');
+  }
+  if (/Dokkai/.test(await page.textContent('.alur h1'))) {     // N3 kini punya dokkai tiap hari
+    await page.click('#mulai'); await page.click('#mulai-soal');
+    for (let i = 0; i < 3; i++) {
+      const b = await page.evaluate(() => Number(document.querySelector('.soal').dataset.benar));
+      await page.click(`.opsi[data-i="${b}"]`); await page.click('#lanjut-soal');
+    }
+    await page.click('#lanjut-hasil');
+    await page.click('#lanjut-hasil').catch(() => {});
   }
   cek('Alur: kuis harian dimulai', /Kuis harian/.test(await page.textContent('.alur h1')));
   await page.click('#mulai');
@@ -338,7 +347,7 @@ for (const [width, height, nama] of IPHONE) {
 
 // --- Desktop
 for (const [width, height] of [[1024, 768], [1280, 800], [1440, 900], [1920, 1080]]) {
-  const { page, ctx } = await buka('N3', { ukuran: { width, height }, progres: { 1: langkahWajib(1, { adaBunpou: true, adaDokkai: false }) } });
+  const { page, ctx } = await buka('N3', { ukuran: { width, height }, progres: { 1: langkahWajib(1, { adaBunpou: true, adaDokkai: true }) } });
   await page.waitForSelector('.node', { timeout: 5000 }).catch(() => {});
   const u = await page.evaluate(() => {
     const r = (q) => { const e = document.querySelector(q); if (!e) return null; const b = e.getBoundingClientRect(); return { l: b.left, r: b.right, t: b.top, b: b.bottom, w: b.width }; };
@@ -350,7 +359,7 @@ for (const [width, height] of [[1024, 768], [1280, 800], [1440, 900], [1920, 108
   cek(`${sel}: tanpa gulir horizontal`, u.lebarDok <= u.iw);
   cek(`${sel}: menu di sisi kiri`, u.nav && u.nav.l < 40 && u.nav.w < 320 && u.nav.t < 60, JSON.stringify(u.nav));
   cek(`${sel}: panel hari ini di kanan`, u.panel && u.peta && u.panel.l >= u.peta.r - 1 && /Hari 13/.test(u.teksPanel), JSON.stringify(u.panel));
-  cek(`${sel}: panel berisi 6 langkah hari ini`, u.langkah === 6, String(u.langkah));
+  cek(`${sel}: panel berisi 7 langkah hari ini`, u.langkah === 7, String(u.langkah));
   cek(`${sel}: tanpa tirai/lembar bawah`, !u.tirai);
   await page.click('[data-hari="1"]', { force: true });
   const teks1 = (await page.textContent('#panel h1')).trim();
