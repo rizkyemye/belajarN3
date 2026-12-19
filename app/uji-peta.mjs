@@ -599,6 +599,67 @@ for (const tanpaAuth of [false, true]) {
   await ctx.close();
 }
 
+// --- Simulasi ujian: terkunci sebelum Hari 3, tiga bagian berwaktu, penilaian, pembahasan, waktu habis
+{
+  const prog = {};
+  for (const h of [1, 2, 3, 4]) prog[h] = langkahWajib(h, { adaBunpou: true, adaDokkai: true });
+  const baru = await buka('N5', { mulaiHariLalu: 1, hash: '#latihan' });
+  await baru.page.waitForSelector('#lat-ujian');
+  cek('Ujian: terkunci sebelum Hari 3', await baru.page.isDisabled('#lat-ujian'));
+  await baru.ctx.close();
+  const { page, ctx, galat } = await buka('N5', { mulaiHariLalu: 4, progres: prog, hash: '#latihan' });
+  await page.waitForSelector('#lat-ujian');
+  cek('Ujian: terbuka setelah Hari 3', !(await page.isDisabled('#lat-ujian')));
+  const salahLokal = () => page.evaluate(() => localStorage.getItem('app_salah_v2:tes:N5'));
+  const jalankan = async (jawab) => {          // jawab(benar) -> indeks yang diklik
+    await page.click('#lat-ujian');
+    await page.waitForSelector('#mulai-ujian');
+    cek('Ujian: intro menyebut bagian dan syarat lulus', /Kosakata/.test(await page.textContent('.alur')) && /60%/.test(await page.textContent('.alur')));
+    await page.click('#mulai-ujian');
+    for (let b = 0; b < 3; b++) {
+      await page.waitForSelector('#mulai-bagian');
+      await page.click('#mulai-bagian');
+      for (;;) {
+        await page.waitForSelector('.soal');
+        if (process.env.FOTO && b === 2) await page.screenshot({ path: `${process.env.FOTO}/ujian-dokkai.png` });
+        const benar = await page.evaluate(() => Number(document.querySelector('.soal').dataset.benar));
+        await page.click(`.opsi[data-i="${jawab(benar)}"]`);
+        const akhir = /Selesai bagian/.test(await page.textContent('#lanjut-ujian'));
+        await page.click('#lanjut-ujian');
+        if (akhir) break;
+      }
+    }
+  };
+  await jalankan((b) => b);
+  await page.waitForSelector('#selesai-ujian');
+  cek('Ujian: semua benar = lulus simulasi', /Lulus simulasi/.test(await page.textContent('.alur h1')));
+  cek('Ujian: ringkasan per bagian', (await page.$$('.ujian-bagian li')).length === 3);
+  if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/ujian-hasil.png` });
+  await page.click('#selesai-ujian');
+  cek('Ujian: kembali ke menu', !!(await page.$('#lat-ujian')) && !(await page.$('.alur')));
+  const s1 = await salahLokal();
+  cek('Ujian: tanpa kesalahan tidak menambah kata salah', !s1 || s1 === '[]', String(s1));
+  await jalankan((b) => (b + 1) % 4);
+  await page.waitForSelector('#lihat-salah');
+  cek('Ujian: semua salah = belum lulus', /Belum lulus/.test(await page.textContent('.alur h1')));
+  await page.click('#lihat-salah');
+  cek('Ujian: pembahasan menampilkan jawaban benar', (await page.$$('.ujian-bahas li')).length > 10 && (await page.$$('.benar-teks')).length > 10);
+  await page.click('#tutup-bahas');
+  cek('Ujian: kosakata yang salah masuk daftar salah', /\["/.test((await salahLokal()) || ''));
+  // waktu habis: jam dimajukan melewati batas bagian pertama
+  await page.clock.install();
+  await page.click('#lat-ujian'); await page.click('#mulai-ujian'); await page.click('#mulai-bagian');
+  await page.waitForSelector('.soal');
+  await page.click('.opsi[data-i="0"]'); await page.click('#lanjut-ujian');
+  await page.clock.fastForward('20:30');
+  await page.waitForSelector('#mulai-bagian');
+  cek('Ujian: waktu habis memindahkan ke bagian berikutnya', /Tata bahasa/.test(await page.textContent('.alur h1')));
+  await page.click('.tutup');
+  cek('Ujian: tutup di tengah ujian kembali ke menu', !!(await page.$('#lat-ujian')) && !(await page.$('.alur')));
+  cek('Ujian: tanpa galat JS', galat.length === 0, galat.join(' | '));
+  await ctx.close();
+}
+
 // --- Data gagal dimuat -> pesan ramah
 {
   const { page, ctx } = await buka('N3', { gagalData: true });

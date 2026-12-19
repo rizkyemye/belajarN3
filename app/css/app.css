@@ -229,3 +229,11 @@ details.baris-kata .rumus,details.baris-kata .contoh,details.baris-kata .teks-ba
 .bc-benar{border:2px solid var(--abu);border-radius:14px;padding:10px 14px;font-size:20px;line-height:1.8}.bc-benar .redup{display:block;line-height:1.2}
 .bc-status{font-weight:900;font-size:20px;color:#ea2b2b}.bc-status.ok{color:#58a700}
 .bc-suara{height:38px;margin-top:6px;font-size:13px;width:auto;padding:0 14px}
+/* Simulasi ujian */
+.ujian-waktu{font-variant-numeric:tabular-nums;font-size:18px;min-width:56px;text-align:right}.ujian-waktu.mepet{color:#ea2b2b}
+.ujian-bagian{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;text-align:left}
+.ujian-bagian li{border:2px solid var(--abu);border-radius:12px;padding:8px 12px}.ujian-bagian li b{display:block}.ujian-bagian li small{color:var(--redup);font-weight:700}
+.ujian-bagian li.ok{border-color:#9fe870}.ujian-bagian li.gagal{border-color:#ffb3b3}
+.opsi.dipilih{border-color:var(--biru);background:#ddf4ff}
+.ujian-bahas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}.ujian-bahas li{border:2px solid var(--abu);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.salah-teks{color:#ea2b2b;font-weight:900}.benar-teks{color:#58a700;font-weight:900}
