@@ -63,3 +63,26 @@ test('selisihHari: selisih hari kalender, tahan pergantian jam musim', () => {
   assert.equal(selisihHari(new Date(2026, 11, 19), new Date(2027, 6, 4)), 197);
   assert.equal(selisihHari(new Date(2026, 2, 28), new Date(2026, 3, 1)), 4);
 });
+
+import { tataLetak } from './peta.mjs';
+
+test('tataLetak: semua node dan labelnya muat di lebar 320..520', () => {
+  for (const lebar of [320, 360, 375, 390, 402, 414, 430, 520]) {
+    const pos = tataLetak(40, lebar);
+    assert.equal(pos.length, 40);
+    for (const { cx } of pos) {
+      const s = 84;                                   // node terbesar (ujian)
+      assert.ok(cx - s / 2 >= 0 && cx + s / 2 <= lebar, `node keluar di lebar ${lebar}: cx=${cx}`);
+      const kiri = cx > lebar / 2;                    // label di sisi berlawanan
+      const tepiLabel = kiri ? cx - 46 / 2 - 10 - 96 : cx + 46 / 2 + 10 + 96;
+      assert.ok(kiri ? tepiLabel >= 0 : tepiLabel <= lebar, `label keluar di lebar ${lebar}: cx=${cx}`);
+    }
+  }
+});
+
+test('tataLetak: baris berjarak tetap dan simpangan membesar mengikuti lebar', () => {
+  const a = tataLetak(5, 320), b = tataLetak(5, 430);
+  assert.equal(b[1].cy - b[0].cy, 84);
+  const sim = (p, l) => Math.max(...p.map((x) => Math.abs(x.cx - l / 2)));
+  assert.ok(sim(b, 430) > sim(a, 320));
+});

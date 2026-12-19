@@ -5,7 +5,7 @@ import { ujianBerikut, nomorHari, selisihHari } from './peta.mjs';
 import { buatSuara } from './suara.mjs';
 import { bolehGerak } from './gerak.mjs';
 import { renderPeta } from './layar-peta.mjs';
-import { bukaLembar } from './lembar-hari.mjs';
+import { bukaLembar, isiPanel } from './lembar-hari.mjs';
 import { renderPustaka, renderLatihan, renderProfil } from './layar-lain.mjs';
 
 const app = document.getElementById('app');
@@ -40,6 +40,7 @@ if (!mulai) { mulai = hariEfektifTeks(); tulis(kunci('app_mulai_v2'), mulai); }
 const progres = bukaProgres(simpananLokal(kunci('app_progres_v2')));
 
 let data = null;
+const lebarDesktop = window.matchMedia('(min-width: 900px)');
 
 const NAV = [['peta', 'Peta', '<path d="M12 21s-6-5.4-6-10a6 6 0 0112 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>'],
   ['pustaka', 'Pustaka', '<path d="M12 6.5C10 5 7.5 4.6 4 4.8v13c3.5-.2 6 .2 8 1.7 2-1.5 4.5-1.9 8-1.7v-13c-3.5-.2-6 .2-8 1.7z"/><path d="M12 6.5v13"/>'],
@@ -78,9 +79,15 @@ function render() {
   const ctx = {
     level, data, progres, hariIni, ujian, suara, gerak: bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() }),
     hariUjianKe: hariIni + selisihHari(sekarang, ujian),
-    bukaLembar: (hari) => bukaLembar(app, { hari, data, progres, jumlahHari: data.jumlahHari, suara, tutup: () => {} }),
+    bukaLembar: (hari) => {
+      const opsi = { hari, data, progres, jumlahHari: data.jumlahHari, suara };
+      if (!lebarDesktop.matches) return bukaLembar(app, { ...opsi, tutup: () => {} });
+      isiPanel(app.querySelector('#panel'), opsi);       // desktop: panel kanan, tanpa tirai
+      app.querySelectorAll('.node').forEach((n) => n.classList.toggle('dipilih', Number(n.dataset.hari) === hari));
+    },
   };
   renderPeta(isi, ctx);
+  if (lebarDesktop.matches) ctx.bukaLembar(hariIni);
 }
 
 async function mulaiApp() {
@@ -94,5 +101,12 @@ async function mulaiApp() {
 }
 
 window.addEventListener('hashchange', render);
+// Gambar ulang kalau lebar berubah (putar layar, ubah ukuran jendela); tinggi saja tidak, supaya
+// bilah alamat iPhone yang naik-turun tidak mengacak peta.
+let lebarTerakhir = window.innerWidth, tundaUkuran = 0;
+window.addEventListener('resize', () => {
+  clearTimeout(tundaUkuran);
+  tundaUkuran = setTimeout(() => { if (window.innerWidth !== lebarTerakhir) { lebarTerakhir = window.innerWidth; render(); } }, 120);
+});
 mulaiApp();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('../sw.js').catch(() => {});

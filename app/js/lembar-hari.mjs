@@ -14,8 +14,8 @@ const ISI = (hari, d) => ({
   kuis: ['Kuis harian', 'Soal dari kata hari ini'],
 });
 
-/** Buka lembar untuk `hari`. `tutup` dipanggil saat ditutup. Mengembalikan fungsi penutup. */
-export function bukaLembar(root, { hari, data, progres, jumlahHari, suara, tutup }) {
+/** HTML isi satu hari (dipakai lembar bawah di ponsel dan panel kanan di desktop). */
+function isiHari({ hari, data, progres, jumlahHari }, denganTutup) {
   const sudah = progres.selesaiLangkah(hari);
   const d = data.hari(hari);
   let isi;
@@ -32,17 +32,25 @@ export function bukaLembar(root, { hari, data, progres, jumlahHari, suara, tutup
     }).join('');
   }
   const beres = hari <= jumlahHari && wajibHari(data, hari).every((l) => sudah.includes(l));
-  const kotak = document.createElement('div');
-  kotak.innerHTML = `<div class="tirai" data-tutup></div>
-    <section class="lembar" role="dialog" aria-label="Tugas Hari ${hari}">
-      <div class="pegang"></div>
+  return `${denganTutup ? '<div class="pegang"></div>' : ''}
       <div class="judul"><div>${maskot(beres ? 'party' : 'happy', 52)}</div>
         <div><h1>Hari ${hari}</h1><div class="redup">${beres ? 'Semua langkah beres!' : `${sudah.length} langkah beres`}</div></div>
-        <button class="tutup" type="button" aria-label="Tutup" data-tutup>×</button></div>
+        ${denganTutup ? '<button class="tutup" type="button" aria-label="Tutup" data-tutup>×</button>' : ''}</div>
       <div style="display:flex;flex-direction:column;gap:8px">${isi}</div>
       <button class="tombol" type="button" disabled>Segera hadir: mulai terpandu</button>
-      <div class="redup" style="text-align:center">Alur terpandu dibuka di pembaruan berikutnya.</div>
-    </section>`;
+      <div class="redup" style="text-align:center">Alur terpandu dibuka di pembaruan berikutnya.</div>`;
+}
+
+/** Desktop: isi panel kanan dengan tugas `hari` (tanpa tirai). */
+export function isiPanel(el, opsi) {
+  el.innerHTML = isiHari(opsi, false);
+}
+
+/** Ponsel: buka lembar bawah untuk `hari`. `tutup` dipanggil saat ditutup. Mengembalikan fungsi penutup. */
+export function bukaLembar(root, { hari, data, progres, jumlahHari, suara, tutup }) {
+  const kotak = document.createElement('div');
+  kotak.innerHTML = `<div class="tirai" data-tutup></div>
+    <section class="lembar" role="dialog" aria-label="Tugas Hari ${hari}">${isiHari({ hari, data, progres, jumlahHari }, true)}</section>`;
   root.appendChild(kotak);
   const lepas = () => { kotak.remove(); if (tutup) tutup(); };
   kotak.querySelectorAll('[data-tutup]').forEach((x) => x.addEventListener('click', () => { suara.bunyi('klik'); lepas(); }));

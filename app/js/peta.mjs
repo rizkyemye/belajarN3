@@ -47,3 +47,15 @@ export function nomorHari(mulai, kini) {
   const t = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
   return Math.max(1, selisihHari(t(mulai), t(kini)) + 1);
 }
+
+/**
+ * Posisi node (urut dari atas): zigzag yang simpangannya mengikuti lebar layar,
+ * dibatasi supaya node dan labelnya tetap muat dari 320 px sampai desktop.
+ */
+export function tataLetak(jumlah, lebar, { baris = 84, atas = 40 } = {}) {
+  const simpang = Math.min(90, Math.round(lebar * 0.185));
+  return Array.from({ length: jumlah }, (_, i) => ({
+    cx: Math.round(lebar / 2 + Math.sin(i * 1.1) * simpang),
+    cy: atas + i * baris,
+  }));
+}
