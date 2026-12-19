@@ -8,7 +8,7 @@ import { pintuMasuk } from './progres.mjs';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const TUTUP = Symbol('tutup');
-const JUDUL = { tes: 'Tes kemarin', sesi1: 'Sesi pagi', sesi2: 'Sesi siang', sesi3: 'Sesi malam', bunpou: 'Bunpou', dokkai: 'Dokkai', kuis: 'Kuis harian', ulang: 'Ulang cerdas' };
+const JUDUL = { tes: 'Tes kemarin', sesi1: 'Sesi pagi', sesi2: 'Sesi siang', sesi3: 'Sesi malam', bunpou: 'Bunpou', dokkai: 'Dokkai', kuis: 'Kuis harian', ulang: 'Ulang cerdas', dokkai: 'Dokkai' };
 
 /** Jalankan alur hari `hari`, mulai dari `dari` (opsional). Selesai ketika ditutup atau hari beres. */
 export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, suara, gerak, salah, acak = Math.random }) {
@@ -98,11 +98,11 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
       badan.querySelector(`.opsi[data-i="${s.benar}"]`).classList.add('benar');
       if (!betul) badan.querySelector(`.opsi[data-i="${pilih}"]`).classList.add('salah');
       suara.bunyi(betul ? 'benar' : 'salah');
-      if (betul) { benar++; salah.hapus(s.kunci); } else salah.tambah(s.kunci);
+      if (betul) { benar++; if (s.kunci) salah.hapus(s.kunci); } else if (s.kunci) salah.tambah(s.kunci);
       const um = badan.querySelector('#umpan');
       um.hidden = false;
       um.className = 'umpan ' + (betul ? 'ok' : 'gagal');
-      um.innerHTML = `<div class="umpan-isi">${ollie(betul ? 'cheer' : 'oops', 56)}<div><b>${betul ? 'Benar!' : 'Jawaban: ' + esc(s.pilihan[s.benar])}</b>${s.contoh ? `<small>${esc(s.contoh)}<br>${esc(s.contohArti)}</small>` : ''}</div></div>
+      um.innerHTML = `<div class="umpan-isi">${ollie(betul ? 'cheer' : 'oops', 56)}<div><b>${betul ? 'Benar!' : 'Jawaban: ' + esc(s.pilihan[s.benar])}</b>${s.contoh ? `<small>${esc(s.contoh)}${s.contohArti ? '<br>' + esc(s.contohArti) : ''}</small>` : ''}</div></div>
         <button class="tombol" id="lanjut-soal" type="button">Lanjut</button>`;
       await klik('#lanjut-soal');
     }
@@ -115,6 +115,42 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
     if (!paket.length) return { selesai: true };
     const h = await jalankanSoal(paket);
     badan.innerHTML = `<div class="hasil">${ollie(h.benar / h.total >= 0.7 ? 'party' : 'happy', 120)}<h1>Kuis selesai</h1><p class="skor">${h.benar} dari ${h.total} benar</p></div>
+      <div class="aksi2"><button class="tombol" id="lanjut-hasil" type="button">Lanjut</button></div>`;
+    suara.bunyi('langkah');
+    await klik('#lanjut-hasil');
+    return { selesai: true };
+  }
+
+  // --- layar: dokkai (bacaan pendek yang memakai kata hari ini + soal pemahaman)
+  async function sesiDokkai() {
+    const e = data.dokkai(hari);
+    if (!e) return { selesai: true };
+    const chips = (e.kata || []).map((f) => {
+      const k = kataHari.find((x) => x.front === f), u = k && uraiKata(k);
+      if (!u) return '';
+      const tulis = u.kanji || u.front;
+      return `<span class="chip"><b>${esc(tulis)}</b>${u.kana && u.kana !== tulis ? ` <small>${esc(u.kana)}</small>` : ''} · ${esc(u.arti)}</span>`;
+    }).join('');
+    persen(0);
+    badan.innerHTML = `<div class="bacaan"><h1>${esc(e.judul)}</h1><div class="teks-bacaan">${esc(e.teks).replace(/\n/g, '<br>')}</div>
+        <div class="terjemah" id="terjemah" hidden>${esc(e.arti).replace(/\n/g, '<br>')}</div>
+        <button class="tombol abu" id="lihat-arti" type="button" style="height:44px">Lihat terjemahan</button>
+        <div class="kata-hari"><small>Kata hari ini di bacaan</small>${chips}</div></div>
+      <div class="aksi2"><button class="tombol" id="mulai-soal" type="button">Jawab soal</button></div>`;
+    badan.querySelector('#lihat-arti').addEventListener('click', (ev) => {
+      const t = badan.querySelector('#terjemah'); t.hidden = !t.hidden;
+      ev.currentTarget.textContent = t.hidden ? 'Lihat terjemahan' : 'Sembunyikan terjemahan';
+      suara.bunyi('klik');
+    });
+    await klik('#mulai-soal');
+    suara.bunyi('klik');
+    const acakUrut = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(acak() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+    const paket = e.soal.map((q) => {
+      const urut = acakUrut([0, 1, 2, 3]);
+      return { tipe: 'dokkai', label: 'Soal bacaan', tanya: q.tanya, pilihan: urut.map((i) => q.pilihan[i]), benar: urut.indexOf(q.benar), kunci: '', contoh: q.jelas, contohArti: '' };
+    });
+    const h = await jalankanSoal(paket);
+    badan.innerHTML = `<div class="hasil">${ollie(h.benar === h.total ? 'party' : 'happy', 120)}<h1>Dokkai selesai</h1><p class="skor">${h.benar} dari ${h.total} benar</p></div>
       <div class="aksi2"><button class="tombol" id="lanjut-hasil" type="button">Lanjut</button></div>`;
     suara.bunyi('langkah');
     await klik('#lanjut-hasil');
@@ -157,6 +193,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
     if (l === 'bunpou') return sesiBunpou();
     if (l === 'kuis') return sesiKuis();
     if (l === 'ulang') return sesiUlang();
+    if (l === 'dokkai') return sesiDokkai();
     return { selesai: false };   // dokkai: belum ada
   }
 
