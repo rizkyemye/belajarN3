@@ -708,6 +708,28 @@ for (const tanpaAuth of [false, true]) {
   await ctx.close();
 }
 
+// --- Halaman masuk (fitur/login.html): tampilan, tautan, tanpa galat
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+  const page = await ctx.newPage();
+  page.setDefaultTimeout(2500);
+  const galat = [], hilang = [];
+  page.on('pageerror', (e) => galat.push(e.message));
+  page.on('response', (r) => { if (r.status() === 404 && r.url().startsWith(URL_DASAR)) hilang.push(r.url()); });
+  await page.route('**/supabase-config.js*', (r) => r.fulfill({ contentType: 'text/javascript', body: `window.N3_SUPABASE={url:'https://palsu.supabase.co',anonKey:'k'};` }));
+  await page.route('**/*supabase*.js*', (r) => r.request().url().includes('config') ? r.fallback() : r.fulfill({ contentType: 'text/javascript', body: SUPABASE_PALSU }));
+  await page.goto(`${URL_DASAR}/fitur/login.html?level=N4`);
+  await page.waitForSelector('#kotakLogin', { state: 'attached' });
+  await page.waitForTimeout(600);
+  cek('Login: logo + maskot Ollie tampil', (await page.locator('.cap img').count()) === 1 && (await page.locator('#ollie svg').count()) >= 1);
+  cek('Login: tautan "Lihat-lihat dulu" ke app/', (await page.getAttribute('a.tombol-samar', 'href')) === '../app/');
+  cek('Login: tautan Sociabuzz aman (noopener)', /sociabuzz\.com\/ruang_kiki26/.test((await page.getAttribute('a.tombol-dukung', 'href')) || '') && /noopener/.test((await page.getAttribute('a.tombol-dukung', 'rel')) || ''));
+  cek('Login: tautan kredit ada', (await page.locator('a[href="./kredit.html"]').count()) === 1);
+  cek('Login: tanpa sesi, kotak isian terisi (bukan kosong)', ((await page.innerHTML('#kotakLogin')) || '').length > 20);
+  cek('Login: tanpa galat JS & tanpa 404', galat.length === 0 && hilang.length === 0, galat.concat(hilang).join(' | '));
+  await ctx.close();
+}
+
 // --- Data gagal dimuat -> pesan ramah
 {
   const { page, ctx } = await buka('N3', { gagalData: true });

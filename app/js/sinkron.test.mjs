@@ -140,3 +140,21 @@ test('kana: tanpa data kana, hasil gabung tidak memuat kunci kana (kompatibel de
   assert.equal('kana' in gabung(kosong, kosong).hasil, false);
   assert.equal('kana' in dariBaris([]), false);
 });
+
+test('ujian: riwayat digabung berdasarkan tgl, 50 terbaru, dikirim sebagai baris ujian dan dibaca kembali', () => {
+  const kosong = { mulai: null, hari: {}, salah: [], cek: [] };
+  const r = gabung({ ...kosong, ujian: [{ tgl: 3, lulus: true }, { tgl: 1, lulus: false }] }, { ...kosong, ujian: [{ tgl: 2, lulus: false }, { tgl: 3, lulus: true }] });
+  assert.deepEqual(r.hasil.ujian, [{ tgl: 1, lulus: false }, { tgl: 2, lulus: false }, { tgl: 3, lulus: true }]);
+  assert.equal(r.berubahLokal, true);
+  assert.equal(r.perluDorong, true);
+  const banyak = Array.from({ length: 60 }, (_, i) => ({ tgl: i + 1, lulus: true }));
+  assert.equal(gabung({ ...kosong, ujian: banyak }, kosong).hasil.ujian.length, 50);
+  const baris = keBaris({ ...kosong, ujian: [{ tgl: 5, lulus: true }] });
+  assert.deepEqual(baris, [{ kunci: 'ujian', nilai: [{ tgl: 5, lulus: true }] }]);
+  assert.deepEqual(dariBaris(baris).ujian, [{ tgl: 5, lulus: true }]);
+});
+test('ujian: tanpa riwayat, hasil gabung tidak memuat kunci ujian', () => {
+  const kosong = { mulai: null, hari: {}, salah: [], cek: [] };
+  assert.equal('ujian' in gabung(kosong, kosong).hasil, false);
+  assert.deepEqual(keBaris(kosong), []);
+});

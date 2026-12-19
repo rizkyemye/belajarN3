@@ -3,6 +3,12 @@
 
 const gabungDaftar = (a, b) => [...new Set([...(a || []), ...(b || [])])];
 
+const gabungUjian = (a, b) => {
+  const peta = new Map();
+  for (const u of [...(a || []), ...(b || [])]) if (u && typeof u.tgl === 'number') peta.set(u.tgl, { tgl: u.tgl, lulus: !!u.lulus });
+  return [...peta.values()].sort((x, y) => x.tgl - y.tgl).slice(-50);
+};
+
 /** Gabungkan keadaan lokal dan server. Langkah selesai tidak pernah hilang; tanggal mulai = yang paling awal. */
 export function gabung(lokal, jauh) {
   const hari = {};
@@ -18,6 +24,8 @@ export function gabung(lokal, jauh) {
     if (g.length) kana[n] = g;
   }
   if (Object.keys(kana).length) hasil.kana = kana;
+  const ujian = gabungUjian(lokal.ujian, jauh.ujian);  // riwayat simulasi ujian; hanya ada bila terisi
+  if (ujian.length) hasil.ujian = ujian;
   const beda = (a, b) => JSON.stringify(norm(a)) !== JSON.stringify(norm(b));
   return { hasil, berubahLokal: beda(hasil, lokal), perluDorong: beda(hasil, jauh) };
 }
@@ -28,6 +36,7 @@ const norm = (s) => ({
   salah: [...(s.salah || [])].sort(),
   cek: [...(s.cek || [])].sort(),
   kana: Object.fromEntries(Object.keys(s.kana || {}).sort().map((n) => [n, [...s.kana[n]].sort()])),
+  ujian: gabungUjian(s.ujian, []),
 });
 
 /** Keadaan -> baris tabel (tanpa user_id/level). Hari tanpa langkah dan daftar kosong tidak dikirim. */
@@ -38,6 +47,7 @@ export function keBaris(s) {
   if ((s.salah || []).length) baris.push({ kunci: 'salah', nilai: s.salah });
   if ((s.cek || []).length) baris.push({ kunci: 'cek', nilai: s.cek });
   for (const n of Object.keys(s.kana || {})) if (Array.isArray(s.kana[n]) && s.kana[n].length) baris.push({ kunci: 'kana:' + n, nilai: s.kana[n] });
+  if ((s.ujian || []).length) baris.push({ kunci: 'ujian', nilai: s.ujian });
   return baris;
 }
 
@@ -47,6 +57,7 @@ export function dariBaris(baris) {
     if (kunci === 'mulai' && typeof nilai === 'string') s.mulai = nilai;
     else if (kunci === 'salah' && Array.isArray(nilai)) s.salah = nilai;
     else if (kunci === 'cek' && Array.isArray(nilai)) s.cek = nilai;
+    else if (kunci === 'ujian' && Array.isArray(nilai)) s.ujian = nilai;
     else if (/^hari:\d+$/.test(kunci) && Array.isArray(nilai)) s.hari[kunci.slice(5)] = nilai;
     else if (/^kana:\d+$/.test(kunci) && Array.isArray(nilai)) (s.kana ||= {})[kunci.slice(5)] = nilai;
   }
