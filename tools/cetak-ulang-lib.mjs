@@ -48,8 +48,10 @@ export function bagiHari(kotoba, { perHari, seed }) {
 }
 
 const barisContoh = (back) => {
-  const i = back.indexOf('【Contoh Kalimat】');
-  return i < 0 ? null : (back.slice(i).split('\n')[1] || '');
+  const judul = '【Contoh Kalimat】';
+  const i = back.indexOf(judul);
+  if (i < 0) return null;
+  return back.slice(i + judul.length).split('\n').map((s) => s.trim()).find((s) => s) || '';
 };
 const polosFuri = (f) => f.replace(/<rt>.*?<\/rt>/g, '').replace(/<[^>]+>/g, '');
 
@@ -63,14 +65,14 @@ export function periksa(kartu, { perHari }) {
     for (const f of ['front', 'back', 'day', 'furi', 'jenis']) {
       if (k[f] === undefined || k[f] === null || k[f] === '') masalah.push(`kolom ${f} kosong: ${k.front ?? '(tanpa front)'}`);
     }
-    if (!k.kata_kanji && !k.kata_kana) masalah.push(`kolom kata_kanji dan kata_kana kosong: ${k.front}`);
-    const id = `${k.kata_kanji || k.front}|${k.kata_kana || ''}`;
+    const id = idKata(k);
     if (kunci.has(id)) masalah.push(`kembar: ${k.kata_kanji || k.front} (${k.kata_kana || '-'})`);
     kunci.set(id, true);
     jmlHari.set(k.day, (jmlHari.get(k.day) || 0) + 1);
     const kal = k.back ? barisContoh(k.back) : null;
     if (kal !== null && k.furi && polosFuri(k.furi) !== kal) masalah.push(`furi tidak cocok dengan kalimat contoh: ${k.front}`);
   }
+  if (perHari == null) return masalah;
   const hari = [...jmlHari.keys()].sort((a, b) => a - b);
   for (let h = 1; h <= (hari.at(-1) || 0); h++) {
     if (!jmlHari.has(h)) masalah.push(`hari ${h} tidak ada (hari harus berurutan dari 1)`);
@@ -79,4 +81,23 @@ export function periksa(kartu, { perHari }) {
     if (jmlHari.get(h) !== perHari) masalah.push(`hari ${h} berisi ${jmlHari.get(h)} kata, seharusnya ${perHari}`);
   }
   return masalah;
+}
+
+const idKata = (k) => `${k.kata_kanji || k.front}|${k.kata_kana || ''}`;
+
+/** Buang kata kembar (kanji/kana bentuk lain): simpan yang harinya terkecil; bunpou tetap. */
+export function buangKembar(kartu) {
+  const urut = kartu
+    .map((k, i) => ({ k, i }))
+    .sort((a, b) => (a.k.day - b.k.day) || (a.i - b.i));
+  const lihat = new Set();
+  const simpan = new Set();
+  for (const { k, i } of urut) {
+    if (k.jenis !== 'kotoba') { simpan.add(i); continue; }
+    const id = idKata(k);
+    if (lihat.has(id)) continue;
+    lihat.add(id);
+    simpan.add(i);
+  }
+  return kartu.filter((_, i) => simpan.has(i));
 }

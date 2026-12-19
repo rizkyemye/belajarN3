@@ -121,3 +121,26 @@ test('periksa: kolom kosong dilaporkan; kata kana saja (tanpa kanji) tetap sah',
   const kanaSaja = { ...sah('ふわふわ', 'ふわふわ', ''), furi: '<ruby>車<rt>くるま</rt></ruby>がふわふわ。', back: 'ふわふわ - empuk\n\n【Contoh Kalimat】\n車がふわふわ。\n(x)' };
   assert.deepEqual(periksa(dua(kanaSaja, sah('山', 'やま'), sah('川', 'かわ'), sah('空', 'そら')), { perHari: 2 }), []);
 });
+
+test('periksa: perHari null melewati pemeriksaan jumlah dan urutan hari, kembar tetap diperiksa', () => {
+  const tanpaHari = [sah('水', 'みず'), sah('山', 'やま'), sah('川', 'かわ')];
+  assert.deepEqual(periksa(tanpaHari, { perHari: null }), []);
+  assert.match(periksa([...tanpaHari, sah('水', 'みず')], { perHari: null }).join('\n'), /kembar/);
+});
+
+import { buangKembar } from './cetak-ulang-lib.mjs';
+
+test('periksa: kalimat contoh satu baris dengan judul 【Contoh Kalimat】 tetap dikenali', () => {
+  const k = { ...sah('水', 'みず'), back: 'みず - air\n\n【Contoh Kalimat】車が水。\n(x)' };
+  assert.deepEqual(periksa([{ ...k, day: 1 }], { perHari: 1 }), []);
+});
+
+test('buangKembar: simpan entri pertama (hari terkecil), buang kembarannya, bunpou tak tersentuh', () => {
+  const a = { ...sah('お兄さん', 'おにいさん'), day: 1 };
+  const b = { ...sah('おにいさん', 'おにいさん', 'お兄さん'), day: 33 };
+  const c = { ...sah('山', 'やま'), day: 2 };
+  const bunpou = { front: '〜について', jenis: 'bunpou', day: 1, back: 'x', furi: 'x' };
+  const hasil = buangKembar([b, c, a, bunpou, { ...bunpou }]);
+  assert.deepEqual(hasil.filter((k) => k.jenis === 'kotoba').map((k) => k.front), ['山', 'お兄さん']);
+  assert.equal(hasil.filter((k) => k.jenis === 'bunpou').length, 2);
+});

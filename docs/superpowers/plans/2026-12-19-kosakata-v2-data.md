@@ -15,7 +15,7 @@ Ini rencana pertama dari beberapa. Rencana berikutnya (ditulis setelah ini seles
 ## Global Constraints
 
 - `aset/data.json`, `aset/data-n4.json`, `aset/data-n5.json` dan semua berkas situs lama TIDAK diubah (cek `git diff --stat main -- aset/*.json` kosong, kecuali `aset/v2/`).
-- Tepat 30 kata per hari di setiap hari, termasuk hari terakhir. Hasil: N3 80 hari, N4 33 hari, N5 37 hari.
+- Tepat 30 kata per hari di setiap hari, termasuk hari terakhir. Hasil: N3 80 hari, N4 33 hari, N5 34 hari.
 - Format kartu sama dengan data lama: `front, back, day, furi, jenis, kata_kana, kata_kanji` (+ `kategori`, `sumber` bila ada). `back` = `"<kana> - <arti>\n\n【Contoh Kalimat】\n<JP>\n(<ID>)"` untuk kata yang ada kanji; untuk kata kana saja ikuti entri lama di berkas yang sama.
 - Teks isi (arti, contoh) bahasa Indonesia, disusun sendiri; `sumber` entri baru: `"Disusun sendiri"`.
 - Acak deterministik: seed `20261219`; dua kali jalan menghasilkan berkas identik byte demi byte.
@@ -88,11 +88,11 @@ Berkas yang harus ada dan jumlah isinya:
 |---|---|---|
 | `onomatope-n5.json` | onomatope paling dasar sehari-hari | 100 |
 | `onomatope-n4.json` | onomatope umum (di luar 30 yang sudah ada di data N4) | 70 |
-| `tambahan-n5.json` | 父, 母, 醤油, 平仮名, 片仮名, 誰か, もしもし, うち, どんな (kata mandiri yang tidak ditemukan di data N5; test duplikat yang menentukan, ganti dengan kata mandiri lain bila ternyata kembar) | 9 |
-| `tambahan-n4.json` | 大抵, 正月, 値段, 計画, 専門, 熱心, 床屋, この間, 失礼, 高校, けれど, スーパー, コンピューター, ハンバーグ | 14 |
+| `tambahan-n5.json` | kata dasar sehari-hari yang tidak ada di data N5 (mis. 父, 母, 醤油, 平仮名, 片仮名, 誰か, もしもし, うち, どんな, lalu kata dasar lain); tes duplikat yang menentukan | 27 |
+| `tambahan-n4.json` | 大抵, 正月, 値段, 計画, 専門, 熱心, 床屋, この間, 失礼, 高校, けれど, スーパー, コンピューター, ハンバーグ, ditambah kata sehari-hari lain yang tidak ada di data N4 | 28 |
 | `tambahan-n3.json` | 皿, 城, 相変わらず, あいにく | 4 |
 
-(Hasil: N3 2396+4=2400, N4 906+70+14=990, N5 1001+100+9=1110.)
+(Setelah kata kembar bentuk kanji/kana dibuang lewat `buangKembar`: N3 2396+4=2400, N4 892+70+28=990, N5 893+100+27=1020. Hari: 80/33/34.)
 
 - [ ] **Step 1: Write the failing test** `tools/sumber.test.mjs`: untuk tiap berkas di tabel — berkas ada, `length` sesuai tabel, semua entri lolos `periksa` bila digabung ke data lama level itu (`aset/data*.json`), onomatope tidak ada yang sama dengan onomatope level lain (termasuk 30 di data lama N3 dan 30 di N4), `sumber === "Disusun sendiri"`.
 - [ ] **Step 2: Run** `node --test tools/` → FAIL (berkas sumber belum ada).
@@ -127,7 +127,7 @@ Berkas yang harus ada dan jumlah isinya:
 - Consumes: `bagiHari`, `periksa` (Task 1-2).
 - Produces: `buatLevel(level: "N5"|"N4"|"N3"): Card[]` (diekspor dari `tools/cetak-ulang.mjs`; baca `aset/data*.json` + `tools/sumber/*`, kocok dengan seed `20261219`, bagi `perHari: 30`, gabung bunpou lama tanpa ubah, urut `day` lalu kotoba sebelum bunpou). Dijalankan sebagai skrip: `node tools/cetak-ulang.mjs` menulis tiga berkas `aset/v2/data-n{3,4,5}.json` (JSON satu kartu per baris) dan mencetak ringkasan: hari, jumlah kata, jumlah onomatope per hari (min-maks).
 
-- [ ] **Step 1: Write the failing test** `tools/cetak-ulang.test.mjs`: untuk tiap level — hari = 80/33/37; `periksa` kosong; semua kotoba lama muncul tepat sekali (hitung per `front`+`kata_kana`) dan semua kotoba sumber muncul tepat sekali; bunpou identik dengan data lama (`deepEqual` setelah diurutkan); onomatope per hari antara `floor` dan `ceil` dari N/hari (N5: 100/37 → 2 atau 3; N4: 100/33 → 3 atau 4; N3: 30/80 → 0 atau 1); `buatLevel` dua kali menghasilkan JSON identik; berkas di `aset/v2/` sama persis dengan keluaran `buatLevel`.
+- [ ] **Step 1: Write the failing test** `tools/cetak-ulang.test.mjs`: untuk tiap level — hari = 80/33/34; `periksa` kosong; semua kotoba lama muncul tepat sekali (hitung per `front`+`kata_kana`) dan semua kotoba sumber muncul tepat sekali; bunpou identik dengan data lama (`deepEqual` setelah diurutkan); onomatope per hari antara `floor` dan `ceil` dari N/hari (N5: 100/34 → 2 atau 3; N4: 100/33 → 3 atau 4; N3: 30/80 → 0 atau 1); `buatLevel` dua kali menghasilkan JSON identik; berkas di `aset/v2/` sama persis dengan keluaran `buatLevel`.
 - [ ] **Step 2: Run** → FAIL.
 - [ ] **Step 3:** Susun 4 kata tambahan N3 (README Task 3), implementasikan `tools/cetak-ulang.mjs`, jalankan `node tools/cetak-ulang.mjs` untuk menghasilkan `aset/v2/*.json`.
 - [ ] **Step 4: Run** `node --test tools/ aset/bicara.test.mjs aset/bicara-mic.test.mjs` → semua PASS (53 tes lama tetap lulus). Lalu `git diff --stat main -- aset/data.json aset/data-n4.json aset/data-n5.json` → kosong.
