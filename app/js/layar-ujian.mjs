@@ -1,4 +1,5 @@
 // Simulasi hari ujian: layar penuh. Jawaban tidak dikoreksi di tengah jalan; waktu per bagian berjalan mundur.
+import { ucapJepang } from './ucap.mjs';
 import { nilaiUjian, sisaDetik, NAMA_BAGIAN } from './ujian.mjs';
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -51,10 +52,11 @@ export async function mulaiUjian(root, { level, ujian, suara, salahkan = () => {
           const s = b.paket[i];
           bar.style.width = Math.round(((selesaiSoal + i) / totalSoal) * 100) + '%';
           badan.innerHTML = `${s.bacaan ? `<div class="bacaan"><h1>${esc(s.bacaan.judul)}</h1><div class="teks-bacaan">${esc(s.bacaan.teks).replace(/\n/g, '<br>')}</div></div>` : ''}
-            <div class="soal" data-benar="${s.benar}" data-tipe="${s.tipe}"><div class="kecil">${esc(b.nama)} · ${i + 1}/${b.paket.length}</div><div class="tanya">${esc(s.tanya)}</div>
+            <div class="soal" data-benar="${s.benar}" data-tipe="${s.tipe}"><div class="kecil">${esc(b.nama)} · ${i + 1}/${b.paket.length}</div><div class="tanya">${esc(s.tanya)}</div>${s.suara ? '<button class="tombol abu putar" id="putar" type="button">🔊 Putar kalimat</button>' : ''}
             <div class="opsi-daftar">${s.pilihan.map((p, j) => `<button class="opsi" type="button" data-i="${j}">${esc(p)}</button>`).join('')}</div></div>
             <div class="aksi2"><button class="tombol" id="lanjut-ujian" type="button" disabled>${i === b.paket.length - 1 ? 'Selesai bagian' : 'Lanjut'}</button></div>`;
           let pilih = null;
+          if (s.suara) { badan.querySelector('#putar').addEventListener('click', () => ucapJepang(s.suara)); ucapJepang(s.suara); }
           const opsi = badan.querySelectorAll('.opsi'), lanjut = badan.querySelector('#lanjut-ujian');
           opsi.forEach((o) => o.addEventListener('click', () => {
             pilih = Number(o.dataset.i); suara.bunyi('klik');

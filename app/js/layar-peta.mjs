@@ -1,5 +1,5 @@
 // Layar Peta: kartu hitung mundur + jalur node + Ollie + tombol "Lanjut hari ini".
-import { hitungPeta, tataLetak } from './peta.mjs';
+import { hitungPeta, tataLetak, runtun } from './peta.mjs';
 import { langkahWajib } from './progres.mjs';
 import { maskot } from './maskot.mjs';
 
@@ -21,6 +21,7 @@ export function renderPeta(el, k) {
   const { data, progres, hariIni, hariUjianKe, level, ujian } = k;
   const selesai = [];
   for (let h = 1; h <= Math.max(data.jumlahHari, hariUjianKe - 1); h++) if (progres.hariBeres(h, wajibHari(data, h))) selesai.push(h);
+  const rt = runtun(selesai, hariIni);
   const p = hitungPeta({ jumlahHari: data.jumlahHari, hariIni, hariUjianKe, selesai });
   const urut = [...p.node].reverse();                       // masa depan di atas
   const tinggi = ATAS * 2 + (urut.length - 1) * BARIS + 60;
@@ -64,7 +65,7 @@ export function renderPeta(el, k) {
   const ujianTeks = tglIndah(ujian);
   el.innerHTML = `
     <div class="kepala">
-      <div class="baris"><h1>地 Peta <span class="pil biru">${level}</span></h1></div>
+      <div class="baris"><h1>地 Peta <span class="pil biru">${level}</span></h1><span class="runtun" id="runtun" title="Rekor ${rt.terbaik} hari">🔥 ${rt.sekarang} hari beruntun</span></div>
       <div class="kartu">
         <div class="hitung">
           <div><span class="angka">${p.sisaHari}</span> <span class="redup">hari lagi</span></div>

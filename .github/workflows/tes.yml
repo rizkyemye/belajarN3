@@ -1,0 +1,17 @@
+name: Tes
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Unit test
+        run: node --test 'app/js/*.test.mjs' 'tools/*.test.mjs' aset/bicara.test.mjs aset/bicara-mic.test.mjs
+      - name: Validasi dokkai
+        run: for l in n3 n4 n5; do node tools/bangun-dokkai.mjs $l; done && git diff --exit-code aset/v2

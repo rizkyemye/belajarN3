@@ -59,3 +59,13 @@ export function tataLetak(jumlah, lebar, { baris = 84, atas = 40 } = {}) {
     cy: atas + i * baris,
   }));
 }
+
+/** Runtun hari beres berurutan. `sekarang` berlaku bila hari ini atau kemarin beres; `terbaik` = deretan terpanjang. */
+export function runtun(selesai, hariIni) {
+  const s = new Set(selesai);
+  let n = s.has(hariIni) ? hariIni : hariIni - 1, sekarang = 0;
+  while (n >= 1 && s.has(n)) { sekarang++; n--; }
+  let terbaik = 0, cur = 0;
+  for (const h of [...s].sort((a, b) => a - b)) { cur = s.has(h - 1) ? cur + 1 : 1; terbaik = Math.max(terbaik, cur); }
+  return { sekarang, terbaik };
+}

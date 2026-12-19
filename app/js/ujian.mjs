@@ -1,14 +1,15 @@
 // Simulasi hari ujian: tiga bagian berwaktu (kosakata, tata bahasa, bacaan) dari materi yang sudah terbuka, dengan penilaian ala JLPT.
 import { buatPaket } from './soal.mjs';
+import { paketDengar } from './dengar.mjs';
 
 export const BATAS_TOTAL = 0.6;         // lulus total >= 60%
 export const BATAS_BAGIAN = 19 / 60;    // tiap bagian >= 19/60 (batas minimum JLPT)
 const TABEL = {
-  N5: { goi: 25, bunpou: 12, bacaan: 3, menit: [15, 10, 15] },
-  N4: { goi: 30, bunpou: 15, bacaan: 3, menit: [20, 15, 20] },
-  N3: { goi: 35, bunpou: 18, bacaan: 4, menit: [20, 15, 25] },
+  N5: { goi: 25, bunpou: 12, bacaan: 3, dengar: 8, menit: [15, 10, 15], menitDengar: 8 },
+  N4: { goi: 30, bunpou: 15, bacaan: 3, dengar: 10, menit: [20, 15, 20], menitDengar: 10 },
+  N3: { goi: 35, bunpou: 18, bacaan: 4, dengar: 12, menit: [20, 15, 25], menitDengar: 12 },
 };
-export const NAMA_BAGIAN = { goi: 'Kosakata (語彙)', bunpou: 'Tata bahasa (文法)', dokkai: 'Bacaan (読解)' };
+export const NAMA_BAGIAN = { goi: 'Kosakata (語彙)', bunpou: 'Tata bahasa (文法)', dokkai: 'Bacaan (読解)', dengar: 'Mendengar (聴解)' };
 
 const kocok = (a, acak) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(acak() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const bagiBack = (b) => {
@@ -32,21 +33,42 @@ export function soalBunpou(b, kolam, acak = Math.random) {
   return { tipe: 'bunpou', label: 'Apa arti pola ini?', tanya: b.front, pilihan, benar: pilihan.indexOf(u.arti), kunci: '', contoh: u.contoh, contohArti: u.contohArti };
 }
 
+const polaBersih = (t) => /^[\u3041-\u3096\u30a1-\u30fc\u4e00-\u9fff]+$/.test(t) && /[\u3041-\u3096\u30a1-\u30fc]/.test(t);   // hanya kana/kanji, minimal satu kana (buang label seperti "使役" atau "い形容詞 + です")
+const inti = (front) => String(front).replace(/[（(][^）)]*[）)]/g, '').split(/[\/／]/)[0].replace(/^[〜～\s]+|[〜～\s]+$/g, '');
+
+/** Soal isian: kalimat contoh dengan pola dikosongkan; pengecoh = pola lain yang tidak ada di kalimat. Null bila pola tak ditemukan. */
+export function soalIsian(b, kolam, acak = Math.random) {
+  const u = bagiBack(b), inti1 = inti(b.front);
+  if (inti1.length < 2 || !polaBersih(inti1) || !u.contoh.includes(inti1)) return null;
+  const pakai = new Set([inti1]), pengecoh = [];
+  for (const c of kocok(kolam, acak)) {
+    if (pengecoh.length === 3) break;
+    const t = inti(c.front);
+    if (c === b || t.length < 2 || !polaBersih(t) || pakai.has(t) || u.contoh.includes(t)) continue;
+    pakai.add(t); pengecoh.push(t);
+  }
+  if (pengecoh.length < 3) return null;
+  const pilihan = kocok([inti1, ...pengecoh], acak);
+  return { tipe: 'bunpou-isian', label: 'Lengkapi kalimat', tanya: u.contoh.replace(inti1, '＿＿＿'), pilihan, benar: pilihan.indexOf(inti1), kunci: '', contoh: u.contoh, contohArti: u.contohArti };
+}
+
 /** Susun ujian dari materi hari 1..hariBuka. Bagian yang materinya tak cukup tetap ada tetapi lebih pendek. */
-export function susunUjian(data, level, hariBuka, acak = Math.random) {
+export function susunUjian(data, level, hariBuka, acak = Math.random, { dengar = false } = {}) {
   const t = TABEL[level] || TABEL.N3;
   const hari = Array.from({ length: Math.max(0, hariBuka) }, (_, i) => i + 1);
   const kotoba = hari.flatMap((n) => data.hari(n).kotoba);
   const bunpou = hari.flatMap((n) => data.hari(n).bunpou);
   const goi = buatPaket(kotoba, t.goi, data.semua, acak);
-  const bp = kocok(bunpou, acak).map((b) => soalBunpou(b, bunpou, acak)).filter(Boolean).slice(0, t.bunpou);
+  const bp = kocok(bunpou, acak).map((b, i) => (i % 2 ? soalBunpou(b, bunpou, acak) : soalIsian(b, bunpou, acak) || soalBunpou(b, bunpou, acak))).filter(Boolean).slice(0, t.bunpou);
   const bacaan = kocok(hari.map((n) => data.dokkai(n)).filter(Boolean), acak).slice(0, t.bacaan);
   const dok = bacaan.flatMap((e) => e.soal.map((q) => {
     const urut = kocok([0, 1, 2, 3], acak);
     return { tipe: 'dokkai', label: 'Soal bacaan', bacaan: { judul: e.judul, teks: e.teks }, tanya: q.tanya, pilihan: urut.map((i) => q.pilihan[i]), benar: urut.indexOf(q.benar), kunci: '', contoh: q.jelas || '', contohArti: '' };
   }));
   const [m1, m2, m3] = t.menit.map((m) => m * 60);
-  return { bagian: [{ id: 'goi', nama: NAMA_BAGIAN.goi, detik: m1, paket: goi }, { id: 'bunpou', nama: NAMA_BAGIAN.bunpou, detik: m2, paket: bp }, { id: 'dokkai', nama: NAMA_BAGIAN.dokkai, detik: m3, paket: dok }] };
+  const bagian = [{ id: 'goi', nama: NAMA_BAGIAN.goi, detik: m1, paket: goi }, { id: 'bunpou', nama: NAMA_BAGIAN.bunpou, detik: m2, paket: bp }, { id: 'dokkai', nama: NAMA_BAGIAN.dokkai, detik: m3, paket: dok }];
+  if (dengar) bagian.push({ id: 'dengar', nama: NAMA_BAGIAN.dengar, detik: t.menitDengar * 60, paket: paketDengar(kotoba, t.dengar, data.semua, acak) });
+  return { bagian };
 }
 
 /** hasil = [{id, benar, total}]. Lulus bila total >= 60% dan tiap bagian >= 19/60. */

@@ -18,6 +18,8 @@ import { renderKanji, bukaRincian } from './layar-kanji.mjs';
 import { buatIcs, parseJam } from './pengingat.mjs';
 import { mulaiUjian } from './layar-ujian.mjs';
 import { susunUjian } from './ujian.mjs';
+import { paketDengar } from './dengar.mjs';
+import { bisaUcap } from './ucap.mjs';
 import { renderBicara, mulaiBicara } from './layar-bicara.mjs';
 import { siapkanKartu } from './bicara-app.mjs';
 import { kanjiPerHari, rincianKanji, daftarTulis } from './kanji.mjs';
@@ -203,9 +205,17 @@ function render() {
   if (layar === 'latihan') {
     return renderLatihan(isi, {
       sampai: hariBuka, jumlahSalah: salah.daftar().length, level,
+      mulaiDengar: bisaUcap() ? async () => {
+        suara.bukaKunci();
+        const bahan = Array.from({ length: hariBuka }, (_, i) => data.hari(i + 1).kotoba).flat();
+        const paket = paketDengar(bahan, 10, data.semua);
+        if (!paket.length) return;
+        await mulaiAlur(app, { latihan: { judul: 'Latihan mendengar', paket }, data, progres, jumlahHari: data.jumlahHari, suara, gerak: bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() }), salah });
+        render();
+      } : null,
       mulaiUjian: async () => {
         suara.bukaKunci();
-        await mulaiUjian(app, { level, ujian: susunUjian(data, level, hariBuka), suara, salahkan: (k) => salah.tambah(k) });
+        await mulaiUjian(app, { level, ujian: susunUjian(data, level, hariBuka, Math.random, { dengar: bisaUcap() }), suara, salahkan: (k) => salah.tambah(k) });
         dorongKeAkun(); render();
       },
       bahan: (jenis, h) => {
