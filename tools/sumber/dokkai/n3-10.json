@@ -1,439 +1,364 @@
 [
  {
   "hari": 53,
-  "judul": "はなびの こや",
-  "teks": "スターの双子は、年中、冒険の許可を寄せています。当時は定期券が羨ましく、一方、皮膚に刺さる辺りの小屋で、花火を見ました。実力の向上が対象で、世論の損失を整理し、削除しました。いい、とそれぞれが言い、申し訳ないカードを持ち上げ、職を産む話をしました。いずれ、分かります。",
-  "arti": "Anak kembar sang bintang sepanjang tahun meminta izin petualangan. Saat itu saya iri pada tiket langganan, sebaliknya, di gubuk di sekitar tempat yang menusuk kulit, saya melihat kembang api. Peningkatan kemampuan menjadi target, kerugian opini publik ditata dan dihapus. \"Bagus,\" kata masing-masing, mengangkat kartu permintaan maaf, dan membicarakan melahirkan pekerjaan. Suatu saat, akan jelas.",
+  "judul": "ふたごの ゆめ",
+  "teks": "私の双子の姉は、年中スターになる夢を語っていた。当時は羨ましく思ったが、いずれ実力で職を得る姿を見て、応援するようになった。一方、私は冒険が好きで、許可をもらって山の小屋に泊まった。辺りに花火の音が響いて、皮膚に冷たい風が刺さるようだった。",
+  "arti": "Kakak kembar saya sepanjang tahun menceritakan impiannya menjadi bintang. Saat itu saya iri, tetapi setelah melihat ia suatu saat mendapat pekerjaan berkat kemampuan sebenarnya, saya mulai mendukungnya. Sebaliknya, saya suka petualangan, jadi saya meminta izin dan menginap di gubuk di gunung. Suara kembang api bergema di sekitar, dan angin dingin terasa menusuk kulit.",
   "kata": [
-   "スター",
    "双子",
    "年中",
+   "スター",
+   "当時",
+   "羨ましい",
+   "いずれ",
+   "実力",
+   "職",
+   "一方",
    "冒険",
    "許可",
-   "寄せる",
-   "当時",
-   "定期券",
-   "羨ましい",
-   "一方",
-   "皮膚",
-   "刺さる",
-   "辺り",
    "小屋",
+   "辺り",
    "花火",
-   "実力",
-   "向上",
-   "対象",
-   "世論",
-   "損失",
-   "整理",
-   "削除",
-   "いい",
-   "それぞれ",
-   "申し訳",
-   "カード",
-   "持ち上げる",
-   "職",
-   "産む",
-   "いずれ"
+   "皮膚",
+   "刺さる"
   ],
   "soal": [
    {
-    "t": "スターの双子は何を寄せていますか。",
+    "t": "姉は年中何を語っていましたか。",
     "p": [
-     "冒険の許可",
-     "お金",
-     "おもちゃ",
-     "食べ物"
+     "スターになる夢",
+     "旅行の計画",
+     "結婚の話",
+     "仕事の悩み"
     ],
     "b": 0,
-    "j": "本文に「冒険の許可を寄せています」とあります。"
+    "j": "本文に「年中スターになる夢を語っていた」とあります。"
    },
    {
-    "t": "小屋で何を見ましたか。",
+    "t": "「私」は何が好きですか。",
     "p": [
-     "花火",
-     "スター",
-     "映画",
-     "パーティー"
+     "冒険",
+     "勉強",
+     "料理",
+     "音楽"
     ],
     "b": 0,
-    "j": "本文に「小屋で、花火を見ました」とあります。"
+    "j": "本文に「私は冒険が好きで」とあります。"
    },
    {
-    "t": "最後に持ち上げたものは何ですか。",
+    "t": "どこに泊まりましたか。",
     "p": [
-     "申し訳ないカード",
-     "横断幕",
-     "はこ",
-     "旗"
+     "山の小屋",
+     "ホテル",
+     "友だちの家",
+     "旅館"
     ],
     "b": 0,
-    "j": "本文に「申し訳ないカードを持ち上げ」とあります。"
+    "j": "本文に「山の小屋に泊まった」とあります。"
    }
   ]
  },
  {
   "hari": 54,
-  "judul": "ぶんめいの めぐみ",
-  "teks": "文明の恵みについて、近所の知り合いと土曜に話しました。積極的な患者は、一度に実験の可能性を含む演説を聞きました。したがって、豪華な芝居の候補を、左右に畳む、と全然気にしません。付き合いの負担や金融の景色を、くよくよ考えるのは、よい加減にします。競技のアウトは、節を結ぶほど大切です。",
-  "arti": "Tentang berkah peradaban, saya berbincang dengan kenalan tetangga pada hari Sabtu. Pasien yang aktif sekaligus mendengar pidato yang mengandung potensi eksperimen. Oleh karena itu, kandidat drama mewah itu, melipatnya ke kiri dan kanan pun sama sekali tak dipedulikan. Soal beban pergaulan dan pemandangan sirkulasi moneter, saya berhenti memikirkan hal kecil secara berlebihan. Keluar dalam lomba sama pentingnya dengan mengikat nada.",
+  "judul": "どようびの しばい",
+  "teks": "土曜日、近所の知り合いと芝居を見に行った。豪華な舞台で、積極的な候補者の演説の場面があった。文明の恵みについて、実験の結果を一度に説明するのは難しいが、可能性は大きい。患者の負担を減らす研究も含む。景色のいい帰り道、くよくよ悩むのはよそうと思った。",
+  "arti": "Hari Sabtu, saya pergi menonton drama bersama kenalan tetangga. Di panggung yang mewah ada adegan pidato seorang kandidat yang aktif. Menjelaskan berkah peradaban dan hasil eksperimen sekaligus itu sulit, tetapi potensinya besar. Penelitian untuk mengurangi beban pasien juga termasuk di dalamnya. Di jalan pulang yang pemandangannya indah, saya memutuskan berhenti memikirkan hal kecil secara berlebihan.",
   "kata": [
-   "付き合い",
-   "一度に",
+   "土曜",
+   "近所",
+   "知り合い",
+   "芝居",
+   "豪華",
+   "積極的",
+   "候補",
+   "演説",
+   "文明",
    "恵み",
    "実験",
-   "近所",
-   "文明",
-   "全然",
-   "患者",
-   "節",
-   "よい",
-   "芝居",
-   "したがって",
-   "畳む",
-   "左右",
-   "土曜",
-   "積極的",
-   "知り合い",
-   "演説",
+   "一度に",
    "可能性",
-   "候補",
-   "豪華",
-   "結ぶ",
    "含む",
-   "金融",
-   "アウト",
+   "患者",
    "負担",
-   "競技",
    "景色",
-   "くよくよ",
-   "加減"
+   "くよくよ"
   ],
   "soal": [
    {
-    "t": "土曜にだれと話しましたか。",
+    "t": "土曜日にだれと芝居を見に行きましたか。",
     "p": [
      "近所の知り合い",
      "先生",
-     "おじいさん",
-     "上司"
+     "家族",
+     "会社の人"
     ],
     "b": 0,
-    "j": "本文に「近所の知り合いと土曜に話しました」とあります。"
+    "j": "本文に「近所の知り合いと芝居を見に行った」とあります。"
    },
    {
-    "t": "積極的な患者は何を聞きましたか。",
+    "t": "舞台にはどんな場面がありましたか。",
     "p": [
-     "演説",
-     "音楽",
-     "ニュース",
-     "話"
+     "候補者の演説の場面",
+     "けんかの場面",
+     "結婚式の場面",
+     "旅行の場面"
     ],
     "b": 0,
-    "j": "本文に「演説を聞きました」とあります。"
+    "j": "本文に「積極的な候補者の演説の場面があった」とあります。"
    },
    {
-    "t": "筆者は何をやめるべきですか。",
+    "t": "帰り道、どう思いましたか。",
     "p": [
-     "くよくよ考えること",
-     "運動",
-     "勉強",
-     "仕事"
+     "くよくよ悩むのはよそう",
+     "もう一度見たい",
+     "お腹がすいた",
+     "急いで帰ろう"
     ],
     "b": 0,
-    "j": "本文に「くよくよ考えるのは、よい加減にします」とあります。"
+    "j": "本文に「くよくよ悩むのはよそうと思った」とあります。"
    }
   ]
  },
  {
   "hari": 55,
-  "judul": "みらいの きょういく",
-  "teks": "レポートの共通の課題は、未来の教育と発電です。半ばの激しい議論で、不正を現場から避難させる計は、不可でした。クラシックを聞く食堂で、神経を休める薬を注文しました。異なる政党の王と軍が、混ざる時、強盗が現れます。皮を剥く一途な人と、あるいは光熱費の月の話をしました。",
-  "arti": "Tugas bersama dalam laporan adalah pendidikan masa depan dan pembangkit listrik. Dalam perdebatan hebat pada pertengahan, rencana mengevakuasi kecurangan dari lokasi ternyata tidak bisa. Di rumah makan sederhana yang memutar musik klasik, saya memesan obat untuk menenangkan saraf. Ketika raja dan tentara dari partai berbeda bercampur, perampok muncul. Saya membicarakan biaya listrik, gas, dan air bulanan dengan orang yang setia, atau mengupas kulit.",
+  "judul": "みらいの はつでん",
+  "teks": "月の半ば、教育についてのレポートを書いた。異なる政党の意見にも共通する点がある。未来の発電について、現場の人の話を聞いた。激しい雨の日、食堂でクラシックを聞きながら、薬を飲んだ。不正を許さない一途な人が、光熱費の問題に取り組んでいる。",
+  "arti": "Pada pertengahan bulan, saya menulis laporan tentang pendidikan. Pendapat dari partai yang berbeda pun punya titik kesamaan. Saya mendengar cerita orang di lokasi tentang pembangkit listrik masa depan. Pada hari hujan deras, saya minum obat sambil mendengarkan musik klasik di rumah makan. Orang yang setia dan tidak memaafkan kecurangan sedang menangani masalah biaya listrik, gas, dan air.",
   "kata": [
-   "レポート",
-   "共通",
-   "課",
-   "未来",
-   "教育",
-   "発電",
+   "月",
    "半ば",
-   "激しい",
-   "不正",
-   "現場",
-   "避難",
-   "計",
-   "不可",
-   "クラシック",
-   "食堂",
-   "神経",
-   "薬",
-   "注文",
+   "教育",
+   "レポート",
    "異なる",
    "政党",
-   "王",
-   "軍",
-   "混ざる",
-   "強盗",
-   "現れ",
-   "皮",
+   "共通",
+   "未来",
+   "発電",
+   "現場",
+   "激しい",
+   "食堂",
+   "クラシック",
+   "薬",
+   "不正",
    "一途",
-   "あるいは",
-   "光熱費",
-   "月"
+   "光熱費"
   ],
   "soal": [
    {
-    "t": "レポートの共通の課題は何ですか。",
+    "t": "レポートは何についてですか。",
     "p": [
-     "未来の教育と発電",
+     "教育",
      "農業",
-     "貿易",
-     "スポーツ"
+     "旅行",
+     "音楽"
     ],
     "b": 0,
-    "j": "本文に「未来の教育と発電」とあります。"
+    "j": "本文に「教育についてのレポートを書いた」とあります。"
    },
    {
-    "t": "食堂で何を注文しましたか。",
+    "t": "食堂で何を聞きましたか。",
     "p": [
-     "神経を休める薬",
-     "コーヒー",
-     "ご飯",
-     "ケーキ"
+     "クラシック",
+     "ニュース",
+     "ラジオ",
+     "人の話"
     ],
     "b": 0,
-    "j": "本文に「神経を休める薬を注文しました」とあります。"
+    "j": "本文に「食堂でクラシックを聞きながら」とあります。"
    },
    {
-    "t": "王と軍が混ざると何が現れますか。",
+    "t": "一途な人は何の問題に取り組んでいますか。",
     "p": [
-     "強盗",
-     "雨",
-     "警察",
-     "鳥"
+     "光熱費",
+     "学費",
+     "食費",
+     "交通費"
     ],
     "b": 0,
-    "j": "本文に「混ざる時、強盗が現れます」とあります。"
+    "j": "本文に「光熱費の問題に取り組んでいる」とあります。"
    }
   ]
  },
  {
   "hari": 56,
-  "judul": "じんせいの もくてき",
-  "teks": "学者は、人生の目的と学歴のデータを、首相に連絡しました。変化の主張を残すのに、構う人はいません。正午、市場の名所に、徒歩で行き、値札を見て、ほっとしました。黙る権利と、関係の解釈を、鉄道で話し、すっきりしました。神の相当な体育は、ラケットで売れる、と食卓で言いました。時が経つのは早いです。",
-  "arti": "Sang ilmuwan menghubungi perdana menteri tentang tujuan hidup dan data latar belakang pendidikan. Tidak ada orang yang peduli untuk meninggalkan argumen perubahan. Tengah hari, saya pergi dengan berjalan kaki ke tempat terkenal di pasar, melihat label harga, dan merasa lega. Saya membicarakan hak untuk diam dan penafsiran hubungan di kereta, dan merasa lega. Di meja makan dikatakan bahwa olahraga dewa yang layak akan laris lewat raket. Waktu berlalu cepat.",
+  "judul": "しょうごの まち",
+  "teks": "正午、市場の名所を徒歩で回った。値札を見て、相当高いと思ったが、売れる店は人が多い。学者の友人は、人生の目的は学歴ではないと主張する。データの変化をどう解釈するかは自由だ。体育の授業でラケットを使った話をして、食卓の上でほっとした。",
+  "arti": "Tengah hari, saya mengelilingi tempat terkenal di pasar dengan berjalan kaki. Melihat label harga, saya pikir cukup mahal, tetapi toko yang laris selalu ramai. Teman saya yang ilmuwan berpendapat bahwa tujuan hidup bukanlah latar belakang pendidikan. Bagaimana menafsirkan perubahan data itu bebas. Saya bercerita tentang memakai raket di pelajaran olahraga, dan merasa lega di meja makan.",
   "kata": [
-   "学者",
-   "人生",
-   "目的",
-   "学歴",
-   "データ",
-   "首相",
-   "連絡",
-   "変化",
-   "主張",
-   "残す",
-   "構う",
    "正午",
    "市場",
    "名所",
    "徒歩",
    "値札",
-   "ほっと",
-   "黙る",
-   "権利",
-   "関係",
-   "解釈",
-   "鉄道",
-   "すっきり",
-   "神",
    "相当",
+   "売れる",
+   "学者",
+   "人生",
+   "目的",
+   "学歴",
+   "主張",
+   "データ",
+   "変化",
+   "解釈",
    "体育",
    "ラケット",
-   "売れる",
    "食卓",
-   "経つ"
+   "ほっと"
   ],
   "soal": [
    {
-    "t": "学者はだれに連絡しましたか。",
+    "t": "正午にどこを回りましたか。",
     "p": [
-     "首相",
-     "先生",
-     "上司",
-     "医者"
-    ],
-    "b": 0,
-    "j": "本文に「首相に連絡しました」とあります。"
-   },
-   {
-    "t": "名所へはどうやって行きましたか。",
-    "p": [
-     "徒歩",
-     "電車",
-     "バス",
-     "車"
-    ],
-    "b": 0,
-    "j": "本文に「徒歩で行き」とあります。"
-   },
-   {
-    "t": "スポーツの話はどこでしましたか。",
-    "p": [
-     "食卓",
+     "市場の名所",
+     "学校",
      "会社",
-     "スタジアム",
-     "公園"
+     "駅"
     ],
     "b": 0,
-    "j": "本文に「食卓で言いました」とあります。"
+    "j": "本文に「正午、市場の名所を徒歩で回った」とあります。"
+   },
+   {
+    "t": "学者の友人は何を主張しますか。",
+    "p": [
+     "人生の目的は学歴ではない",
+     "学歴が一番大切だ",
+     "お金がすべてだ",
+     "旅行が大切だ"
+    ],
+    "b": 0,
+    "j": "本文に「人生の目的は学歴ではないと主張する」とあります。"
+   },
+   {
+    "t": "最後にどこでほっとしましたか。",
+    "p": [
+     "食卓の上",
+     "市場",
+     "学校",
+     "電車の中"
+    ],
+    "b": 0,
+    "j": "本文に「食卓の上でほっとした」とあります。"
    }
   ]
  },
  {
   "hari": 57,
   "judul": "にちようの ハイキング",
-  "teks": "日曜のハイキングの抱負は、遺跡の回りを見る事です。社交的な先輩は、普段、会社の残業でいらいらして、不安を会話で消します。職人はペンキを揃えて、劇場の性の重大な承認を得ました。乗り物の観光客の汚れた記念は、どんなに支援しても極めて勘の問題です。タイプライターの新しいプランも、説明しました。",
-  "arti": "Rencana hiking hari Minggu adalah melihat sekitar situs purbakala. Senior yang mudah bergaul biasanya gelisah karena lembur kantor, dan menghilangkan cemas dengan percakapan. Pengrajin melengkapi cat dan mendapat pengakuan penting soal jenis di teater. Kenang-kenangan wisatawan di kendaraan yang kotor, betapa pun didukung, sangat bergantung pada intuisi. Saya juga menjelaskan rencana baru mesin tik.",
+  "teks": "日曜日、ハイキングで遺跡を見に行った。社交的な先輩は、普段から会話が上手で、観光客とも楽しそうに話していた。私は会社の残業でいらいらしていたが、不安が少し消えた。職人が使う道具を揃えて、新しいプランの抱負を語り合った。",
+  "arti": "Hari Minggu, saya pergi hiking melihat situs purbakala. Senior yang mudah bergaul itu biasanya pandai berbincang, dan tampak asyik mengobrol bahkan dengan para wisatawan. Saya sempat gelisah karena lembur di kantor, tetapi kecemasan sedikit hilang. Kami melengkapi peralatan yang dipakai pengrajin dan saling menceritakan rencana serta tekad untuk rencana baru.",
   "kata": [
    "日曜",
    "ハイキング",
-   "抱負",
    "遺跡",
-   "回り",
    "社交的",
    "先輩",
    "普段",
+   "会話",
+   "観光客",
    "会社",
    "残業",
    "いらいら",
    "不安",
-   "会話",
    "職人",
-   "ペンキ",
    "揃える",
-   "劇場",
-   "性",
-   "重大",
-   "承認",
-   "乗り物",
-   "観光客",
-   "汚れる",
-   "記念",
-   "どんなに",
-   "支援",
-   "極",
-   "勘",
-   "タイプライター",
-   "プラン"
+   "プラン",
+   "抱負"
   ],
   "soal": [
    {
-    "t": "日曜のハイキングの抱負は何ですか。",
+    "t": "日曜日にどこへ行きましたか。",
     "p": [
-     "遺跡の回りを見ること",
-     "山に登ること",
-     "泳ぐこと",
-     "キャンプ"
+     "遺跡",
+     "海",
+     "駅",
+     "町"
     ],
     "b": 0,
-    "j": "本文に「遺跡の回りを見る事です」とあります。"
+    "j": "本文に「ハイキングで遺跡を見に行った」とあります。"
    },
    {
-    "t": "どうして先輩はいらいらしますか。",
+    "t": "先輩はどんな人ですか。",
     "p": [
-     "会社の残業があるから",
-     "雨だから",
-     "おなかがすいたから",
-     "試験があるから"
+     "社交的で会話が上手",
+     "静かでおとなしい",
+     "いつもおこっている",
+     "とても忙しい"
     ],
     "b": 0,
-    "j": "本文に「会社の残業でいらいらして」とあります。"
+    "j": "本文に「社交的な先輩は、普段から会話が上手で」とあります。"
    },
    {
-    "t": "最後に何を説明しましたか。",
+    "t": "「私」はなぜいらいらしていましたか。",
     "p": [
-     "タイプライターの新しいプラン",
-     "レシピ",
-     "予定",
-     "値段"
+     "会社の残業があったから",
+     "雨がふったから",
+     "道に迷ったから",
+     "お腹がすいたから"
     ],
     "b": 0,
-    "j": "本文に「タイプライターの新しいプランも、説明しました」とあります。"
+    "j": "本文に「会社の残業でいらいらしていた」とあります。"
    }
   ]
  },
  {
   "hari": 58,
-  "judul": "かようびの トンネル",
-  "teks": "火曜、眺めるだけの訪問を、今回は練習の回にしました。体調が悪く、筋肉と持久力に頼る規模ではありません。沈黙して、方向を訳す学の通信は、無で、愉快に楽しめません。名物のワインを張る店で、びっくりして、ごめんなさいと言いました。甘える値のトンネルや禁煙の横断歩道で、保護を求めました。",
-  "arti": "Hari Selasa, kunjungan yang hanya memandang kali ini saya jadikan sesi latihan. Kondisi badan buruk, skalanya bukan yang mengandalkan otot dan stamina. Dalam diam, komunikasi ilmu yang menerjemahkan arah itu kosong dan tidak bisa dinikmati dengan senang. Di toko yang memajang anggur khas, saya terkejut dan berkata maaf. Di terowongan bernilai manja dan zebra cross bebas rokok, saya meminta perlindungan.",
+  "judul": "かようびの ほうもん",
+  "teks": "火曜日、友人の家を訪問して、ワインを楽しんだ。今回は体調が悪く、持久力のなさにびっくりした。筋肉の練習を休んで、窓から景色を眺めた。トンネルを通る方向を訳す練習もした。名物の料理を食べて、愉快な時間を過ごしたが、禁煙の部屋で、少し沈黙が続いた。ごめんなさい、と私は言った。",
+  "arti": "Hari Selasa, saya mengunjungi rumah teman dan menikmati anggur. Kali ini kondisi badan buruk, dan saya terkejut dengan kurangnya stamina. Saya libur latihan otot dan memandang pemandangan dari jendela. Saya juga berlatih menerjemahkan arah melewati terowongan. Kami makan hidangan khas dan melewatkan waktu yang menyenangkan, tetapi di ruangan bebas rokok keheningan sempat berlanjut sebentar. Saya berkata, \"Maaf.\"",
   "kata": [
    "火曜",
-   "眺める",
    "訪問",
+   "ワイン",
+   "楽しむ",
    "今回",
-   "練習",
-   "回",
    "体調",
-   "筋肉",
    "持久力",
-   "頼る",
-   "規模",
-   "沈黙",
+   "びっくり",
+   "筋肉",
+   "練習",
+   "眺める",
+   "トンネル",
    "方向",
    "訳す",
-   "学",
-   "通信",
-   "無",
-   "愉快",
-   "楽しむ",
    "名物",
-   "ワイン",
-   "張る",
-   "びっくり",
-   "ごめんなさい",
-   "甘える",
-   "値",
-   "トンネル",
+   "愉快",
    "禁煙",
-   "横断歩道",
-   "保護"
+   "沈黙",
+   "ごめんなさい"
   ],
   "soal": [
    {
-    "t": "何を練習の回にしましたか。",
+    "t": "火曜日に何をしましたか。",
     "p": [
-     "眺めるだけの訪問",
-     "遠い旅行",
-     "試験",
-     "会議"
+     "友人の家を訪問した",
+     "旅行に行った",
+     "試験を受けた",
+     "仕事をした"
     ],
     "b": 0,
-    "j": "本文に「眺めるだけの訪問を、今回は練習の回にしました」とあります。"
+    "j": "本文に「友人の家を訪問して、ワインを楽しんだ」とあります。"
    },
    {
-    "t": "筆者の体調はどうですか。",
+    "t": "今回、びっくりしたことは何ですか。",
     "p": [
-     "悪い",
-     "最高",
-     "ふつう",
-     "すばらしい"
+     "持久力のなさ",
+     "料理の値段",
+     "部屋の広さ",
+     "友人の服"
     ],
     "b": 0,
-    "j": "本文に「体調が悪く」とあります。"
+    "j": "本文に「持久力のなさにびっくりした」とあります。"
    },
    {
-    "t": "ワインの店で何と言いましたか。",
+    "t": "最後に「私」は何と言いましたか。",
     "p": [
      "ごめんなさい",
      "ありがとう",
-     "おめでとう",
-     "こんにちは"
+     "いただきます",
+     "さようなら"
     ],
     "b": 0,
-    "j": "本文に「びっくりして、ごめんなさいと言いました」とあります。"
+    "j": "本文に「ごめんなさい、と私は言った」とあります。"
    }
   ]
  }

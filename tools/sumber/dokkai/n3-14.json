@@ -2,15 +2,14 @@
  {
   "hari": 77,
   "judul": "ろうかの そうだん",
-  "teks": "廊下で、父親は事態の相談を、有能なメンバーにしました。あいにく貯蓄は最低で、冗談も言えません。なぜなら、都市の事情は独特で、入学や参加、入場にも、命じる声があるからです。和食の香りに、化粧の宇宙を述べる人もいました。優勝を伸びる気持ちで、ブレーキを離す、すてきな大戦の話を繋げました。",
-  "arti": "Di koridor, sang ayah berkonsultasi soal situasi dengan anggota yang cakap. Sayangnya tabungan paling rendah, dan bercanda pun tidak bisa. Sebab, keadaan kota itu unik, dan untuk masuk sekolah, ikut serta, maupun masuk, ada suara yang memerintahkan. Ada orang yang menyatakan alam semesta make-up pada aroma masakan Jepang. Dengan perasaan memanjang menuju juara, ia melepaskan rem dan menyambungkan cerita perang besar yang indah.",
+  "teks": "父親は、廊下でメンバーと事態について相談した。あいにく貯蓄が最低で、冗談も言えない状況だった。なぜなら、都市の事情は独特で、入学や参加、入場にも費用がかかるからだ。有能な息子は、和食の香りがするすてきな店で、優勝のための計画を述べた。",
+  "arti": "Sang ayah berkonsultasi dengan para anggota tentang situasi di koridor. Sayangnya tabungan berada di titik terendah, sehingga bercanda pun tidak bisa. Sebab keadaan kota ini unik, dan masuk sekolah, ikut serta, maupun masuk acara semuanya butuh biaya. Putra yang cakap menyampaikan rencana menjadi juara di toko indah yang beraroma masakan Jepang.",
   "kata": [
-   "事態",
-   "廊下",
    "父親",
-   "相談",
-   "有能",
+   "廊下",
    "メンバー",
+   "事態",
+   "相談",
    "あいにく",
    "貯蓄",
    "最低",
@@ -22,19 +21,12 @@
    "入学",
    "参加",
    "入場",
-   "命じる",
+   "有能",
    "和食",
    "香り",
-   "化粧",
-   "宇宙",
-   "述べる",
-   "優勝",
-   "伸びる",
-   "ブレーキ",
-   "離す",
    "すてき",
-   "大戦",
-   "繋げる"
+   "優勝",
+   "述べる"
   ],
   "soal": [
    {
@@ -46,248 +38,219 @@
      "公園"
     ],
     "b": 0,
-    "j": "本文に「廊下で、父親は事態の相談」とあります。"
+    "j": "本文に「廊下でメンバーと事態について相談した」とあります。"
    },
    {
     "t": "貯蓄はどうですか。",
     "p": [
-     "最低",
-     "たくさん",
-     "十分",
-     "なくなった"
+     "最低だ",
+     "たくさんある",
+     "十分にある",
+     "ふつうだ"
     ],
     "b": 0,
-    "j": "本文に「貯蓄は最低で」とあります。"
+    "j": "本文に「あいにく貯蓄が最低で」とあります。"
    },
    {
-    "t": "都市の事情はどうですか。",
+    "t": "息子はどこで計画を述べましたか。",
     "p": [
-     "独特",
-     "ふつう",
-     "つまらない",
-     "危険"
+     "和食の香りがするすてきな店",
+     "学校",
+     "会議室",
+     "家"
     ],
     "b": 0,
-    "j": "本文に「都市の事情は独特で」とあります。"
+    "j": "本文に「和食の香りがするすてきな店で」とあります。"
    }
   ]
  },
  {
   "hari": 78,
   "judul": "いなずまの よる",
-  "teks": "おまえは、人類の思い出を、ボートやヨットで扱う設定を、あちこちで公開しました。稲妻の夜、湿気の床に綿を置き、虫歯の対策を選択しました。石炭のライターを携帯する志望の祖父母は、満足な背景を期待します。共同の調味料の前提で、象も、ぐずぐずしません。そのうち、思い出になるでしょう。",
-  "arti": "Kamu menayangkan di sana-sini pengaturan untuk menangani kenangan umat manusia dengan perahu dan yacht. Pada malam kilat, kapas diletakkan di lantai lembap, dan langkah penanggulangan gigi berlubang dipilih. Kakek-nenek bercita-cita yang membawa pemantik batu bara berharap latar belakang yang memuaskan. Dengan asumsi bumbu bersama, gajah pun tidak berlama-lama. Suatu saat, itu akan menjadi kenangan.",
+  "teks": "祖父母の家で、ボートやヨットの思い出を話した。人類の歴史を扱う展示が公開されて、祖父は期待していた。稲妻の夜、湿気の多い床に綿を敷いて、虫歯の対策を考えた。志望校の選択に満足できず、ぐずぐずしていると、祖母が「そのうち分かるよ」と言った。",
+  "arti": "Di rumah kakek dan nenek, kami bercerita tentang kenangan perahu dan yacht. Pameran yang menangani sejarah umat manusia dibuka untuk umum, dan kakek menantikannya. Pada malam yang berkilat, saya menghamparkan kapas di lantai yang lembap sambil memikirkan langkah penanggulangan gigi berlubang. Saat saya berlama-lama karena tidak puas dengan pilihan sekolah tujuan, nenek berkata, \"Suatu saat kamu akan tahu.\"",
   "kata": [
-   "おまえ",
-   "人類",
-   "思い出",
+   "祖父母",
    "ボート",
    "ヨット",
+   "思い出",
+   "人類",
    "扱う",
-   "設定",
-   "あちこち",
    "公開",
+   "期待",
    "稲妻",
    "湿気",
    "床",
    "綿",
    "虫歯",
    "対策",
-   "選択",
-   "石炭",
-   "ライター",
-   "携帯",
    "志望",
-   "祖父母",
+   "選択",
    "満足",
-   "背景",
-   "期待",
-   "共同",
-   "調味料",
-   "前提",
-   "象",
    "ぐずぐず",
    "そのうち"
   ],
   "soal": [
    {
-    "t": "床に何を置きましたか。",
+    "t": "祖父母の家で何を話しましたか。",
+    "p": [
+     "ボートやヨットの思い出",
+     "天気",
+     "試験",
+     "仕事"
+    ],
+    "b": 0,
+    "j": "本文に「ボートやヨットの思い出を話した」とあります。"
+   },
+   {
+    "t": "稲妻の夜、床に何を敷きましたか。",
     "p": [
      "綿",
      "紙",
-     "布",
-     "木"
+     "布団",
+     "新聞"
     ],
     "b": 0,
-    "j": "本文に「湿気の床に綿を置き」とあります。"
+    "j": "本文に「湿気の多い床に綿を敷いて」とあります。"
    },
    {
-    "t": "石炭のライターを携帯していたのはだれですか。",
+    "t": "祖母は何と言いましたか。",
     "p": [
-     "祖父母",
-     "子ども",
-     "先生",
-     "商人"
+     "そのうち分かるよ",
+     "すぐやめなさい",
+     "早く決めなさい",
+     "心配ない"
     ],
     "b": 0,
-    "j": "本文に「石炭のライターを携帯する志望の祖父母」とあります。"
-   },
-   {
-    "t": "そのうち何になりますか。",
-    "p": [
-     "思い出",
-     "なくなる",
-     "燃える",
-     "売れる"
-    ],
-    "b": 0,
-    "j": "本文に「そのうち、思い出になるでしょう」とあります。"
+    "j": "本文に「そのうち分かるよ」とあります。"
    }
   ]
  },
  {
   "hari": 79,
   "judul": "ふぶきの かたみち",
-  "teks": "吹雪の片道は、渋滞で、年月のかかる戦いでした。時刻表の平らな部分を見て、少年は驚きました。快適なカーで、雑誌の植物や実の事実を認め、責任を伝えました。ルールを継ぐ大臣のスピーチは、幸いにも、集まりの腰痛を燃やしました。鼠を通り過ぎて、夜が明けるのを待ちました。",
-  "arti": "Perjalanan sekali jalan di tengah badai salju macet dan menjadi pertempuran bertahun-tahun. Anak laki-laki terkejut melihat bagian datar jadwal. Di mobil yang nyaman, ia mengakui fakta tentang tumbuhan dan buah di majalah dan menyampaikan tanggung jawab. Pidato menteri yang mewarisi aturan, untungnya, membakar sakit pinggang di pertemuan. Melewati tikus, saya menunggu fajar tiba.",
+  "teks": "吹雪の中、時刻表を見て、片道の渋滞に驚いた。幸い、快適なカーに乗れて、腰痛も楽になった。集まりでは、少年がスピーチをして、植物の実の事実を伝えた。大臣はルールを認めて、責任を持つと約束した。年月が経ち、夜が明けると、吹雪は通り過ぎていた。",
+  "arti": "Di tengah badai salju, saya melihat jadwal dan terkejut dengan kemacetan sekali jalan. Untungnya saya bisa naik mobil yang nyaman, dan sakit pinggang pun berkurang. Dalam pertemuan, seorang anak laki-laki berpidato dan menyampaikan fakta tentang buah tumbuhan. Menteri mengakui aturan itu dan berjanji bertanggung jawab. Bertahun-tahun berlalu, dan ketika fajar tiba, badai salju sudah lewat.",
   "kata": [
    "吹雪",
+   "時刻表",
    "片道",
    "渋滞",
-   "年月",
-   "戦い",
-   "時刻表",
-   "平ら",
-   "部分",
-   "少年",
    "驚く",
+   "幸い",
    "快適",
    "カー",
-   "雑誌",
+   "腰痛",
+   "集まり",
+   "少年",
+   "スピーチ",
    "植物",
    "実",
    "事実",
+   "伝える",
+   "大臣",
+   "ルール",
    "認める",
    "責任",
-   "伝える",
-   "ルール",
-   "継ぐ",
-   "大臣",
-   "スピーチ",
-   "幸い",
-   "集まり",
-   "腰痛",
-   "燃やす",
-   "鼠",
-   "通り過ぎる",
-   "明ける"
+   "年月",
+   "明ける",
+   "通り過ぎる"
   ],
   "soal": [
    {
-    "t": "片道はどうして大変でしたか。",
+    "t": "吹雪の中、何に驚きましたか。",
     "p": [
-     "吹雪と渋滞のため",
-     "雨のため",
-     "遠いため",
-     "車がこわれたため"
+     "片道の渋滞",
+     "電車の遅れ",
+     "雪の量",
+     "店の値段"
     ],
     "b": 0,
-    "j": "本文に「吹雪の片道は、渋滞で」とあります。"
+    "j": "本文に「片道の渋滞に驚いた」とあります。"
    },
    {
-    "t": "時刻表を見て驚いたのはだれですか。",
+    "t": "集まりでスピーチをしたのはだれですか。",
     "p": [
      "少年",
      "大臣",
-     "母",
-     "先生"
+     "先生",
+     "父"
     ],
     "b": 0,
-    "j": "本文に「少年は驚きました」とあります。"
+    "j": "本文に「少年がスピーチをして」とあります。"
    },
    {
-    "t": "最後に何を待ちましたか。",
+    "t": "大臣は何を約束しましたか。",
     "p": [
-     "夜が明けること",
-     "雨がやむこと",
-     "電車が来ること",
-     "バスが来ること"
+     "責任を持つこと",
+     "お金を出すこと",
+     "学校を作ること",
+     "道を直すこと"
     ],
     "b": 0,
-    "j": "本文に「夜が明けるのを待ちました」とあります。"
+    "j": "本文に「責任を持つと約束した」とあります。"
    }
   ]
  },
  {
   "hari": 80,
   "judul": "はつもうでの あさ",
-  "teks": "正月、初詣の観光地へ、教師はわざわざ荷造りをして行きました。展望台の討論で、製品の安全と違反を通報し、消防も批評しました。もしかすると、石油のスタンドで汗をかく後輩を、放す癖があるのです。語学の能は、恩を溜める我がまま、世紀の終にも、チャイムが鳴ります。いただきます、と言いました。",
-  "arti": "Tahun Baru, guru dengan repot-repot mengemas barang dan pergi ke tempat wisata untuk kunjungan pertama ke kuil. Dalam debat di menara pandang, ia melaporkan keamanan dan pelanggaran produk, dan pemadam kebakaran pun mengulas. Mungkin saja ia punya kebiasaan melepaskan junior yang berkeringat di pom minyak. Kemahiran studi bahasa adalah sikap egois menumpuk budi, dan bahkan di akhir abad bel berbunyi. Ia berkata, \"Selamat makan.\"",
+  "teks": "正月、教師の私は、後輩とわざわざ初詣に出かけた。観光地の展望台で、安全について討論した。荷造りの途中、汗をかきながら、消防に通報する違反がないか確かめた。語学の能力を溜めるには、癖を直すことが大切だ。いただきます、と言って、温かいお茶を飲んだ。",
+  "arti": "Saat Tahun Baru, saya yang seorang guru dengan repot-repot pergi berkunjung pertama ke kuil bersama junior. Di menara pandang tempat wisata, kami berdebat tentang keselamatan. Di tengah mengemas barang sambil berkeringat, saya memastikan tidak ada pelanggaran yang perlu dilaporkan ke pemadam kebakaran. Untuk menumpuk kemampuan bahasa, memperbaiki kebiasaan itu penting. Sambil berkata \"Selamat makan\", saya minum teh hangat.",
   "kata": [
    "正月",
+   "教師",
+   "後輩",
+   "わざわざ",
    "初詣",
    "観光地",
-   "教師",
-   "わざわざ",
-   "荷造り",
    "展望台",
-   "討論",
-   "製品",
    "安全",
-   "違反",
-   "通報",
-   "消防",
-   "批評",
-   "もしかすると",
-   "石油",
-   "スタンド",
+   "討論",
+   "荷造り",
    "汗",
-   "後輩",
-   "放す",
-   "癖",
+   "消防",
+   "通報",
+   "違反",
    "語学",
    "能",
-   "恩",
    "溜める",
-   "我がまま",
-   "世紀",
-   "終",
-   "チャイム",
+   "癖",
    "いただきます"
   ],
   "soal": [
    {
-    "t": "お正月、先生はどこへ行きましたか。",
+    "t": "正月、「私」はだれと初詣に出かけましたか。",
     "p": [
-     "初詣の観光地",
-     "学校",
-     "市場",
-     "駅"
+     "後輩",
+     "家族",
+     "先生",
+     "友人"
     ],
     "b": 0,
-    "j": "本文に「初詣の観光地へ」とあります。"
+    "j": "本文に「後輩とわざわざ初詣に出かけた」とあります。"
    },
    {
-    "t": "討論はどこでしましたか。",
+    "t": "展望台で何について討論しましたか。",
     "p": [
-     "展望台",
-     "神社",
-     "学校",
-     "家"
+     "安全",
+     "旅行",
+     "お金",
+     "天気"
     ],
     "b": 0,
-    "j": "本文に「展望台の討論で」とあります。"
+    "j": "本文に「安全について討論した」とあります。"
    },
    {
-    "t": "最後に何と言いましたか。",
+    "t": "語学の能力を溜めるには何が大切ですか。",
     "p": [
-     "いただきます",
-     "ありがとう",
-     "さようなら",
-     "おはよう"
+     "癖を直すこと",
+     "たくさん寝ること",
+     "旅行すること",
+     "お金を使うこと"
     ],
     "b": 0,
-    "j": "本文に「いただきますと言いました」とあります。"
+    "j": "本文に「癖を直すことが大切だ」とあります。"
    }
   ]
  }

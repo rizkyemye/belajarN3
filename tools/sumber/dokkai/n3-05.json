@@ -1,385 +1,351 @@
 [
  {
   "hari": 23,
-  "judul": "ゆうだちの あと",
-  "teks": "俳優の説明は、参考になりました。夕立の後、全員が無事で、幸せな気持ちでした。狭い畳の部屋で、ビールを飲みながら、文化の話をしました。誤りを許して、調整を進めます。人工の松の保存は、同様に難しいです。額の汗が流れました。",
-  "arti": "Penjelasan sang aktor menjadi acuan yang berguna. Setelah hujan sore, semua orang selamat dan merasa bahagia. Di ruangan tatami yang sempit, sambil minum bir, kami membicarakan budaya. Saya memaafkan kesalahan dan melanjutkan penyesuaian. Menjaga pohon pinus buatan sama sulitnya. Keringat di dahi mengalir.",
+  "judul": "ゆうだちの よる",
+  "teks": "俳優の友人は、狭い部屋の畳に布団を敷いて寝ている。夕立が去るのを待って、全員が無事に帰れたことを説明してくれた。とにかく、文化の違いを参考にして、機会があれば誤りを許す心を持ちたいと言った。その夜は静かで、窓の外に月が見えた。",
+  "arti": "Teman saya yang seorang aktor tidur menggelar futon di atas tatami kamar sempit. Ia menunggu hujan sore berlalu, lalu menjelaskan bahwa semua orang pulang dengan selamat. Pokoknya, ia berkata ingin menjadikan perbedaan budaya sebagai acuan dan, jika ada kesempatan, memiliki hati yang memaafkan kesalahan. Malam itu sunyi, dan bulan terlihat di luar jendela.",
   "kata": [
    "俳優",
-   "説明",
-   "参考",
-   "夕立",
-   "全員",
-   "無事",
-   "幸せ",
    "狭い",
    "畳",
-   "ビール",
+   "布団",
+   "夕立",
+   "去る",
+   "全員",
+   "無事",
+   "説明",
+   "とにかく",
    "文化",
+   "参考",
+   "機会",
    "誤り",
-   "許す",
-   "調整",
-   "人工",
-   "松",
-   "保存",
-   "同様",
-   "額",
-   "流れる"
+   "許す"
   ],
   "soal": [
    {
-    "t": "筆者の参考になったものは何ですか。",
+    "t": "友人はどこで寝ていますか。",
     "p": [
-     "俳優の説明",
-     "歴史の本",
-     "テレビのニュース",
-     "先生のメモ"
+     "狭い部屋の畳",
+     "広い部屋のベッド",
+     "車の中",
+     "ホテル"
     ],
     "b": 0,
-    "j": "本文に「俳優の説明は、参考になりました」とあります。"
+    "j": "本文に「狭い部屋の畳に布団を敷いて寝ている」とあります。"
    },
    {
-    "t": "夕立のあとの様子はどうでしたか。",
+    "t": "友人は何を待ちましたか。",
     "p": [
-     "全員無事だった",
-     "けが人がいた",
-     "洪水になった",
-     "停電した"
+     "夕立が去ること",
+     "電車が来ること",
+     "雪がやむこと",
+     "友達が来ること"
     ],
     "b": 0,
-    "j": "本文に「全員が無事で」とあります。"
+    "j": "本文に「夕立が去るのを待って」とあります。"
    },
    {
-    "t": "畳の部屋で何を話しましたか。",
+    "t": "機会があれば、友人は何をしたいと言いましたか。",
     "p": [
-     "文化",
-     "政治",
-     "スポーツ",
-     "家の値段"
+     "誤りを許す心を持ちたい",
+     "外国へ行きたい",
+     "俳優をやめたい",
+     "家を買いたい"
     ],
     "b": 0,
-    "j": "本文に「文化の話をしました」とあります。"
+    "j": "本文に「誤りを許す心を持ちたい」とあります。"
    }
   ]
  },
  {
   "hari": 24,
-  "judul": "ふねの アルバム",
-  "teks": "子どもの頃、船のアルバムを見ました。玄関の暖房が弱くて、湿度が高い状態でした。家賃を現金で払い、自転車で会合に行きました。福祉の指導を、教わる過程で、覚悟が決まりました。泥道で、たびたび膝を打ちました。",
-  "arti": "Waktu kecil, saya melihat album foto kapal. Pemanas di pintu masuk lemah, dan kelembapan udaranya tinggi. Saya membayar uang sewa dengan tunai dan pergi ke pertemuan naik sepeda. Dalam proses diajari bimbingan kesejahteraan sosial, kesiapan mental saya mantap. Di jalan berlumpur, saya sering membentur lutut.",
+  "judul": "あめの ひの げんかん",
+  "teks": "雨の日、玄関の前に自転車を止めると、泥がついた。しばしば雨が降るので、湿度が高い。家賃を現金で払う覚悟をして、福祉の会合に出た。部屋に入った途端、暖房で膝が温かくなった。そこでアルバムを見て、船の旅について教わった。",
+  "arti": "Pada hari hujan, ketika saya memarkir sepeda di depan pintu masuk, sepeda itu kena lumpur. Karena sering hujan, kelembapan tinggi. Setelah siap membayar uang sewa dengan uang tunai, saya hadir di pertemuan kesejahteraan sosial. Begitu masuk ruangan, lutut saya menjadi hangat berkat pemanas. Di sana saya melihat album dan diajari tentang perjalanan kapal.",
   "kata": [
-   "頃",
-   "船",
-   "アルバム",
    "玄関",
-   "暖房",
+   "自転車",
+   "泥",
+   "しばしば",
    "湿度",
-   "状態",
    "家賃",
    "現金",
-   "自転車",
-   "会合",
-   "福祉",
-   "指導",
-   "教わる",
-   "過程",
    "覚悟",
-   "泥",
-   "たびたび",
-   "膝"
+   "福祉",
+   "会合",
+   "途端",
+   "暖房",
+   "膝",
+   "アルバム",
+   "船",
+   "教わる"
   ],
   "soal": [
    {
-    "t": "子どものころ、何を見ましたか。",
+    "t": "自転車に何がつきましたか。",
     "p": [
-     "船のアルバム",
-     "映画",
-     "絵本",
-     "地図"
+     "泥",
+     "雪",
+     "花",
+     "紙"
     ],
     "b": 0,
-    "j": "本文に「船のアルバムを見ました」とあります。"
+    "j": "本文に「自転車を止めると、泥がついた」とあります。"
    },
    {
-    "t": "家賃はどうやってはらいますか。",
+    "t": "家賃をどのように払いますか。",
     "p": [
-     "現金",
-     "振り込み",
-     "小切手",
-     "分割"
+     "現金で払う",
+     "カードで払う",
+     "払わない",
+     "銀行で払う"
     ],
     "b": 0,
-    "j": "本文に「家賃を現金で払い」とあります。"
+    "j": "本文に「家賃を現金で払う覚悟をして」とあります。"
    },
    {
-    "t": "勉強の過程で何が決まりましたか。",
+    "t": "部屋に入った途端、何が起きましたか。",
     "p": [
-     "覚悟",
-     "試験の点",
-     "給料",
-     "予定"
+     "膝が温かくなった",
+     "電気が消えた",
+     "雨がやんだ",
+     "眠くなった"
     ],
     "b": 0,
-    "j": "本文に「覚悟が決まりました」とあります。"
+    "j": "本文に「暖房で膝が温かくなった」とあります。"
    }
   ]
  },
  {
   "hari": 25,
-  "judul": "ちゅうがくの ぎしき",
-  "teks": "中学の儀式で、太鼓の設備を進めました。係の人が、会計の行儀を教えました。過去の片思いのメッセージが、宝のようです。婚約者を尊重して、サイズの合う服を選びました。往復の電車で、株で稼ぐ話をして、口調が明るかったです。食欲も出て、赤ちゃんも退院しました。",
-  "arti": "Pada upacara SMP, saya memajukan persiapan fasilitas drum. Petugas mengajarkan tata krama di kasir. Pesan cinta bertepuk sebelah tangan di masa lalu terasa seperti harta. Saya menghormati tunangan dan memilih pakaian yang ukurannya pas. Di kereta pulang-pergi, nada bicaranya cerah saat membicarakan cara menghasilkan uang dari saham. Nafsu makan pun muncul, dan bayi sudah keluar dari rumah sakit.",
+  "judul": "おばあさんの たいいん",
+  "teks": "祖母が退院して、家族は赤ちゃんと往復の電車で会いに行った。食欲があり、味付けを尊重した料理を喜んだ。母は、株で稼ぐより、過去の行儀を大切にしたいと穏やかな口調で言った。みんなで笑って、楽しい一日になった。",
+  "arti": "Nenek keluar dari rumah sakit, dan keluarga pergi menemuinya bersama bayi dengan kereta pulang-pergi. Ia punya nafsu makan dan senang dengan masakan yang menghormati cita rasanya. Ibu berkata dengan nada tenang bahwa ia lebih ingin menghargai tata krama masa lalu daripada mencari uang lewat saham. Semua tertawa dan hari itu menjadi menyenangkan.",
   "kata": [
-   "中学",
-   "儀式",
-   "太鼓",
-   "設備",
-   "進める",
-   "係",
-   "会計",
-   "行儀",
-   "過去",
-   "片思い",
-   "メッセージ",
-   "宝",
-   "婚約",
-   "尊重",
-   "サイズ",
+   "退院",
+   "赤ちゃん",
    "往復",
+   "食欲",
+   "味付け",
+   "尊重",
    "株",
    "稼ぐ",
-   "口調",
-   "食欲",
-   "赤ちゃん",
-   "退院"
+   "過去",
+   "行儀",
+   "口調"
   ],
   "soal": [
    {
-    "t": "中学の儀式で何を準備しましたか。",
+    "t": "退院したのはだれですか。",
     "p": [
-     "太鼓の設備",
-     "おどりの舞台",
-     "食べ物",
-     "かざり"
+     "祖母",
+     "母",
+     "赤ちゃん",
+     "父"
     ],
     "b": 0,
-    "j": "本文に「太鼓の設備を進めました」とあります。"
+    "j": "本文に「祖母が退院して」とあります。"
    },
    {
-    "t": "会計の行儀を教えたのはだれですか。",
+    "t": "祖母はどうでしたか。",
     "p": [
-     "係の人",
-     "先生",
-     "友だち",
-     "母"
+     "食欲があった",
+     "食欲がなかった",
+     "怒っていた",
+     "寝ていた"
     ],
     "b": 0,
-    "j": "本文に「係の人が、会計の行儀を教えました」とあります。"
+    "j": "本文に「食欲があり」とあります。"
    },
    {
-    "t": "往復の電車で何を話しましたか。",
+    "t": "母は何を大切にしたいと言いましたか。",
     "p": [
-     "株でもうける方法",
-     "天気",
-     "結婚",
-     "学校"
+     "過去の行儀",
+     "株の話",
+     "新しい服",
+     "旅行"
     ],
     "b": 0,
-    "j": "本文に「株で稼ぐ話」とあります。"
+    "j": "本文に「過去の行儀を大切にしたい」とあります。"
    }
   ]
  },
  {
   "hari": 26,
-  "judul": "たにの あちらへ",
-  "teks": "彼等は、谷を横切って、商品の原料を運びました。景気が徐々に良くなり、更新の検討が進みました。短所の処理に、理論を使い、経験が増します。孫は、名刺を作って、客を歓迎しました。仲を維持して、敵を作らないように願います。注射のあと、埃を払いました。",
-  "arti": "Mereka menyeberangi lembah dan mengangkut bahan baku produk. Kondisi ekonomi berangsur membaik, dan pertimbangan pembaruan maju. Dalam menangani kekurangan, mereka memakai teori dan pengalaman bertambah. Cucu membuat kartu nama dan menyambut tamu. Kami berharap menjaga hubungan dan tidak membuat musuh. Setelah disuntik, saya membersihkan debu.",
+  "judul": "はじめての しごと",
+  "teks": "孫は独りで谷を横切って、新しい会社に向かった。景気は悪いが、商品の原料を検討する仕事だ。名刺を更新して、経験を維持した。短所は埃に弱いことだが、徐々に慣れた。社長は歓迎してくれた。帰り道、孫は家族に電話をかけて、うれしい気持ちを伝えた。",
+  "arti": "Cucu itu menyeberangi lembah seorang diri menuju perusahaan barunya. Kondisi ekonomi buruk, tetapi pekerjaannya adalah mempertimbangkan bahan baku produk. Ia memperbarui kartu nama dan mempertahankan pengalamannya. Kekurangannya adalah lemah terhadap debu, tetapi lama-lama ia terbiasa. Direktur menyambutnya dengan hangat. Dalam perjalanan pulang, sang cucu menelepon keluarga dan menyampaikan perasaan senangnya.",
   "kata": [
-   "彼等",
+   "孫",
+   "独り",
    "谷",
    "横切る",
+   "景気",
    "商品",
    "原料",
-   "景気",
-   "徐々に",
-   "更新",
    "検討",
-   "短所",
-   "処理",
-   "理論",
-   "経験",
-   "増す",
-   "孫",
    "名刺",
-   "歓迎",
-   "仲",
+   "更新",
+   "経験",
    "維持",
-   "敵",
-   "願う",
-   "注射",
-   "埃"
+   "短所",
+   "埃",
+   "徐々に",
+   "歓迎"
   ],
   "soal": [
    {
-    "t": "彼らは何を運びましたか。",
+    "t": "新しい仕事は何ですか。",
     "p": [
-     "商品の原料",
-     "食べ物",
-     "家具",
-     "石"
+     "商品の原料を検討する仕事",
+     "店で働く仕事",
+     "車を運転する仕事",
+     "先生の仕事"
     ],
     "b": 0,
-    "j": "本文に「商品の原料を運びました」とあります。"
+    "j": "本文に「商品の原料を検討する仕事だ」とあります。"
    },
    {
-    "t": "孫は何を作りましたか。",
+    "t": "孫の短所は何ですか。",
     "p": [
-     "名刺",
-     "ポスター",
-     "ケーキ",
-     "手紙"
+     "埃に弱いこと",
+     "朝起きられないこと",
+     "話すのが苦手なこと",
+     "遅刻すること"
     ],
     "b": 0,
-    "j": "本文に「孫は、名刺を作って」とあります。"
+    "j": "本文に「短所は埃に弱いことだが」とあります。"
    },
    {
-    "t": "筆者は何を願っていますか。",
+    "t": "社長は孫をどうしましたか。",
     "p": [
-     "仲を保って敵を作らないこと",
-     "急にお金持ちになること",
-     "引っ越すこと",
-     "試験に受かること"
+     "歓迎した",
+     "叱った",
+     "無視した",
+     "断った"
     ],
     "b": 0,
-    "j": "本文に「仲を維持して、敵を作らないように願います」とあります。"
+    "j": "本文に「社長は歓迎してくれた」とあります。"
    }
   ]
  },
  {
   "hari": 27,
-  "judul": "ごうかくの きねんひん",
-  "teks": "親は、合格の記念品を、売り場で買いました。署名をして、免許を取りました。行事のスケジュールを、画面で確認します。血液の検査の効果は、明らかです。資本と消費の現実を知って、反抗をやめて、大人しくなりました。休暇に、趣味を楽しみます。",
-  "arti": "Orang tua membeli suvenir kelulusan di tempat penjualan. Setelah menandatangani, saya mendapatkan surat izin mengemudi. Saya mengecek jadwal acara tahunan di layar. Efek pemeriksaan darah sudah jelas. Setelah memahami kenyataan modal dan konsumsi, saya berhenti membangkang dan menjadi pendiam. Saat liburan, saya menikmati hobi.",
+  "judul": "めんきょの おいわい",
+  "teks": "息子が免許に合格した。親は記念品を買いに売り場へ行き、ベルトを選んだ。スケジュールを見て、休暇に行事へ出る予定だ。大人しい息子は、反抗せず、趣味の話をひそひそ話した。ちゃんと署名もして、画面で確かめた。",
+  "arti": "Putra saya lulus ujian SIM. Orang tuanya pergi ke area penjualan untuk membeli suvenir dan memilih ikat pinggang. Melihat jadwal, mereka berencana menghadiri acara saat liburan. Sang putra yang pendiam tidak membangkang dan berbisik-bisik membicarakan hobinya. Ia juga menandatangani dengan benar dan memeriksanya di layar.",
   "kata": [
-   "親",
+   "免許",
    "合格",
+   "親",
    "記念品",
    "売り場",
-   "署名",
-   "免許",
-   "行事",
+   "ベルト",
    "スケジュール",
-   "画面",
-   "血液",
-   "効果",
-   "明らか",
-   "資本",
-   "消費",
-   "現実",
-   "反抗",
-   "大人しい",
    "休暇",
-   "趣味"
+   "行事",
+   "大人しい",
+   "反抗",
+   "趣味",
+   "ひそひそ",
+   "署名",
+   "ちゃんと",
+   "画面"
   ],
   "soal": [
    {
-    "t": "親は何を買いましたか。",
-    "p": [
-     "合格の記念品",
-     "服",
-     "本",
-     "車"
-    ],
-    "b": 0,
-    "j": "本文に「合格の記念品を、売り場で買いました」とあります。"
-   },
-   {
-    "t": "署名をしたあと何を取りましたか。",
+    "t": "息子は何に合格しましたか。",
     "p": [
      "免許",
-     "パスポート",
-     "卒業証書",
-     "会員証"
+     "大学",
+     "会社",
+     "試合"
     ],
     "b": 0,
-    "j": "本文に「署名をして、免許を取りました」とあります。"
+    "j": "本文に「息子が免許に合格した」とあります。"
    },
    {
-    "t": "行事のスケジュールはどこで確認しますか。",
+    "t": "親は記念品に何を選びましたか。",
     "p": [
-     "画面で",
-     "新聞で",
-     "掲示板で",
-     "本で"
+     "ベルト",
+     "時計",
+     "靴",
+     "本"
     ],
     "b": 0,
-    "j": "本文に「画面で確認します」とあります。"
+    "j": "本文に「ベルトを選んだ」とあります。"
+   },
+   {
+    "t": "息子はどんな人ですか。",
+    "p": [
+     "大人しい人",
+     "うるさい人",
+     "怒りやすい人",
+     "忙しい人"
+    ],
+    "b": 0,
+    "j": "本文に「大人しい息子は」とあります。"
    }
   ]
  },
  {
   "hari": 28,
-  "judul": "はつひので",
-  "teks": "著者の資料を読んで、物理の課題を理解しました。母親は、女優の事件の記事を見て、信頼を考えました。気候の変化で、洪水が増加し、地下の在庫が濡れました。洗剤は、注意して使います。初日の出を見る風習は、湖の近くで続きます。就職の計画の意味を考えました。",
-  "arti": "Saya membaca dokumen penulis dan memahami tugas fisika. Ibu melihat artikel tentang kasus aktris dan memikirkan kepercayaan. Karena perubahan iklim, banjir meningkat dan stok di bawah tanah basah. Deterjen dipakai dengan hati-hati. Adat melihat matahari terbit pertama tahun baru berlanjut di dekat danau. Saya memikirkan arti rencana mencari kerja.",
+  "judul": "こうずいの ニュース",
+  "teks": "就職した母親は、資料を読んで気候の変化を理解した。洪水の事件が増加し、湖の近くは注意が必要だ。しかも、地下の在庫の洗剤が濡れた。著者の本によると、信頼を掴むには計画が大切だという。夜、母親は家族に今日の話をして、早く寝た。",
+  "arti": "Ibu yang baru bekerja membaca dokumen dan memahami perubahan iklim. Kasus banjir meningkat, sehingga dekat danau perlu waspada. Lagipula, deterjen dalam stok di ruang bawah tanah basah. Menurut buku sang penulis, untuk meraih kepercayaan, rencana itu penting. Malam harinya, sang ibu menceritakan kejadian hari ini kepada keluarga lalu tidur lebih awal.",
   "kata": [
-   "著者",
-   "資料",
-   "物理",
-   "課題",
-   "理解",
+   "就職",
    "母親",
-   "女優",
-   "事件",
-   "信頼",
+   "資料",
    "気候",
+   "理解",
    "洪水",
+   "事件",
    "増加",
+   "湖",
+   "注意",
+   "しかも",
    "地下",
    "在庫",
-   "濡らす",
    "洗剤",
-   "注意",
-   "初日の出",
-   "風習",
-   "湖",
-   "就職",
-   "計画",
-   "意味"
+   "著者",
+   "信頼",
+   "掴む",
+   "計画"
   ],
   "soal": [
    {
-    "t": "筆者は著者の資料から何を理解しましたか。",
+    "t": "母親は何を読みましたか。",
     "p": [
-     "物理の課題",
-     "歴史の課題",
-     "入試の問題",
-     "料理のレシピ"
+     "資料",
+     "手紙",
+     "雑誌",
+     "漫画"
     ],
     "b": 0,
-    "j": "本文に「物理の課題を理解しました」とあります。"
+    "j": "本文に「資料を読んで気候の変化を理解した」とあります。"
    },
    {
-    "t": "洪水でぬれたものは何ですか。",
+    "t": "どこの近くは注意が必要ですか。",
     "p": [
-     "地下の在庫",
-     "家",
-     "車",
-     "本"
+     "湖",
+     "駅",
+     "学校",
+     "店"
     ],
     "b": 0,
-    "j": "本文に「地下の在庫が濡れました」とあります。"
+    "j": "本文に「湖の近くは注意が必要だ」とあります。"
    },
    {
-    "t": "湖の近くで続いている風習は何ですか。",
+    "t": "信頼を掴むには何が大切ですか。",
     "p": [
-     "初日の出を見ること",
-     "夏祭り",
-     "つり",
-     "温泉に入ること"
+     "計画",
+     "お金",
+     "運",
+     "年齢"
     ],
     "b": 0,
-    "j": "本文に「初日の出を見る風習」とあります。"
+    "j": "本文に「信頼を掴むには計画が大切だ」とあります。"
    }
   ]
  }
