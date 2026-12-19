@@ -52,3 +52,17 @@ test('muatLevel: rumus bunpou dibaca bila ada; gagal muat rumus tidak menggagalk
   assert.equal(d2.jumlahHari, 2);
   assert.equal(d2.rumus('〜について'), '');
 });
+
+test('muatLevel: bacaan dokkai per hari; hari tanpa bacaan tidak punya langkah dokkai', async () => {
+  const ambil = async (u) => (u.endsWith('dokkai-n3.json') ? { ok: true, json: async () => [{ hari: 2, judul: 'a', teks: 'b', arti: 'c', kata: [], soal: [] }] } : { ok: true, json: async () => isi });
+  const d = await muatLevel('N3', ambil);
+  assert.equal(d.hari(2).adaDokkai, true);
+  assert.equal(d.hari(1).adaDokkai, false);
+  assert.equal(d.dokkai(2).judul, 'a');
+  assert.equal(d.dokkai(1), null);
+});
+test('muatLevel: berkas dokkai gagal/rusak tidak menggagalkan data', async () => {
+  const ambil = async (u) => { if (u.includes('dokkai')) return { ok: true, json: async () => ({ bukan: 'array' }) }; return { ok: true, json: async () => isi }; };
+  const d = await muatLevel('N3', ambil);
+  assert.equal(d.hari(1).adaDokkai, false);
+});

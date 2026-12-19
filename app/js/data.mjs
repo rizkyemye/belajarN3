@@ -17,6 +17,12 @@ export async function muatLevel(level, ambil, awal = '../aset/v2/') {
     const j = r.ok ? await r.json() : null;
     if (j && typeof j === 'object' && !Array.isArray(j)) rumus = j;
   } catch (e) { /* tanpa rumus */ }
+  let dokkai = new Map();                          // bacaan per hari; opsional
+  try {
+    const r = await ambil(awal + 'dokkai-' + level.toLowerCase() + '.json');
+    const j = r.ok ? await r.json() : null;
+    if (Array.isArray(j)) dokkai = new Map(j.filter((e) => e && Number.isInteger(e.hari)).map((e) => [e.hari, e]));
+  } catch (e) { /* tanpa dokkai */ }
   const perHari = new Map();
   const semua = [];
   let jumlahHari = 0;
@@ -28,8 +34,9 @@ export async function muatLevel(level, ambil, awal = '../aset/v2/') {
   }
   return {
     jumlahHari,
+    dokkai: (n) => dokkai.get(n) || null,
     rumus: (front) => rumus[front] || '',
     semua,                       // seluruh kosakata level, bahan pengecoh soal
-    hari: (n) => perHari.get(n) || { kotoba: [], bunpou: [], adaDokkai: false },
+    hari: (n) => { const d = perHari.get(n) || { kotoba: [], bunpou: [], adaDokkai: false }; return { ...d, adaDokkai: dokkai.has(n) }; },
   };
 }

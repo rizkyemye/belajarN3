@@ -271,6 +271,47 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   await ctx.close();
 }
 
+
+// --- Dokkai: bacaan dari kata hari ini + soal (N5 Hari 1)
+{
+  const { page, ctx, galat } = await buka('N5', { mulaiHariLalu: 0 });
+  page.setDefaultTimeout(4000);
+  await page.waitForSelector('.node', { timeout: 5000 }).catch(() => {});
+  await page.click('[data-hari="1"]', { force: true });
+  cek('Dokkai: langkah Dokkai ada di lembar Hari 1', !!(await page.$('.langkah[data-langkah="dokkai"]')));
+  await page.click('#mulai-hari');
+  await page.click('#mulai');
+  for (const _ of [1, 2, 3]) {
+    for (let i = 0; i < 10; i++) { await page.click('#balik'); await page.click('#ingat'); }
+    await page.click('#lanjut-hasil');
+    if (_ < 3) await page.click('#mulai');
+  }
+  while ((await page.textContent('.alur h1')).includes('Bunpou')) {
+    await page.click('#mulai');
+    while (await page.$('#paham')) await page.click('#paham');
+    await page.click('#lanjut-hasil');
+  }
+  cek('Dokkai: langkah Dokkai dimulai setelah bunpou', /Dokkai/.test(await page.textContent('.alur h1')));
+  await page.click('#mulai');
+  cek('Dokkai: judul dan teks bacaan tampil', /すいぞくかん/.test(await page.textContent('.bacaan h1')) && /水族館/.test(await page.textContent('.teks-bacaan')));
+  cek('Dokkai: kata hari ini tampil dengan arti', (await page.$$('.kata-hari .chip')).length >= 5);
+  cek('Dokkai: terjemahan tersembunyi dulu', await page.isHidden('#terjemah'));
+  await page.click('#lihat-arti');
+  cek('Dokkai: terjemahan bisa dibuka', await page.isVisible('#terjemah'));
+  if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/dokkai.png` });
+  await page.click('#mulai-soal');
+  for (let i = 0; i < 2; i++) {
+    const b = await page.evaluate(() => Number(document.querySelector('.soal').dataset.benar));
+    await page.click(`.opsi[data-i="${b}"]`); await page.click('#lanjut-soal');
+  }
+  cek('Dokkai: hasil soal bacaan', /Dokkai selesai/.test(await page.textContent('.alur h1')));
+  await page.click('#lanjut-hasil');                  // beres -> berikutnya Kuis harian
+  await page.click('#lanjut-hasil').catch(() => {});
+  cek('Dokkai: kuis harian menyusul setelah dokkai', /Kuis harian/.test(await page.textContent('.alur h1')));
+  cek('Dokkai: tanpa galat JS', galat.length === 0, galat.join(' | '));
+  await ctx.close();
+}
+
 // --- Responsif: semua ukuran iPhone
 const IPHONE = [[320, 568, 'iPhone 5/SE1'], [375, 667, 'iPhone SE/8'], [375, 812, 'iPhone X/mini'], [390, 844, 'iPhone 12-14'], [393, 852, 'iPhone 15/16'], [402, 874, 'iPhone 16 Pro'], [414, 896, 'iPhone 11/XR'], [428, 926, 'iPhone 12-14 Pro Max'], [430, 932, 'iPhone 15/16 Plus'], [844, 390, 'iPhone landscape']];
 for (const [width, height, nama] of IPHONE) {

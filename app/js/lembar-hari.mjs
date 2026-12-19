@@ -12,7 +12,7 @@ const ISI = (hari, d) => ({
   sesi2: ['Sesi siang', '10 kata'],
   sesi3: ['Sesi malam', '10 kata'],
   bunpou: [`Bunpou · ${d.bunpou.length} pola`, d.bunpou.map((b) => esc(b.front)).join(' · ')],
-  dokkai: ['Dokkai', '1 bacaan + soal'],
+  dokkai: ['Dokkai', 'Bacaan pendek dari kata hari ini + soal'],
   kuis: ['Kuis harian', 'Soal dari kata hari ini'],
   ulang: ['Ulang cerdas', '20 soal: kata yang sering salah + materi lama'],
 });

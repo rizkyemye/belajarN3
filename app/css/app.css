@@ -164,3 +164,13 @@ body.diam *{animation:none!important;transition:none!important}
 .kartu-kata .rumus{width:100%;background:#ddf4ff;border:2px solid #84d8ff;border-radius:14px;padding:8px 12px;font-size:16px;font-weight:900;color:#0b6fa4;line-height:1.5;text-align:left}
 .kartu-kata .rumus small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--biru-b);margin-bottom:2px}
 .saklar input{flex:none}
+/* dokkai */
+.bacaan{display:flex;flex-direction:column;gap:12px;flex:1}
+.bacaan h1{font-size:20px}
+.teks-bacaan{font-size:19px;font-weight:700;line-height:2;border:2px solid var(--abu);border-radius:18px;padding:14px 16px;word-break:break-word}
+.terjemah{font-size:15px;font-weight:700;line-height:1.6;background:#fff9db;border:2px solid var(--emas);border-radius:14px;padding:10px 14px}
+.terjemah[hidden]{display:none}
+.kata-hari{display:flex;flex-wrap:wrap;gap:6px}
+.kata-hari small{flex:none;width:100%;font-weight:700;color:var(--redup);font-size:12px}
+.chip{background:#f1fbe6;border:2px solid #cdeea4;border-radius:99px;padding:4px 10px;font-size:13px;font-weight:700}
+.chip small{display:inline;width:auto;color:var(--biru-b)}
