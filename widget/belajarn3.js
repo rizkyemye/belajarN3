@@ -4,9 +4,10 @@
 /* ============================================================================
    BelajarN3 — widget Scriptable untuk layar utama / layar kunci iPhone
 
-   Menampilkan: hitung mundur ke JLPT berikutnya, hari beruntun (streak), menit belajar
-   hari ini, jumlah bunpou dipelajari + dokkai dikerjakan, dan 4 tombol cepat
-   (Bicara · Bunpou · Dokkai · Kuis). Statistik opsional: butuh login akun BelajarN3.
+   Menampilkan: hitung mundur ke JLPT berikutnya, posisi di Peta ("Hari 12 · 3/7 langkah",
+   jumlah hari beres), hari beruntun (streak), menit belajar hari ini, dan 4 tombol cepat
+   (Peta · Pustaka · Latihan · Bicara). Statistik opsional: butuh login akun BelajarN3.
+   Level: isi kolom "Parameter" widget dengan N5, N4, atau N3 (kosong = N3).
 
    PASANG
    1. Install "Scriptable" dari App Store.
@@ -22,7 +23,8 @@
    ============================================================================ */
 
 const SITUS = "https://rizkyemye.github.io/belajarN3/";
-const LEVEL = "N3";
+const LEVEL = (["N3", "N4", "N5"].indexOf(String(args.widgetParameter || "").trim().toUpperCase()) >= 0)
+  ? String(args.widgetParameter).trim().toUpperCase() : "N3";
 const SB_URL = "https://meexhxkzdwqyaybzbazs.supabase.co";
 const SB_KEY = "sb_publishable_KpHQ7Eq8JJCJH30z7eMrGA_3Zi-wtdl";   // publishable key (publik), bukan secret
 const DOMAIN = "@n3master.local";
@@ -71,6 +73,32 @@ function hitungStreak(perTanggal, kini) {
   return n;
 }
 
+/* posisi di Peta v2: sama dengan app/ (hari mulai pukul 05.00, tanggal mulai = hari 1) */
+function hariKe(mulai, kini) {
+  const efektif = new Date(kini.getTime() - 5 * 3600 * 1000);
+  const t = (txt) => { const [y, m, d] = txt.split("-").map(Number); return new Date(y, m - 1, d); };
+  const a = t(mulai), b = new Date(efektif.getFullYear(), efektif.getMonth(), efektif.getDate());
+  return Math.max(1, Math.round((b - a) / 86400000) + 1);
+}
+function langkahWajibTotal(hari, ring) {
+  if (hari > ring.jumlahHari) return 1;                                   // fase ulang: Ulang cerdas
+  return (hari >= 3 ? 1 : 0) + 3 + (ring.bunpou.indexOf(hari) >= 0 ? 1 : 0) + (ring.dokkai.indexOf(hari) >= 0 ? 1 : 0) + 1;
+}
+function ringkasPeta(baris, ring, kini) {
+  const kv = {};
+  baris.forEach((b) => { kv[b.kunci] = b.nilai; });
+  if (typeof kv.mulai !== "string") return null;                          // belum pernah memulai Peta
+  const hari = hariKe(kv.mulai, kini);
+  const selesaiHari = (n) => (Array.isArray(kv["hari:" + n]) ? kv["hari:" + n].length : 0);
+  let beres = 0;
+  for (let n = 1; n <= Math.max(ring.jumlahHari, hari - 1); n++) if (selesaiHari(n) >= langkahWajibTotal(n, ring)) beres++;
+  return {
+    hari: hari, jumlahHari: ring.jumlahHari,
+    selesai: Math.min(selesaiHari(hari), langkahWajibTotal(hari, ring)), total: langkahWajibTotal(hari, ring),
+    beres: beres, salah: Array.isArray(kv.salah) ? kv.salah.length : 0
+  };
+}
+
 async function ambilStatistik(user, sandi, kini) {
   const masuk = new Request(SB_URL + "/auth/v1/token?grant_type=password");
   masuk.method = "POST";
@@ -83,6 +111,13 @@ async function ambilStatistik(user, sandi, kini) {
     "&order=tanggal.desc&limit=1000", t.access_token);
   const tanda = await ambilJson("/rest/v1/tanda_selesai?select=jenis&level=eq." + LEVEL + "&limit=5000", t.access_token);
   if (!Array.isArray(sesi)) throw new Error("data sesi tidak terbaca");
+  let peta = null;                                   // Peta v2 opsional: gagal = widget jalan tanpa baris Peta
+  try {
+    const baris = await ambilJson("/rest/v1/progres_v2?select=kunci,nilai&level=eq." + LEVEL, t.access_token);
+    const rr = new Request(SITUS + "aset/v2/ringkas.json");
+    const ring = (await rr.loadJSON())[LEVEL];
+    if (Array.isArray(baris) && ring) peta = ringkasPeta(baris, ring, kini);
+  } catch (e) { peta = null; }
 
   const perTanggal = {};
   sesi.forEach((s) => { perTanggal[s.tanggal] = (perTanggal[s.tanggal] || 0) + (Number(s.detik) || 0); });
@@ -92,7 +127,8 @@ async function ambilStatistik(user, sandi, kini) {
     streak: hitungStreak(perTanggal, kini),
     menitHariIni: Math.round((perTanggal[kunciTanggal(kini)] || 0) / 60),
     bunpou: jml("bunpou"),
-    dokkai: jml("dokkai") + jml("dokkai-info")
+    dokkai: jml("dokkai") + jml("dokkai-info"),
+    peta: peta
   };
 }
 
@@ -143,12 +179,18 @@ function barisStat(induk, st) {
   if (st.galat) { teks(induk, "Statistik belum bisa dimuat", 10, WARNA.redup); return; }
   teks(induk, "🔥 " + st.streak + " hari beruntun", 12, WARNA.teks, true);
   teks(induk, "⏱ " + st.menitHariIni + " menit hari ini", 11, WARNA.redup);
-  teks(induk, "文 " + st.bunpou + " pola · 読 " + st.dokkai + " bacaan", 11, WARNA.redup);
+  if (st.peta) {
+    const p = st.peta;
+    teks(induk, "🗺 Hari " + p.hari + (p.hari > p.jumlahHari ? " (ulang)" : "") + " · " + p.selesai + "/" + p.total + " langkah", 11, WARNA.redup);
+    teks(induk, "✓ " + p.beres + " hari beres", 11, WARNA.redup);
+  } else {
+    teks(induk, "文 " + st.bunpou + " pola · 読 " + st.dokkai + " bacaan", 11, WARNA.redup);
+  }
 }
 
 function bangun(kelas, mm, st, kini) {
   const w = new ListWidget();
-  w.url = SITUS + LEVEL.toLowerCase() + "/";
+  w.url = SITUS + "app/?lv=" + LEVEL;
   w.refreshAfterDate = new Date(kini.getTime() + SEGAR_MENIT * 60000);
 
   if (kelas === "accessoryCircular") {
@@ -158,7 +200,8 @@ function bangun(kelas, mm, st, kini) {
   }
   if (kelas === "accessoryRectangular" || kelas === "accessoryInline") {
     teks(w, "JLPT " + LEVEL + " " + mm.hari + " hari lagi", 13, WARNA.teks, true);
-    if (st && !st.galat) teks(w, "🔥 " + st.streak + " hari · ⏱ " + st.menitHariIni + " mnt", 12, WARNA.redup);
+    if (st && !st.galat && st.peta) teks(w, "Hari " + st.peta.hari + " · " + st.peta.selesai + "/" + st.peta.total + " langkah", 12, WARNA.redup);
+    else if (st && !st.galat) teks(w, "🔥 " + st.streak + " hari · ⏱ " + st.menitHariIni + " mnt", 12, WARNA.redup);
     return w;
   }
 
@@ -194,12 +237,12 @@ function bangun(kelas, mm, st, kini) {
     const kanan = isi.addStack();
     kanan.layoutVertically();
     const b1 = kanan.addStack(); b1.spacing = 6;
-    tombol(b1, "話", "Bicara", "fitur/bicara.html");
-    tombol(b1, "文", "Bunpou", LEVEL.toLowerCase() + "/#bunpou");
+    tombol(b1, "地", "Peta", "app/?lv=" + LEVEL);
+    tombol(b1, "本", "Pustaka", "app/?lv=" + LEVEL + "#pustaka");
     kanan.addSpacer(6);
     const b2 = kanan.addStack(); b2.spacing = 6;
-    tombol(b2, "読", "Dokkai", LEVEL.toLowerCase() + "/#dokkai");
-    tombol(b2, "問", "Kuis", "fitur/quiz.html");
+    tombol(b2, "練", "Latihan", "app/?lv=" + LEVEL + "#latihan");
+    tombol(b2, "話", "Bicara", "fitur/bicara.html");
   }
   w.addSpacer();
   return w;
