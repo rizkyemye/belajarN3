@@ -84,6 +84,64 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
 }
 
 
+
+// --- Alur belajar terpandu: Hari 3 (ada Tes kemarin), jalur penuh sampai hari beres
+{
+  const { page, ctx, galat } = await buka('N3', { mulaiHariLalu: 2 });
+  page.setDefaultTimeout(4000);
+  await page.waitForSelector('.node', { timeout: 5000 }).catch(() => {});
+  // gerbang: ketuk sesi pagi di lembar -> yang terbuka tetap Tes kemarin
+  await page.click('[data-hari="3"]', { force: true });
+  await page.click('.langkah[data-langkah="sesi1"]');
+  cek('Alur: sesi pagi diarahkan ke Tes kemarin (gerbang)', /Tes kemarin/.test(await page.textContent('.alur h1')));
+  await page.click('#mulai');
+  const tipe = new Set();
+  const jawab = async (betul) => {
+    const info = await page.evaluate(() => { const e = document.querySelector('.soal'); return e ? { benar: Number(e.dataset.benar), tipe: e.dataset.tipe } : null; });
+    if (!info) return false;
+    tipe.add(info.tipe);
+    const pilih = betul ? info.benar : (info.benar + 1) % 4;
+    await page.click(`.opsi[data-i="${pilih}"]`);
+    if (process.env.FOTO && !globalThis.__f1) { globalThis.__f1 = 1; await page.screenshot({ path: `${process.env.FOTO}/alur-soal.png` }); }
+    await page.click('#lanjut-soal');
+    return true;
+  };
+  for (let i = 0; i < 20; i++) await jawab(false);
+  cek('Tes: semua salah -> belum lulus', /Belum lulus/.test(await page.textContent('.alur h1')));
+  cek('Tes: 5 jenis soal muncul', tipe.size === 5, [...tipe].join(','));
+  await page.click('#ulang');
+  for (let i = 0; i < 20; i++) await jawab(i < 14);
+  cek('Tes: 14 dari 20 benar -> lulus', /Lulus/.test(await page.textContent('.alur h1')));
+  await page.click('#lanjut-hasil');                       // layar "Tes kemarin beres"
+  await page.click('#lanjut-hasil');
+  // sesi pagi, siang, malam: 10 kartu masing-masing (Ingat semua)
+  for (const nama of ['Sesi pagi', 'Sesi siang', 'Sesi malam']) {
+    cek(`Alur: ${nama} dimulai`, (await page.textContent('.alur h1')).includes(nama));
+    await page.click('#mulai');
+    if (process.env.FOTO && nama === 'Sesi pagi') { await page.click('#balik'); await page.screenshot({ path: `${process.env.FOTO}/alur-kartu.png` }); await page.click('#ingat'); }
+    for (let i = process.env.FOTO && nama === 'Sesi pagi' ? 1 : 0; i < 10; i++) { await page.click('#balik'); await page.click('#ingat'); }
+    await page.click('#lanjut-hasil');
+  }
+  // bunpou (bila hari 3 punya pola) lalu kuis
+  while ((await page.textContent('.alur h1')).includes('Bunpou')) {
+    await page.click('#mulai');
+    while (await page.$('#paham')) await page.click('#paham');
+    await page.click('#lanjut-hasil');
+  }
+  cek('Alur: kuis harian dimulai', /Kuis harian/.test(await page.textContent('.alur h1')));
+  await page.click('#mulai');
+  for (let i = 0; i < 10; i++) await jawab(true);
+  await page.click('#lanjut-hasil');
+  cek('Alur: hari beres dirayakan', /Hari 3 beres/.test(await page.textContent('.alur h1')));
+  if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/alur-beres.png` });
+  cek('Alur: sakura jatuh', (await page.$$('.sakura')).length > 5);
+  await page.click('#ke-peta');
+  await page.waitForSelector('.node');
+  cek('Peta: node Hari 3 hijau setelah beres', (await page.getAttribute('[data-hari="3"]', 'data-status')) === 'selesai');
+  cek('Alur: tanpa galat JS', galat.length === 0, galat.join(' | '));
+  await ctx.close();
+}
+
 // --- Responsif: semua ukuran iPhone
 const IPHONE = [[320, 568, 'iPhone 5/SE1'], [375, 667, 'iPhone SE/8'], [375, 812, 'iPhone X/mini'], [390, 844, 'iPhone 12-14'], [393, 852, 'iPhone 15/16'], [402, 874, 'iPhone 16 Pro'], [414, 896, 'iPhone 11/XR'], [428, 926, 'iPhone 12-14 Pro Max'], [430, 932, 'iPhone 15/16 Plus'], [844, 390, 'iPhone landscape']];
 for (const [width, height, nama] of IPHONE) {

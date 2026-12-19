@@ -37,21 +37,30 @@ function isiHari({ hari, data, progres, jumlahHari }, denganTutup) {
         <div><h1>Hari ${hari}</h1><div class="redup">${beres ? 'Semua langkah beres!' : `${sudah.length} langkah beres`}</div></div>
         ${denganTutup ? '<button class="tutup" type="button" aria-label="Tutup" data-tutup>×</button>' : ''}</div>
       <div style="display:flex;flex-direction:column;gap:8px">${isi}</div>
-      <button class="tombol" type="button" disabled>Segera hadir: mulai terpandu</button>
-      <div class="redup" style="text-align:center">Alur terpandu dibuka di pembaruan berikutnya.</div>`;
+      ${hari <= jumlahHari ? `<button class="tombol" id="mulai-hari" type="button">${beres ? 'Ulangi' : sudah.length ? 'Lanjut' : 'Mulai'}</button>` : ''}`;
 }
 
 /** Desktop: isi panel kanan dengan tugas `hari` (tanpa tirai). */
 export function isiPanel(el, opsi) {
   el.innerHTML = isiHari(opsi, false);
+  pasang(el, opsi);
+}
+
+/** Pasang klik: baris langkah membuka langkah itu, tombol besar melanjutkan hari. */
+function pasang(el, { hari, mulai }) {
+  if (!mulai) return;
+  el.querySelectorAll('.langkah').forEach((b) => { b.tabIndex = 0; b.setAttribute('role', 'button'); b.addEventListener('click', () => mulai(hari, b.dataset.langkah)); });
+  const m = el.querySelector('#mulai-hari');
+  if (m) m.addEventListener('click', () => mulai(hari));
 }
 
 /** Ponsel: buka lembar bawah untuk `hari`. `tutup` dipanggil saat ditutup. Mengembalikan fungsi penutup. */
-export function bukaLembar(root, { hari, data, progres, jumlahHari, suara, tutup }) {
+export function bukaLembar(root, { hari, data, progres, jumlahHari, suara, tutup, mulai }) {
   const kotak = document.createElement('div');
   kotak.innerHTML = `<div class="tirai" data-tutup></div>
     <section class="lembar" role="dialog" aria-label="Tugas Hari ${hari}">${isiHari({ hari, data, progres, jumlahHari }, true)}</section>`;
   root.appendChild(kotak);
+  pasang(kotak, { hari, mulai });
   const lepas = () => { kotak.remove(); if (tutup) tutup(); };
   kotak.querySelectorAll('[data-tutup]').forEach((x) => x.addEventListener('click', () => { suara.bunyi('klik'); lepas(); }));
   return lepas;

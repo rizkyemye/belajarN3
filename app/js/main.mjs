@@ -6,6 +6,8 @@ import { buatSuara } from './suara.mjs';
 import { bolehGerak } from './gerak.mjs';
 import { renderPeta } from './layar-peta.mjs';
 import { bukaLembar, isiPanel } from './lembar-hari.mjs';
+import { mulaiAlur } from './layar-alur.mjs';
+import { bukaSalah } from './sesi.mjs';
 import { renderPustaka, renderLatihan, renderProfil } from './layar-lain.mjs';
 
 const app = document.getElementById('app');
@@ -40,6 +42,8 @@ if (!mulai) { mulai = hariEfektifTeks(); tulis(kunci('app_mulai_v2'), mulai); }
 const progres = bukaProgres(simpananLokal(kunci('app_progres_v2')));
 
 let data = null;
+let hariDipilih = null;
+const salah = bukaSalah(simpananLokal(kunci('app_salah_v2')));
 const lebarDesktop = window.matchMedia('(min-width: 900px)');
 
 const NAV = [['peta', 'Peta', '<path d="M12 21s-6-5.4-6-10a6 6 0 0112 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>'],
@@ -79,15 +83,21 @@ function render() {
   const ctx = {
     level, data, progres, hariIni, ujian, suara, gerak: bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() }),
     hariUjianKe: hariIni + selisihHari(sekarang, ujian),
+    mulai: async (h, dari) => {
+      suara.bukaKunci();
+      await mulaiAlur(app, { hari: h, dari, data, progres, jumlahHari: data.jumlahHari, suara, gerak: bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() }), salah });
+      render();
+    },
     bukaLembar: (hari) => {
-      const opsi = { hari, data, progres, jumlahHari: data.jumlahHari, suara };
+      hariDipilih = hari;
+      const opsi = { hari, data, progres, jumlahHari: data.jumlahHari, suara, mulai: ctx.mulai };
       if (!lebarDesktop.matches) return bukaLembar(app, { ...opsi, tutup: () => {} });
       isiPanel(app.querySelector('#panel'), opsi);       // desktop: panel kanan, tanpa tirai
       app.querySelectorAll('.node').forEach((n) => n.classList.toggle('dipilih', Number(n.dataset.hari) === hari));
     },
   };
   renderPeta(isi, ctx);
-  if (lebarDesktop.matches) ctx.bukaLembar(hariIni);
+  if (lebarDesktop.matches) ctx.bukaLembar(hariDipilih && hariDipilih <= hariIni ? hariDipilih : hariIni);
 }
 
 async function mulaiApp() {

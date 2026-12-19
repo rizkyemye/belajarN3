@@ -1,0 +1,187 @@
+// Alur belajar terpandu: overlay layar penuh yang menjalankan langkah-langkah satu hari berurutan.
+import { maskot } from './maskot.mjs';
+import { buatPaket, uraiKata } from './soal.mjs';
+import { bagiSesi, antrianKartu, lulus, kataTes } from './sesi.mjs';
+import { wajibHari } from './layar-peta.mjs';
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const TUTUP = Symbol('tutup');
+const JUDUL = { tes: 'Tes kemarin', sesi1: 'Sesi pagi', sesi2: 'Sesi siang', sesi3: 'Sesi malam', bunpou: 'Bunpou', dokkai: 'Dokkai', kuis: 'Kuis harian' };
+
+/** Jalankan alur hari `hari`, mulai dari `dari` (opsional). Selesai ketika ditutup atau hari beres. */
+export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, suara, gerak, salah, acak = Math.random }) {
+  const el = document.createElement('div');
+  el.className = 'alur';
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-label', 'Belajar Hari ' + hari);
+  el.innerHTML = `<div class="alur-atas"><button class="tutup" id="alur-tutup" type="button" aria-label="Tutup">×</button>
+    <div class="bar"><i id="alur-bar" style="width:0%"></i></div></div><div class="alur-badan" id="alur-badan"></div>`;
+  root.appendChild(el);
+  const badan = el.querySelector('#alur-badan'), bar = el.querySelector('#alur-bar');
+  let tutup; const tutupP = new Promise((r) => { tutup = r; });
+  el.querySelector('#alur-tutup').addEventListener('click', () => { suara.bunyi('klik'); tutup(); });
+  const tahan = (p) => Promise.race([p, tutupP.then(() => { throw TUTUP; })]);
+  const klik = (sel) => tahan(new Promise((r) => badan.querySelector(sel).addEventListener('click', r, { once: true })));
+  const persen = (x) => { bar.style.width = Math.round(x * 100) + '%'; };
+  const ollie = (e, u) => maskot(e, u);
+
+  const wajib = wajibHari(data, hari);
+  const sudah = () => progres.selesaiLangkah(hari);
+  const berikut = () => wajib.find((l) => !sudah().includes(l));
+  const kolam = data.semua;
+  const kataHari = data.hari(hari).kotoba;
+
+  // --- layar: kartu kosakata
+  async function sesiKartu(idx) {
+    const kata = bagiSesi(kataHari)[idx];
+    const a = antrianKartu(kata);
+    const total = kata.length;
+    while (!a.selesai()) {
+      const u = uraiKata(a.sekarang());
+      persen((total - a.sisa()) / Math.max(1, total));
+      badan.innerHTML = `<div class="kartu-kata" id="balik" role="button" tabindex="0">
+          <div class="kecil">${a.sisa()} kartu lagi</div>
+          <div class="besar">${esc(u.kanji || u.kana || u.front)}</div>
+          <div class="isi-balik" hidden><div class="kana">${esc(u.kana && u.kana !== (u.kanji || '') ? u.kana : '')}</div><div class="arti">${esc(u.arti)}</div>
+            ${u.contoh ? `<div class="contoh">${esc(u.contoh)}<small>${esc(u.contohArti)}</small></div>` : ''}</div>
+          <div class="petunjuk">Ketuk untuk lihat arti</div></div>
+        <div class="aksi2"><button class="tombol abu" id="lupa" type="button" disabled>Lupa</button><button class="tombol" id="ingat" type="button" disabled>Ingat</button></div>`;
+      const kartu = badan.querySelector('#balik');
+      const buka = () => { suara.bunyi('pop'); kartu.querySelector('.isi-balik').hidden = false; kartu.querySelector('.petunjuk').hidden = true; badan.querySelectorAll('.aksi2 .tombol').forEach((b) => { b.disabled = false; }); };
+      await tahan(new Promise((r) => { kartu.addEventListener('click', r, { once: true }); }));
+      buka();
+      const ingat = await tahan(new Promise((r) => {
+        badan.querySelector('#ingat').addEventListener('click', () => r(true), { once: true });
+        badan.querySelector('#lupa').addEventListener('click', () => r(false), { once: true });
+      }));
+      suara.bunyi('klik');
+      a.jawab(ingat);
+    }
+    persen(1);
+    return { selesai: true };
+  }
+
+  // --- layar: bunpou
+  async function sesiBunpou() {
+    const daftar = data.hari(hari).bunpou;
+    for (let i = 0; i < daftar.length; i++) {
+      persen(i / daftar.length);
+      const b = daftar[i];
+      const [arti, ...sisa] = String(b.back).split('\n\n');
+      badan.innerHTML = `<div class="kartu-kata"><div class="kecil">Pola ${i + 1} dari ${daftar.length}</div>
+          <div class="besar">${esc(b.front)}</div><div class="arti">${esc(arti)}</div>
+          <div class="contoh">${esc(sisa.join('\n').replace('【Contoh Kalimat】', '').trim()).replace(/\n/g, '<br>')}</div></div>
+        <div class="aksi2"><button class="tombol" id="paham" type="button">Paham</button></div>`;
+      await klik('#paham');
+      suara.bunyi('klik');
+    }
+    persen(1);
+    return { selesai: true };
+  }
+
+  // --- layar: kuis / tes (pilihan ganda, 5 jenis)
+  async function jalankanSoal(paket) {
+    let benar = 0;
+    for (let i = 0; i < paket.length; i++) {
+      const s = paket[i];
+      persen(i / paket.length);
+      badan.innerHTML = `<div class="soal" data-benar="${s.benar}" data-tipe="${s.tipe}"><div class="kecil">${esc(s.label)} · ${i + 1}/${paket.length}</div>
+          <div class="tanya">${esc(s.tanya)}</div>
+          <div class="opsi-daftar">${s.pilihan.map((p, j) => `<button class="opsi" type="button" data-i="${j}">${esc(p)}</button>`).join('')}</div></div>
+        <div class="umpan" id="umpan" hidden></div>`;
+      const pilih = await tahan(new Promise((r) => badan.querySelectorAll('.opsi').forEach((b) => b.addEventListener('click', () => r(Number(b.dataset.i)), { once: true }))));
+      const betul = pilih === s.benar;
+      badan.querySelectorAll('.opsi').forEach((b) => { b.disabled = true; });
+      badan.querySelector(`.opsi[data-i="${s.benar}"]`).classList.add('benar');
+      if (!betul) badan.querySelector(`.opsi[data-i="${pilih}"]`).classList.add('salah');
+      suara.bunyi(betul ? 'benar' : 'salah');
+      if (betul) { benar++; salah.hapus(s.kunci); } else salah.tambah(s.kunci);
+      const um = badan.querySelector('#umpan');
+      um.hidden = false;
+      um.className = 'umpan ' + (betul ? 'ok' : 'gagal');
+      um.innerHTML = `<div class="umpan-isi">${ollie(betul ? 'cheer' : 'oops', 56)}<div><b>${betul ? 'Benar!' : 'Jawaban: ' + esc(s.pilihan[s.benar])}</b>${s.contoh ? `<small>${esc(s.contoh)}<br>${esc(s.contohArti)}</small>` : ''}</div></div>
+        <button class="tombol" id="lanjut-soal" type="button">Lanjut</button>`;
+      await klik('#lanjut-soal');
+    }
+    persen(1);
+    return { benar, total: paket.length };
+  }
+
+  async function sesiKuis() {
+    const paket = buatPaket(kataHari, 10, kolam, acak, salah.daftar());
+    if (!paket.length) return { selesai: true };
+    const h = await jalankanSoal(paket);
+    badan.innerHTML = `<div class="hasil">${ollie(h.benar / h.total >= 0.7 ? 'party' : 'happy', 120)}<h1>Kuis selesai</h1><p class="skor">${h.benar} dari ${h.total} benar</p></div>
+      <div class="aksi2"><button class="tombol" id="lanjut-hasil" type="button">Lanjut</button></div>`;
+    suara.bunyi('langkah');
+    await klik('#lanjut-hasil');
+    return { selesai: true };
+  }
+
+  async function sesiTes() {
+    for (;;) {
+      const bahan = kataTes(data, hari);
+      const paket = buatPaket(bahan, 20, kolam, acak, salah.daftar());
+      if (!paket.length) return { selesai: true };
+      const h = await jalankanSoal(paket);
+      const ok = lulus(h.benar, h.total);
+      const perlu = Math.ceil(h.total * 0.7 - 1e-9);
+      badan.innerHTML = `<div class="hasil">${ollie(ok ? 'party' : 'oops', 120)}<h1>${ok ? 'Lulus!' : 'Belum lulus'}</h1>
+          <p class="skor">${h.benar} dari ${h.total} benar (${Math.round((h.benar / h.total) * 100)}%)</p>
+          <p class="redup">${ok ? 'Sesi hari ini sudah terbuka.' : `Butuh minimal ${perlu} benar. Soalnya diacak ulang, coba lagi!`}</p></div>
+        <div class="aksi2"><button class="tombol" id="${ok ? 'lanjut-hasil' : 'ulang'}" type="button">${ok ? 'Lanjut' : 'Coba lagi'}</button></div>`;
+      suara.bunyi(ok ? 'langkah' : 'salah');
+      await klik(ok ? '#lanjut-hasil' : '#ulang');
+      if (ok) return { selesai: true };
+    }
+  }
+
+  async function jalankan(l) {
+    if (l === 'tes') return sesiTes();
+    if (l === 'sesi1' || l === 'sesi2' || l === 'sesi3') return sesiKartu(Number(l.slice(4)) - 1);
+    if (l === 'bunpou') return sesiBunpou();
+    if (l === 'kuis') return sesiKuis();
+    return { selesai: false };   // dokkai: belum ada
+  }
+
+  function sakura() {
+    if (!gerak) return '';
+    let h = '';
+    for (let i = 0; i < 26; i++) h += `<span class="sakura" style="left:${Math.round(acak() * 100)}%;animation-delay:${(acak() * 1.6).toFixed(2)}s;animation-duration:${(2.6 + acak() * 2).toFixed(2)}s"></span>`;
+    return `<div class="sakura-hujan" aria-hidden="true">${h}</div>`;
+  }
+
+  const sudahBeres = !berikut();
+  try {
+    let l = dari && wajib.includes(dari) ? dari : berikut();
+    // Tes kemarin menjadi gerbang: sesi kosakata baru terbuka setelah lulus.
+    for (;;) {
+      if (!l) break;
+      if (/^sesi/.test(l) && wajib.includes('tes') && !sudah().includes('tes')) l = 'tes';
+      badan.innerHTML = `<div class="hasil">${ollie('cheer', 110)}<h1>${JUDUL[l]}</h1></div><div class="aksi2"><button class="tombol" id="mulai" type="button">Mulai</button></div>`;
+      persen(0);
+      await klik('#mulai');
+      suara.bunyi('klik');
+      const h = await jalankan(l);
+      if (!h.selesai) break;
+      progres.tandai(hari, l);
+      l = berikut();
+      if (!l) break;
+      badan.innerHTML = `<div class="hasil">${ollie('happy', 120)}<h1>${JUDUL[wajib[wajib.indexOf(l) - 1]] || 'Langkah'} beres!</h1><p class="redup">Berikutnya: ${JUDUL[l]}</p></div>
+        <div class="aksi2"><button class="tombol" id="lanjut-hasil" type="button">Lanjut</button></div>`;
+      suara.bunyi('langkah');
+      await klik('#lanjut-hasil');
+    }
+    if (sudahBeres) return;
+    // hari beres
+    suara.bunyi('hari');
+    badan.innerHTML = `${sakura()}<div class="hasil beres">${ollie('party', 140)}<h1>Hari ${hari} beres!</h1><p class="redup">Semua langkah hari ini selesai. Sampai besok!</p></div>
+      <div class="aksi2"><button class="tombol" id="ke-peta" type="button">Ke peta</button></div>`;
+    persen(1);
+    await klik('#ke-peta');
+  } catch (e) {
+    if (e !== TUTUP) throw e;
+  } finally {
+    el.remove();
+  }
+}
