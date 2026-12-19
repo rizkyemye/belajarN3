@@ -2,6 +2,16 @@
 
 const tautan = (href, judul, sub) => `<a class="tautan" href="${href}">${judul}<small>${sub}</small></a>`;
 
+/** Pembelajaran: kana (N5 saja), kanji, latihan tulis, dan bicara. Masih memakai halaman fitur lama, dibuka dengan level yang sama. */
+export function renderBelajar(el, { level }) {
+  const lv = encodeURIComponent(level);
+  el.innerHTML = `<div class="kepala"><h1>Pembelajaran</h1></div><div class="daftar">
+    ${level === 'N5' ? tautan(`../fitur/tulis.html?level=${lv}`, 'Kana', 'Hiragana dan katakana: contoh dan urutan goresan') : ''}
+    ${tautan(`../fitur/tulis.html?level=${lv}&mode=kanji`, 'Kanji', `Kanji ${level}: urutan goresan dan contoh`)}
+    ${tautan(`../fitur/tulis.html?level=${lv}&alat=tulis`, 'Latihan tulis', 'Tulis dengan jari di layar')}
+    ${tautan('../fitur/bicara.html', 'Bicara', 'Ngobrol dengan suara')}</div>`;
+}
+
 /** Latihan: kuis dari kata yang sudah dibuka. `mulaiLatihan(opsi)` menjalankan kuis; `bahan(jenis, hari?)` memberi daftar kata. */
 export function renderLatihan(el, { sampai, jumlahSalah, bahan, mulaiLatihan }) {
   const opsiHari = Array.from({ length: Math.max(0, sampai) }, (_, i) => `<option value="${sampai - i}">Hari ${sampai - i}</option>`).join('');
@@ -11,11 +21,7 @@ export function renderLatihan(el, { sampai, jumlahSalah, bahan, mulaiLatihan }) 
     ${kartu('lat-salah', 'Kata yang sering salah', jumlahSalah ? `${jumlahSalah} kata menunggu diulang` : 'Belum ada kata yang salah. Bagus!', !jumlahSalah)}
     <div class="kartu"><div class="redup">Kuis per hari</div><div class="baris" style="justify-content:flex-start;gap:8px">
       <select id="lat-hari" aria-label="Pilih hari" ${sampai < 1 ? 'disabled' : ''}>${opsiHari}</select>
-      <button class="tombol" id="lat-mulai-hari" type="button" style="height:44px" ${sampai < 1 ? 'disabled' : ''}>Mulai</button></div></div>
-    <div class="redup" style="margin-top:6px">Alat lain</div>
-    ${tautan('../fitur/tulis.html', 'Latihan tulis', 'Tulis kana dan kanji')}
-    ${tautan('../fitur/bicara.html', 'Bicara', 'Ngobrol dengan suara')}
-    ${tautan('../fitur/kanji.html', 'Kanji', 'Urutan goresan dan contoh')}</div>`;
+      <button class="tombol" id="lat-mulai-hari" type="button" style="height:44px" ${sampai < 1 ? 'disabled' : ''}>Mulai</button></div></div></div>`;
   const jalan = (judul, daftar, jumlah) => { if (daftar.length) mulaiLatihan({ judul, bahan: daftar, jumlah }); };
   el.querySelector('#lat-acak').addEventListener('click', () => jalan('Kuis acak', bahan('acak'), 20));
   el.querySelector('#lat-salah').addEventListener('click', () => jalan('Kata yang sering salah', bahan('salah'), 20));
