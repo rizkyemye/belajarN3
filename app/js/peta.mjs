@@ -33,3 +33,17 @@ export function hitungPeta({ jumlahHari, hariIni, hariUjianKe, selesai }) {
     fase: hariIni >= hariUjianKe ? 'lewat' : hariIni > jumlahHari ? 'ulang' : 'materi',
   };
 }
+
+const HARI_MS = 86400000;
+const polos = (d) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+
+/** Selisih hari kalender b - a (bulat, tidak terpengaruh jam musim). */
+export function selisihHari(a, b) {
+  return Math.round((polos(b) - polos(a)) / HARI_MS);
+}
+
+/** Nomor hari dari teks 'YYYY-MM-DD': tanggal mulai = hari 1, minimal 1. */
+export function nomorHari(mulai, kini) {
+  const t = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  return Math.max(1, selisihHari(t(mulai), t(kini)) + 1);
+}

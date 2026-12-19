@@ -1,0 +1,50 @@
+// Lembar tugas satu hari: daftar langkah dan statusnya (alur terpandu menyusul di Tahap 2).
+import { maskot } from './maskot.mjs';
+import { wajibHari } from './layar-peta.mjs';
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+const ISI = (hari, d) => ({
+  tes: ['Tes kemarin', '20 soal dari kata 2 hari terakhir'],
+  sesi1: ['Sesi pagi', '10 kata'],
+  sesi2: ['Sesi siang', '10 kata'],
+  sesi3: ['Sesi malam', '10 kata'],
+  bunpou: [`Bunpou · ${d.bunpou.length} pola`, d.bunpou.map((b) => esc(b.front)).join(' · ')],
+  dokkai: ['Dokkai', '1 bacaan + soal'],
+  kuis: ['Kuis harian', 'Soal dari kata hari ini'],
+});
+
+/** Buka lembar untuk `hari`. `tutup` dipanggil saat ditutup. Mengembalikan fungsi penutup. */
+export function bukaLembar(root, { hari, data, progres, jumlahHari, suara, tutup }) {
+  const sudah = progres.selesaiLangkah(hari);
+  const d = data.hari(hari);
+  let isi;
+  if (hari > jumlahHari) {
+    isi = '<div class="pesan"><p>Ini hari fase ulang. Tugas ulangnya segera hadir.</p></div>';
+  } else {
+    const wajib = wajibHari(data, hari);
+    const info = ISI(hari, d);
+    const berikut = wajib.find((l) => !sudah.includes(l));
+    isi = wajib.map((l, i) => {
+      const kelas = sudah.includes(l) ? 'done' : l === berikut ? 'next' : '';
+      const nomor = kelas === 'done' ? '✓' : i + 1;
+      return `<div class="langkah ${kelas}" data-langkah="${l}"><span class="no">${nomor}</span><div><b>${info[l][0]}</b><small>${info[l][1]}</small></div></div>`;
+    }).join('');
+  }
+  const beres = hari <= jumlahHari && wajibHari(data, hari).every((l) => sudah.includes(l));
+  const kotak = document.createElement('div');
+  kotak.innerHTML = `<div class="tirai" data-tutup></div>
+    <section class="lembar" role="dialog" aria-label="Tugas Hari ${hari}">
+      <div class="pegang"></div>
+      <div class="judul"><div>${maskot(beres ? 'party' : 'happy', 52)}</div>
+        <div><h1>Hari ${hari}</h1><div class="redup">${beres ? 'Semua langkah beres!' : `${sudah.length} langkah beres`}</div></div>
+        <button class="tutup" type="button" aria-label="Tutup" data-tutup>×</button></div>
+      <div style="display:flex;flex-direction:column;gap:8px">${isi}</div>
+      <button class="tombol" type="button" disabled>Segera hadir: mulai terpandu</button>
+      <div class="redup" style="text-align:center">Alur terpandu dibuka di pembaruan berikutnya.</div>
+    </section>`;
+  root.appendChild(kotak);
+  const lepas = () => { kotak.remove(); if (tutup) tutup(); };
+  kotak.querySelectorAll('[data-tutup]').forEach((x) => x.addEventListener('click', () => { suara.bunyi('klik'); lepas(); }));
+  return lepas;
+}

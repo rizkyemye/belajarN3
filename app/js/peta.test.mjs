@@ -49,3 +49,17 @@ test('hitungPeta: ujian lebih cepat dari akhir materi -> node ujian di hari juml
   assert.deepEqual(p.node.at(-1), { hari: 81, status: 'ujian', fase: 'ulang' });
   assert.equal(p.node.length, 81);
 });
+
+import { nomorHari, selisihHari } from './peta.mjs';
+
+test('nomorHari: tanggal mulai = hari 1, besoknya hari 2, minimal 1', () => {
+  assert.equal(nomorHari('2026-12-07', '2026-12-07'), 1);
+  assert.equal(nomorHari('2026-12-07', '2026-12-19'), 13);
+  assert.equal(nomorHari('2026-12-19', '2026-12-07'), 1);
+  assert.equal(nomorHari('2026-12-30', '2027-01-02'), 4);
+});
+
+test('selisihHari: selisih hari kalender, tahan pergantian jam musim', () => {
+  assert.equal(selisihHari(new Date(2026, 11, 19), new Date(2027, 6, 4)), 197);
+  assert.equal(selisihHari(new Date(2026, 2, 28), new Date(2026, 3, 1)), 4);
+});
