@@ -19,3 +19,18 @@ test('paketDengar: sebanyak diminta, tiap kata sekali', () => {
   const p = paketDengar(kolam, 5, kolam);
   assert.equal(p.length, 5); assert.equal(new Set(p.map((s) => s.kunci)).size, 5);
 });
+
+import { paketDialog } from './dengar.mjs';
+const dlg = [1, 2, 3, 4].map((i) => ({ id: 'd' + i, baris: [{ p: 'A', t: `あ${i}` }, { p: 'B', t: `い${i}` }], tanya: `q${i}`, pilihan: ['benar', 'x', 'y', 'z'], benar: 0 }));
+test('paketDialog: soal dialog dengan suara berupa baris, pilihan diacak, transkrip jadi pembahasan', () => {
+  const p = paketDialog(dlg, 3, () => 0.7);
+  assert.equal(p.length, 3);
+  for (const s of p) {
+    assert.equal(s.tipe, 'dengar'); assert.ok(Array.isArray(s.suara) && s.suara[0].p === 'A');
+    assert.equal(s.pilihan[s.benar], 'benar'); assert.equal(s.pilihan.length, 4);
+    assert.match(s.contoh, /あ\d/); assert.equal(s.kunci, '');
+  }
+});
+test('paketDialog: data kosong atau jumlah 0 -> kosong', () => {
+  assert.deepEqual(paketDialog(undefined, 3), []); assert.deepEqual(paketDialog(dlg, 0), []);
+});

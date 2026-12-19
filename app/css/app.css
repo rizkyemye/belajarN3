@@ -241,3 +241,8 @@ details.baris-kata .rumus,details.baris-kata .contoh,details.baris-kata .teks-ba
 .runtun{font-weight:900;font-size:13px;color:var(--oranye-b);background:#fff4e0;border-radius:999px;padding:4px 10px;white-space:nowrap}
 .putar{height:44px;align-self:flex-start;width:auto;padding:0 18px}
 .tautan.dukung{background:#fff4cc;border-color:var(--emas);box-shadow:0 3px 0 var(--emas-b)}
+/* Pencapaian */
+.lencana-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lencana-i{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;border:2px solid var(--abu);border-radius:14px;padding:8px 4px;opacity:.45;filter:grayscale(1)}
+.lencana-i span{font-size:26px;line-height:1.2;font-weight:900}.lencana-i small{font-size:11px;font-weight:700;line-height:1.2}
+.lencana-i.didapat{opacity:1;filter:none;border-color:var(--emas);background:#fff9e0}

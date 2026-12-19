@@ -53,7 +53,7 @@ export function soalIsian(b, kolam, acak = Math.random) {
 }
 
 /** Susun ujian dari materi hari 1..hariBuka. Bagian yang materinya tak cukup tetap ada tetapi lebih pendek. */
-export function susunUjian(data, level, hariBuka, acak = Math.random, { dengar = false } = {}) {
+export function susunUjian(data, level, hariBuka, acak = Math.random, { dengar = false, dialog = [] } = {}) {
   const t = TABEL[level] || TABEL.N3;
   const hari = Array.from({ length: Math.max(0, hariBuka) }, (_, i) => i + 1);
   const kotoba = hari.flatMap((n) => data.hari(n).kotoba);
@@ -67,7 +67,7 @@ export function susunUjian(data, level, hariBuka, acak = Math.random, { dengar =
   }));
   const [m1, m2, m3] = t.menit.map((m) => m * 60);
   const bagian = [{ id: 'goi', nama: NAMA_BAGIAN.goi, detik: m1, paket: goi }, { id: 'bunpou', nama: NAMA_BAGIAN.bunpou, detik: m2, paket: bp }, { id: 'dokkai', nama: NAMA_BAGIAN.dokkai, detik: m3, paket: dok }];
-  if (dengar) bagian.push({ id: 'dengar', nama: NAMA_BAGIAN.dengar, detik: t.menitDengar * 60, paket: paketDengar(kotoba, t.dengar, data.semua, acak) });
+  if (dengar) bagian.push({ id: 'dengar', nama: NAMA_BAGIAN.dengar, detik: t.menitDengar * 60, paket: [...dialog, ...paketDengar(kotoba, Math.max(0, t.dengar - dialog.length), data.semua, acak)] });
   return { bagian };
 }
 

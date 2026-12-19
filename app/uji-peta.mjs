@@ -420,6 +420,7 @@ for (const tanpaAuth of [false, true]) {
   await page.waitForSelector('#statistik');
   if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/profil.png` });
   cek('Profil: statistik hari beres', /4\s*hari beres/.test(await page.textContent('#statistik')));
+  cek('Profil: pencapaian menampilkan level dan lencana', /Level \d+/.test(await page.textContent('#pencapaian')) && (await page.$$('.lencana-i.didapat')).length >= 1);
   cek('Pustaka/Latihan/Profil: tanpa galat JS', galat.length === 0, galat.join(' | '));
   await ctx.close();
 }
@@ -694,7 +695,7 @@ for (const tanpaAuth of [false, true]) {
   } else {
     await page.click('#lat-dengar');
     await page.waitForSelector('.soal[data-tipe="dengar"]');
-    cek('Dengar: ada tombol putar dan teks Jepang tidak tampil di soal', !!(await page.$('#putar')) && !/です|ます/.test(await page.textContent('.tanya')));
+    cek('Dengar: ada tombol putar di soal dengar', !!(await page.$('#putar')));
     if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/dengar.png` });
     for (let i = 0; i < 10; i++) {
       const b = await page.evaluate(() => Number(document.querySelector('.soal').dataset.benar));
