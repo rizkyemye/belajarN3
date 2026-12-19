@@ -12,6 +12,12 @@ export function gabung(lokal, jauh) {
   }
   const mulai = [lokal.mulai, jauh.mulai].filter(Boolean).sort()[0] || null;
   const hasil = { mulai, hari, salah: gabungDaftar(lokal.salah, jauh.salah), cek: gabungDaftar(lokal.cek, jauh.cek) };
+  const kana = {};                                   // kursus Kana (N5): pelajaran -> langkah; hanya ada bila terisi
+  for (const n of new Set([...Object.keys(lokal.kana || {}), ...Object.keys(jauh.kana || {})])) {
+    const g = gabungDaftar((lokal.kana || {})[n], (jauh.kana || {})[n]);
+    if (g.length) kana[n] = g;
+  }
+  if (Object.keys(kana).length) hasil.kana = kana;
   const beda = (a, b) => JSON.stringify(norm(a)) !== JSON.stringify(norm(b));
   return { hasil, berubahLokal: beda(hasil, lokal), perluDorong: beda(hasil, jauh) };
 }
@@ -21,6 +27,7 @@ const norm = (s) => ({
   hari: Object.fromEntries(Object.keys(s.hari || {}).sort().map((n) => [n, [...s.hari[n]].sort()])),
   salah: [...(s.salah || [])].sort(),
   cek: [...(s.cek || [])].sort(),
+  kana: Object.fromEntries(Object.keys(s.kana || {}).sort().map((n) => [n, [...s.kana[n]].sort()])),
 });
 
 /** Keadaan -> baris tabel (tanpa user_id/level). Hari tanpa langkah dan daftar kosong tidak dikirim. */
@@ -30,6 +37,7 @@ export function keBaris(s) {
   for (const n of Object.keys(s.hari || {})) if (Array.isArray(s.hari[n]) && s.hari[n].length) baris.push({ kunci: 'hari:' + n, nilai: s.hari[n] });
   if ((s.salah || []).length) baris.push({ kunci: 'salah', nilai: s.salah });
   if ((s.cek || []).length) baris.push({ kunci: 'cek', nilai: s.cek });
+  for (const n of Object.keys(s.kana || {})) if (Array.isArray(s.kana[n]) && s.kana[n].length) baris.push({ kunci: 'kana:' + n, nilai: s.kana[n] });
   return baris;
 }
 
@@ -40,6 +48,7 @@ export function dariBaris(baris) {
     else if (kunci === 'salah' && Array.isArray(nilai)) s.salah = nilai;
     else if (kunci === 'cek' && Array.isArray(nilai)) s.cek = nilai;
     else if (/^hari:\d+$/.test(kunci) && Array.isArray(nilai)) s.hari[kunci.slice(5)] = nilai;
+    else if (/^kana:\d+$/.test(kunci) && Array.isArray(nilai)) (s.kana ||= {})[kunci.slice(5)] = nilai;
   }
   return s;
 }

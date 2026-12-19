@@ -125,3 +125,18 @@ test('cek (checklist H-7): digabung seperti kata salah dan ikut dikirim/dibaca',
   assert.deepEqual(baris, [{ kunci: 'cek', nilai: ['kartu'] }]);
   assert.deepEqual(dariBaris(baris).cek, ['kartu']);
 });
+
+test('kana (kursus Kana N5): digabung per pelajaran, dikirim sebagai kana:N, dan dibaca kembali', () => {
+  const kosong = { mulai: null, hari: {}, salah: [], cek: [] };
+  const r = gabung({ ...kosong, kana: { 1: ['kartu'], 2: ['kartu'] } }, { ...kosong, kana: { 1: ['kartu', 'kuis'] } });
+  assert.deepEqual(r.hasil.kana, { 1: ['kartu', 'kuis'], 2: ['kartu'] });
+  assert.equal(r.berubahLokal, true);
+  const baris = keBaris({ ...kosong, kana: { 3: ['kartu', 'kuis'] } });
+  assert.deepEqual(baris, [{ kunci: 'kana:3', nilai: ['kartu', 'kuis'] }]);
+  assert.deepEqual(dariBaris(baris).kana, { 3: ['kartu', 'kuis'] });
+});
+test('kana: tanpa data kana, hasil gabung tidak memuat kunci kana (kompatibel dengan level lain)', () => {
+  const kosong = { mulai: null, hari: {}, salah: [], cek: [] };
+  assert.equal('kana' in gabung(kosong, kosong).hasil, false);
+  assert.equal('kana' in dariBaris([]), false);
+});
