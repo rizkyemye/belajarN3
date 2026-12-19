@@ -1,438 +1,371 @@
 [
  {
   "hari": 65,
-  "judul": "けっしょうの コンテスト",
-  "teks": "奨学金の収入を警告された成人は、深刻な失望を叩く事なく、仲直りを選びました。撮影のコンテストの決勝で、鍛える人の姿は、袖の飾りまで一致しました。迷惑な騙す人に至る前に、車内でマッサージをして、不満を多少減らしました。ヨーロッパの国語を、畑の挨拶で学び、運に頼りました。レジで一括払いをしました。",
-  "arti": "Orang dewasa yang diperingatkan soal pendapatan beasiswa memilih berbaikan tanpa menggedor karena kekecewaan serius. Di babak final kontes pemotretan, sosok orang yang menempa diri sama sampai ke hiasan lengan baju. Sebelum sampai pada penipu yang merepotkan, saya memijat di dalam kendaraan dan mengurangi sedikit banyak ketidakpuasan. Saya belajar bahasa nasional Eropa lewat sapaan di ladang dan mengandalkan keberuntungan. Di kasir saya membayar sekaligus.",
+  "judul": "しょうがくきんと りゅうがく",
+  "teks": "奨学金をもらって、ヨーロッパへ留学した成人の友人がいる。収入が少なく、多少の不満もあったが、畑で働いて生活した。国語の先生から「迷惑をかけるな」と警告されて、深刻に受け止めた。撮影コンテストの決勝では、鍛えた姿を見せた。失望した日もあったが、仲直りして、挨拶も欠かさなかった。",
+  "arti": "Saya punya teman dewasa yang kuliah di Eropa dengan beasiswa. Pendapatannya sedikit dan ada sedikit rasa tidak puas, tetapi ia bekerja di ladang untuk hidup. Ia diperingatkan guru bahasa nasional agar \"jangan merepotkan orang\" dan menanggapinya dengan serius. Di babak final kontes fotografi, ia memperlihatkan sosoknya yang telah ditempa. Ada hari ia kecewa, tetapi ia berbaikan dan tidak pernah lupa memberi salam.",
   "kata": [
    "奨学金",
-   "収入",
-   "警告",
+   "ヨーロッパ",
    "成人",
+   "収入",
+   "多少",
+   "不満",
+   "畑",
+   "国語",
+   "迷惑",
+   "警告",
    "深刻",
-   "失望",
-   "叩く",
-   "仲直り",
    "撮影",
    "コンテスト",
    "決勝",
    "鍛える",
    "姿",
-   "袖",
-   "飾り",
-   "一致",
-   "迷惑",
-   "騙す",
-   "至る",
-   "車内",
-   "マッサージ",
-   "不満",
-   "多少",
-   "ヨーロッパ",
-   "国語",
-   "畑",
-   "挨拶",
-   "運",
-   "レジ",
-   "一括払い"
+   "失望",
+   "仲直り",
+   "挨拶"
   ],
   "soal": [
    {
-    "t": "成人は何を選びましたか。",
+    "t": "友人は何をもらって留学しましたか。",
     "p": [
-     "仲直り",
-     "けんか",
-     "引っ越し",
-     "出発"
+     "奨学金",
+     "給料",
+     "お小遣い",
+     "賞金"
     ],
     "b": 0,
-    "j": "本文に「仲直りを選びました」とあります。"
+    "j": "本文に「奨学金をもらって、ヨーロッパへ留学した」とあります。"
    },
    {
-    "t": "車内で何をしましたか。",
+    "t": "生活のために何をしましたか。",
     "p": [
-     "マッサージ",
-     "ねた",
-     "食べた",
-     "読んだ"
+     "畑で働いた",
+     "店で働いた",
+     "家庭教師をした",
+     "絵を売った"
     ],
     "b": 0,
-    "j": "本文に「車内でマッサージをして」とあります。"
+    "j": "本文に「畑で働いて生活した」とあります。"
    },
    {
-    "t": "レジでどうやって払いましたか。",
+    "t": "失望した日のあと、どうしましたか。",
     "p": [
-     "一括払い",
-     "分割払い",
-     "借金",
-     "無料"
+     "仲直りして挨拶も欠かさなかった",
+     "学校をやめた",
+     "国に帰った",
+     "一人で暮らした"
     ],
     "b": 0,
-    "j": "本文に「レジで一括払いをしました」とあります。"
+    "j": "本文に「仲直りして、挨拶も欠かさなかった」とあります。"
    }
   ]
  },
  {
   "hari": 66,
-  "judul": "のんびりした さぎょう",
-  "teks": "仲間は、最終の地図を見て、野生の炎を分析しました。美人の夫人は優しく、叱る時は一層強まります。残りのゲームは、個性のあるスタイルで、飛ばして、意見を隠す人もいました。のんびり働きを減らして、踏切の混乱を工夫しました。国境の親しい人を殴る、骨の折れる作業でした。",
-  "arti": "Rekan-rekan melihat peta terakhir dan menganalisis nyala api liar. Sang istri yang cantik itu baik hati, tetapi saat menegur ia menjadi lebih tegas. Permainan yang tersisa, dengan gaya berkepribadian khas, dilewati, dan ada orang yang menyembunyikan pendapat. Dengan santai mengurangi kerja, saya mencari akal untuk kekacauan di perlintasan kereta. Itu pekerjaan melelahkan untuk memukul orang akrab di perbatasan negara.",
+  "judul": "なかまと ちょうさ",
+  "teks": "仲間と一緒に、国境の近くの野生の動物を調べた。最終日、地図を見て、データを分析した。美人の夫人は優しく、意見を隠さずに話してくれた。作業は骨が折れたが、工夫して残りの時間を減らした。踏切で電車が止まった時は混乱したが、のんびり待つことにした。",
+  "arti": "Bersama rekan-rekan, kami meneliti hewan liar di dekat perbatasan negara. Pada hari terakhir, kami melihat peta dan menganalisis data. Sang istri yang cantik itu baik hati dan berbicara tanpa menyembunyikan pendapatnya. Pekerjaannya melelahkan, tetapi dengan akal kami mengurangi sisa waktu. Ketika kereta berhenti di perlintasan kami sempat kalut, tetapi memutuskan menunggu dengan santai.",
   "kata": [
    "仲間",
+   "国境",
+   "野生",
    "最終",
    "地図",
-   "野生",
-   "炎",
    "分析",
    "美人",
    "夫人",
    "優しい",
-   "叱る",
-   "強まる",
-   "一層",
-   "残り",
-   "ゲーム",
-   "個性",
-   "スタイル",
-   "飛ばす",
    "意見",
    "隠す",
-   "のんびり",
-   "働き",
+   "作業",
+   "骨",
+   "工夫",
+   "残り",
    "減らす",
    "踏切",
    "混乱",
-   "工夫",
-   "国境",
-   "親しい",
-   "殴る",
-   "骨",
-   "作業"
+   "のんびり"
   ],
   "soal": [
    {
-    "t": "仲間は何を分析しましたか。",
+    "t": "何を調べましたか。",
     "p": [
-     "野生の炎",
-     "地図",
-     "データ",
-     "天気"
+     "国境の近くの野生の動物",
+     "町の人口",
+     "川の水",
+     "古い建物"
     ],
     "b": 0,
-    "j": "本文に「野生の炎を分析しました」とあります。"
+    "j": "本文に「国境の近くの野生の動物を調べた」とあります。"
    },
    {
-    "t": "夫人はどんな人ですか。",
+    "t": "最終日に何をしましたか。",
     "p": [
-     "優しい人",
-     "短気な人",
-     "なまけ者",
-     "こわがりな人"
+     "地図を見てデータを分析した",
+     "家に帰った",
+     "動物をつかまえた",
+     "写真をとった"
     ],
     "b": 0,
-    "j": "本文に「美人の夫人は優しく」とあります。"
+    "j": "本文に「地図を見て、データを分析した」とあります。"
    },
    {
-    "t": "踏切で何が起きましたか。",
+    "t": "踏切で電車が止まった時、どうしましたか。",
     "p": [
-     "混乱",
-     "事故",
-     "修理",
-     "パーティー"
+     "のんびり待つことにした",
+     "走って渡った",
+     "タクシーに乗った",
+     "引き返した"
     ],
     "b": 0,
-    "j": "本文に「踏切の混乱」とあります。"
+    "j": "本文に「のんびり待つことにした」とあります。"
    }
   ]
  },
  {
   "hari": 67,
   "judul": "どうぶつえんへ",
-  "teks": "今日は動物園に到着して、家計の思いやりを確認しました。大部分の食糧は、国会の発表で、王様に違いない名人が詰めました。身長の疑問に、外部の頼もしい人が答えました。ホームで両替をして、迎えを待ち、発熱を責めるのはやめました。エンジンの瞬間に、穴の武器を直に見ました。法律の話もしました。",
-  "arti": "Hari ini saya tiba di kebun binatang dan memastikan kepedulian dalam keuangan rumah tangga. Sebagian besar persediaan makanan dikemas oleh ahli yang pasti seorang raja, lewat pengumuman parlemen. Pertanyaan soal tinggi badan dijawab oleh orang luar yang dapat diandalkan. Di peron saya menukar uang, menunggu penjemputan, dan berhenti menyalahkan demam. Pada momen mesin menyala, saya langsung melihat senjata di lubang. Kami juga membicarakan hukum.",
+  "teks": "今日、家族で動物園に行った。到着してすぐ、ホームで両替をして、迎えの車を待った。身長を測る場所があって、子どもが発表するように話した。大部分の食糧は家計から出したが、父は頼もしく、確認を忘れなかった。発熱した妹を責めず、思いやりを持って接した。",
+  "arti": "Hari ini, kami sekeluarga pergi ke kebun binatang. Begitu tiba, di peron saya menukar uang dan menunggu mobil penjemput. Ada tempat mengukur tinggi badan, dan anak-anak bercerita seperti sedang presentasi. Sebagian besar persediaan makanan diambil dari keuangan rumah tangga, tetapi ayah dapat diandalkan dan tidak lupa memeriksa. Kami tidak menyalahkan adik yang demam, dan memperlakukannya dengan penuh perhatian.",
   "kata": [
    "今日",
    "動物園",
    "到着",
-   "家計",
-   "思いやり",
-   "確認",
-   "大部分",
-   "食糧",
-   "国会",
-   "発表",
-   "王様",
-   "違いない",
-   "名人",
-   "詰める",
-   "身長",
-   "疑問",
-   "外部",
-   "頼もしい",
    "ホーム",
    "両替",
    "迎え",
+   "身長",
+   "発表",
+   "大部分",
+   "食糧",
+   "家計",
+   "頼もしい",
+   "確認",
    "発熱",
    "責める",
-   "エンジン",
-   "瞬間",
-   "穴",
-   "武器",
-   "直に",
-   "法律"
+   "思いやり"
   ],
   "soal": [
    {
-    "t": "今日、どこへ行きましたか。",
+    "t": "今日、家族はどこへ行きましたか。",
     "p": [
      "動物園",
-     "博物館",
-     "学校",
-     "市場"
+     "公園",
+     "海",
+     "映画館"
     ],
     "b": 0,
-    "j": "本文に「動物園に到着して」とあります。"
+    "j": "本文に「家族で動物園に行った」とあります。"
    },
    {
     "t": "ホームで何をしましたか。",
     "p": [
      "両替",
-     "切符を買った",
-     "食べた",
-     "ねた"
+     "食事",
+     "写真",
+     "買い物"
     ],
     "b": 0,
     "j": "本文に「ホームで両替をして」とあります。"
    },
    {
-    "t": "最後に何の話をしましたか。",
+    "t": "発熱した妹にどう接しましたか。",
     "p": [
-     "法律",
-     "天気",
-     "食べ物",
-     "スポーツ"
+     "責めず、思いやりを持って接した",
+     "おこった",
+     "一人にした",
+     "笑った"
     ],
     "b": 0,
-    "j": "本文に「法律の話もしました」とあります。"
+    "j": "本文に「発熱した妹を責めず、思いやりを持って接した」とあります。"
    }
   ]
  },
  {
   "hari": 68,
-  "judul": "こうんの ともだち",
-  "teks": "幸運にも、街の住民は、全国の流行に追い付いて、友情を深めました。それでも、貧しい土地の局は、小銭のユーモアで生産を普及しました。野で、疲労のたまる訓練をして、グラスを持つ胸が当たりました。進学や出張で泊まる企業の代理は、ゆっくりボールを取り、もったいないと言いました。アップの値段でした。",
-  "arti": "Untungnya, warga kota menyusul tren seluruh negeri dan memperdalam persahabatan. Namun, dayang di tanah miskin menyebarkan produksi dengan humor uang receh. Di ladang, mereka berlatih hingga kelelahan menumpuk, dan dada yang memegang gelas terkena. Perwakilan perusahaan yang menginap untuk melanjutkan pendidikan atau perjalanan dinas pelan-pelan mengambil bola dan berkata sayang sekali. Harganya naik.",
+  "judul": "こううんな しゅうしょく",
+  "teks": "幸運にも、私は街の企業に就職した。出張で全国の土地に泊まって、住民と友情を深めた。疲労がたまっても、ユーモアで乗り越えた。それでも、貧しい土地では、生産が普及して、流行に追い付く日を待っていた。小銭を貯めて、もったいないと思いながらも、グラスを買った。",
+  "arti": "Untungnya, saya diterima bekerja di perusahaan kota. Dalam perjalanan dinas, saya menginap di berbagai daerah di seluruh negeri dan mempererat persahabatan dengan warga. Meski kelelahan menumpuk, saya melewatinya dengan humor. Namun, di daerah miskin, orang masih menunggu hari produksi menyebar dan mengejar tren. Saya menabung uang receh dan membeli gelas meski merasa sayang.",
   "kata": [
    "幸運",
    "街",
-   "住民",
+   "企業",
+   "出張",
    "全国",
-   "流行",
-   "追い付く",
+   "土地",
+   "泊まる",
+   "住民",
    "友情",
+   "疲労",
+   "ユーモア",
    "それでも",
    "貧しい",
-   "土地",
-   "局",
-   "小銭",
-   "ユーモア",
    "生産",
    "普及",
-   "野",
-   "疲労",
-   "訓練",
-   "グラス",
-   "胸",
-   "当たる",
-   "進学",
-   "出張",
-   "泊まる",
-   "企業",
-   "代理",
-   "ゆっくり",
-   "ボール",
+   "流行",
+   "追い付く",
+   "小銭",
    "もったいない",
-   "アップ"
+   "グラス"
   ],
   "soal": [
    {
-    "t": "住民は何に追い付きましたか。",
+    "t": "「私」はどこに就職しましたか。",
     "p": [
-     "全国の流行",
-     "電車",
-     "バス",
-     "走者"
+     "街の企業",
+     "学校",
+     "病院",
+     "役所"
     ],
     "b": 0,
-    "j": "本文に「全国の流行に追い付いて」とあります。"
+    "j": "本文に「私は街の企業に就職した」とあります。"
    },
    {
-    "t": "何が深まりましたか。",
+    "t": "疲労がたまっても、何で乗り越えましたか。",
     "p": [
-     "友情",
-     "借金",
-     "商売",
-     "法律"
+     "ユーモア",
+     "お金",
+     "お酒",
+     "睡眠"
     ],
     "b": 0,
-    "j": "本文に「友情を深めました」とあります。"
+    "j": "本文に「ユーモアで乗り越えた」とあります。"
    },
    {
-    "t": "企業の代理は何と言いましたか。",
+    "t": "小銭を貯めて何を買いましたか。",
     "p": [
-     "もったいない",
-     "ありがとう",
-     "おめでとう",
-     "すみません"
+     "グラス",
+     "本",
+     "くつ",
+     "時計"
     ],
     "b": 0,
-    "j": "本文に「もったいないと言いました」とあります。"
+    "j": "本文に「グラスを買った」とあります。"
    }
   ]
  },
  {
   "hari": 69,
-  "judul": "ちょうちょうの たび",
-  "teks": "機械の明かりを見て、大家はがっかりしました。チェックアウトの旅程は正確で、週の中止を、メニューの金で諺のように決めました。肥満の生物は、精神の善を腐る前に、ダンスで過ごしました。熱帯の首都の放送では、芸術の歴史が、まとまった図の読みで、サービスの敬語を教えます。生地の話もしました。",
-  "arti": "Melihat cahaya mesin, pemilik kontrakan kecewa. Itinerari check-out akurat, dan pembatalan minggu itu diputuskan seperti peribahasa dengan emas dari menu. Makhluk gemuk itu melewatkan waktu dengan dansa sebelum kebaikan jiwanya membusuk. Dalam siaran ibu kota tropis, sejarah kesenian mengajarkan bahasa sopan layanan lewat bacaan gambar yang terkumpul. Saya juga membicarakan tempat lahir.",
+  "judul": "たびの よてい",
+  "teks": "旅行の旅程は正確に決めたが、台風で中止になって、がっかりした。大家さんは、首都のホテルのチェックアウトの時間を教えてくれた。熱帯の生物や歴史を紹介する放送を見て、芸術の話をした。週末は機械の明かりの下で、メニューを考え、ダンスを楽しんだ。諺のように、善は急げだ。",
+  "arti": "Saya menetapkan itinerari perjalanan dengan akurat, tetapi dibatalkan karena topan dan saya kecewa. Pemilik kontrakan memberi tahu jam check-out hotel di ibu kota. Setelah menonton siaran yang memperkenalkan makhluk hidup dan sejarah daerah tropis, kami membicarakan seni. Akhir pekan, di bawah cahaya mesin, saya memikirkan menu dan menikmati dansa. Seperti peribahasa, kebaikan itu harus disegerakan.",
   "kata": [
-   "機械",
-   "明かり",
-   "大家",
-   "がっかり",
-   "チェックアウト",
    "旅程",
    "正確",
-   "週",
    "中止",
-   "メニュー",
-   "金",
-   "諺",
-   "肥満",
-   "生物",
-   "精神",
-   "善",
-   "腐る",
-   "ダンス",
-   "過ごす",
-   "熱帯",
+   "がっかり",
+   "大家",
+   "チェックアウト",
    "首都",
+   "熱帯",
+   "生物",
+   "歴史",
    "放送",
    "芸術",
-   "歴史",
-   "まとまる",
-   "図",
-   "読み",
-   "サービス",
-   "敬語",
-   "生地"
+   "週",
+   "機械",
+   "明かり",
+   "メニュー",
+   "ダンス",
+   "諺",
+   "善"
   ],
   "soal": [
    {
-    "t": "だれががっかりしましたか。",
+    "t": "旅行はどうなりましたか。",
     "p": [
-     "大家",
-     "先生",
-     "医者",
-     "商人"
+     "中止になった",
+     "延期になった",
+     "早くなった",
+     "行けた"
     ],
     "b": 0,
-    "j": "本文に「大家はがっかりしました」とあります。"
+    "j": "本文に「台風で中止になって、がっかりした」とあります。"
    },
    {
-    "t": "チェックアウトの旅程はどうですか。",
+    "t": "大家さんは何を教えてくれましたか。",
     "p": [
-     "正確",
-     "めちゃくちゃ",
-     "高い",
-     "短い"
+     "チェックアウトの時間",
+     "電車の時間",
+     "店の場所",
+     "天気"
     ],
     "b": 0,
-    "j": "本文に「旅程は正確で」とあります。"
+    "j": "本文に「チェックアウトの時間を教えてくれた」とあります。"
    },
    {
-    "t": "熱帯の首都の放送は何を教えますか。",
+    "t": "放送は何を紹介しましたか。",
     "p": [
-     "サービスの敬語",
-     "料理",
-     "歌",
-     "水泳"
+     "熱帯の生物や歴史",
+     "日本の料理",
+     "町の地図",
+     "スポーツ"
     ],
     "b": 0,
-    "j": "本文に「サービスの敬語を教えます」とあります。"
+    "j": "本文に「熱帯の生物や歴史を紹介する放送を見て」とあります。"
    }
   ]
  },
  {
   "hari": 70,
-  "judul": "うきうきの がっこう",
-  "teks": "見学の通学路で、ボランティアは、うきうきしました。宿の電源を、容易に重視する贅沢な人に、罰金を奪う話が出ました。実は、優先の性質を好む名作の問いに、醤油の恋愛を答えます。ところで、結局、画家は目指す夫の陰で、釣りの帰宅を後悔しました。勿論、永遠ではありません。",
-  "arti": "Di jalan ke sekolah saat kunjungan, para relawan riang gembira. Muncul cerita bahwa orang boros yang dengan mudah menekankan tombol power penginapan akan dirampas dendanya. Sebenarnya, pertanyaan mahakarya yang menyukai sifat prioritas dijawab dengan percintaan kecap. Ngomong-ngomong, akhirnya sang pelukis menyesali pulang dari memancing di balik suami yang dituju. Tentu saja tidak abadi.",
+  "judul": "がかを めざして",
+  "teks": "実は、私は画家を目指している。通学の途中で、ボランティアの見学に参加して、うきうきした。贅沢な宿より、優先するのは名作を見ることだ。夫は釣りを好むが、結局、私と一緒に美術館に来た。ところで、恋愛を重視した小説は、永遠に読まれるだろうか。",
+  "arti": "Sebenarnya, saya bercita-cita menjadi pelukis. Di tengah perjalanan ke sekolah, saya ikut kunjungan relawan dan merasa riang. Daripada penginapan mewah, yang saya prioritaskan adalah melihat mahakarya. Suami saya suka memancing, tetapi akhirnya ia ikut ke museum seni bersama saya. Ngomong-ngomong, apakah novel yang menekankan percintaan akan dibaca selamanya?",
   "kata": [
-   "見学",
-   "通学",
-   "ボランティア",
-   "うきうき",
-   "宿",
-   "電源",
-   "容易",
-   "重視",
-   "贅沢",
-   "罰金",
-   "奪う",
    "実は",
-   "優先",
-   "性質",
-   "好む",
-   "名作",
-   "問い",
-   "醤油",
-   "恋愛",
-   "ところで",
-   "結局",
    "画家",
    "目指す",
+   "通学",
+   "ボランティア",
+   "見学",
+   "うきうき",
+   "贅沢",
+   "宿",
+   "優先",
+   "名作",
    "夫",
-   "陰",
    "釣り",
-   "帰宅",
-   "後悔",
-   "勿論",
+   "好む",
+   "結局",
+   "ところで",
+   "恋愛",
+   "重視",
    "永遠"
   ],
   "soal": [
    {
-    "t": "だれがうきうきしましたか。",
+    "t": "「私」は何を目指していますか。",
     "p": [
-     "ボランティア",
-     "先生",
      "画家",
-     "商人"
+     "先生",
+     "医者",
+     "作家"
     ],
     "b": 0,
-    "j": "本文に「ボランティアは、うきうきしました」とあります。"
+    "j": "本文に「私は画家を目指している」とあります。"
    },
    {
-    "t": "画家は何を後悔しましたか。",
+    "t": "夫は何を好みますか。",
     "p": [
-     "釣りからの帰宅",
-     "財布をなくしたこと",
-     "遅れたこと",
-     "勉強しなかったこと"
+     "釣り",
+     "音楽",
+     "料理",
+     "旅行"
     ],
     "b": 0,
-    "j": "本文に「釣りの帰宅を後悔しました」とあります。"
+    "j": "本文に「夫は釣りを好むが」とあります。"
    },
    {
-    "t": "永遠について最後にどう言っていますか。",
+    "t": "夫は結局どこに来ましたか。",
     "p": [
-     "永遠ではない",
-     "永遠だ",
-     "分からない",
-     "たぶん"
+     "美術館",
+     "川",
+     "海",
+     "山"
     ],
     "b": 0,
-    "j": "本文に「勿論、永遠ではありません」とあります。"
+    "j": "本文に「私と一緒に美術館に来た」とあります。"
    }
   ]
  }

@@ -2,39 +2,23 @@
  {
   "hari": 47,
   "judul": "かいぎの まえ",
-  "teks": "会議の前、キャプテンは監督を招いて、状況を指しました。記者は取材で、青年と刑事を見かけました。裁判の欠席は面倒で、生活費も心配です。妻は郵便を回して、売り切れの代金を収めました。ソファーの雰囲気は適度で、香ばしい匂いが土まで来ます。しつけの実行は、見当がつきません。すれ違う人に挨拶しました。",
-  "arti": "Sebelum rapat, kapten mengundang pelatih dan menunjuk situasi. Wartawan kebetulan melihat pemuda dan detektif saat liputan. Ketidakhadiran di pengadilan merepotkan, dan biaya hidup juga mengkhawatirkan. Istri mengedarkan pos dan membayar harga barang yang habis terjual. Suasana sofa sedang-sedang saja, dan aroma harum panggangan sampai ke tanah. Pelaksanaan pendidikan sopan santun tidak bisa diperkirakan. Saya menyapa orang yang berpapasan.",
+  "teks": "チームの会議の前、キャプテンが監督を招いて、状況を説明した。取材に来た記者は、部屋の雰囲気が適度に落ち着いていると感じた。病気で欠席が続いた選手の面倒を、みんなで見ることに決めた。会議のあとは、香ばしいパンの匂いのする店で、ソファーに座って、実行の方法を話し合った。",
+  "arti": "Sebelum rapat tim, kapten mengundang pelatih dan menjelaskan situasi. Wartawan yang datang meliput merasa suasana ruangan cukup tenang dan sedang-sedang saja. Semua memutuskan untuk mengurus pemain yang lama tidak hadir karena sakit. Setelah rapat, di toko beraroma roti panggang yang harum, mereka duduk di sofa dan membahas cara pelaksanaannya.",
   "kata": [
    "会議",
    "キャプテン",
    "監督",
    "招く",
    "状況",
-   "指す",
-   "記者",
    "取材",
-   "青年",
-   "刑事",
-   "見かける",
-   "裁判",
-   "欠席",
-   "面倒",
-   "生活費",
-   "妻",
-   "郵便",
-   "回す",
-   "売り切れ",
-   "代金",
-   "収める",
-   "ソファー",
+   "記者",
    "雰囲気",
    "適度",
+   "欠席",
+   "面倒",
    "香ばしい",
-   "土",
-   "しつけ",
-   "実行",
-   "見当",
-   "すれ違う"
+   "ソファー",
+   "実行"
   ],
   "soal": [
    {
@@ -42,113 +26,102 @@
     "p": [
      "監督",
      "記者",
-     "刑事",
-     "妻"
+     "選手",
+     "店の人"
     ],
     "b": 0,
-    "j": "本文に「キャプテンは監督を招いて」とあります。"
+    "j": "本文に「キャプテンが監督を招いて」とあります。"
    },
    {
-    "t": "記者は取材でだれを見かけましたか。",
+    "t": "記者は部屋の雰囲気をどう感じましたか。",
     "p": [
-     "青年と刑事",
-     "先生",
-     "医者",
-     "商人"
+     "適度に落ち着いている",
+     "とても暗い",
+     "うるさい",
+     "寒い"
     ],
     "b": 0,
-    "j": "本文に「青年と刑事を見かけました」とあります。"
+    "j": "本文に「部屋の雰囲気が適度に落ち着いていると感じた」とあります。"
    },
    {
-    "t": "筆者は何が心配ですか。",
+    "t": "会議のあと、どこで話し合いましたか。",
     "p": [
-     "生活費",
-     "天気",
-     "健康",
-     "試験"
+     "香ばしいパンの匂いのする店",
+     "会議室",
+     "駅",
+     "公園"
     ],
     "b": 0,
-    "j": "本文に「生活費も心配です」とあります。"
+    "j": "本文に「香ばしいパンの匂いのする店で」とあります。"
    }
   ]
  },
  {
   "hari": 48,
   "judul": "もみじの デート",
-  "teks": "紅葉の下で、デートの絵画の物語を発行する話をしました。台所のはさみで、昆虫の匂いを調べる効率の議論です。案内所で、学部の留学の推薦と、アンケートの支払を聞きました。おろおろと轢く心配をして、財産の危険に感心しました。温まるのと同時に、嬉しい資格は上等ですか、それとも不自由ですか。",
-  "arti": "Di bawah daun musim gugur yang memerah, kami membicarakan penerbitan kisah lukisan tentang kencan. Dengan gunting dapur, ini perdebatan efisiensi menyelidiki bau serangga. Di pusat informasi, saya bertanya tentang rekomendasi studi ke luar negeri fakultas dan pembayaran angket. Dengan bingung panik saya khawatir menabrak, dan kagum pada bahaya terhadap harta. Sambil menjadi hangat, apakah kualifikasi yang membahagiakan itu bagus sekali, atau tidak nyaman?",
+  "teks": "紅葉の季節、彼女とデートで山へ行った。案内所で、昆虫の絵画が載った物語の本が発行されたと聞いた。台所のはさみで野菜を切りながら、留学の話をした。学部の推薦をもらえて嬉しいが、不自由な生活が心配だ。温まるスープを飲みながら、危険な道を避ける効率のいい方法を議論した。",
+  "arti": "Di musim daun memerah, saya pergi ke gunung berkencan dengan pacar. Di pusat informasi, saya mendengar bahwa buku kisah bergambar lukisan serangga telah diterbitkan. Sambil memotong sayur dengan gunting dapur, kami membicarakan studi ke luar negeri. Saya senang mendapat rekomendasi fakultas, tetapi khawatir dengan hidup yang tidak nyaman. Sambil minum sup yang menghangatkan, kami berdebat tentang cara efisien menghindari jalan berbahaya.",
   "kata": [
    "紅葉",
    "デート",
+   "案内所",
+   "昆虫",
    "絵画",
    "物語",
    "発行",
    "台所",
    "はさみ",
-   "昆虫",
-   "匂い",
-   "効率",
-   "議論",
-   "案内所",
-   "学部",
    "留学",
+   "学部",
    "推薦",
-   "アンケート",
-   "支払う",
-   "おろおろ",
-   "轢く",
-   "財産",
-   "危険",
-   "感心",
-   "温まる",
-   "同時",
    "嬉しい",
-   "資格",
-   "上等",
-   "それとも",
-   "不自由"
+   "不自由",
+   "温まる",
+   "危険",
+   "効率",
+   "議論"
   ],
   "soal": [
    {
-    "t": "どこで物語の発行の話をしましたか。",
-    "p": [
-     "紅葉の下",
-     "台所",
-     "学校",
-     "駅"
-    ],
-    "b": 0,
-    "j": "本文に「紅葉の下で」とあります。"
-   },
-   {
     "t": "案内所で何を聞きましたか。",
     "p": [
-     "留学の推薦",
-     "電車の時間",
-     "切符の値段",
-     "天気"
+     "物語の本が発行されたこと",
+     "道が閉まっていること",
+     "雨がふること",
+     "店が休みなこと"
     ],
     "b": 0,
-    "j": "本文に「留学の推薦」とあります。"
+    "j": "本文に「物語の本が発行されたと聞いた」とあります。"
    },
    {
-    "t": "昆虫の匂いを調べるのに何を使いましたか。",
+    "t": "何をもらえて嬉しいですか。",
     "p": [
-     "台所のはさみ",
-     "虫めがね",
-     "けんびきょう",
-     "ナイフ"
+     "学部の推薦",
+     "お金",
+     "切符",
+     "本"
     ],
     "b": 0,
-    "j": "本文に「台所のはさみで、昆虫の匂いを調べる」とあります。"
+    "j": "本文に「学部の推薦をもらえて嬉しい」とあります。"
+   },
+   {
+    "t": "スープを飲みながら何を議論しましたか。",
+    "p": [
+     "危険な道を避ける方法",
+     "留学の費用",
+     "絵画の値段",
+     "料理の作り方"
+    ],
+    "b": 0,
+    "j": "本文に「危険な道を避ける効率のいい方法を議論した」とあります。"
    }
   ]
  },
  {
   "hari": 49,
   "judul": "こさめの ピクニック",
-  "teks": "小雨のピクニックで、連れと旅館の予約の費用を話しました。気圧が下がって、体温も微妙に変わり、風邪に罹る人もいます。桜の芽を発見して、位置と色を言語で書きました。道路の端で、構成を除く題を共に決めました。野菜を煮る日中の所為で、退学する人も倒す気持ちで、全体に従います。",
-  "arti": "Dalam piknik di tengah gerimis, saya membicarakan biaya reservasi penginapan dengan teman. Tekanan udara turun, suhu tubuh berubah halus, dan ada orang yang terkena flu. Saya menemukan tunas sakura dan menulis posisi serta warnanya dengan bahasa. Di ujung jalan raya, bersama-sama kami memutuskan judul yang menghapus komposisi. Karena siang hari memasak sayur, bahkan yang keluar sekolah pun menaati keseluruhan dengan niat menjatuhkan.",
+  "teks": "小雨の日、友だちを連れてピクニックに行く予定だった。旅館の予約の費用を調べたが、気圧の所為か、体温が微妙に高かった。桜の芽を発見して、位置と色を言語で書き残した。道路の端を歩いて、日中は共に過ごした。全体の構成を考えて、題を決めた。",
+  "arti": "Pada hari gerimis, saya berencana pergi piknik membawa teman. Saya mengecek biaya reservasi penginapan, tetapi mungkin karena tekanan udara, suhu tubuh saya agak tinggi. Saya menemukan tunas sakura dan menuliskan posisi serta warnanya dengan kata-kata. Kami berjalan di pinggir jalan raya dan melewati siang hari bersama-sama. Setelah memikirkan komposisi keseluruhan, saya menentukan judulnya.",
   "kata": [
    "小雨",
    "ピクニック",
@@ -157,9 +130,9 @@
    "予約",
    "費用",
    "気圧",
+   "所為",
    "体温",
    "微妙",
-   "罹る",
    "桜",
    "芽",
    "発見",
@@ -168,267 +141,225 @@
    "言語",
    "道路",
    "端",
-   "構成",
-   "除く",
-   "題",
-   "共に",
-   "煮る",
    "日中",
-   "所為",
-   "退学",
-   "倒す",
+   "共に",
    "全体",
-   "従う"
+   "構成",
+   "題"
   ],
   "soal": [
    {
-    "t": "連れと何を話しましたか。",
+    "t": "その日の天気はどうでしたか。",
     "p": [
-     "旅館の予約の費用",
-     "学校の予定",
-     "服の値段",
-     "レシピ"
+     "小雨だった",
+     "晴れだった",
+     "雪だった",
+     "大雨だった"
     ],
     "b": 0,
-    "j": "本文に「旅館の予約の費用」とあります。"
+    "j": "本文に「小雨の日、友だちを連れてピクニックに行く予定だった」とあります。"
    },
    {
-    "t": "筆者は何を発見しましたか。",
+    "t": "桜の芽について何を書き残しましたか。",
     "p": [
-     "桜の芽",
-     "財布",
-     "時計",
-     "かぎ"
+     "位置と色",
+     "値段",
+     "名前",
+     "歌"
     ],
     "b": 0,
-    "j": "本文に「桜の芽を発見して」とあります。"
+    "j": "本文に「位置と色を言語で書き残した」とあります。"
    },
    {
-    "t": "気圧が下がると何が起きますか。",
+    "t": "最後に何を決めましたか。",
     "p": [
-     "体温が微妙に変わる",
-     "雪がふる",
-     "潮が満ちる",
-     "風が強くなる"
+     "題",
+     "旅館",
+     "日にち",
+     "費用"
     ],
     "b": 0,
-    "j": "本文に「気圧が下がって、体温も微妙に変わり」とあります。"
+    "j": "本文に「題を決めた」とあります。"
    }
   ]
  },
  {
   "hari": 50,
-  "judul": "げつようびの しんぽ",
-  "teks": "月曜、正式な進歩を押さえるため、にっこりして、印象の良い長所を表します。新鮮な漬物を食べて、眠りを覚ます呼吸をしました。王子は相変わらず温和で、衣服の構造を疑う者を、裏切る事なく叫びました。やがて受信した生態の話を、主に当てて、抜く事にしました。ことによると、捕まるかもしれません。",
-  "arti": "Hari Senin, untuk menahan kemajuan yang resmi, saya tersenyum manis dan menyatakan kelebihan yang berkesan baik. Saya makan acar segar dan bernapas untuk membangunkan diri dari kantuk. Pangeran seperti biasa lembut, dan berteriak tanpa mengkhianati orang yang meragukan struktur pakaian. Segera, cerita ekologi yang diterima ditujukan terutama ke satu sasaran dan memutuskan untuk mencabutnya. Bisa jadi tertangkap.",
+  "judul": "げつようびの しごと",
+  "teks": "月曜日、正式に新しい仕事が決まった。面接で長所をにっこり話したのが、いい印象を与えたらしい。進歩した自分を感じながら、新鮮な野菜の漬物を食べた。相変わらず温和な先輩は、生態の研究について主に話してくれた。ことによると、来月からもっと忙しくなるかもしれない。",
+  "arti": "Hari Senin, pekerjaan baru resmi diputuskan. Tampaknya saya meninggalkan kesan baik karena menceritakan kelebihan dengan tersenyum manis saat wawancara. Merasakan kemajuan diri, saya makan acar sayur segar. Senior yang seperti biasa lembut bercerita terutama tentang penelitian ekologi. Bisa jadi mulai bulan depan saya akan makin sibuk.",
   "kata": [
    "月曜",
    "正式",
-   "進歩",
-   "押さえる",
+   "長所",
    "にっこり",
    "印象",
-   "長所",
-   "表す",
+   "進歩",
    "新鮮",
    "漬物",
-   "覚ます",
-   "呼吸",
-   "王子",
    "相変わらず",
    "温和",
-   "衣服",
-   "構造",
-   "疑う",
-   "裏切る",
-   "叫ぶ",
-   "やがて",
-   "受信",
    "生態",
    "主に",
-   "当てる",
-   "抜く",
-   "ことによると",
-   "捕まる"
+   "ことによると"
   ],
   "soal": [
    {
-    "t": "筆者は何を食べましたか。",
+    "t": "月曜日に何が決まりましたか。",
     "p": [
-     "新鮮な漬物",
-     "スープ",
-     "ご飯",
-     "ケーキ"
+     "新しい仕事",
+     "引っ越し",
+     "結婚",
+     "旅行"
     ],
     "b": 0,
-    "j": "本文に「新鮮な漬物を食べて」とあります。"
+    "j": "本文に「正式に新しい仕事が決まった」とあります。"
    },
    {
-    "t": "王子はどんな人ですか。",
+    "t": "面接でどう話しましたか。",
     "p": [
-     "相変わらず温和",
-     "短気",
-     "臆病",
-     "なまけ者"
+     "長所をにっこり話した",
+     "小さい声で話した",
+     "何も話さなかった",
+     "おこって話した"
     ],
     "b": 0,
-    "j": "本文に「王子は相変わらず温和で」とあります。"
+    "j": "本文に「長所をにっこり話した」とあります。"
    },
    {
-    "t": "最後にどんな可能性が出ましたか。",
+    "t": "先輩は主に何について話しましたか。",
     "p": [
-     "捕まるかもしれない",
-     "勝つ",
-     "遅れる",
-     "帰る"
+     "生態の研究",
+     "旅行",
+     "料理",
+     "お金"
     ],
     "b": 0,
-    "j": "本文に「捕まるかもしれません」とあります。"
+    "j": "本文に「生態の研究について主に話してくれた」とあります。"
    }
   ]
  },
  {
   "hari": 51,
-  "judul": "こうふくの せいど",
-  "teks": "幸福な都会の人口は、制度に支えられ、成長を重ねて、次ぎます。栄養素のある菓子を味わい、冷房の効く城で、希望を持ちます。ダイヤの接続が悪く、移動はぎっしりで、あんまり助かりません。稲の結果に絶望した年寄を、賢い人が礼を言って助けました。奇妙な曇の日、何かの会がありました。",
-  "arti": "Jumlah penduduk kota besar yang bahagia ditopang oleh sistem, bertumpuk dalam pertumbuhan, dan menyusul. Menikmati kue bergizi, di kastel yang ber-AC, mereka menyimpan harapan. Sambungan diagram buruk, mobilitas penuh sesak, tidak begitu membantu. Orang bijak mengucapkan terima kasih dan menolong orang tua yang putus asa karena hasil padi. Pada hari mendung yang aneh, ada suatu pertemuan.",
+  "judul": "とかいの くらし",
+  "teks": "都会は人口が多く、電車のダイヤがぎっしり詰まっている。移動に冷房のある車両を選べると助かる。城の近くの店で、栄養素の多い菓子を味わった。年寄を支える制度のおかげで、幸福な暮らしができる。結果を重ねて、成長していきたいという希望がある。",
+  "arti": "Kota besar berpenduduk banyak, dan diagram kereta penuh sesak. Sangat membantu jika kita bisa memilih gerbong ber-AC untuk bepergian. Di toko dekat kastel, saya menikmati kue yang kaya zat gizi. Berkat sistem yang menopang orang tua, kita bisa hidup bahagia. Saya punya harapan untuk menumpuk hasil dan terus bertumbuh.",
   "kata": [
-   "幸福",
    "都会",
    "人口",
-   "制度",
-   "支える",
-   "成長",
-   "重ねる",
+   "ダイヤ",
+   "ぎっしり",
+   "移動",
+   "冷房",
+   "助かる",
+   "城",
    "栄養素",
    "菓子",
    "味わう",
-   "冷房",
-   "城",
-   "希望",
-   "ダイヤ",
-   "接続",
-   "移動",
-   "ぎっしり",
-   "あんまり",
-   "助かる",
-   "稲",
-   "結果",
-   "絶望",
    "年寄",
-   "賢い",
-   "礼",
-   "奇妙",
-   "曇",
-   "何か",
-   "会"
+   "支える",
+   "制度",
+   "幸福",
+   "結果",
+   "重ねる",
+   "成長",
+   "希望"
   ],
   "soal": [
    {
-    "t": "都会の人口を支えているものは何ですか。",
+    "t": "電車のダイヤはどうですか。",
     "p": [
-     "制度",
-     "市場",
-     "工場",
-     "学校"
+     "ぎっしり詰まっている",
+     "ゆっくりだ",
+     "とても少ない",
+     "もうすぐなくなる"
     ],
     "b": 0,
-    "j": "本文に「制度に支えられ」とあります。"
+    "j": "本文に「電車のダイヤがぎっしり詰まっている」とあります。"
    },
    {
-    "t": "移動はどう表現されていますか。",
+    "t": "城の近くの店で何をしましたか。",
     "p": [
-     "ぎっしり",
-     "スムーズ",
-     "安い",
-     "速い"
+     "栄養素の多い菓子を味わった",
+     "食事をした",
+     "本を買った",
+     "写真をとった"
     ],
     "b": 0,
-    "j": "本文に「移動はぎっしり」とあります。"
+    "j": "本文に「栄養素の多い菓子を味わった」とあります。"
    },
    {
-    "t": "年寄を助けたのはだれですか。",
+    "t": "幸福な暮らしができるのは何のおかげですか。",
     "p": [
-     "賢い人",
-     "子ども",
-     "商人",
-     "警察"
+     "年寄を支える制度",
+     "高い給料",
+     "よい天気",
+     "大きな家"
     ],
     "b": 0,
-    "j": "本文に「賢い人が礼を言って助けました」とあります。"
+    "j": "本文に「年寄を支える制度のおかげで、幸福な暮らしができる」とあります。"
    }
   ]
  },
  {
   "hari": 52,
-  "judul": "ふとした あこがれ",
-  "teks": "憧れの女子は、公平な知識を現す得意な人です。ふと、海外の工芸を愛する気持ちが深まり、敬意を持ちました。喧嘩の失敗を祝う登録の手続きと、防災の命令は、援助で成り立ちます。バイオリンの授業で、おしゃべりをして、まぶしい針の泳ぎを見ました。干ばつの冷え込みに、試着して休養しました。",
-  "arti": "Gadis yang dikagumi adalah orang yang bangga dan menampilkan pengetahuan yang adil. Tiba-tiba, rasa cinta pada kerajinan tangan luar negeri semakin dalam, dan saya merasa hormat. Prosedur pendaftaran untuk merayakan kegagalan pertengkaran dan perintah pencegahan bencana berdiri atas bantuan. Di kelas biola, saya mengobrol dan melihat renang jarum yang silau. Menghadapi hawa dingin akibat kekeringan, saya mencoba pakaian dan beristirahat.",
+  "judul": "あこがれの せんぱい",
+  "teks": "憧れの先輩は、バイオリンが得意な女子だ。授業のあと、ふと友だちとの喧嘩を思い出して、失敗を公平に見つめ直した。海外の工芸を愛する気持ちが深まり、援助の登録の手続きもした。冷え込みの強い日は休養をとって、合格を祝った。",
+  "arti": "Senior yang saya kagumi adalah seorang perempuan yang mahir bermain biola. Setelah kelas, tiba-tiba saya teringat pertengkaran dengan teman dan melihat kembali kegagalan saya dengan adil. Rasa cinta pada kerajinan tangan luar negeri semakin dalam, dan saya juga mengurus prosedur pendaftaran bantuan. Pada hari yang dingin menusuk, saya beristirahat dan merayakan kelulusan.",
   "kata": [
    "憧れ",
-   "女子",
-   "公平",
-   "知識",
-   "現す",
+   "バイオリン",
    "得意",
+   "女子",
+   "授業",
    "ふと",
+   "喧嘩",
+   "失敗",
+   "公平",
    "海外",
    "工芸",
    "愛する",
    "深まる",
-   "敬意",
-   "喧嘩",
-   "失敗",
-   "祝う",
+   "援助",
    "登録",
    "手続き",
-   "防災",
-   "命令",
-   "援助",
-   "バイオリン",
-   "授業",
-   "おしゃべり",
-   "まぶしい",
-   "針",
-   "泳ぎ",
-   "干ばつ",
    "冷え込み",
-   "試着",
-   "休養"
+   "休養",
+   "祝う"
   ],
   "soal": [
    {
-    "t": "心の中で深まったのは何への気持ちですか。",
+    "t": "憧れの先輩は何が得意ですか。",
     "p": [
-     "海外の工芸",
-     "音楽",
+     "バイオリン",
+     "水泳",
      "料理",
-     "スポーツ"
+     "絵"
     ],
     "b": 0,
-    "j": "本文に「海外の工芸を愛する気持ちが深まり」とあります。"
+    "j": "本文に「バイオリンが得意な女子だ」とあります。"
    },
    {
-    "t": "何の授業でおしゃべりしましたか。",
+    "t": "授業のあと、ふと何を思い出しましたか。",
     "p": [
-     "バイオリンの授業",
-     "語学の授業",
-     "体育の授業",
-     "料理の授業"
+     "友だちとの喧嘩",
+     "先生の言葉",
+     "旅行",
+     "試験"
     ],
     "b": 0,
-    "j": "本文に「バイオリンの授業で、おしゃべり」とあります。"
+    "j": "本文に「ふと友だちとの喧嘩を思い出して」とあります。"
    },
    {
-    "t": "冷え込みに対して何をしましたか。",
+    "t": "冷え込みの強い日は何をしましたか。",
     "p": [
-     "試着して休養した",
-     "泳いだ",
-     "旅行した",
-     "走った"
+     "休養をとって合格を祝った",
+     "旅行に行った",
+     "運動をした",
+     "勉強を続けた"
     ],
     "b": 0,
-    "j": "本文に「試着して休養しました」とあります。"
+    "j": "本文に「休養をとって、合格を祝った」とあります。"
    }
   ]
  }

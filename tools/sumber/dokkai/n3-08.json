@@ -1,177 +1,147 @@
 [
  {
   "hari": 41,
-  "judul": "まつりの えんそう",
-  "teks": "祭りの演奏に、農民も駅員も加わりました。笛の音は魅力的で、煙の向こうの晴天に鋭く響きます。目上の人が転ぶと、猿のように、みんなが隠れる感じでした。高価なオーバーは、かゆいので脱ぎました。不幸を論じるより、秒ごとの徹底した抵抗を、尤もだと思います。",
-  "arti": "Petani dan petugas stasiun pun ikut bergabung dalam pertunjukan musik festival. Suara seruling menarik dan bergema tajam ke langit cerah di balik asap. Ketika orang yang lebih tua jatuh, rasanya semua orang bersembunyi seperti monyet. Mantel mahal itu gatal sehingga saya melepasnya. Daripada berdebat tentang kemalangan, saya rasa perlawanan yang cermat setiap detik itu wajar.",
+  "judul": "はれの ひの まつり",
+  "teks": "晴天の日曜日、村の祭りに行った。農民たちの演奏に、駅員の青年も加わって、笛の音が魅力的に響いた。祭りの間は、目上の人とも気楽に付き合うことができる。帰り道、煙の向こうで猿が木に隠れているのが見えた。高価なオーバーを着ていた私は、かゆいので何度も袖を直した。",
+  "arti": "Pada hari Minggu yang cerah, saya pergi ke festival desa. Pertunjukan musik para petani diikuti juga oleh seorang pemuda petugas stasiun, dan suara seruling bergema mempesona. Selama festival, kita bisa bergaul dengan santai bahkan dengan orang yang lebih tua. Di jalan pulang, saya melihat seekor monyet bersembunyi di pohon di balik asap. Saya yang memakai mantel mahal merasa gatal sehingga berkali-kali membetulkan lengan baju.",
   "kata": [
+   "晴天",
    "祭り",
-   "演奏",
    "農民",
+   "演奏",
    "駅員",
    "加わる",
    "笛",
    "魅力的",
-   "煙",
-   "晴天",
-   "鋭い",
    "目上",
-   "転ぶ",
+   "付き合う",
+   "煙",
    "猿",
    "隠れる",
-   "感じ",
    "高価",
    "オーバー",
-   "かゆい",
-   "不幸",
-   "論じる",
-   "秒",
-   "徹底",
-   "抵抗",
-   "尤も"
+   "かゆい"
   ],
   "soal": [
    {
-    "t": "祭りの演奏に加わったのはだれですか。",
+    "t": "祭りの日の天気はどうでしたか。",
     "p": [
-     "農民と駅員",
-     "先生と生徒",
-     "医者と看護師",
+     "晴天だった",
+     "雨だった",
+     "くもりだった",
+     "雪だった"
+    ],
+    "b": 0,
+    "j": "本文に「晴天の日曜日、村の祭りに行った」とあります。"
+   },
+   {
+    "t": "農民たちの演奏に加わったのはだれですか。",
+    "p": [
+     "駅員の青年",
+     "先生",
+     "医者",
      "警察"
     ],
     "b": 0,
-    "j": "本文に「農民も駅員も加わりました」とあります。"
+    "j": "本文に「駅員の青年も加わって」とあります。"
    },
    {
-    "t": "笛の音はどうですか。",
+    "t": "帰り道に何を見ましたか。",
     "p": [
-     "魅力的で鋭い",
-     "小さくて悲しい",
-     "調子はずれ",
-     "聞こえない"
+     "木に隠れている猿",
+     "きれいな花火",
+     "古いお寺",
+     "大きな川"
     ],
     "b": 0,
-    "j": "本文に「笛の音は魅力的で ... 鋭く響きます」とあります。"
-   },
-   {
-    "t": "どうしてオーバーをぬぎましたか。",
-    "p": [
-     "かゆいから",
-     "よごれたから",
-     "大きいから",
-     "暑いから"
-    ],
-    "b": 0,
-    "j": "本文に「かゆいので脱ぎました」とあります。"
+    "j": "本文に「猿が木に隠れているのが見えた」とあります。"
    }
   ]
  },
  {
   "hari": 42,
-  "judul": "ぼんおどりの よる",
-  "teks": "盆踊りの日付を、親戚に伝言で送信しました。先ず財布を握って、寺の住宅街へ行きました。社会の運動の代表が、本音を強調しました。ところが、およそ確実な活動の信用は、灰のように震えました。絶対に真似しない要素を区別して、争う気持ちを流しました。出来るだけ銃の話は避けました。",
-  "arti": "Saya mengirim tanggal Tarian Bon ke kerabat lewat pesan titipan. Pertama-tama saya menggenggam dompet dan pergi ke kawasan rumah dekat kuil. Perwakilan kampanye masyarakat menekankan isi hatinya. Namun kepercayaan terhadap aktivitas yang kira-kira pasti bergetar seperti abu. Saya membedakan unsur yang sama sekali tidak ditiru dan melepaskan perasaan bersaing. Sebisa mungkin saya menghindari pembicaraan tentang senjata api.",
+  "judul": "ぼんおどりの ひづけ",
+  "teks": "盆踊りの日付を親戚に送信した。先ず、寺の近くの住宅街で、およそ百人が集まる予定だ。ところが、代表の人から「雨が降るかもしれない」という伝言が届いた。社会の活動には、信用が絶対に必要だと思う。財布を握りしめて、出来るだけ早く準備を始めた。",
+  "arti": "Saya mengirim tanggal Tarian Bon kepada kerabat. Pertama, di kawasan perumahan dekat kuil, kira-kira seratus orang direncanakan berkumpul. Namun, datang pesan titipan dari perwakilan bahwa \"mungkin akan hujan\". Saya pikir kepercayaan mutlak diperlukan dalam kegiatan masyarakat. Sambil menggenggam dompet, saya mulai bersiap secepat mungkin.",
   "kata": [
    "盆踊り",
    "日付",
    "親戚",
-   "伝言",
    "送信",
    "先ず",
-   "財布",
-   "握る",
    "寺",
    "住宅",
-   "社会",
-   "運動",
-   "代表",
-   "本音",
-   "強調",
-   "ところが",
    "およそ",
-   "確実",
+   "ところが",
+   "代表",
+   "伝言",
+   "社会",
    "活動",
    "信用",
-   "灰",
-   "震える",
    "絶対",
-   "真似",
-   "要素",
-   "区別",
-   "争う",
-   "流す",
-   "出来るだけ",
-   "銃"
+   "財布",
+   "握る",
+   "出来るだけ"
   ],
   "soal": [
    {
     "t": "親戚に何を送信しましたか。",
     "p": [
      "盆踊りの日付",
-     "お金",
      "写真",
-     "プレゼント"
+     "お金",
+     "手紙"
     ],
     "b": 0,
-    "j": "本文に「盆踊りの日付を、親戚に伝言で送信しました」とあります。"
+    "j": "本文に「盆踊りの日付を親戚に送信した」とあります。"
    },
    {
-    "t": "代表は何を強調しましたか。",
+    "t": "どこで人が集まる予定ですか。",
     "p": [
-     "本音",
-     "値段",
-     "予定",
-     "ルール"
+     "寺の近くの住宅街",
+     "駅の前",
+     "学校",
+     "公園"
     ],
     "b": 0,
-    "j": "本文に「代表が、本音を強調しました」とあります。"
+    "j": "本文に「寺の近くの住宅街で、およそ百人が集まる予定だ」とあります。"
    },
    {
-    "t": "できるだけ何を避けましたか。",
+    "t": "代表の人からどんな伝言が届きましたか。",
     "p": [
-     "銃の話",
-     "会合",
-     "旅行",
-     "食事"
+     "雨が降るかもしれない",
+     "中止になった",
+     "時間が変わった",
+     "人が足りない"
     ],
     "b": 0,
-    "j": "本文に「出来るだけ銃の話は避けました」とあります。"
+    "j": "本文に「雨が降るかもしれない」とあります。"
    }
   ]
  },
  {
   "hari": 43,
-  "judul": "はくぶつかんで",
-  "teks": "博物館の窓口で、少女は上司に鑑賞の便を聞きました。ロケットの列に備えて、荷物を預かってもらいました。偶然の衝突で、意外に強力な結論を失う人もいました。そわそわと宿泊の場を探す知事と、握手をしました。兎の詩を読んで、子育ての知能について、相づちを打ちました。ちょうだい、と直に言いました。",
-  "arti": "Di loket museum, seorang gadis bertanya kepada atasan tentang cara menikmati pameran. Untuk bersiap menghadapi antrean roket, ia menitipkan barangnya. Ada orang yang kehilangan kesimpulan yang ternyata sangat kuat karena tabrakan kebetulan. Saya berjabat tangan dengan gubernur yang gelisah mencari tempat menginap. Membaca puisi kelinci, saya menanggapi dengan anggukan tentang kecerdasan pengasuhan anak. Ia langsung berkata, \"Tolong berikan.\"",
+  "judul": "はくぶつかんの まど口",
+  "teks": "博物館の窓口で、少女が上司に「ロケットの展示はどこですか」と聞いた。列に並んで、荷物を預かってもらった。展示を鑑賞した結論は、意外に面白かったということだ。そわそわしていた知事とも握手をした。兎の詩を読んで、子育ての話に相づちを打った。",
+  "arti": "Di loket museum, seorang gadis bertanya kepada atasan, \"Di mana pameran roket?\" Setelah mengantre, saya menitipkan barang bawaan. Kesimpulan setelah menikmati pameran adalah ternyata menarik di luar dugaan. Saya juga berjabat tangan dengan gubernur yang gelisah. Membaca puisi tentang kelinci, saya menanggapi dengan anggukan percakapan tentang pengasuhan anak.",
   "kata": [
    "博物館",
    "窓口",
    "少女",
    "上司",
-   "鑑賞",
-   "便",
-   "備える",
    "ロケット",
    "列",
    "預かる",
-   "衝突",
-   "意外",
-   "強力",
+   "鑑賞",
    "結論",
-   "失う",
+   "意外",
    "そわそわ",
-   "宿泊",
-   "場",
    "知事",
    "握手",
    "兎",
    "詩",
    "子育て",
-   "知能",
-   "相づち",
-   "ちょうだい",
-   "直"
+   "相づち"
   ],
   "soal": [
    {
@@ -183,248 +153,198 @@
      "店"
     ],
     "b": 0,
-    "j": "本文に「博物館の窓口で」とあります。"
+    "j": "本文に「博物館の窓口で、少女が上司に」とあります。"
    },
    {
-    "t": "列に備えて何を預かってもらいましたか。",
+    "t": "荷物はどうしましたか。",
     "p": [
-     "荷物",
-     "切符",
-     "お金",
-     "かさ"
+     "預かってもらった",
+     "持って歩いた",
+     "送った",
+     "捨てた"
     ],
     "b": 0,
-    "j": "本文に「荷物を預かってもらいました」とあります。"
+    "j": "本文に「荷物を預かってもらった」とあります。"
    },
    {
-    "t": "だれと握手しましたか。",
+    "t": "展示を鑑賞した結論は何ですか。",
     "p": [
-     "知事",
-     "先生",
-     "上司",
-     "医者"
+     "意外に面白かった",
+     "とてもつまらなかった",
+     "高すぎた",
+     "人が多すぎた"
     ],
     "b": 0,
-    "j": "本文に「知事と、握手をしました」とあります。"
+    "j": "本文に「意外に面白かったということだ」とあります。"
    }
   ]
  },
  {
   "hari": 44,
-  "judul": "さんぱいの あと",
-  "teks": "診察の報告を、衛星の写真のように、常に修正して連想します。いわゆる参拝以来、噂の被害は解決しました。適切な相場の品を、中古で買う約束をしました。開始のこんにちはを、祭で与える様子です。インクがゴミに付いて、故障も中心で起きました。宿題を辞めるのは、茹でるより簡単です。とんの数も数えました。",
-  "arti": "Laporan pemeriksaan dokter selalu saya perbaiki dan hubungkan seperti foto satelit. Sejak ibadah ke kuil yang disebut-sebut itu, kerugian akibat gosip telah selesai. Saya berjanji membeli barang dengan harga pasar yang tepat dalam kondisi bekas. Tampak seperti memberikan salam pembuka di festival. Tinta menempel pada sampah, dan kerusakan terjadi di pusat. Berhenti mengerjakan PR lebih mudah daripada merebus. Saya juga menghitung jumlah tonnya.",
+  "judul": "ちゅうこの パソコン",
+  "teks": "先月、中古のパソコンを買った。いわゆる安い品だったが、相場を調べて、適切な値段だと分かった。ところが、使い始めてすぐに故障した。店の人は様子を見て、修理を約束してくれた。噂の被害を心配したが、問題は無事に解決した。",
+  "arti": "Bulan lalu saya membeli komputer bekas. Itu barang yang disebut murah, tetapi setelah mengecek harga pasar, saya tahu harganya tepat. Namun, begitu mulai dipakai, komputernya langsung rusak. Pegawai toko melihat keadaannya dan berjanji memperbaikinya. Saya sempat khawatir akan kerugian seperti dalam rumor, tetapi masalahnya selesai dengan selamat.",
   "kata": [
-   "診察",
-   "報告",
-   "衛星",
-   "常に",
-   "修正",
-   "連想",
+   "中古",
+   "品",
    "いわゆる",
-   "参拝",
-   "以来",
+   "相場",
+   "適切",
+   "故障",
+   "様子",
+   "約束",
    "噂",
    "被害",
-   "解決",
-   "適切",
-   "相場",
-   "品",
-   "中古",
-   "約束",
-   "開始",
-   "こんにちは",
-   "祭",
-   "与える",
-   "様子",
-   "インク",
-   "ゴミ",
-   "故障",
-   "中心",
-   "宿題",
-   "辞める",
-   "茹でる",
-   "とん"
+   "解決"
   ],
   "soal": [
    {
-    "t": "筆者は何をいつも修正していますか。",
+    "t": "先月、何を買いましたか。",
     "p": [
-     "診察の報告",
-     "写真",
-     "歌",
-     "地図"
+     "中古のパソコン",
+     "新しい車",
+     "古い本",
+     "時計"
     ],
     "b": 0,
-    "j": "本文に「診察の報告を ... 常に修正」とあります。"
+    "j": "本文に「先月、中古のパソコンを買った」とあります。"
    },
    {
-    "t": "参拝以来、何が解決しましたか。",
+    "t": "相場を調べて何が分かりましたか。",
     "p": [
-     "噂の被害",
-     "借金",
-     "病気",
-     "仕事"
+     "適切な値段だということ",
+     "とても高いということ",
+     "売り切れだということ",
+     "古すぎるということ"
     ],
     "b": 0,
-    "j": "本文に「噂の被害は解決しました」とあります。"
+    "j": "本文に「適切な値段だと分かった」とあります。"
    },
    {
-    "t": "どんなものを買う約束をしましたか。",
+    "t": "故障したあと、店の人は何を約束しましたか。",
     "p": [
-     "適切な相場の中古品",
-     "新しい高い品",
-     "お祝いの品",
-     "輸入品"
+     "修理",
+     "返金",
+     "新品への交換",
+     "割引"
     ],
     "b": 0,
-    "j": "本文に「適切な相場の品を、中古で買う約束」とあります。"
+    "j": "本文に「修理を約束してくれた」とあります。"
    }
   ]
  },
  {
   "hari": 45,
-  "judul": "やたいの ゆうがた",
-  "teks": "屋台の向かいで、かわいらしい姉妹が、恥ずかしい答案を繰り返し見ました。怠ける選手は、哀れな動物のようでした。試験の期間は、太陽が荷物を覆う時期で、既にかなり暑いです。幼い楽観的な書斎のビデオも、犯罪の攻撃も、前者の怪我の下りも、お世辞です。賛成の声は、小さかったです。",
-  "arti": "Di seberang kedai tenda, kakak-beradik yang cantik melihat berulang kali lembar ujian yang memalukan. Atlet yang malas tampak seperti hewan yang menyedihkan. Periode ujian adalah masa saat matahari menutupi barang bawaan, dan sudah cukup panas. Video ruang belajar yang optimis dan muda, serangan kejahatan, serta bagian turun dari luka yang pertama, semuanya hanya basa-basi. Suara persetujuan kecil.",
+  "judul": "しけんの きかん",
+  "teks": "試験の期間は、毎日かなり忙しい。姉妹で書斎にこもって、答案を何度も繰り返し見直した。幼い妹は恥ずかしがり屋で、怠けているように見えるが、既に全部覚えている。向かいの屋台で、かわいらしい猫のお菓子を買った。楽観的な姉は「大丈夫」とお世辞を言った。",
+  "arti": "Selama periode ujian, setiap hari cukup sibuk. Kakak-beradik mengurung diri di ruang belajar dan berulang kali memeriksa lembar ujian. Adik yang masih kecil pemalu dan tampak bermalas-malasan, tetapi ia sudah menghafal semuanya. Di kedai tenda seberang, kami membeli kue berbentuk kucing yang lucu. Kakak yang optimis berkata \"tidak apa-apa\" sebagai basa-basi.",
   "kata": [
-   "屋台",
-   "向かい",
-   "かわいらしい",
-   "姉妹",
-   "恥ずかしい",
-   "答案",
-   "繰り返す",
-   "怠ける",
-   "選手",
-   "哀れ",
-   "動物",
    "試験",
    "期間",
-   "太陽",
-   "荷物",
-   "覆う",
-   "時期",
-   "既に",
    "かなり",
-   "幼い",
-   "楽観的",
+   "姉妹",
    "書斎",
-   "ビデオ",
-   "犯罪",
-   "攻撃",
-   "前者",
-   "怪我",
-   "下り",
-   "お世辞",
-   "賛成"
+   "答案",
+   "繰り返す",
+   "幼い",
+   "恥ずかしい",
+   "怠ける",
+   "既に",
+   "向かい",
+   "屋台",
+   "かわいらしい",
+   "楽観的",
+   "お世辞"
   ],
   "soal": [
    {
-    "t": "姉妹は何を繰り返し見ましたか。",
+    "t": "試験の期間はどうですか。",
     "p": [
-     "答案",
-     "ビデオ",
-     "はがき",
-     "日記"
+     "毎日かなり忙しい",
+     "のんびりしている",
+     "学校が休み",
+     "雨が多い"
     ],
     "b": 0,
-    "j": "本文に「答案を繰り返し見ました」とあります。"
+    "j": "本文に「試験の期間は、毎日かなり忙しい」とあります。"
    },
    {
-    "t": "怠ける選手は何のようでしたか。",
+    "t": "姉妹はどこにこもりましたか。",
     "p": [
-     "哀れな動物",
-     "ライオン",
-     "鳥",
-     "ヒーロー"
+     "書斎",
+     "台所",
+     "公園",
+     "教室"
     ],
     "b": 0,
-    "j": "本文に「怠ける選手は、哀れな動物のようでした」とあります。"
+    "j": "本文に「姉妹で書斎にこもって」とあります。"
    },
    {
-    "t": "賛成の声はどうでしたか。",
+    "t": "屋台で何を買いましたか。",
     "p": [
-     "小さかった",
-     "大きかった",
-     "おこっていた",
-     "にぎやかだった"
+     "猫のお菓子",
+     "本",
+     "ジュース",
+     "くつ"
     ],
     "b": 0,
-    "j": "本文に「賛成の声は、小さかったです」とあります。"
+    "j": "本文に「かわいらしい猫のお菓子を買った」とあります。"
    }
   ]
  },
  {
   "hari": 46,
-  "judul": "じょうきょうの おんがく",
-  "teks": "上京の締切が近く、借金を管理して、お釣りを数えました。音楽の装置は自動で、文字の成果を急激に広めました。お洒落なジーンズを飾る商人は、いきいきとして、舌を出しました。特急の調子で、振込の曜日を築く勢いです。修理の驚きと、支出の感覚で、油の価格が人を救うこともあります。",
-  "arti": "Batas waktu pergi ke Tokyo sudah dekat, jadi saya mengatur utang dan menghitung uang kembalian. Peralatan musik otomatis, dan hasil karya huruf menyebar drastis. Pedagang yang memajang jeans modis tampak bersemangat dan menjulurkan lidah. Dengan nada kereta ekspres, ada momentum membangun hari transfer bank. Dengan kejutan perbaikan dan rasa pengeluaran, harga minyak kadang bisa menyelamatkan orang.",
+  "judul": "じょうきょうの ひび",
+  "teks": "音楽の仕事をするために上京した。最初の頃は借金があって、支出の管理が大変だった。締切の前には、お釣りまで数えて節約した。曜日ごとに予定を立てて、特急の切符も事前に買った。成果が出ると、お洒落なジーンズを買って、いきいきと働けるようになった。",
+  "arti": "Saya pergi ke Tokyo untuk bekerja di bidang musik. Pada awalnya saya punya utang dan mengatur pengeluaran itu berat. Sebelum tenggat, saya bahkan menghitung uang kembalian untuk berhemat. Saya menyusun rencana per hari dalam seminggu dan membeli tiket kereta ekspres terlebih dulu. Ketika hasilnya mulai terlihat, saya membeli jeans modis dan menjadi bisa bekerja dengan bersemangat.",
   "kata": [
    "上京",
-   "締切",
-   "借金",
-   "管理",
-   "お釣り",
    "音楽",
-   "装置",
-   "自動",
-   "文字",
+   "借金",
+   "支出",
+   "管理",
+   "締切",
+   "お釣り",
+   "曜日",
+   "特急",
    "成果",
-   "急激",
-   "広める",
    "お洒落",
    "ジーンズ",
-   "飾る",
-   "商人",
-   "いきいき",
-   "舌",
-   "特急",
-   "調子",
-   "振込",
-   "曜日",
-   "築く",
-   "勢い",
-   "修理",
-   "驚き",
-   "支出",
-   "感覚",
-   "油",
-   "救う"
+   "いきいき"
   ],
   "soal": [
    {
-    "t": "何が近づいていますか。",
+    "t": "なぜ上京しましたか。",
     "p": [
-     "上京の締切",
-     "休みの日",
-     "試験",
-     "結婚式"
+     "音楽の仕事をするため",
+     "大学に入るため",
+     "結婚するため",
+     "病院に行くため"
     ],
     "b": 0,
-    "j": "本文に「上京の締切が近く」とあります。"
+    "j": "本文に「音楽の仕事をするために上京した」とあります。"
    },
    {
-    "t": "筆者は何を数えましたか。",
+    "t": "最初の頃、何が大変でしたか。",
     "p": [
-     "お釣り",
-     "座席",
-     "日",
-     "人"
+     "支出の管理",
+     "天気",
+     "言葉",
+     "友だち作り"
     ],
     "b": 0,
-    "j": "本文に「お釣りを数えました」とあります。"
+    "j": "本文に「支出の管理が大変だった」とあります。"
    },
    {
-    "t": "商人は何を飾っていますか。",
+    "t": "成果が出たあと、何を買いましたか。",
     "p": [
-     "おしゃれなジーンズ",
-     "本",
-     "ケーキ",
-     "かさ"
+     "お洒落なジーンズ",
+     "新しい車",
+     "家",
+     "楽器"
     ],
     "b": 0,
-    "j": "本文に「お洒落なジーンズを飾る商人」とあります。"
+    "j": "本文に「お洒落なジーンズを買って」とあります。"
    }
   ]
  }
