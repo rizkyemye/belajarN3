@@ -3,7 +3,7 @@
   "short_name": "BelajarN3",
   "description": "Belajar JLPT N3: kosakata, bunpou, kanji, dokkai, kuis, dan latihan bicara.",
   "lang": "id",
-  "start_url": "./",
+  "start_url": "./app/",
   "scope": "./",
   "display": "standalone",
   "background_color": "#080c1c",
