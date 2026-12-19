@@ -242,7 +242,7 @@ function bangun(kelas, mm, st, kini) {
     kanan.addSpacer(6);
     const b2 = kanan.addStack(); b2.spacing = 6;
     tombol(b2, "練", "Latihan", "app/?lv=" + LEVEL + "#latihan");
-    tombol(b2, "話", "Bicara", "fitur/bicara.html");
+    tombol(b2, "話", "Bicara", "app/?lv=" + LEVEL + "#bicara");
   }
   w.addSpacer();
   return w;
