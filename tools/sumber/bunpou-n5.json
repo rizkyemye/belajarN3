@@ -1,0 +1,191 @@
+[
+{
+"front": "〜より",
+"back": "Dibanding ~\n\n【Contoh Kalimat】\n電車はバスより速いです。\n(Kereta lebih cepat daripada bus.)",
+"day": 15,
+"furi": "電車はバスより速いです。",
+"jenis": "bunpou"
+},
+{
+"front": "〜のほうが",
+"back": "~ lebih (dibanding)\n\n【Contoh Kalimat】\nわたしは犬のほうが好きです。\n(Saya lebih suka anjing.)",
+"day": 15,
+"furi": "わたしは犬のほうが好きです。",
+"jenis": "bunpou"
+},
+{
+"front": "〜のが好きです",
+"back": "Suka melakukan ~\n\n【Contoh Kalimat】\n本を読むのが好きです。\n(Saya suka membaca buku.)",
+"day": 16,
+"furi": "本を読むのが好きです。",
+"jenis": "bunpou"
+},
+{
+"front": "〜ことができます",
+"back": "Bisa ~\n\n【Contoh Kalimat】\nわたしは漢字を書くことができます。\n(Saya bisa menulis kanji.)",
+"day": 16,
+"furi": "わたしは漢字を書くことができます。",
+"jenis": "bunpou"
+},
+{
+"front": "〜でしょう",
+"back": "~ kan? / mungkin ~\n\n【Contoh Kalimat】\n明日は雨でしょう。\n(Besok mungkin hujan.)",
+"day": 16,
+"furi": "明日は雨でしょう。",
+"jenis": "bunpou"
+},
+{
+"front": "〜と思います",
+"back": "Saya kira ~\n\n【Contoh Kalimat】\n田中さんは来ると思います。\n(Saya kira Tanaka akan datang.)",
+"day": 16,
+"furi": "田中さんは来ると思います。",
+"jenis": "bunpou"
+},
+{
+"front": "〜かもしれません",
+"back": "Mungkin ~\n\n【Contoh Kalimat】\nあの店は休みかもしれません。\n(Toko itu mungkin libur.)",
+"day": 17,
+"furi": "あの店は休みかもしれません。",
+"jenis": "bunpou"
+},
+{
+"front": "〜たら",
+"back": "Kalau / setelah ~\n\n【Contoh Kalimat】\nお金があったら、旅行に行きたいです。\n(Kalau punya uang, saya ingin berwisata.)",
+"day": 17,
+"furi": "お金があったら、旅行に行きたいです。",
+"jenis": "bunpou"
+},
+{
+"front": "〜まえに",
+"back": "Sebelum ~\n\n【Contoh Kalimat】\n寝るまえに、本を読みます。\n(Sebelum tidur, saya membaca buku.)",
+"day": 17,
+"furi": "寝るまえに、本を読みます。",
+"jenis": "bunpou"
+},
+{
+"front": "〜てから",
+"back": "Setelah melakukan ~\n\n【Contoh Kalimat】\nごはんを食べてから、勉強します。\n(Setelah makan, saya belajar.)",
+"day": 17,
+"furi": "ごはんを食べてから、勉強します。",
+"jenis": "bunpou"
+},
+{
+"front": "〜とき",
+"back": "Ketika ~\n\n【Contoh Kalimat】\n暇なとき、映画を見ます。\n(Saat senggang, saya menonton film.)",
+"day": 18,
+"furi": "暇なとき、映画を見ます。",
+"jenis": "bunpou"
+},
+{
+"front": "〜あとで",
+"back": "Setelah ~\n\n【Contoh Kalimat】\n授業のあとで、昼ごはんを食べます。\n(Setelah pelajaran, saya makan siang.)",
+"day": 18,
+"furi": "授業のあとで、昼ごはんを食べます。",
+"jenis": "bunpou"
+},
+{
+"front": "〜だけ",
+"back": "Hanya ~\n\n【Contoh Kalimat】\n水だけ飲みます。\n(Saya hanya minum air.)",
+"day": 18,
+"furi": "水だけ飲みます。",
+"jenis": "bunpou"
+},
+{
+"front": "〜しか〜ません",
+"back": "Hanya ~ (tidak ada selain)\n\n【Contoh Kalimat】\nお金が百円しかありません。\n(Uang saya hanya seratus yen.)",
+"day": 18,
+"furi": "お金が百円しかありません。",
+"jenis": "bunpou"
+},
+{
+"front": "〜すぎます",
+"back": "Terlalu ~\n\n【Contoh Kalimat】\n昨日、食べすぎました。\n(Kemarin saya makan terlalu banyak.)",
+"day": 19,
+"furi": "昨日、食べすぎました。",
+"jenis": "bunpou"
+},
+{
+"front": "〜やすいです",
+"back": "Mudah ~\n\n【Contoh Kalimat】\nこの本は読みやすいです。\n(Buku ini mudah dibaca.)",
+"day": 19,
+"furi": "この本は読みやすいです。",
+"jenis": "bunpou"
+},
+{
+"front": "〜にくいです",
+"back": "Sulit ~\n\n【Contoh Kalimat】\nこの靴は歩きにくいです。\n(Sepatu ini sulit dipakai berjalan.)",
+"day": 19,
+"furi": "この靴は歩きにくいです。",
+"jenis": "bunpou"
+},
+{
+"front": "〜てもらいます",
+"back": "Menerima bantuan dari ~\n\n【Contoh Kalimat】\n友だちに宿題を教えてもらいました。\n(Saya diajari PR oleh teman.)",
+"day": 19,
+"furi": "友だちに宿題を教えてもらいました。",
+"jenis": "bunpou"
+},
+{
+"front": "〜てあげます",
+"back": "Melakukan untuk orang lain ~\n\n【Contoh Kalimat】\n妹に本を読んであげます。\n(Saya membacakan buku untuk adik.)",
+"day": 20,
+"furi": "妹に本を読んであげます。",
+"jenis": "bunpou"
+},
+{
+"front": "〜つもりです",
+"back": "Berniat ~\n\n【Contoh Kalimat】\n来年、日本へ行くつもりです。\n(Tahun depan saya berniat pergi ke Jepang.)",
+"day": 20,
+"furi": "来年、日本へ行くつもりです。",
+"jenis": "bunpou"
+},
+{
+"front": "〜ことにします",
+"back": "Memutuskan untuk ~\n\n【Contoh Kalimat】\n毎朝、走ることにしました。\n(Saya memutuskan untuk berlari setiap pagi.)",
+"day": 20,
+"furi": "毎朝、走ることにしました。",
+"jenis": "bunpou"
+},
+{
+"front": "〜と言いました",
+"back": "Mengatakan bahwa ~\n\n【Contoh Kalimat】\n先生は、あした試験があると言いました。\n(Guru bilang besok ada ujian.)",
+"day": 20,
+"furi": "先生は、あした試験があると言いました。",
+"jenis": "bunpou"
+},
+{
+"front": "〜ませんでした",
+"back": "Tidak ~ (lampau)\n\n【Contoh Kalimat】\n昨日は、どこへも行きませんでした。\n(Kemarin saya tidak pergi ke mana-mana.)",
+"day": 21,
+"furi": "昨日は、どこへも行きませんでした。",
+"jenis": "bunpou"
+},
+{
+"front": "〜くなります",
+"back": "Menjadi ~ (i-adjektiva)\n\n【Contoh Kalimat】\n冬になると、寒くなります。\n(Kalau musim dingin tiba, jadi dingin.)",
+"day": 21,
+"furi": "冬になると、寒くなります。",
+"jenis": "bunpou"
+},
+{
+"front": "〜になります",
+"back": "Menjadi ~\n\n【Contoh Kalimat】\n来年、二十歳になります。\n(Tahun depan saya berumur dua puluh.)",
+"day": 21,
+"furi": "来年、二十歳になります。",
+"jenis": "bunpou"
+},
+{
+"front": "〜でも",
+"back": "~ pun (misalnya)\n\n【Contoh Kalimat】\nコーヒーでも飲みませんか。\n(Bagaimana kalau minum kopi atau semacamnya?)",
+"day": 21,
+"furi": "コーヒーでも飲みませんか。",
+"jenis": "bunpou"
+},
+{
+"front": "〜に〜があります",
+"back": "Di ~ ada ~\n\n【Contoh Kalimat】\n机の上に本があります。\n(Di atas meja ada buku.)",
+"day": 22,
+"furi": "机の上に本があります。",
+"jenis": "bunpou"
+}
+]

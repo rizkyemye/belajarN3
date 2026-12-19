@@ -10,8 +10,8 @@ const akar = new URL('../', import.meta.url);
 const baca = (p) => JSON.parse(fs.readFileSync(new URL(p, akar), 'utf8'));
 
 const LEVEL = {
-  N5: { lama: 'aset/data-n5.json', v2: 'aset/v2/data-n5.json', sumber: ['onomatope-n5', 'tambahan-n5'] },
-  N4: { lama: 'aset/data-n4.json', v2: 'aset/v2/data-n4.json', sumber: ['onomatope-n4', 'tambahan-n4'] },
+  N5: { lama: 'aset/data-n5.json', v2: 'aset/v2/data-n5.json', sumber: ['onomatope-n5', 'tambahan-n5'], bunpou: 'bunpou-n5' },
+  N4: { lama: 'aset/data-n4.json', v2: 'aset/v2/data-n4.json', sumber: ['onomatope-n4', 'tambahan-n4'], bunpou: 'bunpou-n4' },
   N3: { lama: 'aset/data.json', v2: 'aset/v2/data-n3.json', sumber: ['tambahan-n3'] },
 };
 
@@ -23,7 +23,7 @@ export function buatLevel(level) {
     ...lama.filter((k) => k.jenis === 'kotoba'),
     ...c.sumber.flatMap((s) => baca(`tools/sumber/${s}.json`)),
   ];
-  const bunpou = lama.filter((k) => k.jenis === 'bunpou');
+  const bunpou = [...lama.filter((k) => k.jenis === 'bunpou'), ...(c.bunpou ? baca(`tools/sumber/${c.bunpou}.json`) : [])];
   const hasil = bagiHari(kotoba, { perHari: PER_HARI, seed: SEED });
   const urut = [...hasil, ...bunpou].map((k, i) => ({ k, i }));
   urut.sort((a, b) => (a.k.day - b.k.day) || ((a.k.jenis === 'bunpou') - (b.k.jenis === 'bunpou')) || (a.i - b.i));

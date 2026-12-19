@@ -60,7 +60,8 @@ const progres = bukaProgres(simpananLokal(kunci('app_progres_v2')));
 
 let data = null;
 let hariDipilih = null;
-const salah = bukaSalah(simpananLokal(kunci('app_salah_v2')));
+const hariSrs = () => Math.floor((Date.now() - 5 * 3600 * 1000) / 86400000);   // ganti hari jam 05:00, sama seperti peta
+const salah = bukaSalah(simpananLokal(kunci('app_salah_v2')), { ...simpananLokal(kunci('app_srs_v2')), hariIni: hariSrs });
 const progresKana = bukaProgres(simpananLokal(kunci('app_kana_v2')));   // kursus Kana (N5): pelajaran -> langkah
 let kanaData = null, kanaSvg = null;
 
@@ -209,7 +210,7 @@ function render() {
   if (layar === 'pustaka') return renderPustaka(isi, { data, sampai: hariBuka });
   if (layar === 'latihan') {
     return renderLatihan(isi, {
-      sampai: hariBuka, jumlahSalah: salah.daftar().length, level,
+      sampai: hariBuka, jumlahSalah: salah.daftarTempo().length, jumlahSalahSemua: salah.daftar().length, level,
       mulaiDengar: bisaUcap() ? async () => {
         suara.bukaKunci();
         const bahan = Array.from({ length: hariBuka }, (_, i) => data.hari(i + 1).kotoba).flat();
@@ -228,7 +229,7 @@ function render() {
       },
       bahan: (jenis, h) => {
         const kotoba = (n) => data.hari(n).kotoba;
-        if (jenis === 'salah') { const s = new Set(salah.daftar()); return data.semua.filter((k) => s.has(k.front)); }
+        if (jenis === 'salah') { const t = salah.daftarTempo(); const s = new Set(t.length ? t : salah.daftar()); return data.semua.filter((k) => s.has(k.front)); }
         if (jenis === 'hari') return kotoba(h);
         return Array.from({ length: hariBuka }, (_, i) => kotoba(i + 1)).flat();
       },

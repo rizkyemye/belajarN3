@@ -100,7 +100,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
       badan.querySelector(`.opsi[data-i="${s.benar}"]`).classList.add('benar');
       if (!betul) badan.querySelector(`.opsi[data-i="${pilih}"]`).classList.add('salah');
       suara.bunyi(betul ? 'benar' : 'salah');
-      if (betul) { benar++; if (s.kunci) salah.hapus(s.kunci); } else if (s.kunci) salah.tambah(s.kunci);
+      if (betul) { benar++; if (s.kunci) salah.benar(s.kunci); } else if (s.kunci) salah.tambah(s.kunci);
       const um = badan.querySelector('#umpan');
       um.hidden = false;
       um.className = 'umpan ' + (betul ? 'ok' : 'gagal');

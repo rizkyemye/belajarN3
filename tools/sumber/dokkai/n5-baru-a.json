@@ -1,0 +1,627 @@
+[
+{
+"hari": 1,
+"judul": "すいぞくかんの やくそく",
+"teks": "きのう、父と水族館に行く約束をしました。天気予報は雨でした。でも、水族館は有名で、人がたくさん並んでいました。わたしたちは、まっすぐ入口に行きました。茶色の魚を見ました。父は「ここは音楽もいいね」と言いました。",
+"arti": "Kemarin, saya berjanji pergi ke akuarium dengan ayah. Prakiraan cuaca bilang hujan. Tapi akuarium itu terkenal, dan banyak orang berbaris. Kami langsung lurus ke pintu masuk. Kami melihat ikan cokelat. Ayah bilang, \"Di sini musiknya juga bagus, ya.\"",
+"kata": [
+"父",
+"水族館",
+"行く",
+"約束",
+"天気予報",
+"有名",
+"並ぶ",
+"まっすぐ",
+"茶色",
+"音楽",
+"ここ"
+],
+"soal": [
+{
+"t": "だれと水族館に行く約束をしましたか。",
+"p": [
+"父",
+"友だち",
+"おじいさん",
+"母"
+],
+"b": 0,
+"j": "本文に「父と水族館に行く約束をしました」とあります。"
+},
+{
+"t": "きのうの天気予報は何でしたか。",
+"p": [
+"はれ",
+"雨",
+"風",
+"雪"
+],
+"b": 1,
+"j": "本文に「天気予報は雨でした」とあります。"
+}
+]
+},
+{
+"hari": 2,
+"judul": "ともだちの いえ",
+"teks": "昨夜は部屋の外が煩くて、あまり寝られませんでした。けさ、午前九時に黒いかばんを持って、友だちの家へ行きました。地図を見て、坂を上ると、庭のきれいな家に着きました。友だちは「結構遠かったでしょう」と言いました。夜は、いっしょに星の写真を撮りました。",
+"arti": "Tadi malam di luar kamar berisik, jadi saya kurang bisa tidur. Pagi ini, jam sembilan, saya membawa tas hitam dan pergi ke rumah teman. Sambil melihat peta, saya menaiki tanjakan dan tiba di rumah yang kebunnya indah. Teman saya bilang, \"Lumayan jauh, ya.\" Malamnya, kami memotret bintang bersama.",
+"kata": [
+"昨夜",
+"部屋",
+"煩い",
+"けさ",
+"午前",
+"黒",
+"地図",
+"坂",
+"庭",
+"着く",
+"結構",
+"星",
+"撮る"
+],
+"soal": [
+{
+"t": "けさ、何を持って出かけましたか。",
+"p": [
+"新しい靴",
+"大きい箱",
+"黒いかばん",
+"赤い傘"
+],
+"b": 2,
+"j": "本文に「黒いかばんを持って」とあります。"
+},
+{
+"t": "友だちの家はどんな家でしたか。",
+"p": [
+"部屋が煩い",
+"山の上",
+"庭がきれい",
+"とても古い"
+],
+"b": 2,
+"j": "本文に「庭のきれいな家」とあります。"
+}
+]
+},
+{
+"hari": 3,
+"judul": "ゆきの ひ",
+"teks": "七日は雪でした。わたしは外国から来た学生で、片仮名を勉強しています。交差点の近くのお菓子屋でアルバイトをしています。雪で電車が遅くて、お客さんも少なかったです。しごとのあと、二人で飴を買って、公園を歩きました。",
+"arti": "Tanggal tujuh turun salju. Saya mahasiswa dari luar negeri dan sedang belajar katakana. Saya bekerja paruh waktu di toko kue dekat persimpangan. Karena salju, kereta terlambat dan pelanggannya sedikit. Setelah kerja, kami berdua membeli permen dan berjalan di taman.",
+"kata": [
+"七日",
+"雪",
+"外国",
+"学生",
+"片仮名",
+"交差点",
+"お菓子屋",
+"アルバイト",
+"遅い",
+"少ない",
+"二人",
+"飴",
+"買う",
+"公園"
+],
+"soal": [
+{
+"t": "七日の天気はどうでしたか。",
+"p": [
+"風",
+"はれ",
+"雪",
+"雨"
+],
+"b": 2,
+"j": "本文の最初に「七日は雪でした」とあります。"
+},
+{
+"t": "どこでアルバイトをしていますか。",
+"p": [
+"本屋",
+"花屋",
+"お菓子屋",
+"レストラン"
+],
+"b": 2,
+"j": "本文に「お菓子屋でアルバイトをしています」とあります。"
+}
+]
+},
+{
+"hari": 4,
+"judul": "やおやで",
+"teks": "このあいだ、八百屋で魚を買いました。荷物は軽かったです。会社の若い人も、同じ八百屋で買い物をしていました。家へ帰って、いちばん厚い辞書で新しい言葉を調べました。",
+"arti": "Beberapa waktu lalu, saya membeli ikan di toko sayur. Barang bawaannya ringan. Orang muda dari kantor juga berbelanja di toko sayur yang sama. Setelah pulang, saya mencari kata baru di kamus yang paling tebal.",
+"kata": [
+"このあいだ",
+"八百屋",
+"魚",
+"荷物",
+"軽い",
+"会社",
+"若い",
+"同じ",
+"いちばん",
+"厚い",
+"辞書",
+"調べる"
+],
+"soal": [
+{
+"t": "八百屋で何を買いましたか。",
+"p": [
+"洋服",
+"本",
+"肉",
+"魚"
+],
+"b": 3,
+"j": "本文に「八百屋で魚を買いました」とあります。"
+},
+{
+"t": "家で何をしましたか。",
+"p": [
+"会社に行った",
+"荷物を送った",
+"魚を食べた",
+"辞書で言葉を調べた"
+],
+"b": 3,
+"j": "本文に「厚い辞書で新しい言葉を調べました」とあります。"
+}
+]
+},
+{
+"hari": 5,
+"judul": "にちようびの レストラン",
+"teks": "日曜日、友だちと青い車でレストランに行きました。道はすいていました。かわいい猫が、いすの上にいました。冷たい水をもらって、千円のカレーを食べました。それから、サッカーの話をしました。",
+"arti": "Hari Minggu, saya pergi ke restoran bersama teman dengan mobil biru. Jalanan sepi. Seekor kucing lucu ada di atas kursi. Kami diberi air dingin dan makan kari seharga seribu yen. Lalu kami mengobrol tentang sepak bola.",
+"kata": [
+"車",
+"青い",
+"レストラン",
+"道",
+"猫",
+"かわいい",
+"いす",
+"冷たい",
+"千",
+"それから",
+"サッカー"
+],
+"soal": [
+{
+"t": "何でレストランに行きましたか。",
+"p": [
+"バス",
+"自転車",
+"青い車",
+"電車"
+],
+"b": 2,
+"j": "本文に「青い車でレストランに行きました」とあります。"
+},
+{
+"t": "猫はどこにいましたか。",
+"p": [
+"いすの上",
+"車の中",
+"テーブルの下",
+"道"
+],
+"b": 0,
+"j": "本文に「猫が、いすの上にいました」とあります。"
+}
+]
+},
+{
+"hari": 6,
+"judul": "やまのぼり",
+"teks": "先月の四日、おじいさんと山に登りました。冬は暗くなるのが早いので、朝早く出ました。新しいくつをはいて、食べ物をいくつか持って行きました。山を走る人も多かったです。夏休みにも、また登りたいです。おじいさんに手紙を書きます。",
+"arti": "Pada tanggal empat bulan lalu, saya mendaki gunung bersama kakek. Di musim dingin hari cepat gelap, jadi kami berangkat pagi-pagi. Saya memakai sepatu baru dan membawa beberapa makanan. Banyak juga orang yang berlari di gunung. Saat libur musim panas, saya ingin mendaki lagi. Saya akan menulis surat untuk kakek.",
+"kata": [
+"先月",
+"四日",
+"おじいさん",
+"山",
+"登る",
+"冬",
+"暗い",
+"新しい",
+"食べ物",
+"いくつ",
+"走る",
+"多い",
+"夏休み",
+"手紙"
+],
+"soal": [
+{
+"t": "だれと山に登りましたか。",
+"p": [
+"友だち",
+"先生",
+"父",
+"おじいさん"
+],
+"b": 3,
+"j": "本文に「おじいさんと山に登りました」とあります。"
+},
+{
+"t": "冬の山はどうですか。",
+"p": [
+"人がいない",
+"食べ物が多い",
+"とても暑い",
+"暗くなるのが早い"
+],
+"b": 3,
+"j": "本文に「冬は暗くなるのが早い」とあります。"
+}
+]
+},
+{
+"hari": 7,
+"judul": "おじの はなや",
+"teks": "伯父は花屋で働いています。毎朝、六時に起きて、毎日、店を開けます。毎月、わたしは伯父と一緒に空港へ花を運びます。伯父は甘いお菓子が好きで、いつも持っています。新しい靴をはいて、窓の近くで仕事が始まるのを待ちます。",
+"arti": "Paman saya bekerja di toko bunga. Setiap pagi ia bangun jam enam dan setiap hari membuka toko. Setiap bulan, saya bersama paman mengantar bunga ke bandara. Paman suka kue manis dan selalu membawanya. Dengan sepatu baru, ia menunggu pekerjaan dimulai di dekat jendela.",
+"kata": [
+"伯父",
+"花屋",
+"毎朝",
+"起きる",
+"毎日",
+"毎月",
+"一緒",
+"空港",
+"甘い",
+"靴",
+"窓",
+"始まる"
+],
+"soal": [
+{
+"t": "伯父は毎朝何時に起きますか。",
+"p": [
+"六時",
+"七時",
+"五時",
+"八時"
+],
+"b": 0,
+"j": "本文に「毎朝、六時に起きて」とあります。"
+},
+{
+"t": "毎月、どこへ花を運びますか。",
+"p": [
+"空港",
+"学校",
+"寺",
+"駅"
+],
+"b": 0,
+"j": "本文に「毎月…空港へ花を運びます」とあります。"
+}
+]
+},
+{
+"hari": 8,
+"judul": "おみまい",
+"teks": "去年、友だちの奥さんが入院したので、お見舞いに行きました。午前中に店で牛乳と麺を買って、寺の近くの病院へ行きました。奥さんは毎晩、絵をかいているそうです。紙と消しゴムをプレゼントしました。",
+"arti": "Tahun lalu istri teman saya dirawat di rumah sakit, jadi saya menjenguknya. Pada pagi hari saya membeli susu dan mi di toko, lalu pergi ke rumah sakit dekat kuil. Katanya, istri teman saya menggambar setiap malam. Saya memberinya kertas dan penghapus sebagai hadiah.",
+"kata": [
+"去年",
+"奥さん",
+"お見舞い",
+"午前中",
+"店",
+"牛乳",
+"麺",
+"寺",
+"毎晩",
+"絵",
+"紙",
+"消しゴム"
+],
+"soal": [
+{
+"t": "午前中に何を買いましたか。",
+"p": [
+"花と絵",
+"魚と肉",
+"紙と本",
+"牛乳と麺"
+],
+"b": 3,
+"j": "本文に「牛乳と麺を買って」とあります。"
+},
+{
+"t": "奥さんは毎晩何をしていますか。",
+"p": [
+"歌を歌う",
+"絵をかく",
+"本を読む",
+"手紙を書く"
+],
+"b": 1,
+"j": "本文に「毎晩、絵をかいている」とあります。"
+}
+]
+},
+{
+"hari": 9,
+"judul": "あねの たんじょうび",
+"teks": "月曜日は姉の誕生日でした。おばあさんは、ハンカチを一つ姉に渡しました。お父さんは新しいカメラをあげました。お兄さんは、姉の好きな歌を全部歌いました。姉はたぶん、いちばんうれしかったと思います。",
+"arti": "Hari Senin adalah ulang tahun kakak perempuan saya. Nenek memberikan satu saputangan kepadanya. Ayah memberinya kamera baru. Kakak laki-laki menyanyikan semua lagu kesukaannya. Kakak perempuan mungkin merasa paling senang.",
+"kata": [
+"月曜日",
+"姉",
+"おばあさん",
+"ハンカチ",
+"一つ",
+"渡す",
+"お父さん",
+"カメラ",
+"お兄さん",
+"歌",
+"歌う",
+"全部",
+"たぶん"
+],
+"soal": [
+{
+"t": "おばあさんは何をあげましたか。",
+"p": [
+"本",
+"カメラ",
+"ハンカチ",
+"歌"
+],
+"b": 2,
+"j": "本文に「ハンカチを一つ姉に渡しました」とあります。"
+},
+{
+"t": "お兄さんは何をしましたか。",
+"p": [
+"手紙を書いた",
+"カメラを買った",
+"料理を作った",
+"歌を歌った"
+],
+"b": 3,
+"j": "本文に「好きな歌を全部歌いました」とあります。"
+}
+]
+},
+{
+"hari": 10,
+"judul": "あめの さんぽ",
+"teks": "金曜日の今朝、雨が降っていましたが、散歩に出かけました。東の公園で、本屋で買った葉書を書きました。わたしは雨が嫌いですが、来年は桜が咲くので、いつも楽しみです。帰りにコンビニでパンを買いました。",
+"arti": "Pagi ini, hari Jumat, hujan turun, tetapi saya tetap pergi jalan-jalan. Di taman sebelah timur, saya menulis kartu pos yang saya beli di toko buku. Saya tidak suka hujan, tetapi tahun depan sakura akan mekar, jadi saya selalu menantikannya. Saat pulang, saya membeli roti di minimarket.",
+"kata": [
+"金曜日",
+"今朝",
+"降る",
+"散歩",
+"東",
+"本屋",
+"葉書",
+"嫌い",
+"来年",
+"咲く",
+"いつも",
+"コンビニ"
+],
+"soal": [
+{
+"t": "今朝の天気はどうでしたか。",
+"p": [
+"雪",
+"雨",
+"風",
+"はれ"
+],
+"b": 1,
+"j": "本文に「雨が降っていました」とあります。"
+},
+{
+"t": "葉書はどこで買いましたか。",
+"p": [
+"公園",
+"駅",
+"コンビニ",
+"本屋"
+],
+"b": 3,
+"j": "本文に「本屋で買った葉書」とあります。"
+}
+]
+},
+{
+"hari": 11,
+"judul": "やすみの ひ",
+"teks": "日曜日は休みなので、両親の家へ行きました。朝ご飯のあとで、冷蔵庫を掃除しました。池の近くで男の子が遊んでいて、危ないと思いました。夜はお風呂に入って、日本語の勉強をしました。つかれたので、すぐベッドで寝ました。",
+"arti": "Hari Minggu libur, jadi saya pergi ke rumah orang tua. Setelah sarapan, saya membersihkan kulkas. Di dekat kolam ada anak laki-laki bermain, dan saya pikir itu berbahaya. Malamnya saya mandi air hangat dan belajar bahasa Jepang. Karena lelah, saya langsung tidur di tempat tidur.",
+"kata": [
+"休み",
+"両親",
+"朝ご飯",
+"冷蔵庫",
+"掃除",
+"池",
+"男の子",
+"危ない",
+"夜",
+"お風呂",
+"日本語",
+"つかれる",
+"ベッド"
+],
+"soal": [
+{
+"t": "朝ご飯のあと、何をしましたか。",
+"p": [
+"お風呂に入った",
+"日本語を勉強した",
+"冷蔵庫を掃除した",
+"池へ行った"
+],
+"b": 2,
+"j": "本文に「朝ご飯のあとで、冷蔵庫を掃除しました」とあります。"
+},
+{
+"t": "夜は何をしましたか。",
+"p": [
+"日本語の勉強",
+"買い物",
+"サッカー",
+"散歩"
+],
+"b": 0,
+"j": "本文に「日本語の勉強をしました」とあります。"
+}
+]
+},
+{
+"hari": 12,
+"judul": "こうえんで",
+"teks": "水曜日の朝、天気がよくて暖かかったので、兄と近くの広い公園へ行きました。女の子が犬と遊んでいました。わたしはボールペンをおとす失敗をして、無くしてしまいました。ベンチに座って、兄と買い物の話をしました。晩ご飯はカレーです。",
+"arti": "Pada Rabu pagi, cuacanya bagus dan hangat, jadi saya pergi ke taman yang luas di dekat rumah bersama kakak laki-laki. Seorang anak perempuan bermain dengan anjing. Saya ceroboh menjatuhkan bolpoin dan akhirnya hilang. Kami duduk di bangku dan membicarakan belanja. Makan malamnya kari.",
+"kata": [
+"水曜日",
+"朝",
+"天気",
+"暖かい",
+"兄",
+"近く",
+"広い",
+"女の子",
+"犬",
+"ボールペン",
+"おとす",
+"無くす",
+"座る",
+"買い物",
+"晩ご飯",
+"カレー"
+],
+"soal": [
+{
+"t": "だれと公園へ行きましたか。",
+"p": [
+"先生",
+"兄",
+"友だち",
+"姉"
+],
+"b": 1,
+"j": "本文に「兄と近くの広い公園へ行きました」とあります。"
+},
+{
+"t": "何を無くしましたか。",
+"p": [
+"犬",
+"かばん",
+"ボールペン",
+"カレー"
+],
+"b": 2,
+"j": "本文に「ボールペンをおとして、無くしてしまいました」とあります。"
+}
+]
+},
+{
+"hari": 13,
+"judul": "いそがしい しゅう",
+"teks": "今週は忙しくて、とても疲れました。風邪もひきました。ひるやすみにバスで家へ帰って、バターと塩でスープを作りました。今晩は映画館へ行く約束でしたが、時間がないので、やめました。玄関で、母が「ゆっくり休んで」と言いました。",
+"arti": "Minggu ini sibuk dan saya sangat lelah. Saya juga masuk angin. Saat istirahat siang saya pulang naik bus dan membuat sup dengan mentega dan garam. Malam ini saya berjanji pergi ke bioskop, tetapi karena tidak ada waktu, saya membatalkannya. Di pintu masuk, ibu berkata, \"Istirahatlah yang cukup.\"",
+"kata": [
+"今週",
+"疲れる",
+"風邪",
+"ひるやすみ",
+"バス",
+"バター",
+"塩",
+"作る",
+"今晩",
+"映画館",
+"時間",
+"玄関"
+],
+"soal": [
+{
+"t": "ひるやすみに何をしましたか。",
+"p": [
+"スープを作った",
+"映画を見た",
+"バスを待った",
+"母に会った"
+],
+"b": 0,
+"j": "本文に「バターと塩でスープを作りました」とあります。"
+},
+{
+"t": "どうして映画館へ行きませんでしたか。",
+"p": [
+"お金がないから",
+"時間がないから",
+"母が来たから",
+"雨だから"
+],
+"b": 1,
+"j": "本文に「時間がないので、やめました」とあります。"
+}
+]
+},
+{
+"hari": 14,
+"judul": "いもうとの たんじょうび",
+"teks": "六日は妹の誕生日です。雨が降っていましたが、母が大きい箱を持って出かけました。もしもし、と電話があって、わたしは料理を運ぶのを手伝いました。生徒の友だちが大勢来て、妹は笑顔になりました。",
+"arti": "Tanggal enam adalah ulang tahun adik perempuan saya. Hujan turun, tetapi ibu pergi sambil membawa kotak besar. Ada telepon \"halo\", lalu saya membantu membawa masakan. Banyak teman sekolah adik datang, dan adik tersenyum.",
+"kata": [
+"六日",
+"誕生日",
+"雨",
+"大きい",
+"箱",
+"出かける",
+"もしもし",
+"料理",
+"運ぶ",
+"生徒",
+"大勢",
+"笑顔"
+],
+"soal": [
+{
+"t": "妹の誕生日は何日ですか。",
+"p": [
+"八日",
+"六日",
+"七日",
+"四日"
+],
+"b": 1,
+"j": "本文の最初に「六日は妹の誕生日です」とあります。"
+},
+{
+"t": "母は何を持って出かけましたか。",
+"p": [
+"大きい箱",
+"傘",
+"かばん",
+"料理"
+],
+"b": 0,
+"j": "本文に「大きい箱を持って出かけました」とあります。"
+}
+]
+}
+]

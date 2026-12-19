@@ -1,4 +1,5 @@
 // Logika sesi belajar: pembagian sesi, antrian kartu, skor lulus, bahan Tes kemarin, daftar kata salah.
+import { catatSalah, catatBenar, jatuhTempo } from './srs.mjs';
 
 /** 3 sesi berurutan (pagi, siang, malam) isi hingga 10 kata. */
 export const bagiSesi = (kata) => [0, 1, 2].map((i) => kata.slice(i * 10, i * 10 + 10));
@@ -30,13 +31,28 @@ export function kataTes(data, hari) {
 }
 
 /** Kata yang pernah salah, disimpan di `simpan` ({baca, tulis}). Data rusak dibaca sebagai kosong. */
-export function bukaSalah(simpan) {
+export function bukaSalah(simpan, srs) {
   const muat = () => {
     try { const a = JSON.parse(simpan.baca() || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
   };
+  const muatSrs = () => {
+    if (!srs) return {};
+    try { const o = JSON.parse(srs.baca() || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; }
+  };
+  const simpanSrs = (o) => { if (srs) srs.tulis(JSON.stringify(o)); };
+  const hapus = (kunci) => simpan.tulis(JSON.stringify(muat().filter((x) => x !== kunci)));
   return {
     daftar: () => muat(),
-    tambah(kunci) { const a = muat(); if (!a.includes(kunci)) simpan.tulis(JSON.stringify([...a, kunci])); },
-    hapus(kunci) { simpan.tulis(JSON.stringify(muat().filter((x) => x !== kunci))); },
+    /** Kata yang perlu diulang sekarang. Tanpa srs = seluruh daftar salah. */
+    daftarTempo: () => (srs ? jatuhTempo(muatSrs(), muat(), srs.hariIni()) : muat()),
+    tambah(kunci) { const a = muat(); if (!a.includes(kunci)) simpan.tulis(JSON.stringify([...a, kunci])); if (srs) simpanSrs(catatSalah(muatSrs(), kunci, srs.hariIni())); },
+    hapus,
+    /** Dijawab benar: dengan srs naik kotak dan baru keluar dari daftar setelah lulus; tanpa srs langsung dihapus. */
+    benar(kunci) {
+      if (!srs) return hapus(kunci);
+      const { state, lulus } = catatBenar(muatSrs(), kunci, srs.hariIni());
+      simpanSrs(state);
+      if (lulus) hapus(kunci);
+    },
   };
 }
