@@ -113,7 +113,8 @@ Semua jalan di HP **dan desktop**: tampilan responsif (satu kolom di HP, banyak 
 ## 📁 Struktur berkas
 
 ```
-index.html            halaman utama (5 tab: Kalender · Belajar · Bunpou · 漢字 · Dokkai)
+index.html            pintu masuk: langsung mengarah ke app/ (peta belajar)
+beranda-lama.html     halaman utama lama (5 tab), masih bisa dibuka
 mulai.html            halaman "Mulai dari sini" (nama · target harian · tes 10 soal)
 kredit.html           cara pakai, sumber data & lisensi, keterangan data pribadi
 app.js                logika flashcard, bunpou, tab & kalender
