@@ -202,3 +202,14 @@ Supaya fitur login & penyimpanan progres jalan, siapkan Supabase:
   <i>「継続は力なり」— 続けることが力になる</i><br>
   <sub>Terus-menerus, sedikit-sedikit, itu yang jadi kekuatan.</sub>
 </div>
+
+## Data kosakata v2 (untuk Peta)
+
+Daftar kosakata baru ada di `aset/v2/data-n{3,4,5}.json` (tepat 30 kata per hari: N3 80 hari, N4 33 hari, N5 34 hari). Dibuat ulang oleh skrip, bukan disunting tangan:
+
+```
+node tools/cetak-ulang.mjs          # menulis aset/v2/*.json (acak dengan seed tetap)
+node --test 'tools/*.test.mjs'      # tes
+```
+
+Kata tambahan ada di `tools/sumber/` (lihat `tools/sumber/README.md`). Situs lama tetap memakai `aset/data*.json`, tidak berubah.
