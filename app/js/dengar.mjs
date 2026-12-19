@@ -29,3 +29,12 @@ export function paketDengar(daftar, jumlah, kolam, acak = Math.random) {
   }
   return hasil;
 }
+
+/** Soal dari dialog pendek (`aset/v2/dengar-dialog.json`): `suara` = daftar baris {p, t} yang diputar bergantian. */
+export function paketDialog(dialog, jumlah, acak = Math.random) {
+  if (!Array.isArray(dialog) || jumlah <= 0) return [];
+  return kocok(dialog, acak).slice(0, jumlah).map((d) => {
+    const pilihan = kocok(d.pilihan, acak);
+    return { tipe: 'dengar', label: 'Dengarkan percakapan', tanya: d.tanya, suara: d.baris, pilihan, benar: pilihan.indexOf(d.pilihan[d.benar]), kunci: '', contoh: d.baris.map((b) => `${b.p}: ${b.t}`).join(' / '), contohArti: '' };
+  });
+}

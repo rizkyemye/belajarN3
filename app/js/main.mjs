@@ -1,7 +1,7 @@
 // Cangkang aplikasi: router hash, status global, dan perangkaian modul.
 import { muatLevel } from './data.mjs';
 import { bukaProgres, simpananLokal } from './progres.mjs';
-import { ujianBerikut, nomorHari, selisihHari } from './peta.mjs';
+import { ujianBerikut, nomorHari, selisihHari, runtun } from './peta.mjs';
 import { buatSuara } from './suara.mjs';
 import { bolehGerak } from './gerak.mjs';
 import { renderPeta } from './layar-peta.mjs';
@@ -15,10 +15,12 @@ import { renderKana, idSelesai } from './layar-kana.mjs';
 import { paketKana } from './kana.mjs';
 import { mulaiTulis } from './layar-tulis.mjs';
 import { renderKanji, bukaRincian } from './layar-kanji.mjs';
+import { tinjau } from './pencapaian.mjs';
+import { selesaiPelajaran } from './kana.mjs';
 import { buatIcs, parseJam } from './pengingat.mjs';
 import { mulaiUjian } from './layar-ujian.mjs';
 import { susunUjian } from './ujian.mjs';
-import { paketDengar } from './dengar.mjs';
+import { paketDengar, paketDialog } from './dengar.mjs';
 import { bisaUcap } from './ucap.mjs';
 import { renderBicara, mulaiBicara } from './layar-bicara.mjs';
 import { siapkanKartu } from './bicara-app.mjs';
@@ -168,6 +170,8 @@ function tampilKanji(isi) {
   }, () => { isi.innerHTML = '<div class="pesan"><h1>Gagal memuat kanji</h1><p>Cek koneksi internet, lalu coba lagi.</p></div>'; });
 }
 
+let dialogData = null;
+const muatDialog = () => dialogData ? Promise.resolve(dialogData) : fetch('../aset/v2/dengar-dialog.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((j) => { dialogData = j; return j; });
 let bicaraMod = null, kartuBicaraCache = null;
 const muatBicara = () => bicaraMod ? Promise.resolve(bicaraMod) : Promise.all([import('../../aset/bicara.mjs'), import('../../aset/bicara-mic.mjs')]).then(([a, b]) => { bicaraMod = { terbaik: a.terbaik, entriCocok: a.entriCocok, dengar: b.dengar }; return bicaraMod; });
 
@@ -208,14 +212,17 @@ function render() {
       mulaiDengar: bisaUcap() ? async () => {
         suara.bukaKunci();
         const bahan = Array.from({ length: hariBuka }, (_, i) => data.hari(i + 1).kotoba).flat();
-        const paket = paketDengar(bahan, 10, data.semua);
+        const dd = await muatDialog();
+        const paket = [...paketDialog(dd[level], 4), ...paketDengar(bahan, 6, data.semua)];
         if (!paket.length) return;
         await mulaiAlur(app, { latihan: { judul: 'Latihan mendengar', paket }, data, progres, jumlahHari: data.jumlahHari, suara, gerak: bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() }), salah });
         render();
       } : null,
       mulaiUjian: async () => {
         suara.bukaKunci();
-        await mulaiUjian(app, { level, ujian: susunUjian(data, level, hariBuka, Math.random, { dengar: bisaUcap() }), suara, salahkan: (k) => salah.tambah(k) });
+        const dd = await muatDialog();
+        const hasilUjian = await mulaiUjian(app, { level, ujian: susunUjian(data, level, hariBuka, Math.random, { dengar: bisaUcap(), dialog: paketDialog(dd[level], 3) }), suara, salahkan: (k) => salah.tambah(k) });
+        if (hasilUjian) tulis(kunci('app_ujian_v2'), JSON.stringify([...bacaJson(kunci('app_ujian_v2'), []), { tgl: Date.now(), lulus: hasilUjian.lulus }].slice(-50)));
         dorongKeAkun(); render();
       },
       bahan: (jenis, h) => {
@@ -233,9 +240,14 @@ function render() {
   }
   if (layar === 'profil') {
     let hariBeres = 0, kata = 0;
-    for (let h = 1; h <= data.jumlahHari; h++) if (progres.hariBeres(h, wajibHari(data, h))) { hariBeres++; kata += data.hari(h).kotoba.length; }
+    const beres = [];
+    for (let h = 1; h <= data.jumlahHari; h++) if (progres.hariBeres(h, wajibHari(data, h))) { hariBeres++; beres.push(h); kata += data.hari(h).kotoba.length; }
+    const riwayatUjian = bacaJson(kunci('app_ujian_v2'), []);
+    let kanaSelesai = 0;
+    for (let i = 1; i <= 10; i++) if (selesaiPelajaran(progresKana.selesaiLangkah(i))) kanaSelesai++;
     return renderProfil(isi, {
       statistik: { hariBeres, kata, salah: salah.daftar().length },
+      pencapaian: tinjau({ hariBeres, kata, runtunTerbaik: runtun(beres, hariBuka).terbaik, kanaSelesai, ujianSelesai: riwayatUjian.length, ujianLulus: riwayatUjian.filter((u) => u.lulus).length }),
       level, pengguna, suaraAktif: suaraAktif(), kurangiGerak: kurangiGerak(),
       sinkron: statusSinkron, masukHref: '../fitur/login.html?kembali=' + encodeURIComponent(location.pathname + location.search),
       keluar: () => (window.N3Keluar ? window.N3Keluar() : undefined),
