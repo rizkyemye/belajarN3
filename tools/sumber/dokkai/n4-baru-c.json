@@ -1,0 +1,507 @@
+[
+{
+"hari": 23,
+"judul": "たいふうの あと",
+"teks": "週末、台風のあとに地震がありました。校長は相変わらずまじめで、みんなと話し合いをしました。発音の展覧会の締め切りは来週です。お互いに助け合うと心強いと、子どもたちは言いました。急行に乗って待ち合わせる人もいました。",
+"arti": "Akhir pekan, setelah topan terjadi gempa. Kepala sekolah seperti biasa serius dan mengadakan diskusi dengan semuanya. Batas waktu pameran pelafalan adalah minggu depan. Anak-anak berkata saling membantu itu menenangkan. Ada juga orang yang naik kereta ekspres untuk bertemu di tempat janjian.",
+"kata": [
+"週末",
+"台風",
+"地震",
+"校長",
+"相変わらず",
+"まじめ",
+"話し合い",
+"発音",
+"展覧会",
+"締め切り",
+"お互いに",
+"心強い",
+"急行",
+"待ち合わせる"
+],
+"soal": [
+{
+"t": "週末に何がありましたか。",
+"p": [
+"お祭り",
+"火事",
+"試験",
+"台風のあとに地震"
+],
+"b": 3,
+"j": "本文に「台風のあとに地震がありました」とあります。"
+},
+{
+"t": "展覧会の締め切りはいつですか。",
+"p": [
+"来月",
+"今日",
+"昨日",
+"来週"
+],
+"b": 3,
+"j": "本文に「締め切りは来週です」とあります。"
+}
+]
+},
+{
+"hari": 24,
+"judul": "ひっこしの じゅんび",
+"teks": "来月、新聞社の近くへ引っ越します。数学の予習のレポートは、今週以内に提出します。飛行場へ客を迎えに行くのは、わたしの役目です。会議室の予約は取り消しました。間に合うように、世話をしてくれた先輩に感謝しています。楽しみです。",
+"arti": "Bulan depan saya pindah ke dekat kantor surat kabar. Laporan persiapan pelajaran matematika akan saya serahkan dalam minggu ini. Menjemput tamu di bandara adalah tugas saya. Reservasi ruang rapat sudah saya batalkan. Saya berterima kasih kepada senior yang membantu agar semuanya sempat. Saya menantikannya.",
+"kata": [
+"引っ越す",
+"新聞社",
+"数学",
+"予習",
+"提出",
+"以内",
+"飛行場",
+"客",
+"迎えに行く",
+"役目",
+"会議室",
+"取り消す",
+"間に合う",
+"世話",
+"楽しみ"
+],
+"soal": [
+{
+"t": "レポートはいつまでに提出しますか。",
+"p": [
+"来月",
+"今週以内",
+"来年",
+"昨日"
+],
+"b": 1,
+"j": "本文に「今週以内に提出します」とあります。"
+},
+{
+"t": "飛行場で何をしますか。",
+"p": [
+"飛行機を作る",
+"数学を教える",
+"客を迎えに行く",
+"会議をする"
+],
+"b": 2,
+"j": "本文に「客を迎えに行くのは、わたしの役目」とあります。"
+}
+]
+},
+{
+"hari": 25,
+"judul": "けんきゅうしつ",
+"teks": "研究室の電灯が故障して、今夜の会議を行う機会がなくなりました。約束をしていた先生に、返事を出しました。「申し訳ありません」と書くと、悲しい気持ちになりました。細かい忘れ物を取りに、レジの人に聞きました。",
+"arti": "Lampu di ruang penelitian rusak sehingga kesempatan mengadakan rapat malam ini hilang. Saya mengirim balasan kepada guru yang sudah berjanji. Ketika menulis \"Mohon maaf\", saya jadi sedih. Untuk mengambil barang kecil yang tertinggal, saya bertanya kepada orang di kasir.",
+"kata": [
+"研究室",
+"電灯",
+"故障",
+"今夜",
+"行う",
+"機会",
+"約束",
+"返事",
+"申し訳ない",
+"悲しい",
+"細かい",
+"忘れ物",
+"レジ"
+],
+"soal": [
+{
+"t": "何が故障しましたか。",
+"p": [
+"人形",
+"レジ",
+"電車",
+"電灯"
+],
+"b": 3,
+"j": "本文に「電灯が故障して」とあります。"
+},
+{
+"t": "返事に何と書きましたか。",
+"p": [
+"さようなら",
+"おはよう",
+"申し訳ありません",
+"ありがとう"
+],
+"b": 2,
+"j": "本文に「『申し訳ありません』と書くと」とあります。"
+}
+]
+},
+{
+"hari": 26,
+"judul": "しまの せいかつ",
+"teks": "この島では、お祭りが盛んです。彼女は美術館で働いていて、給料の使い方が上手です。昼休みには十分な時間があって、毎日、島で魚を釣る習慣があります。警察の人以外は、お宅に入らないので、安心です。",
+"arti": "Di pulau ini festival sangat meriah. Dia bekerja di museum seni dan pandai menggunakan gajinya. Saat istirahat siang ada cukup waktu, dan ia punya kebiasaan memancing ikan di pulau setiap hari. Selain polisi tidak ada yang masuk ke rumah, jadi tenang.",
+"kata": [
+"島",
+"お祭り",
+"盛ん",
+"彼女",
+"美術館",
+"給料",
+"使い方",
+"昼休み",
+"十分",
+"釣る",
+"習慣",
+"警察",
+"以外",
+"安心"
+],
+"soal": [
+{
+"t": "彼女はどこで働いていますか。",
+"p": [
+"警察",
+"工場",
+"学校",
+"美術館"
+],
+"b": 3,
+"j": "本文に「美術館で働いていて」とあります。"
+},
+{
+"t": "毎日、何をする習慣がありますか。",
+"p": [
+"魚を釣る",
+"お祭りに行く",
+"給料を数える",
+"お宅を訪ねる"
+],
+"b": 0,
+"j": "本文に「魚を釣る習慣があります」とあります。"
+}
+]
+},
+{
+"hari": 27,
+"judul": "じゅうどうの たいかい",
+"teks": "ある日、近所で柔道の大会の募集がありました。会場の予約はもちろん、参加者を集めるのも大変です。友だちに伝えて、みんなで成功を祈りました。急ぐ必要はありませんが、言い訳はしないで、早く申し込みます。終わったら、ケーキを食べます。",
+"arti": "Suatu hari, di lingkungan sekitar ada pendaftaran turnamen judo. Selain memesan tempat, mengumpulkan peserta juga sulit. Kami memberi tahu teman dan berdoa bersama untuk keberhasilan. Tidak perlu terburu-buru, tetapi tanpa alasan-alasan, saya akan mendaftar lebih awal. Setelah selesai, kami makan kue.",
+"kata": [
+"ある日",
+"近所",
+"柔道",
+"募集",
+"会場",
+"予約",
+"もちろん",
+"集める",
+"伝える",
+"祈る",
+"急ぐ",
+"言い訳",
+"ケーキ"
+],
+"soal": [
+{
+"t": "近所で何の募集がありましたか。",
+"p": [
+"旅行",
+"料理の教室",
+"展覧会",
+"柔道の大会"
+],
+"b": 3,
+"j": "本文に「柔道の大会の募集がありました」とあります。"
+},
+{
+"t": "終わったら何をしますか。",
+"p": [
+"走る",
+"映画を見る",
+"ケーキを食べる",
+"寝る"
+],
+"b": 2,
+"j": "本文に「ケーキを食べます」とあります。"
+}
+]
+},
+{
+"hari": 28,
+"judul": "こめを そだてる",
+"teks": "静かな場所で、米を育てる仕事を選びました。季節が変わっても、苦い味の野菜は続けて作ります。価格を下げると、買う人が増えます。履歴書を書いて、木綿の服を取り替えました。",
+"arti": "Saya memilih pekerjaan menanam padi di tempat yang tenang. Meski musim berganti, saya terus menanam sayuran yang rasanya pahit. Kalau harga diturunkan, pembelinya bertambah. Saya menulis riwayat hidup dan mengganti baju katun.",
+"kata": [
+"静か",
+"場所",
+"米",
+"育てる",
+"選ぶ",
+"季節",
+"苦い",
+"味",
+"続く",
+"価格",
+"下げる",
+"履歴書",
+"木綿",
+"取り替える"
+],
+"soal": [
+{
+"t": "どんな場所で仕事をしますか。",
+"p": [
+"にぎやかな町",
+"高速道路の横",
+"飛行場の中",
+"静かな場所"
+],
+"b": 3,
+"j": "本文に「静かな場所で」とあります。"
+},
+{
+"t": "価格を下げると、どうなりますか。",
+"p": [
+"買う人が減る",
+"野菜がなくなる",
+"季節が変わる",
+"買う人が増える"
+],
+"b": 3,
+"j": "本文に「価格を下げると、買う人が増えます」とあります。"
+}
+]
+},
+{
+"hari": 29,
+"judul": "おとうとの アルバイト",
+"teks": "大学生の弟は、アルバイトでガラス工場を見物しました。世界の政治に興味があるので、就職について相談しています。遠くの林を探検して、海水浴の準備もします。花見のあと、ごみを拾って、元の場所に戻りました。",
+"arti": "Adik laki-laki yang mahasiswa melihat-lihat pabrik kaca lewat kerja paruh waktu. Karena tertarik pada politik dunia, ia berkonsultasi tentang pekerjaan. Ia menjelajahi hutan kecil di kejauhan dan juga bersiap untuk berenang di laut. Setelah melihat bunga sakura, ia memungut sampah dan kembali ke tempat semula.",
+"kata": [
+"アルバイト",
+"ガラス",
+"工場",
+"見物",
+"世界",
+"政治",
+"就職",
+"相談",
+"林",
+"探検",
+"海水浴",
+"準備",
+"花見",
+"ごみ",
+"戻る"
+],
+"soal": [
+{
+"t": "アルバイトで何を見物しましたか。",
+"p": [
+"海水浴場",
+"新聞社",
+"ガラス工場",
+"美術館"
+],
+"b": 2,
+"j": "本文に「ガラス工場を見物しました」とあります。"
+},
+{
+"t": "弟は何に興味がありますか。",
+"p": [
+"料理",
+"世界の政治",
+"数学",
+"芸術"
+],
+"b": 1,
+"j": "本文に「世界の政治に興味がある」とあります。"
+}
+]
+},
+{
+"hari": 30,
+"judul": "こうそくどうろ",
+"teks": "高速道路では、ほとんどの車が速く走ります。赤ん坊は車の中で眠っていました。案内所で番号を聞くと、駐車は禁止だと言われて驚きました。財布と荷物を持って、出席する会場へ急ぎました。ずいぶん生活が変わりました。",
+"arti": "Di jalan tol, hampir semua mobil melaju cepat. Bayi tertidur di dalam mobil. Saat menanyakan nomor di pusat informasi, saya dikatakan parkir dilarang dan terkejut. Saya membawa dompet dan barang bawaan lalu bergegas ke tempat acara yang akan saya hadiri. Kehidupan saya sudah banyak berubah.",
+"kata": [
+"高速道路",
+"ほとんど",
+"赤ん坊",
+"眠る",
+"案内所",
+"番号",
+"禁止",
+"驚く",
+"財布",
+"荷物",
+"出席",
+"ずいぶん",
+"生活"
+],
+"soal": [
+{
+"t": "赤ん坊は何をしていましたか。",
+"p": [
+"泣いていた",
+"眠っていた",
+"歌っていた",
+"走っていた"
+],
+"b": 1,
+"j": "本文に「赤ん坊は車の中で眠っていました」とあります。"
+},
+{
+"t": "案内所で何と言われましたか。",
+"p": [
+"駐車は禁止",
+"会場は休み",
+"番号はない",
+"荷物は預かる"
+],
+"b": 0,
+"j": "本文に「駐車は禁止だと言われて」とあります。"
+}
+]
+},
+{
+"hari": 31,
+"judul": "りょかんで",
+"teks": "以前、旅館で着物を着た市民の踊りを見ました。僕は芸術が好きで、面接の場合も、指輪は秘密にしておきます。会議が終わると、雨が降り出しました。大抵の方法は、同じです。",
+"arti": "Dahulu, di penginapan Jepang saya melihat tarian warga kota yang mengenakan kimono. Saya suka seni, dan bahkan dalam wawancara pun, cincin itu saya rahasiakan. Setelah rapat selesai, hujan mulai turun. Kebanyakan caranya sama saja.",
+"kata": [
+"以前",
+"旅館",
+"着物",
+"市民",
+"踊り",
+"僕",
+"芸術",
+"面接",
+"場合",
+"指輪",
+"秘密",
+"会議",
+"降り出す",
+"大抵",
+"方法"
+],
+"soal": [
+{
+"t": "以前、旅館で何を見ましたか。",
+"p": [
+"試合",
+"火事",
+"着物を着た市民の踊り",
+"花火"
+],
+"b": 2,
+"j": "本文に「着物を着た市民の踊りを見ました」とあります。"
+},
+{
+"t": "会議が終わると、どうなりましたか。",
+"p": [
+"地震が起きた",
+"雨が降り出した",
+"客が来た",
+"雪が止んだ"
+],
+"b": 1,
+"j": "本文に「雨が降り出しました」とあります。"
+}
+]
+},
+{
+"hari": 32,
+"judul": "いしゃを めざす むすこ",
+"teks": "息子は医学を勉強していて、わたしは尊敬しています。昼間は交通が多いので、坂道を通って食料品を買いに行きます。壁の汚れを直す道具が壊れたので、最後に年賀状を書いて、星を見ながら休みました。",
+"arti": "Anak laki-laki saya belajar ilmu kedokteran dan saya menghormatinya. Siang hari lalu lintas ramai, jadi saya lewat jalan menanjak untuk membeli bahan makanan. Karena alat untuk memperbaiki kotoran di dinding rusak, terakhir saya menulis kartu tahun baru dan beristirahat sambil memandang bintang.",
+"kata": [
+"息子",
+"医学",
+"尊敬",
+"昼間",
+"交通",
+"坂道",
+"食料品",
+"壁",
+"汚れる",
+"道具",
+"壊れる",
+"年賀状",
+"最後",
+"星"
+],
+"soal": [
+{
+"t": "息子は何を勉強していますか。",
+"p": [
+"政治",
+"歴史",
+"医学",
+"法律"
+],
+"b": 2,
+"j": "本文に「息子は医学を勉強していて」とあります。"
+},
+{
+"t": "壊れたのは何ですか。",
+"p": [
+"坂道",
+"道具",
+"星",
+"壁"
+],
+"b": 1,
+"j": "本文に「道具が壊れたので」とあります。"
+}
+]
+},
+{
+"hari": 33,
+"judul": "しょうらいの ゆめ",
+"teks": "将来、アメリカで働きたいので、日本語のテキストを勉強しています。普通の漫画も、役に立ちます。火事のニュースを見て、友だちを励ましました。親切な人が増えて、お互いに感謝しています。自信がついてきました。",
+"arti": "Karena ingin bekerja di Amerika di masa depan, saya belajar teks bahasa Jepang. Komik biasa pun berguna. Setelah melihat berita kebakaran, saya menyemangati teman. Orang yang baik hati bertambah dan kami saling berterima kasih. Saya mulai percaya diri.",
+"kata": [
+"将来",
+"アメリカ",
+"テキスト",
+"普通",
+"漫画",
+"役に立つ",
+"火事",
+"励ます",
+"親切",
+"増える",
+"お互い",
+"感謝",
+"自信"
+],
+"soal": [
+{
+"t": "将来、どこで働きたいですか。",
+"p": [
+"日本",
+"工場",
+"アメリカ",
+"学校"
+],
+"b": 2,
+"j": "本文に「アメリカで働きたい」とあります。"
+},
+{
+"t": "何を見て友だちを励ましましたか。",
+"p": [
+"漫画",
+"火事のニュース",
+"相撲",
+"テキスト"
+],
+"b": 1,
+"j": "本文に「火事のニュースを見て、友だちを励ましました」とあります。"
+}
+]
+}
+]

@@ -1,0 +1,494 @@
+[
+{
+"hari": 12,
+"judul": "せんぱいの しあい",
+"teks": "先輩の試合を見に行く日、部長が駅まで車で連れて行ってくれました。出発の前に、店員の女性に値段を聞いて、飲み物を買いました。先輩はよく勝つ人で、招待してくれました。通勤が不便だと言う部長も、今日は楽しそうでした。",
+"arti": "Pada hari menonton pertandingan senior, kepala bagian mengantar saya ke stasiun dengan mobil. Sebelum berangkat, saya menanyakan harga kepada pegawai toko perempuan lalu membeli minuman. Senior adalah orang yang sering menang dan mengundang saya. Kepala bagian yang bilang perjalanan ke kantor tidak praktis pun tampak senang hari ini.",
+"kata": [
+"試合",
+"先輩",
+"部長",
+"出発",
+"店員",
+"女性",
+"値段",
+"招待",
+"勝つ",
+"通勤",
+"不便"
+],
+"soal": [
+{
+"t": "部長は駅まで何で連れて行ってくれましたか。",
+"p": [
+"自転車",
+"車",
+"バス",
+"電車"
+],
+"b": 1,
+"j": "本文に「駅まで車で連れて行ってくれました」とあります。"
+},
+{
+"t": "先輩はどんな人ですか。",
+"p": [
+"よく休む人",
+"よく負ける人",
+"よく勝つ人",
+"よく怒る人"
+],
+"b": 2,
+"j": "本文に「先輩はよく勝つ人」とあります。"
+}
+]
+},
+{
+"hari": 13,
+"judul": "がっこうの ほうそう",
+"teks": "学校の放送で、先生が注意しました。「順番に、丁寧に歩いてください」。計画を変えて、地理の授業を短くしました。産業の話は印象が強く、時間が過ぎるのを忘れました。叱る先生はいませんでした。",
+"arti": "Dalam siaran sekolah, guru memberi peringatan, \"Berjalanlah dengan tertib dan hati-hati.\" Rencana diubah dan pelajaran geografi dipersingkat. Pembahasan tentang industri sangat berkesan sehingga kami lupa waktu berlalu. Tidak ada guru yang memarahi.",
+"kata": [
+"放送",
+"注意",
+"順番",
+"丁寧",
+"計画",
+"変える",
+"地理",
+"産業",
+"印象",
+"過ぎる",
+"叱る"
+],
+"soal": [
+{
+"t": "放送で先生は何をしましたか。",
+"p": [
+"注意した",
+"歌を歌った",
+"試験を始めた",
+"学校を休みにした"
+],
+"b": 0,
+"j": "本文に「先生が注意しました」とあります。"
+},
+{
+"t": "地理の授業はどうなりましたか。",
+"p": [
+"なくなった",
+"短くなった",
+"夜になった",
+"長くなった"
+],
+"b": 1,
+"j": "本文に「地理の授業を短くしました」とあります。"
+}
+]
+},
+{
+"hari": 14,
+"judul": "はなびの ばん",
+"teks": "大学生の姉は、帰りが遅いです。市の花火大会の途中で、坂の上から花火が見えました。台所を飾って、冷房をつけて、やっとゆっくりできました。正しい道を失礼にならないように聞いて、とうとう家に着きました。",
+"arti": "Kakak yang mahasiswa pulangnya larut. Di tengah acara kembang api kota, kembang api terlihat dari atas tanjakan. Setelah menghias dapur dan menyalakan AC, akhirnya ia bisa bersantai. Ia bertanya jalan yang benar dengan sopan, dan akhirnya sampai di rumah.",
+"kata": [
+"大学生",
+"帰り",
+"市",
+"花火",
+"途中で",
+"坂",
+"見える",
+"台所",
+"飾る",
+"冷房",
+"やっと",
+"正しい",
+"失礼",
+"とうとう"
+],
+"soal": [
+{
+"t": "坂の上から何が見えましたか。",
+"p": [
+"虹",
+"花火",
+"海",
+"夕日"
+],
+"b": 1,
+"j": "本文に「坂の上から花火が見えました」とあります。"
+},
+{
+"t": "姉はどんな人ですか。",
+"p": [
+"大学生",
+"社長",
+"公務員",
+"先生"
+],
+"b": 0,
+"j": "本文に「大学生の姉」とあります。"
+}
+]
+},
+{
+"hari": 15,
+"judul": "ひさしぶりの うんどう",
+"teks": "久しぶりに、早起きして運動をしました。夕日の見える教会まで行って、石の上で成績について考えました。レポートの支度と復習をするのは無理ではありません。君もがんばれと言う友だちに感激しました。",
+"arti": "Setelah sekian lama, saya bangun pagi dan berolahraga. Saya pergi ke gereja yang bisa melihat matahari terbenam dan memikirkan nilai saya di atas batu. Menyiapkan laporan dan mengulang pelajaran bukan hal yang mustahil. Saya terharu pada teman yang berkata, \"Kamu juga semangat ya.\"",
+"kata": [
+"久しぶり",
+"早起き",
+"運動",
+"夕日",
+"教会",
+"石",
+"成績",
+"考える",
+"レポート",
+"支度",
+"復習",
+"無理",
+"君",
+"感激"
+],
+"soal": [
+{
+"t": "久しぶりに何をしましたか。",
+"p": [
+"料理",
+"旅行",
+"運動",
+"買い物"
+],
+"b": 2,
+"j": "本文に「早起きして運動をしました」とあります。"
+},
+{
+"t": "友だちの言葉を聞いて、どう思いましたか。",
+"p": [
+"眠くなった",
+"怒った",
+"感激した",
+"困った"
+],
+"b": 2,
+"j": "本文に「友だちに感激しました」とあります。"
+}
+]
+},
+{
+"hari": 16,
+"judul": "すいえいの しあい",
+"teks": "水泳の試合に負けて、がっかりしました。失敗の原因を、鏡の前で考えました。雲の間に虹が出た日、屋上で友だちに意見を聞きました。友だちは地下鉄で通っていて、先生にも知らせてくれました。話を聞いて安心しました。",
+"arti": "Saya kalah dalam pertandingan renang dan kecewa. Saya memikirkan penyebab kegagalan di depan cermin. Pada hari pelangi muncul di sela awan, saya meminta pendapat teman di atap gedung. Teman itu pulang-pergi naik kereta bawah tanah dan juga memberi tahu guru. Setelah mendengar ceritanya, saya merasa tenang.",
+"kata": [
+"水泳",
+"負ける",
+"がっかり",
+"失敗",
+"鏡",
+"雲",
+"虹",
+"屋上",
+"意見",
+"地下鉄",
+"通う",
+"知らせる",
+"安心する"
+],
+"soal": [
+{
+"t": "どうしてがっかりしましたか。",
+"p": [
+"雨が降ったから",
+"試験に落ちたから",
+"先生に叱られたから",
+"試合に負けたから"
+],
+"b": 3,
+"j": "本文に「水泳の試合に負けて、がっかりしました」とあります。"
+},
+{
+"t": "友だちに意見を聞いた場所はどこですか。",
+"p": [
+"鏡の前",
+"教会",
+"屋上",
+"地下鉄"
+],
+"b": 2,
+"j": "本文に「屋上で友だちに意見を聞きました」とあります。"
+}
+]
+},
+{
+"hari": 17,
+"judul": "もみじの やま",
+"teks": "高校生の姉は、日記に研究の説明を書いています。親は、紅葉を見に行く用意をしました。受付で申し込むと、条件の説明がありました。踊る人もいて、にぎやかでした。夜は、親と一緒に温かいお茶を飲みました。",
+"arti": "Kakak yang siswa SMA menulis penjelasan penelitiannya di buku harian. Orang tua menyiapkan perlengkapan untuk melihat daun musim gugur. Saat mendaftar di meja resepsionis, ada penjelasan mengenai syarat. Ada juga orang yang menari, sehingga suasananya meriah. Malamnya saya minum teh hangat bersama orang tua.",
+"kata": [
+"高校生",
+"日記",
+"研究",
+"説明",
+"親",
+"紅葉",
+"用意",
+"受付",
+"申し込む",
+"条件",
+"踊る"
+],
+"soal": [
+{
+"t": "姉は日記に何を書いていますか。",
+"p": [
+"税金の話",
+"料理の作り方",
+"研究の説明",
+"旅行の予定"
+],
+"b": 2,
+"j": "本文に「日記に研究の説明を書いています」とあります。"
+},
+{
+"t": "受付で何がありましたか。",
+"p": [
+"昼ご飯",
+"試験",
+"踊りの練習",
+"条件の説明"
+],
+"b": 3,
+"j": "本文に「条件の説明がありました」とあります。"
+}
+]
+},
+{
+"hari": 18,
+"judul": "おしょうがつ",
+"teks": "正月に、祖母にアジアの文学の本を送りました。祖母は文化に興味があって、テレビの番組をよく見ます。平日は、環境の話の番組が多いです。わたしは祖母に似ていると、母が言います。電車に乗り遅れないように、信号に気をつけます。",
+"arti": "Saat Tahun Baru, saya mengirim buku sastra Asia kepada nenek. Nenek tertarik pada budaya dan sering menonton acara TV. Pada hari kerja, banyak acara tentang lingkungan. Ibu bilang saya mirip nenek. Agar tidak ketinggalan kereta, saya berhati-hati dengan lampu lalu lintas.",
+"kata": [
+"正月",
+"送る",
+"アジア",
+"文学",
+"祖母",
+"文化",
+"番組",
+"平日",
+"環境",
+"似る",
+"乗り遅れる",
+"信号"
+],
+"soal": [
+{
+"t": "正月に祖母へ何を送りましたか。",
+"p": [
+"お菓子",
+"手紙だけ",
+"花",
+"文学の本"
+],
+"b": 3,
+"j": "本文に「文学の本を送りました」とあります。"
+},
+{
+"t": "母はだれがだれに似ていると言いますか。",
+"p": [
+"わたしが祖母に",
+"姉が母に",
+"弟が祖父に",
+"祖母が先生に"
+],
+"b": 0,
+"j": "本文に「わたしは祖母に似ていると、母が言います」とあります。"
+}
+]
+},
+{
+"hari": 19,
+"judul": "はいしゃへ",
+"teks": "課長は、用事があって、今日は歯医者へ行きました。簡単な治療のはずでしたが、緊張したそうです。待つ人が多くて、平均より時間がかかりました。それでも、先生に満足して、お礼を言いました。残念なのは、雨が止まなかったことです。",
+"arti": "Kepala seksi hari ini pergi ke dokter gigi karena ada urusan. Seharusnya perawatannya sederhana, tetapi katanya ia tegang. Banyak orang yang menunggu, sehingga memakan waktu lebih lama dari rata-rata. Meski begitu, ia puas dengan dokternya dan mengucapkan terima kasih. Sayangnya, hujan tidak berhenti.",
+"kata": [
+"課長",
+"用事",
+"歯医者",
+"簡単",
+"緊張",
+"平均",
+"満足",
+"お礼",
+"残念",
+"止む"
+],
+"soal": [
+{
+"t": "課長は今日どこへ行きましたか。",
+"p": [
+"病院の屋上",
+"歯医者",
+"学校",
+"海岸"
+],
+"b": 1,
+"j": "本文に「今日は歯医者へ行きました」とあります。"
+},
+{
+"t": "課長は先生に何をしましたか。",
+"p": [
+"お金を借りた",
+"文句を言った",
+"怒った",
+"お礼を言った"
+],
+"b": 3,
+"j": "本文に「お礼を言いました」とあります。"
+}
+]
+},
+{
+"hari": 20,
+"judul": "あたらしい としょかん",
+"teks": "最近、小学校の近くに新しい図書館を建てています。昔は汽車で通った道を、美しい景色を見ながら歩きます。日が暮れると、寂しい気分になりますが、掃除を助ける人もいて、慣れました。利用する人の合計は百人です。",
+"arti": "Akhir-akhir ini sedang dibangun perpustakaan baru dekat sekolah dasar. Jalan yang dulu dilalui naik kereta uap, kini saya lewati dengan berjalan sambil menikmati pemandangan indah. Saat hari gelap, suasana hati jadi sepi, tetapi ada orang yang membantu membersihkan, sehingga saya terbiasa. Total pengguna ada seratus orang.",
+"kata": [
+"最近",
+"小学校",
+"建てる",
+"汽車",
+"美しい",
+"暮れる",
+"寂しい",
+"気分",
+"助ける",
+"慣れる",
+"掃除",
+"利用",
+"合計"
+],
+"soal": [
+{
+"t": "小学校の近くに何を建てていますか。",
+"p": [
+"汽車",
+"駅",
+"教会",
+"図書館"
+],
+"b": 3,
+"j": "本文に「新しい図書館を建てています」とあります。"
+},
+{
+"t": "日が暮れると、どんな気分になりますか。",
+"p": [
+"怒った気分",
+"うれしい気分",
+"寂しい気分",
+"眠い気分"
+],
+"b": 2,
+"j": "本文に「寂しい気分になります」とあります。"
+}
+]
+},
+{
+"hari": 21,
+"judul": "かいがんの みち",
+"teks": "夫は下宿の規則を翻訳する仕事をしています。辞典で動詞の形を調べるのに熱心です。海岸の草の周りを通って帰るとき、電車が遅れて、心配しました。確かに男性が通る道は、いつも静かです。",
+"arti": "Suami saya bekerja menerjemahkan peraturan kos. Ia tekun memeriksa bentuk kata kerja di kamus. Saat pulang melewati sekitar rumput di pantai, kereta terlambat dan saya khawatir. Memang jalan yang dilalui para pria itu selalu sepi.",
+"kata": [
+"夫",
+"下宿",
+"規則",
+"翻訳",
+"熱心",
+"辞典",
+"動詞",
+"形",
+"海岸",
+"草",
+"周り",
+"通る",
+"遅れる",
+"心配",
+"確か",
+"男性"
+],
+"soal": [
+{
+"t": "夫はどんな仕事をしていますか。",
+"p": [
+"辞典を売る",
+"規則を翻訳する",
+"電車を運転する",
+"草を切る"
+],
+"b": 1,
+"j": "本文に「下宿の規則を翻訳する仕事」とあります。"
+},
+{
+"t": "帰るとき、何がありましたか。",
+"p": [
+"雨が降った",
+"電車が遅れた",
+"辞典をなくした",
+"道を間違えた"
+],
+"b": 1,
+"j": "本文に「電車が遅れて、心配しました」とあります。"
+}
+]
+},
+{
+"hari": 22,
+"judul": "ふみきりの じこ",
+"teks": "今度、踏切で事故がありました。運転手は足首を痛めて、病院で注射をしました。泥棒の話を尋ねると、泣く人もいました。例えば、部屋の隅の糸も、なるべく早く片付けます。一度、始めると、止まりません。",
+"arti": "Baru-baru ini terjadi kecelakaan di perlintasan kereta. Sopir mengalami cedera pergelangan kaki dan disuntik di rumah sakit. Saat ditanya soal pencuri, ada orang yang menangis. Misalnya, benang di sudut ruangan pun dirapikan secepat mungkin. Begitu dimulai, tidak bisa berhenti.",
+"kata": [
+"今度",
+"踏切",
+"事故",
+"運転手",
+"足首",
+"注射",
+"尋ねる",
+"泥棒",
+"泣く",
+"例えば",
+"隅",
+"糸",
+"なるべく",
+"一度",
+"始める"
+],
+"soal": [
+{
+"t": "事故はどこでありましたか。",
+"p": [
+"踏切",
+"駅",
+"学校",
+"海岸"
+],
+"b": 0,
+"j": "本文に「踏切で事故がありました」とあります。"
+},
+{
+"t": "運転手は病院で何をしましたか。",
+"p": [
+"泥棒を捕まえた",
+"薬を売った",
+"注射をした",
+"手術をした"
+],
+"b": 2,
+"j": "本文に「病院で注射をしました」とあります。"
+}
+]
+}
+]

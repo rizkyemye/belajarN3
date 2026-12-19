@@ -6,8 +6,8 @@ import { periksa, buangKembar } from './cetak-ulang-lib.mjs';
 
 const baca = (p) => JSON.parse(fs.readFileSync(new URL(p, import.meta.url), 'utf8'));
 const LV = {
-  N5: { lama: '../aset/data-n5.json', v2: '../aset/v2/data-n5.json', hari: 34, ono: 100, sumber: ['onomatope-n5', 'tambahan-n5'] },
-  N4: { lama: '../aset/data-n4.json', v2: '../aset/v2/data-n4.json', hari: 33, ono: 100, sumber: ['onomatope-n4', 'tambahan-n4'] },
+  N5: { lama: '../aset/data-n5.json', v2: '../aset/v2/data-n5.json', hari: 34, ono: 100, sumber: ['onomatope-n5', 'tambahan-n5'], bunpou: 'bunpou-n5' },
+  N4: { lama: '../aset/data-n4.json', v2: '../aset/v2/data-n4.json', hari: 33, ono: 100, sumber: ['onomatope-n4', 'tambahan-n4'], bunpou: 'bunpou-n4' },
   N3: { lama: '../aset/data.json', v2: '../aset/v2/data-n3.json', hari: 80, ono: 30, sumber: ['tambahan-n3'] },
 };
 const id = (k) => `${k.front}|${k.kata_kana || ''}`;
@@ -26,7 +26,8 @@ for (const [nama, c] of Object.entries(LV)) {
     ].map(id).sort();
     assert.deepEqual(kotoba.map(id).sort(), harapan);
     const bunpou = (a) => a.filter((k) => k.jenis === 'bunpou').map((k) => JSON.stringify(k)).sort();
-    assert.deepEqual(bunpou(hasil), bunpou(lama));
+    const tambahanBunpou = c.bunpou ? baca(`./sumber/${c.bunpou}.json`) : [];
+    assert.deepEqual(bunpou(hasil), bunpou([...lama, ...tambahanBunpou]));
   });
 
   test(`${nama}: onomatope merata (floor atau ceil dari ${c.ono}/${c.hari} per hari)`, () => {
