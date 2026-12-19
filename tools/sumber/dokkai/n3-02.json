@@ -2,8 +2,8 @@
  {
   "hari": 6,
   "judul": "かんこうの しごと",
-  "teks": "観光の仕事は、困難が多い職業です。旅行の際、人込みで、荷物が取れることもあります。苦情を受けたとき、要するに、証拠が大切です。一体、真実はどこにあるのでしょうか。保険の調査では、コンピューターの翻訳を使い、発言を確かめます。才能があっても、競争に負けて悔しい思いをします。",
-  "arti": "Pekerjaan pariwisata adalah profesi yang banyak kesulitannya. Saat bepergian, di keramaian, barang bisa lepas dari tangan. Ketika menerima keluhan, singkatnya, bukti itu penting. Sebenarnya di mana kebenaran itu? Dalam survei asuransi, mereka memakai terjemahan komputer untuk memastikan ucapan. Meski berbakat, kalah dalam persaingan membuat penasaran dan menyesal.",
+  "teks": "観光の仕事は困難が多い職業です。旅行の際、人込みでは荷物がなくなることもあります。お客さんから苦情を受けたとき、要するに証拠が大切です。一体、真実はどこにあるのでしょうか。保険の調査では、コンピューターの翻訳を使い、発言を確かめます。才能があっても競争に負けると悔しい思いをしますが、珍しい経験も多いです。",
+  "arti": "Pekerjaan wisata adalah profesi yang banyak kesulitannya. Saat bepergian, di keramaian kadang barang bisa hilang. Ketika menerima keluhan dari tamu, singkatnya bukti itu penting. Sebenarnya di mana kebenaran itu? Dalam survei asuransi, kami memakai terjemahan komputer dan memastikan ucapan. Meskipun berbakat, kalah dalam persaingan terasa menyesal, tetapi pengalaman langka juga banyak.",
   "kata": [
    "観光",
    "困難",
@@ -11,7 +11,6 @@
    "旅行",
    "際",
    "人込み",
-   "取れる",
    "苦情",
    "要するに",
    "証拠",
@@ -24,38 +23,39 @@
    "発言",
    "才能",
    "競争",
-   "悔しい"
+   "悔しい",
+   "珍しい"
   ],
   "soal": [
    {
-    "t": "困難が多い仕事は何ですか。",
+    "t": "人込みでは何が起こることがありますか。",
     "p": [
-     "観光",
-     "農業",
-     "銀行",
-     "教育"
+     "荷物がなくなる",
+     "電車が止まる",
+     "雨が降る",
+     "道が広くなる"
     ],
     "b": 0,
-    "j": "本文に「観光の仕事は、困難が多い職業です」とあります。"
+    "j": "本文に「人込みでは荷物がなくなることもあります」とあります。"
    },
    {
-    "t": "苦情を受けるとき、何が大切ですか。",
+    "t": "苦情を受けたとき、何が大切ですか。",
     "p": [
-     "才能",
      "証拠",
+     "笑顔",
      "お金",
-     "速さ"
+     "時間"
     ],
-    "b": 1,
-    "j": "本文に「要するに、証拠が大切です」とあります。"
+    "b": 0,
+    "j": "本文に「要するに証拠が大切です」とあります。"
    },
    {
-    "t": "保険の調査で何を使いましたか。",
+    "t": "保険の調査では何を使いますか。",
     "p": [
-     "コンピューター翻訳",
-     "新聞広告",
-     "電話",
-     "地図"
+     "コンピューターの翻訳",
+     "ラジオ",
+     "地図",
+     "電話だけ"
     ],
     "b": 0,
     "j": "本文に「コンピューターの翻訳を使い」とあります。"
@@ -65,8 +65,8 @@
  {
   "hari": 7,
   "judul": "こうこくの しゃしん",
-  "teks": "ここの広告の写真は、横断歩道の場面です。内気な人は、規則を守って、救助の準備をしました。環境が悪い段階で、出来事が重なり、評判が下がりました。雨に濡れると、足の痛みが強くなります。恋の格好を、受け取ります。",
-  "arti": "Foto iklan di sini adalah adegan penyeberangan jalan. Orang yang pemalu mematuhi aturan dan mempersiapkan penyelamatan. Pada tahap lingkungan buruk, berbagai kejadian bertumpuk dan reputasi turun. Kalau kehujanan, nyeri di kaki makin kuat. Saya menerima penampilan cinta itu.",
+  "teks": "ある広告の写真は、横断歩道の場面です。写真の男性は内気ですが、規則を守って、救助の準備をしました。環境が悪い段階で出来事が重なり、評判が下がりました。雨に濡れると足の痛みが強くなります。彼は手紙を受け取り、恋の話を思い出しました。",
+  "arti": "Foto sebuah iklan menampilkan adegan penyeberangan jalan. Pria dalam foto itu pemalu, tetapi menaati aturan dan mempersiapkan pertolongan. Pada tahap lingkungan yang buruk, berbagai peristiwa menumpuk dan reputasinya turun. Jika terkena hujan, nyeri kakinya bertambah. Ia menerima surat dan teringat kisah cintanya.",
   "kata": [
    "広告",
    "写真",
@@ -83,42 +83,41 @@
    "評判",
    "濡れる",
    "痛み",
-   "恋",
-   "格好",
-   "受け取る"
+   "受け取る",
+   "恋"
   ],
   "soal": [
    {
-    "t": "広告の写真はどんな場面ですか。",
+    "t": "写真はどんな場面ですか。",
     "p": [
      "横断歩道",
-     "市場",
      "駅",
-     "海岸"
+     "学校",
+     "公園"
     ],
     "b": 0,
     "j": "本文に「横断歩道の場面です」とあります。"
    },
    {
-    "t": "救助の準備をしたのはだれですか。",
+    "t": "男性はどんな人ですか。",
     "p": [
-     "はずかしがり屋の人",
-     "警察",
-     "先生",
-     "お客さん"
+     "内気な人",
+     "うるさい人",
+     "怒りやすい人",
+     "忙しい人"
     ],
     "b": 0,
-    "j": "本文に「内気な人は、規則を守って、救助の準備をしました」とあります。"
+    "j": "本文に「写真の男性は内気ですが」とあります。"
    },
    {
-    "t": "雨にぬれて強くなったものは何ですか。",
+    "t": "雨に濡れるとどうなりますか。",
     "p": [
-     "風",
-     "足の痛み",
-     "音",
-     "光"
+     "足の痛みが強くなる",
+     "頭が軽くなる",
+     "眠くなる",
+     "元気になる"
     ],
-    "b": 1,
+    "b": 0,
     "j": "本文に「足の痛みが強くなります」とあります。"
    }
   ]
@@ -188,8 +187,8 @@
  {
   "hari": 9,
   "judul": "よなかの スープ",
-  "teks": "一週間、会員の割引を使って、味噌のスープを作りました。計算すると、不思議なほど安いです。神社で、独立の願いを書きました。夜中に、スイッチを入れて、アイロンをかけました。話題が豊富で、謎を深める方法を考えました。遂に、理由が分かりました。",
-  "arti": "Selama seminggu, saya memakai diskon anggota dan membuat sup miso. Kalau dihitung, murahnya sampai terasa ajaib. Di kuil, saya menulis keinginan untuk mandiri. Tengah malam, saya menyalakan sakelar dan menyetrika. Topiknya melimpah, dan saya memikirkan cara memperdalam teka-teki. Akhirnya, alasannya jelas.",
+  "teks": "一週間、会員の割引を使って、毎日味噌のスープを作りました。計算すると、不思議なほど安いです。休みの日は神社へ行って、独立の願いを書きました。夜中にスイッチを入れて、アイロンをかけながら、話題が豊富な友人と電話しました。友人は謎を深める方法を教えてくれて、遂に理由が分かりました。",
+  "arti": "Selama satu minggu, saya memakai diskon anggota dan membuat sup miso setiap hari. Jika dihitung, anehnya murah. Di hari libur saya pergi ke kuil dan menulis harapan untuk mandiri. Tengah malam saya menyalakan sakelar dan sambil menyetrika menelepon teman yang topik obrolannya melimpah. Teman itu mengajari cara memperdalam teka-teki, dan akhirnya saya paham alasannya.",
   "kata": [
    "週間",
    "会員",
@@ -209,50 +208,50 @@
    "謎",
    "深める",
    "方法",
-   "遂に",
-   "理由"
+   "理由",
+   "遂に"
   ],
   "soal": [
    {
-    "t": "会員割引で何を作りましたか。",
+    "t": "毎日何を作りましたか。",
     "p": [
-     "みそ汁",
+     "味噌のスープ",
      "ケーキ",
-     "チャーハン",
-     "めん"
+     "カレー",
+     "サラダ"
     ],
     "b": 0,
-    "j": "本文に「味噌のスープを作りました」とあります。"
+    "j": "本文に「毎日味噌のスープを作りました」とあります。"
    },
    {
-    "t": "神社に何を書きましたか。",
+    "t": "神社で何を書きましたか。",
     "p": [
-     "健康のお願い",
-     "自立したいという願い",
-     "友だちの名前",
-     "手紙"
+     "独立の願い",
+     "手紙",
+     "名前",
+     "日記"
     ],
-    "b": 1,
+    "b": 0,
     "j": "本文に「独立の願いを書きました」とあります。"
    },
    {
-    "t": "真夜中に何をしましたか。",
+    "t": "最後にどうなりましたか。",
     "p": [
-     "アイロンをかけた",
-     "料理した",
-     "勉強した",
-     "歩いた"
+     "理由が分かった",
+     "スープが冷めた",
+     "電話が切れた",
+     "友人が帰った"
     ],
     "b": 0,
-    "j": "本文に「アイロンをかけました」とあります。"
+    "j": "本文に「遂に理由が分かりました」とあります。"
    }
   ]
  },
  {
   "hari": 10,
   "judul": "そうげんの めいさん",
-  "teks": "草原の名産は、小麦です。巨大な嵐の後、急速に陽気が変わりました。絶景の見どころを、教科書に書きました。人間のいたずらで、餌が無くなり、口座の評価が下がりました。基本のバランスは、無料で、具体的に掲示されています。遅延の欠点があります。",
-  "arti": "Produk khas padang rumput adalah gandum. Setelah badai raksasa, musim berubah dengan cepat. Tempat menarik dengan pemandangan luar biasa ditulis di buku pelajaran. Karena keusilan manusia, pakan habis dan penilaian rekening turun. Keseimbangan dasar diumumkan secara konkret dan gratis. Ada kekurangan berupa keterlambatan.",
+  "teks": "草原の名産は小麦です。巨大な嵐の後、急速に陽気が変わりました。この土地は小麦を作るのに適していて、動物の餌にも困りません。絶景の見どころは教科書にも書かれ、評価が高いです。観光のしかたは無料の掲示で具体的に説明されています。欠点は、バスの遅延が多いことです。",
+  "arti": "Produk khas padang rumput adalah gandum. Setelah badai raksasa, musim berubah dengan cepat. Tanah ini cocok untuk menanam gandum dan tidak kesulitan pakan hewan. Spot pemandangan luar biasanya tertulis di buku pelajaran dan nilainya tinggi. Cara berwisata dijelaskan secara konkret di papan pengumuman gratis. Kekurangannya, bus sering terlambat.",
   "kata": [
    "草原",
    "名産",
@@ -261,55 +260,51 @@
    "嵐",
    "急速",
    "陽気",
+   "適する",
+   "餌",
    "絶景",
    "見どころ",
    "教科書",
-   "人間",
-   "いたずら",
-   "餌",
-   "口座",
    "評価",
-   "基本",
-   "バランス",
-   "無料",
-   "具体的",
    "掲示",
-   "遅延",
-   "欠点"
+   "具体的",
+   "無料",
+   "欠点",
+   "遅延"
   ],
   "soal": [
    {
     "t": "草原の名産は何ですか。",
     "p": [
-     "麦",
+     "小麦",
      "米",
-     "お茶",
-     "コーヒー"
+     "茶",
+     "魚"
     ],
     "b": 0,
-    "j": "本文に「草原の名産は、小麦です」とあります。"
+    "j": "本文に「草原の名産は小麦です」とあります。"
    },
    {
-    "t": "嵐のあとに急に変わったものは何ですか。",
+    "t": "観光のしかたはどこに書いてありますか。",
     "p": [
-     "値段",
-     "天気や季節",
-     "道",
-     "町の名前"
+     "無料の掲示",
+     "高い本",
+     "テレビ",
+     "手紙"
     ],
-    "b": 1,
-    "j": "本文に「急速に陽気が変わりました」とあります。"
+    "b": 0,
+    "j": "本文に「無料の掲示で具体的に説明されています」とあります。"
    },
    {
-    "t": "最後に言う欠点は何ですか。",
+    "t": "欠点は何ですか。",
     "p": [
-     "費用が高いこと",
-     "遅れること",
-     "切符がないこと",
-     "景色が悪いこと"
+     "バスの遅延が多いこと",
+     "天気が悪いこと",
+     "食べ物が高いこと",
+     "道が狭いこと"
     ],
-    "b": 1,
-    "j": "本文に「遅延の欠点があります」とあります。"
+    "b": 0,
+    "j": "本文に「バスの遅延が多いことです」とあります。"
    }
   ]
  }

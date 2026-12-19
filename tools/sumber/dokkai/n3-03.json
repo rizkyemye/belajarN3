@@ -2,11 +2,10 @@
  {
   "hari": 11,
   "judul": "ゆうしゅうな デザイナー",
-  "teks": "優秀なデザイナーは、需要を考えて、新しい銀の食器を用いました。真剣な態度で、全ての仕事を終えて、賞を取りました。期限に間に合うよう、手間をかけて、導入を進めました。素直な表現で、愛を語り、次第に勝利に近づきました。破れた袋は取り替えます。",
-  "arti": "Desainer yang unggul mempertimbangkan permintaan dan memakai peralatan makan perak yang baru. Dengan sikap serius, dia menyelesaikan semua pekerjaan dan memperoleh penghargaan. Agar tepat tenggat, dia meluangkan waktu dan memajukan implementasi. Dengan ungkapan yang jujur, dia berbicara tentang cinta dan lambat laun mendekati kemenangan. Kantong yang robek akan diganti.",
+  "teks": "優秀なデザイナーは、需要を考えて、新しい銀の食器を作りました。展示では、安全な材料を用いました。真剣な態度で全ての仕事を終え、賞を取りました。期限に間に合うよう、手間をかけて新しい機械を導入しました。展示会の袋が破れたときは、すぐに取り替えました。素直な表現で気持ちを語り、次第に勝利に近づきました。",
+  "arti": "Desainer yang unggul memikirkan permintaan dan membuat peralatan makan perak baru. Dalam pameran, ia memakai bahan yang aman. Dengan sikap sungguh-sungguh ia menyelesaikan semua pekerjaan dan meraih penghargaan. Agar sempat sebelum tenggat, ia meluangkan waktu dan usaha untuk memasang mesin baru. Saat kantong pameran robek, ia segera menggantinya. Dengan ungkapan jujur ia menyampaikan perasaan dan perlahan mendekati kemenangan.",
   "kata": [
    "優秀",
-   "デザイン",
    "需要",
    "銀",
    "用いる",
@@ -18,64 +17,62 @@
    "期限",
    "手間",
    "導入",
+   "破れる",
+   "取り替える",
    "素直",
    "表現",
-   "愛",
    "次第に",
-   "勝利",
-   "破れる",
-   "取り替える"
+   "勝利"
   ],
   "soal": [
    {
-    "t": "デザイナーが使ったものは何ですか。",
+    "t": "デザイナーは何を作りましたか。",
     "p": [
-     "新しい銀の食器",
-     "絹の布",
-     "町の地図",
-     "高い木"
+     "銀の食器",
+     "木の机",
+     "紙の袋",
+     "布の服"
     ],
     "b": 0,
-    "j": "本文に「新しい銀の食器を用いました」とあります。"
+    "j": "本文に「新しい銀の食器を作りました」とあります。"
    },
    {
-    "t": "まじめな態度で何を得ましたか。",
+    "t": "デザイナーは仕事のあと何を取りましたか。",
     "p": [
-     "昇給",
      "賞",
-     "家",
-     "休暇"
-    ],
-    "b": 1,
-    "j": "本文に「真剣な態度で...賞を取りました」とあります。"
-   },
-   {
-    "t": "何を取りかえますか。",
-    "p": [
-     "やぶれた袋",
-     "古い機械",
-     "ドア",
-     "くつ"
+     "休み",
+     "免許",
+     "お金"
     ],
     "b": 0,
-    "j": "本文に「破れた袋は取り替えます」とあります。"
+    "j": "本文に「全ての仕事を終え、賞を取りました」とあります。"
+   },
+   {
+    "t": "袋が破れたとき、どうしましたか。",
+    "p": [
+     "すぐに取り替えた",
+     "そのまま使った",
+     "捨てなかった",
+     "だれかに頼んだ"
+    ],
+    "b": 0,
+    "j": "本文に「すぐに取り替えました」とあります。"
    }
   ]
  },
  {
   "hari": 12,
   "judul": "のうかの きじ",
-  "teks": "農家の記事を読みました。豆の品質を改善して、食材の消化にも良い影響を及ぼします。職場では、国籍が違っても、礼儀と対話が大切です。間違いが始まりの要因になることもあります。日程を決めて、自立に挑戦します。沖の灯を見ながら、ベンチで休みました。",
-  "arti": "Saya membaca artikel tentang petani. Dengan memperbaiki kualitas kacang, itu juga berdampak baik pada pencernaan bahan makanan. Di tempat kerja, meski kewarganegaraan berbeda, sopan santun dan dialog itu penting. Kesalahan bisa menjadi faktor awal masalah. Saya menentukan jadwal dan menantang diri untuk mandiri. Sambil melihat lampu di laut lepas, saya beristirahat di bangku.",
+  "teks": "農家の記事を読みました。農家の人は、豆の品質を改善するために、必死に挑戦しています。職場では、国籍が違っても、礼儀と対話が大切です。間違いが新しい始まりの要因になることもあります。選挙の日程が決まった日、沖の海を見ながらベンチで休みました。",
+  "arti": "Saya membaca artikel tentang petani. Para petani berjuang mati-matian menantang diri untuk meningkatkan kualitas kacang. Di tempat kerja, meski kewarganegaraan berbeda, sopan santun dan dialog itu penting. Kesalahan kadang menjadi faktor awal yang baru. Pada hari jadwal pemilu ditetapkan, saya beristirahat di bangku sambil memandang laut lepas.",
   "kata": [
    "農家",
    "記事",
    "豆",
    "品質",
    "改善",
-   "食材",
-   "消化",
-   "及ぼす",
+   "必死",
+   "挑戦",
    "職場",
    "国籍",
    "礼儀",
@@ -83,43 +80,41 @@
    "間違い",
    "始まり",
    "要因",
+   "選挙",
    "日程",
-   "自立",
-   "挑戦",
    "沖",
-   "灯",
    "ベンチ"
   ],
   "soal": [
    {
-    "t": "農家は何を改良しましたか。",
+    "t": "農家の人は何のために挑戦していますか。",
     "p": [
-     "豆の品質",
-     "米の値段",
-     "農具",
-     "家"
+     "豆の品質を改善するため",
+     "店を開くため",
+     "旅行のため",
+     "試験のため"
     ],
     "b": 0,
-    "j": "本文に「豆の品質を改善して」とあります。"
+    "j": "本文に「豆の品質を改善するために、必死に挑戦しています」とあります。"
    },
    {
-    "t": "国籍がちがっても職場で大切なことは何ですか。",
+    "t": "職場で大切なことは何ですか。",
     "p": [
-     "高い給料",
      "礼儀と対話",
-     "勤務時間",
-     "制服"
+     "お金",
+     "年齢",
+     "国籍"
     ],
-    "b": 1,
+    "b": 0,
     "j": "本文に「礼儀と対話が大切です」とあります。"
    },
    {
-    "t": "筆者はどこで休みましたか。",
+    "t": "「わたし」はどこで休みましたか。",
     "p": [
      "ベンチ",
-     "喫茶店",
-     "船",
-     "駅"
+     "駅",
+     "店",
+     "家"
     ],
     "b": 0,
     "j": "本文に「ベンチで休みました」とあります。"
@@ -129,68 +124,66 @@
  {
   "hari": 13,
   "judul": "あたらしい がっき",
-  "teks": "新しい学期に、花見に行きました。満員の電車で、機嫌が悪いパイロットの話を聞きました。必ずしも、全員が満足とは限りません。物価が上がって、チーズを買うのも大変です。手術を勧められましたが、万一のため、我慢して、内容を確かめました。まさに、知恵と誇りの問題です。",
-  "arti": "Pada semester baru, saya pergi melihat bunga sakura. Di kereta yang penuh sesak, saya mendengar cerita tentang pilot yang suasana hatinya buruk. Belum tentu semua orang puas. Harga barang naik, dan membeli keju pun berat. Saya dianjurkan operasi, tapi kalau-kalau ada apa-apa, saya menahan diri dan memastikan isinya. Ini benar-benar soal kebijaksanaan dan kebanggaan.",
+  "teks": "新しい学期が始まり、花見に行きました。満員の電車で、パイロットの友人が仕事の誇りを語りました。物価が上がって、チーズを買うのも大変だそうです。母は手術を勧められましたが、万一のため、我慢して内容をよく確かめました。まさに、知恵が必要な時です。",
+  "arti": "Semester baru dimulai dan saya pergi melihat bunga sakura. Di kereta yang penuh sesak, teman saya yang pilot menceritakan kebanggaannya pada pekerjaannya. Katanya, harga naik sehingga membeli keju pun sulit. Ibu dianjurkan operasi, tetapi untuk berjaga-jaga ia menahan diri dan memeriksa isinya dengan baik. Inilah saatnya yang membutuhkan kebijaksanaan.",
   "kata": [
    "学期",
    "花見",
    "満員",
-   "機嫌",
    "パイロット",
-   "必ずしも",
+   "誇り",
+   "語る",
    "物価",
    "チーズ",
-   "大変",
    "手術",
    "勧める",
    "万一",
    "我慢",
    "内容",
    "まさに",
-   "知恵",
-   "誇り"
+   "知恵"
   ],
   "soal": [
    {
-    "t": "新学期にどこへ行きましたか。",
+    "t": "電車はどうでしたか。",
     "p": [
-     "桜を見に行った",
-     "空港へ行った",
-     "病院へ行った",
-     "海へ行った"
+     "満員だった",
+     "空いていた",
+     "止まっていた",
+     "新しかった"
     ],
     "b": 0,
-    "j": "本文に「花見に行きました」とあります。"
+    "j": "本文に「満員の電車で」とあります。"
    },
    {
-    "t": "チーズを買うのが重く感じるのはなぜですか。",
-    "p": [
-     "物価が上がったから",
-     "店が閉まっているから",
-     "味が悪いから",
-     "遠いから"
-    ],
-    "b": 0,
-    "j": "本文に「物価が上がって、チーズを買うのも大変です」とあります。"
-   },
-   {
-    "t": "筆者はどうするようにすすめられましたか。",
+    "t": "母は何を勧められましたか。",
     "p": [
      "手術",
-     "仕事をやめる",
+     "旅行",
      "引っ越し",
-     "旅行"
+     "仕事"
     ],
     "b": 0,
-    "j": "本文に「手術を勧められました」とあります。"
+    "j": "本文に「母は手術を勧められましたが」とあります。"
+   },
+   {
+    "t": "今は何が必要な時ですか。",
+    "p": [
+     "知恵",
+     "お金",
+     "時間",
+     "天気"
+    ],
+    "b": 0,
+    "j": "本文に「知恵が必要な時です」とあります。"
    }
   ]
  },
  {
   "hari": 14,
   "judul": "ふうふの いえ",
-  "teks": "温暖な地区で、夫婦が新しい家を見に行きました。間取りが豊かで、分割払いもできます。医師の友人が、クリスマスのお祝いに来て、劇の記録を見て、興奮しました。インタビューの原因は、頑固な出会いでした。常識を復習して、解決策を探します。",
-  "arti": "Di wilayah yang hangat, pasangan suami istri pergi melihat rumah baru. Tata ruangannya lapang dan pembayaran bisa dicicil. Teman yang seorang dokter datang untuk perayaan Natal, melihat rekaman drama, dan bersemangat. Penyebab wawancara itu adalah pertemuan yang keras kepala. Saya mengulang akal sehat dan mencari solusi.",
+  "teks": "温暖な地区で、夫婦が新しい家を見に行きました。間取りが豊かで、分割払いもできます。夫婦の出会いはクリスマスの劇でした。医師の友人は、その記録を見て興奮しました。友人は頑固ですが、常識を復習して、原因を調べ、解決策を探します。",
+  "arti": "Di kawasan yang beriklim hangat, sepasang suami istri pergi melihat rumah baru. Denah ruangannya lega dan bisa dicicil. Pertemuan pasangan itu terjadi dalam drama Natal. Teman mereka yang seorang dokter melihat rekamannya dan bersemangat. Teman itu keras kepala, tetapi ia mengulang pengetahuan umum, menyelidiki penyebab, dan mencari solusi.",
   "kata": [
    "温暖",
    "地区",
@@ -198,136 +191,129 @@
    "間取り",
    "豊か",
    "分割払い",
+   "出会い",
+   "クリスマス",
+   "劇",
    "医師",
    "友人",
-   "クリスマス",
-   "祝い",
-   "劇",
    "記録",
    "興奮",
-   "インタビュー",
-   "原因",
    "頑固",
-   "出会い",
    "常識",
    "復習",
+   "原因",
    "解決策"
   ],
   "soal": [
    {
-    "t": "新しい家を見に行ったのはだれですか。",
+    "t": "夫婦は何を見に行きましたか。",
     "p": [
-     "夫婦",
-     "医者",
-     "同級生",
-     "先生"
+     "新しい家",
+     "劇",
+     "病院",
+     "学校"
     ],
     "b": 0,
     "j": "本文に「夫婦が新しい家を見に行きました」とあります。"
    },
    {
-    "t": "家の支払いはどうできますか。",
+    "t": "夫婦の出会いはいつ、どこでしたか。",
     "p": [
-     "分割払い",
-     "物々交換",
-     "無利子の借金",
-     "頭金だけ"
+     "クリスマスの劇",
+     "夏の祭り",
+     "会社",
+     "電車"
     ],
     "b": 0,
-    "j": "本文に「分割払いもできます」とあります。"
+    "j": "本文に「出会いはクリスマスの劇でした」とあります。"
    },
    {
-    "t": "医者の友だちは何のために来ましたか。",
+    "t": "医師の友人はどうなりましたか。",
     "p": [
-     "クリスマスのお祝い",
-     "結婚式",
-     "相談",
-     "会議"
+     "興奮した",
+     "眠った",
+     "怒った",
+     "帰った"
     ],
     "b": 0,
-    "j": "本文に「クリスマスのお祝いに来て」とあります。"
+    "j": "本文に「記録を見て興奮しました」とあります。"
    }
   ]
  },
  {
   "hari": 15,
   "judul": "きゅうじつの はこび",
-  "teks": "休日に、不足している物を、トラックで運びました。暮らしの中で、信仰が心臓のように、大切だと決心しました。冷静に、複雑な問題の表面を、見直しました。熱心に働いて、社会に貢献することが可能です。不合格の知らせを聞いても、やはり、否定しません。犬が吠えて、頬が赤くなりました。",
-  "arti": "Pada hari libur, saya mengangkut barang yang kurang dengan truk. Dalam kehidupan sehari-hari, saya bertekad bahwa kepercayaan itu penting seperti jantung. Dengan tenang, saya meninjau ulang permukaan masalah yang rumit. Dengan bekerja tekun, kita mungkin bisa berkontribusi pada masyarakat. Meski mendengar kabar tidak lulus, ternyata saya tidak menyangkalnya. Anjing menggonggong dan pipi saya memerah.",
+  "teks": "休日に、不足している物をトラックで運びました。暮らしを守る仕事は、社会に貢献することが可能です。熱心に働く友人は、不合格の知らせを聞いても、冷静でした。複雑な問題の表面を見直し、病気を防ぐ決心をしました。やはり心臓が大切です。",
+  "arti": "Di hari libur, saya mengangkut barang yang kurang dengan truk. Pekerjaan yang menjaga kehidupan memungkinkan kita berkontribusi pada masyarakat. Teman yang bekerja dengan giat tetap tenang meski mendengar kabar tidak lulus. Ia meninjau ulang permukaan masalah yang rumit dan memutuskan mencegah penyakit. Memang jantung itu penting.",
   "kata": [
    "休日",
    "不足",
    "トラック",
    "暮らし",
-   "信仰",
-   "心臓",
-   "決心",
+   "貢献",
+   "可能",
+   "熱心",
+   "不合格",
+   "知らせ",
    "冷静",
    "複雑",
    "表面",
-   "熱心",
-   "貢献",
-   "可能",
-   "不合格",
-   "知らせ",
+   "防ぐ",
+   "決心",
    "やはり",
-   "否定",
-   "吠える",
-   "頬"
+   "心臓"
   ],
   "soal": [
    {
-    "t": "トラックで運んだものは何ですか。",
+    "t": "休日に何を運びましたか。",
     "p": [
-     "足りない品物",
-     "食べ物",
+     "不足している物",
      "家具",
+     "友人",
      "動物"
     ],
     "b": 0,
-    "j": "本文に「不足している物を、トラックで運びました」とあります。"
+    "j": "本文に「不足している物をトラックで運びました」とあります。"
    },
    {
-    "t": "信頼はどのようにたとえられていますか。",
+    "t": "友人は不合格の知らせを聞いてどうでしたか。",
     "p": [
-     "心臓のように大切",
-     "役に立たない",
-     "おそろしい",
-     "なぞのように複雑"
-    ],
-    "b": 0,
-    "j": "本文に「信仰が心臓のように、大切だと」とあります。"
-   },
-   {
-    "t": "不合格の知らせに筆者はどうしましたか。",
-    "p": [
-     "否定しなかった",
-     "おこった",
+     "冷静だった",
      "泣いた",
-     "無視した"
+     "怒った",
+     "笑った"
     ],
     "b": 0,
-    "j": "本文に「やはり、否定しません」とあります。"
+    "j": "本文に「不合格の知らせを聞いても、冷静でした」とあります。"
+   },
+   {
+    "t": "最後に何が大切だと言っていますか。",
+    "p": [
+     "心臓",
+     "お金",
+     "時間",
+     "友人"
+    ],
+    "b": 0,
+    "j": "本文に「やはり心臓が大切です」とあります。"
    }
   ]
  },
  {
   "hari": 16,
   "judul": "もうしょの ゆうべ",
-  "teks": "猛暑の夕べ、昼食に野菜を炒めました。食感が良くて、貴重な味です。今後、貯金して、図書の勉強をします。厳しい分野ですが、勇気を出して、順番にトレーニングを続けます。組合の技術のレベルは高く、退職した人も尊敬されています。薬が効いて、腰が楽になりました。",
-  "arti": "Pada sore yang sangat terik, saya menumis sayur untuk makan siang. Teksturnya enak dan rasanya berharga. Mulai sekarang, saya akan menabung dan belajar buku. Bidangnya ketat, tapi saya memberanikan diri dan melanjutkan latihan secara bergiliran. Tingkat teknik di asosiasi tinggi, dan orang yang pensiun pun dihormati. Obatnya manjur, dan pinggang saya jadi lebih nyaman.",
+  "teks": "猛暑の夕べ、野菜を炒めて夕食を作りました。食感が良くて、貴重な味でした。今後は貯金して、新しい分野の勉強をするつもりです。厳しい世界ですが、勇気を出して、順番にトレーニングを続けます。組合の技術のレベルは高く、退職した人も尊敬されています。薬が効いて、腰も楽になりました。",
+  "arti": "Pada sore yang sangat panas, saya menumis sayuran dan membuat makan malam. Teksturnya enak dan rasanya langka. Ke depannya saya berencana menabung dan belajar bidang baru. Dunianya keras, tetapi saya akan berani dan melanjutkan latihan satu per satu. Tingkat teknik serikat tinggi, dan orang yang sudah pensiun pun dihormati. Obatnya manjur dan pinggang saya jadi enak.",
   "kata": [
    "猛暑",
    "夕べ",
-   "昼食",
    "炒める",
    "食感",
    "貴重",
    "今後",
    "貯金",
-   "図書",
-   "厳しい",
    "分野",
+   "厳しい",
    "勇気",
    "順番",
    "トレーニング",
@@ -341,37 +327,37 @@
   ],
   "soal": [
    {
-    "t": "昼ごはんに何をいためましたか。",
+    "t": "夕べ、何を作りましたか。",
     "p": [
-     "野菜",
-     "肉",
-     "たまご",
-     "ご飯"
+     "野菜を炒めた夕食",
+     "ケーキ",
+     "スープだけ",
+     "おにぎり"
     ],
     "b": 0,
-    "j": "本文に「昼食に野菜を炒めました」とあります。"
+    "j": "本文に「野菜を炒めて夕食を作りました」とあります。"
    },
    {
-    "t": "筆者はこれから何をしますか。",
+    "t": "今後、何をするつもりですか。",
     "p": [
      "貯金して勉強する",
+     "旅行に行く",
      "仕事をやめる",
-     "町をかわる",
-     "店を開く"
+     "引っ越す"
     ],
     "b": 0,
-    "j": "本文に「今後、貯金して、図書の勉強をします」とあります。"
+    "j": "本文に「貯金して、新しい分野の勉強をするつもりです」とあります。"
    },
    {
-    "t": "薬のおかげで楽になったのはどこですか。",
+    "t": "薬が効いてどうなりましたか。",
     "p": [
-     "腰",
-     "頭",
-     "目",
-     "手"
+     "腰が楽になった",
+     "熱が出た",
+     "眠くなった",
+     "頭が痛くなった"
     ],
     "b": 0,
-    "j": "本文に「薬が効いて、腰が楽になりました」とあります。"
+    "j": "本文に「薬が効いて、腰も楽になりました」とあります。"
    }
   ]
  }

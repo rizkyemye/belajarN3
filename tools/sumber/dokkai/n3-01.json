@@ -2,16 +2,14 @@
  {
   "hari": 1,
   "judul": "あたらしい かいしゃ",
-  "teks": "新しい会社に就いた兄は、毎日、睡眠が足りないと言います。大半の社員は、同じ立場で、協力して働いています。性格はまじめですが、問題が起こる場合を恐れています。病気の予防のため、年間の診断を受けます。決まりでは、服装は自由で、出発の時間だけ、話し合って決めます。",
-  "arti": "Kakak yang baru bekerja di perusahaan baru bilang setiap hari kurang tidur. Sebagian besar karyawan berada di posisi yang sama dan bekerja sama. Wataknya serius, tetapi dia takut kalau masalah terjadi. Untuk mencegah penyakit, dia menjalani pemeriksaan tahunan. Menurut aturan, pakaian bebas, dan hanya jam keberangkatan yang diputuskan lewat diskusi.",
+  "teks": "新しい会社で働き始めた兄は、毎日睡眠が足りないと言います。大半の社員は同じ立場で協力して働いています。兄は性格がまじめで、失敗する場合を恐れています。会社では病気の予防のため、年間に一度診断を受けます。決まりでは服装は自由ですが、出発の時間は話し合って決めます。",
+  "arti": "Kakak saya yang mulai bekerja di perusahaan baru bilang kurang tidur setiap hari. Sebagian besar karyawan berada di posisi yang sama dan bekerja sama. Kakak berkepribadian serius dan takut jika terjadi kegagalan. Di perusahaan, untuk mencegah penyakit, setahun sekali ada pemeriksaan diagnosis. Menurut aturan, pakaian bebas, tetapi waktu berangkat diputuskan lewat diskusi.",
   "kata": [
-   "就く",
    "睡眠",
    "大半",
    "立場",
    "協力",
    "性格",
-   "起こる",
    "場合",
    "恐れる",
    "予防",
@@ -24,105 +22,104 @@
   ],
   "soal": [
    {
-    "t": "姉に足りないものは何ですか。",
+    "t": "兄は毎日どうだと言いましたか。",
     "p": [
-     "お金",
-     "睡眠",
-     "友だち",
-     "休み"
+     "睡眠が足りない",
+     "よく眠れる",
+     "食べすぎる",
+     "暇だ"
     ],
-    "b": 1,
-    "j": "本文に「睡眠が足りないと言います」とあります。"
+    "b": 0,
+    "j": "本文に「毎日睡眠が足りないと言います」とあります。"
    },
    {
-    "t": "社員の多くはどんな状態ですか。",
+    "t": "会社では何のために診断を受けますか。",
     "p": [
-     "一人ずつ働いている",
-     "同じ立場で協力して働いている",
-     "よく転職する",
-     "早く帰る"
+     "病気の予防",
+     "旅行",
+     "試験",
+     "給料"
     ],
-    "b": 1,
-    "j": "本文に「同じ立場で、協力して働いています」とあります。"
+    "b": 0,
+    "j": "本文に「病気の予防のため」とあります。"
    },
    {
-    "t": "話し合いで決まったことは何ですか。",
+    "t": "出発の時間はどうやって決めますか。",
     "p": [
-     "服装",
-     "給料",
-     "出発の時刻",
-     "休暇"
+     "話し合って決める",
+     "社長が決める",
+     "くじで決める",
+     "毎日変わる"
     ],
-    "b": 2,
-    "j": "本文に「出発の時間だけ、話し合って決めます」とあります。"
+    "b": 0,
+    "j": "本文に「出発の時間は話し合って決めます」とあります。"
    }
   ]
  },
  {
   "hari": 2,
   "judul": "このごろの わたし",
-  "teks": "近頃、肩こりがひどくて、外出を避けています。周囲の人は、商売の経営について、新しい要求を出しました。わたしは、決意を抱いて、能力を発揮したいです。夢が叶うように祈ります。天気予報を見て、傘を持ちます。食器を洗い、紙幣を数えて、退屈な毎日です。",
-  "arti": "Akhir-akhir ini pegal bahu saya parah, jadi saya menghindari keluar rumah. Orang-orang di sekitar mengajukan permintaan baru soal pengelolaan usaha dagang. Saya menyimpan tekad dan ingin menunjukkan kemampuan. Saya berdoa agar mimpi terwujud. Saya melihat prakiraan cuaca dan membawa payung. Saya mencuci peralatan makan dan menghitung uang kertas; hari-hari yang membosankan.",
+  "teks": "近頃、肩こりがひどくて、外出を避けています。予報では雨なので、家で食器を洗い、紙幣を数えて、退屈な一日になりそうです。周囲の人は商売の経営が大変だと言いますが、わたしは決意を抱いて、自分の力を発揮したいです。夢が叶うように祈ります。",
+  "arti": "Akhir-akhir ini pegal bahu saya parah, jadi saya menghindari keluar rumah. Menurut ramalan akan hujan, jadi saya mencuci peralatan makan dan menghitung uang kertas di rumah, dan hari ini tampaknya membosankan. Orang di sekitar bilang mengelola dagang itu sulit, tetapi saya memeluk tekad dan ingin menunjukkan kemampuan saya. Saya berdoa agar mimpi saya terwujud.",
   "kata": [
    "近頃",
    "肩こり",
    "外出",
    "避ける",
+   "予報",
+   "食器",
+   "紙幣",
+   "退屈",
    "周囲",
    "商売",
    "経営",
-   "要求",
    "決意",
    "抱く",
    "発揮",
    "叶う",
-   "祈る",
-   "予報",
-   "食器",
-   "紙幣",
-   "退屈"
+   "祈る"
   ],
   "soal": [
    {
-    "t": "どうして外出を避けていますか。",
+    "t": "「わたし」はなぜ外出を避けていますか。",
     "p": [
-     "天気が悪いから",
-     "肩のこりがひどいから",
+     "肩こりがひどいから",
+     "雨がきらいだから",
      "お金がないから",
-     "人がこわいから"
+     "仕事が忙しいから"
     ],
-    "b": 1,
+    "b": 0,
     "j": "本文に「肩こりがひどくて、外出を避けています」とあります。"
    },
    {
-    "t": "周りの人が出したものは何ですか。",
-    "p": [
-     "経営についての新しい要望",
-     "食事のさそい",
-     "訴え",
-     "贈り物"
-    ],
-    "b": 0,
-    "j": "本文に「経営について、新しい要求を出しました」とあります。"
-   },
-   {
-    "t": "毎日何をしていますか。",
+    "t": "家で何をしますか。",
     "p": [
      "食器を洗い、紙幣を数える",
-     "運動する",
-     "小説を書く",
-     "語学を勉強する"
+     "映画を見る",
+     "友達に会う",
+     "料理を習う"
     ],
     "b": 0,
     "j": "本文に「食器を洗い、紙幣を数えて」とあります。"
+   },
+   {
+    "t": "「わたし」は何を祈りますか。",
+    "p": [
+     "夢が叶うこと",
+     "雨がやむこと",
+     "肩こりが増えること",
+     "仕事が休みになること"
+    ],
+    "b": 0,
+    "j": "本文に「夢が叶うように祈ります」とあります。"
    }
   ]
  },
  {
   "hari": 3,
   "judul": "しんぶんの きじ",
-  "teks": "新聞に、火災の記事が出ました。乗客の死亡は、なく、建設会社の人が活躍しました。災害を弱めるため、党の人たちは、延期を決めました。わたしは、その意見に同感です。論文では、仮説を比較して、喜びを高めます。ドラマの主人公は、けちで、逮捕されました。",
-  "arti": "Di koran muncul artikel tentang kebakaran. Tidak ada penumpang yang meninggal, dan orang dari perusahaan konstruksi berperan aktif. Untuk melemahkan dampak bencana, anggota partai memutuskan penundaan. Saya setuju dengan pendapat itu. Dalam makalah, hipotesis dibandingkan untuk meningkatkan kegembiraan. Tokoh utama drama itu pelit dan ditangkap.",
+  "teks": "新聞に、火災の記事が出ました。乗客に死亡した人はなく、建設会社の人が活躍して、みんなを助けました。災害の被害を弱めるため、党の人たちは会議の延期を決めました。わたしはその意見に同感です。大学の論文では、二つの仮説を比較して、人々の喜びを高める方法を考えます。",
+  "arti": "Di surat kabar muncul artikel tentang kebakaran. Tidak ada penumpang yang meninggal, dan orang dari perusahaan konstruksi berperan aktif menolong semua orang. Untuk melemahkan dampak bencana, orang-orang partai memutuskan menunda rapat. Saya sependapat dengan pendapat itu. Dalam makalah universitas, dua hipotesis dibandingkan untuk memikirkan cara meningkatkan kegembiraan orang.",
   "kata": [
    "新聞",
    "火災",
@@ -139,52 +136,49 @@
    "仮説",
    "比較",
    "喜び",
-   "高める",
-   "ドラマ",
-   "けち",
-   "逮捕"
+   "高める"
   ],
   "soal": [
    {
-    "t": "新聞の記事は何についてですか。",
+    "t": "火災で死亡した人はいましたか。",
     "p": [
-     "火事",
-     "地震",
-     "選挙",
-     "スポーツ"
+     "いなかった",
+     "一人いた",
+     "たくさんいた",
+     "分からない"
     ],
     "b": 0,
-    "j": "本文に「火災の記事が出ました」とあります。"
+    "j": "本文に「乗客に死亡した人はなく」とあります。"
    },
    {
-    "t": "党員は何を決めましたか。",
+    "t": "党の人たちは何を決めましたか。",
     "p": [
-     "建設",
-     "延期",
-     "逮捕",
-     "選挙"
+     "会議の延期",
+     "新しい法律",
+     "旅行",
+     "引っ越し"
     ],
-    "b": 1,
-    "j": "本文に「延期を決めました」とあります。"
+    "b": 0,
+    "j": "本文に「会議の延期を決めました」とあります。"
    },
    {
-    "t": "論文では何を比べていますか。",
+    "t": "論文では何をしますか。",
     "p": [
-     "値段",
-     "仮説",
-     "選手",
-     "都市"
+     "二つの仮説を比較する",
+     "料理を作る",
+     "新聞を売る",
+     "絵をかく"
     ],
-    "b": 1,
-    "j": "本文に「仮説を比較して」とあります。"
+    "b": 0,
+    "j": "本文に「二つの仮説を比較して」とあります。"
    }
   ]
  },
  {
   "hari": 4,
   "judul": "こきょうの やま",
-  "teks": "故郷の山で、登山の事故がありました。婦人は、基礎の手順を守らなかったと訴えました。食料を積んで、手伝いに行きました。蒸し暑い日で、寝室の洗濯物は乾きません。負けの気持ちを、感情で通じて、最高の友だちになりました。哲学の本の思想を、追います。",
-  "arti": "Di gunung kampung halaman terjadi kecelakaan pendakian. Seorang wanita menuntut bahwa prosedur dasar tidak dipatuhi. Saya memuat bahan makanan dan pergi membantu. Hari itu panas lembap, jadi cucian di kamar tidur tidak kering. Perasaan kalah itu tersampaikan lewat emosi, dan kami menjadi sahabat terbaik. Saya mengejar pemikiran dalam buku filsafat.",
+  "teks": "故郷の山で登山の事故がありました。ある婦人は、基礎の手順を守らなかったと訴えました。わたしは食料を積んで、手伝いに行きました。蒸し暑い日で、寝室の洗濯物は乾きません。負けた気持ちが感情に出ましたが、話が通じて、最高の友だちになりました。夜は哲学の本で、思想を追います。",
+  "arti": "Terjadi kecelakaan pendakian di gunung kampung halaman. Seorang wanita mengadu bahwa mereka tidak mengikuti prosedur dasar. Saya memuat makanan dan pergi membantu. Hari itu panas dan lembap, sehingga cucian di kamar tidur tidak kering. Perasaan kalah terlihat dalam emosi, tetapi kami saling mengerti dan menjadi teman terbaik. Malam hari saya mengikuti pemikiran dalam buku filsafat.",
   "kata": [
    "故郷",
    "登山",
@@ -209,52 +203,51 @@
   ],
   "soal": [
    {
-    "t": "ふるさとの山で何がありましたか。",
+    "t": "故郷の山で何がありましたか。",
     "p": [
-     "山火事",
-     "登山事故",
-     "がけくずれ",
-     "どろぼう"
-    ],
-    "b": 1,
-    "j": "本文に「登山の事故がありました」とあります。"
-   },
-   {
-    "t": "女の人は何と言いましたか。",
-    "p": [
-     "基本の手順が守られていない",
-     "暑すぎる",
-     "お弁当が足りない",
-     "道をまちがえた"
+     "登山の事故",
+     "お祭り",
+     "火事",
+     "試合"
     ],
     "b": 0,
-    "j": "本文に「基礎の手順を守らなかったと訴えました」とあります。"
+    "j": "本文に「故郷の山で登山の事故がありました」とあります。"
    },
    {
-    "t": "どうして寝室の洗濯物はかわきませんか。",
+    "t": "洗濯物が乾かないのはなぜですか。",
     "p": [
-     "日が当たらないから",
-     "暑くてじめじめしているから",
-     "大雨だから",
-     "機械がこわれたから"
+     "蒸し暑い日だから",
+     "雪だから",
+     "風が強いから",
+     "寝室がないから"
     ],
-    "b": 1,
+    "b": 0,
     "j": "本文に「蒸し暑い日で、寝室の洗濯物は乾きません」とあります。"
+   },
+   {
+    "t": "最後に二人はどうなりましたか。",
+    "p": [
+     "最高の友だちになった",
+     "けんかをした",
+     "別れた",
+     "会わなくなった"
+    ],
+    "b": 0,
+    "j": "本文に「最高の友だちになりました」とあります。"
    }
   ]
  },
  {
   "hari": 5,
   "judul": "せいじんしき",
-  "teks": "先日、成人式に出席しました。旅先で撮った写真の眺めは、様々でした。日差しが強くて、腹が痛くなりました。履歴書の科目を、暗記しました。出版された本の章に、愛情と平等の説が書いてあります。手品の禁止の説明を、解説で読みました。",
-  "arti": "Beberapa hari lalu, saya menghadiri upacara kedewasaan. Pemandangan pada foto yang diambil di tempat tujuan perjalanan beraneka ragam. Sinar mataharinya kuat dan perut saya jadi sakit. Saya menghafal mata pelajaran di daftar riwayat hidup. Di bab buku terbitan itu tertulis teori tentang kasih sayang dan kesetaraan. Saya membaca penjelasan larangan sulap dalam komentarnya.",
+  "teks": "先日、成人式に出席しました。式の後、旅先の眺めを見に行きましたが、日差しが強くて腹が痛くなりました。帰って、履歴書に書く科目を暗記しました。出版された本の章に、愛情と平等についての説が書いてあります。思春期の弟は手品が好きで、様々な技を見せてくれました。",
+  "arti": "Beberapa hari lalu saya menghadiri upacara kedewasaan. Setelah upacara, saya pergi melihat pemandangan di tempat tujuan perjalanan, tetapi sinar matahari kuat dan perut saya sakit. Pulang ke rumah, saya menghafal mata pelajaran yang akan ditulis di CV. Dalam satu bab buku terbitan, tertulis teori tentang kasih sayang dan kesetaraan. Adik saya yang remaja suka sulap dan memperlihatkan berbagai trik.",
   "kata": [
    "先日",
    "成人式",
    "出席",
    "旅先",
    "眺め",
-   "様々",
    "日差し",
    "腹",
    "履歴書",
@@ -265,43 +258,43 @@
    "愛情",
    "平等",
    "説",
+   "思春期",
    "手品",
-   "禁止",
-   "解説"
+   "様々"
   ],
   "soal": [
    {
-    "t": "筆者はどんな行事に出ましたか。",
+    "t": "先日、何に出席しましたか。",
     "p": [
-     "結婚式",
      "成人式",
-     "卒業パーティー",
-     "祭り"
+     "結婚式",
+     "試験",
+     "会議"
     ],
-    "b": 1,
+    "b": 0,
     "j": "本文に「成人式に出席しました」とあります。"
    },
    {
-    "t": "どうしておなかが痛くなりましたか。",
+    "t": "腹が痛くなったのはなぜですか。",
     "p": [
      "日差しが強かったから",
      "食べすぎたから",
      "寒かったから",
-     "頭が痛かったから"
+     "走ったから"
     ],
     "b": 0,
-    "j": "本文に「日差しが強くて、腹が痛くなりました」とあります。"
+    "j": "本文に「日差しが強くて腹が痛くなりました」とあります。"
    },
    {
-    "t": "筆者は何を暗記しましたか。",
+    "t": "弟は何が好きですか。",
     "p": [
-     "町の名前",
-     "教科",
-     "詩",
-     "電話番号"
+     "手品",
+     "野球",
+     "料理",
+     "歌"
     ],
-    "b": 1,
-    "j": "本文に「科目を、暗記しました」とあります。"
+    "b": 0,
+    "j": "本文に「弟は手品が好きで」とあります。"
    }
   ]
  }
