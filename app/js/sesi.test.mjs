@@ -1,0 +1,65 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { bagiSesi, antrianKartu, lulus, kataTes, bukaSalah } from './sesi.mjs';
+
+const kata = (n, day = 1) => Array.from({ length: n }, (_, i) => ({ front: `k${day}-${i}`, day, jenis: 'kotoba' }));
+
+test('bagiSesi: 30 kata jadi 3 sesi isi 10, urutan terjaga', () => {
+  const s = bagiSesi(kata(30));
+  assert.deepEqual(s.map((x) => x.length), [10, 10, 10]);
+  assert.equal(s[1][0].front, 'k1-10');
+});
+test('bagiSesi: kata kurang dari 30 tetap terbagi tanpa sesi kosong yang hilang', () => {
+  const s = bagiSesi(kata(25));
+  assert.deepEqual(s.map((x) => x.length), [10, 10, 5]);
+  assert.equal(bagiSesi([]).length, 3);
+});
+
+test('antrianKartu: semua Ingat -> selesai setelah sebanyak kata', () => {
+  const a = antrianKartu(kata(3));
+  const lihat = [];
+  while (!a.selesai()) { lihat.push(a.sekarang().front); a.jawab(true); }
+  assert.deepEqual(lihat, ['k1-0', 'k1-1', 'k1-2']);
+});
+test('antrianKartu: Lupa diulang sekali di akhir, lupa lagi tidak diulang lagi', () => {
+  const a = antrianKartu(kata(3));
+  a.jawab(false);            // k1-0 lupa -> masuk akhir
+  a.jawab(true); a.jawab(true);
+  assert.equal(a.sekarang().front, 'k1-0');
+  a.jawab(false);            // lupa lagi: tidak diulang lagi
+  assert.ok(a.selesai());
+  assert.deepEqual(a.lupa().sort(), ['k1-0']);
+});
+test('antrianKartu: sisa menghitung kartu yang belum dijawab', () => {
+  const a = antrianKartu(kata(4));
+  assert.equal(a.sisa(), 4);
+  a.jawab(true);
+  assert.equal(a.sisa(), 3);
+});
+
+test('lulus: 14/20 lulus, 13/20 tidak, total 0 tidak', () => {
+  assert.equal(lulus(14, 20), true);
+  assert.equal(lulus(13, 20), false);
+  assert.equal(lulus(0, 0), false);
+});
+
+test('kataTes: Hari 1-2 kosong; Hari 3 = kata Hari 1 dan 2; Hari 5 = Hari 3 dan 4', () => {
+  const per = { 1: kata(2, 1), 2: kata(2, 2), 3: kata(2, 3), 4: kata(2, 4) };
+  const data = { hari: (n) => ({ kotoba: per[n] || [] }) };
+  assert.deepEqual(kataTes(data, 1), []);
+  assert.deepEqual(kataTes(data, 2), []);
+  assert.deepEqual(kataTes(data, 3).map((k) => k.day), [1, 1, 2, 2]);
+  assert.deepEqual([...new Set(kataTes(data, 5).map((k) => k.day))], [3, 4]);
+});
+
+test('bukaSalah: tambah, hapus, simpan di penyimpanan, tahan data rusak', () => {
+  let isi = null;
+  const simpan = { baca: () => isi, tulis: (s) => { isi = s; } };
+  const s = bukaSalah(simpan);
+  s.tambah('猫'); s.tambah('猫'); s.tambah('犬');
+  assert.deepEqual(bukaSalah(simpan).daftar().sort(), ['犬', '猫']);
+  s.hapus('猫');
+  assert.deepEqual(bukaSalah(simpan).daftar(), ['犬']);
+  isi = '{rusak';
+  assert.deepEqual(bukaSalah(simpan).daftar(), []);
+});
