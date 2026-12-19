@@ -9,7 +9,9 @@ import { bukaLembar, isiPanel } from './lembar-hari.mjs';
 import { mulaiAlur } from './layar-alur.mjs';
 import { bukaSalah } from './sesi.mjs';
 import { bukaSinkron } from './sinkron.mjs';
-import { renderPustaka, renderLatihan, renderProfil } from './layar-lain.mjs';
+import { renderLatihan, renderProfil } from './layar-lain.mjs';
+import { renderPustaka } from './pustaka.mjs';
+import { wajibHari } from './layar-peta.mjs';
 
 const app = document.getElementById('app');
 const baca = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
@@ -98,10 +100,29 @@ function render() {
   if (!data) return;
   const layar = (location.hash || '#peta').slice(1);
   const isi = rangka(NAV.some(([h]) => h === layar) ? layar : 'peta');
-  if (layar === 'pustaka') return renderPustaka(isi, { level });
-  if (layar === 'latihan') return renderLatihan(isi);
+  const hariBuka = Math.max(0, Math.min(data.jumlahHari, nomorHari(mulai, hariEfektifTeks())));
+  if (layar === 'pustaka') return renderPustaka(isi, { data, sampai: hariBuka });
+  if (layar === 'latihan') {
+    return renderLatihan(isi, {
+      sampai: hariBuka, jumlahSalah: salah.daftar().length,
+      bahan: (jenis, h) => {
+        const kotoba = (n) => data.hari(n).kotoba;
+        if (jenis === 'salah') { const s = new Set(salah.daftar()); return data.semua.filter((k) => s.has(k.front)); }
+        if (jenis === 'hari') return kotoba(h);
+        return Array.from({ length: hariBuka }, (_, i) => kotoba(i + 1)).flat();
+      },
+      mulaiLatihan: async (latihan) => {
+        suara.bukaKunci();
+        await mulaiAlur(app, { latihan, data, progres, jumlahHari: data.jumlahHari, suara, gerak: bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() }), salah });
+        render();
+      },
+    });
+  }
   if (layar === 'profil') {
+    let hariBeres = 0, kata = 0;
+    for (let h = 1; h <= data.jumlahHari; h++) if (progres.hariBeres(h, wajibHari(data, h))) { hariBeres++; kata += data.hari(h).kotoba.length; }
     return renderProfil(isi, {
+      statistik: { hariBeres, kata, salah: salah.daftar().length },
       level, pengguna, suaraAktif: suaraAktif(), kurangiGerak: kurangiGerak(),
       sinkron: statusSinkron, masukHref: '../fitur/login.html?kembali=' + encodeURIComponent(location.pathname + location.search),
       keluar: () => (window.N3Keluar ? window.N3Keluar() : undefined),
