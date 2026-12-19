@@ -2,411 +2,372 @@
  {
   "hari": 35,
   "judul": "うみの ちかくの いずみ",
-  "teks": "事前に行き先を決めて、本人と海岸へ行きました。霜の朝は温度が低く、疲れが溜まります。泉の水は食物にも良く、お得です。通訳の人は、数字の違いに気配りをして、演技の予選を助けました。丸い翼の発明は、決して厄介ではありません。症状が出たら、クリームを使います。",
-  "arti": "Setelah menentukan tujuan sebelumnya, saya pergi ke pantai bersama orangnya. Pada pagi berembun beku suhu rendah dan kelelahan menumpuk. Air mata air baik bagi makanan dan menguntungkan. Penerjemah memperhatikan perbedaan angka dan membantu babak penyisihan akting. Penemuan sayap bulat sama sekali tidak merepotkan. Kalau gejala muncul, saya memakai krim.",
+  "teks": "昇進の目標を達成するため、毎日遅くまで働いて、疲れが溜まっていた。休みの日、事前に行き先を決めて、海岸の近くの泉に行った。霜の降りる朝は温度が低く、肌にクリームを塗った。通訳の友だちは気配りができて、本人は決して自慢しない。じろじろ見られても、演技のように笑っていた。",
+  "arti": "Demi mencapai target kenaikan jabatan, saya bekerja sampai larut setiap hari dan kelelahan menumpuk. Pada hari libur, setelah menentukan tujuan sebelumnya, saya pergi ke mata air dekat pantai. Pada pagi berembun beku suhunya rendah, dan saya mengoleskan krim di kulit. Teman penerjemah sangat perhatian, dan orangnya sama sekali tidak pernah menyombongkan diri. Meski ditatap terang-terangan, ia tersenyum seperti sedang berakting.",
   "kata": [
-   "事前",
-   "行き先",
-   "本人",
-   "海岸",
-   "霜",
-   "温度",
+   "昇進",
+   "達成",
    "疲れ",
    "溜まる",
+   "事前",
+   "行き先",
+   "海岸",
    "泉",
-   "食物",
-   "お得",
+   "霜",
+   "温度",
+   "クリーム",
    "通訳",
-   "数字",
-   "違い",
    "気配り",
-   "演技",
-   "予選",
-   "丸い",
-   "翼",
-   "発明",
+   "本人",
    "決して",
-   "厄介",
-   "症状",
-   "クリーム"
+   "じろじろ",
+   "演技"
   ],
   "soal": [
    {
-    "t": "先に何を決めましたか。",
+    "t": "どうして疲れが溜まりましたか。",
     "p": [
-     "行き先",
-     "お金",
-     "休みの日",
-     "食べ物"
+     "毎日遅くまで働いたから",
+     "旅行に行ったから",
+     "勉強しなかったから",
+     "寝すぎたから"
     ],
     "b": 0,
-    "j": "本文に「事前に行き先を決めて」とあります。"
+    "j": "本文に「毎日遅くまで働いて、疲れが溜まっていた」とあります。"
    },
    {
-    "t": "霜の朝、何が溜まりますか。",
+    "t": "休みの日、どこへ行きましたか。",
     "p": [
-     "疲れ",
-     "雪",
-     "荷物",
-     "お金"
+     "海岸の近くの泉",
+     "山の温泉",
+     "駅",
+     "学校"
     ],
     "b": 0,
-    "j": "本文に「疲れが溜まります」とあります。"
+    "j": "本文に「海岸の近くの泉に行った」とあります。"
    },
    {
-    "t": "症状が出たら何を使いますか。",
+    "t": "通訳の友だちはどんな人ですか。",
     "p": [
-     "クリーム",
-     "目薬",
-     "めがね",
-     "タオル"
+     "気配りができて自慢しない人",
+     "おこりやすい人",
+     "忙しくて話せない人",
+     "静かで暗い人"
     ],
     "b": 0,
-    "j": "本文に「症状が出たら、クリームを使います」とあります。"
+    "j": "本文に「気配りができて、本人は決して自慢しない」とあります。"
    }
   ]
  },
  {
   "hari": 36,
-  "judul": "ふでと ほうせき",
-  "teks": "濃い色の宝石を、器用な友が湾の近くで見つけました。プラスチックの粗末な箱に触れると、価格の誤解が分かりました。視聴者は、コーチの休憩の話に夢中でした。乗り換えの駅で、メモを取り、筆の由来を調べました。返品の関連は、手伝う人に聞きました。",
-  "arti": "Teman yang terampil menemukan permata berwarna pekat di dekat teluk. Saat menyentuh kotak plastik yang kasar, saya tahu ada kesalahpahaman harga. Pemirsa tergila-gila pada cerita istirahat sang pelatih. Di stasiun transit, saya mencatat dan menyelidiki asal-usul kuas tulis. Soal hubungan pengembalian barang, saya bertanya pada orang yang membantu.",
+  "judul": "ともの さっきょく",
+  "teks": "友は器用で、作曲に夢中だ。国際的な曲を作るのが夢で、コーチの手伝いをしながら進路を考えている。休憩の時間に、湾の近くの店で宝石を見たが、価格が高くて買わなかった。プラスチックの粗末な箱に触れて、誤解が分かった。乗り換えの駅で、メモを取った。",
+  "arti": "Teman saya terampil dan tergila-gila pada menggubah lagu. Impiannya membuat lagu internasional, dan sambil membantu pelatih ia memikirkan jalan hidupnya. Pada waktu istirahat, ia melihat permata di toko dekat teluk, tetapi harganya mahal sehingga tidak dibeli. Setelah menyentuh kotak plastik yang kasar, kesalahpahaman pun jelas. Di stasiun transit, ia membuat catatan.",
   "kata": [
-   "濃い",
-   "宝石",
-   "器用",
    "友",
+   "器用",
+   "作曲",
+   "夢中",
+   "国際",
+   "コーチ",
+   "進路",
+   "休憩",
    "湾",
+   "宝石",
+   "価格",
    "プラスチック",
    "粗末",
    "触れる",
-   "価格",
    "誤解",
-   "視聴者",
-   "コーチ",
-   "休憩",
-   "夢中",
    "乗り換え",
-   "メモ",
-   "筆",
-   "由来",
-   "返品",
-   "関連",
-   "手伝う"
+   "メモ"
   ],
   "soal": [
    {
-    "t": "宝石を見つけたのはだれですか。",
+    "t": "友は何に夢中ですか。",
     "p": [
-     "器用な友",
-     "コーチ",
-     "店の人",
-     "先生"
+     "作曲",
+     "料理",
+     "スポーツ",
+     "旅行"
     ],
     "b": 0,
-    "j": "本文に「器用な友が ... 見つけました」とあります。"
+    "j": "本文に「作曲に夢中だ」とあります。"
    },
    {
-    "t": "プラスチックの箱にさわって何が分かりましたか。",
+    "t": "どうして宝石を買いませんでしたか。",
     "p": [
-     "価格の誤解",
-     "箱が高いこと",
-     "箱がこわれていること",
-     "中がからなこと"
+     "価格が高かったから",
+     "店が閉まっていたから",
+     "きらいだったから",
+     "時間がなかったから"
     ],
     "b": 0,
-    "j": "本文に「価格の誤解が分かりました」とあります。"
+    "j": "本文に「価格が高くて買わなかった」とあります。"
    },
    {
-    "t": "乗り換えの駅で何を調べましたか。",
+    "t": "乗り換えの駅で何をしましたか。",
     "p": [
-     "筆の由来",
-     "電車の時間",
-     "切符の値段",
-     "地図"
+     "メモを取った",
+     "電車に乗りおくれた",
+     "友だちに会った",
+     "食事をした"
     ],
     "b": 0,
-    "j": "本文に「筆の由来を調べました」とあります。"
+    "j": "本文に「乗り換えの駅で、メモを取った」とあります。"
    }
   ]
  },
  {
   "hari": 37,
   "judul": "わがやの ミルク",
-  "teks": "我が家のミルクは、鮮度が実に良いです。担当の人は、以前、証明書を現在の記憶から出しました。中央の岸で、恋人と投票の話を直接しました。特徴を含めて、宣伝の記憶は活気に満ちています。真っ赤な服は、流行るかもしれません。検索は自信があり、同情も一時だけでした。",
-  "arti": "Susu di rumah kami kesegarannya sungguh baik. Penanggung jawab dulu mengeluarkan surat keterangan dari ingatan saat ini. Di tepi sungai bagian tengah, saya membicarakan pemungutan suara dengan kekasih secara langsung. Termasuk karakteristiknya, ingatan tentang promosi penuh semangat. Baju merah padam mungkin akan tren. Pencarian dilakukan dengan percaya diri, dan simpati hanya sementara.",
+  "teks": "我が家のミルクは、鮮度が実に良い。製造の担当者は、以前、牛が生まれた原で働いていたそうだ。ネットで検索すると、宣伝より直接の口コミの方が自信が持てる。町の中央の岸は活気に満ちていて、真っ赤な服を着た恋人たちが投票の話をしていた。現在、一時的に流行っているものも多い。",
+  "arti": "Susu di rumah kami kesegarannya sungguh baik. Konon penanggung jawab produksinya dulu bekerja di padang tempat sapi dilahirkan. Jika dicari di internet, ulasan langsung lebih bisa dipercaya daripada iklan. Tepi sungai di tengah kota penuh semangat, dan pasangan kekasih berbaju merah padam membicarakan pemungutan suara. Saat ini ada juga banyak hal yang sedang tren sementara.",
   "kata": [
    "我が家",
    "ミルク",
    "鮮度",
    "実に",
+   "製造",
    "担当",
    "以前",
-   "証明書",
-   "現在",
-   "記憶",
+   "生まれ",
+   "原",
+   "検索",
+   "宣伝",
+   "直接",
+   "自信",
    "中央",
    "岸",
-   "恋人",
-   "投票",
-   "直接",
-   "特徴",
-   "含める",
-   "宣伝",
    "活気",
    "満ちる",
    "真っ赤",
+   "恋人",
+   "投票",
+   "現在",
    "流行る",
-   "検索",
-   "自信",
-   "同情",
    "一時"
   ],
   "soal": [
    {
-    "t": "我が家のミルクの鮮度はどうですか。",
+    "t": "我が家のミルクはどうですか。",
     "p": [
-     "とてもいい",
-     "ふつう",
-     "悪い",
-     "くさっている"
+     "鮮度がとても良い",
+     "少しふるい",
+     "あまりおいしくない",
+     "高すぎる"
     ],
     "b": 0,
-    "j": "本文に「鮮度が実に良いです」とあります。"
+    "j": "本文に「鮮度が実に良い」とあります。"
    },
    {
-    "t": "投票の話をだれとしましたか。",
+    "t": "ネットで検索すると、どちらのほうが自信が持てますか。",
     "p": [
-     "恋人",
-     "先生",
-     "母",
-     "上司"
+     "直接の口コミ",
+     "宣伝",
+     "新聞",
+     "テレビ"
     ],
     "b": 0,
-    "j": "本文に「恋人と投票の話」とあります。"
+    "j": "本文に「宣伝より直接の口コミの方が自信が持てる」とあります。"
    },
    {
-    "t": "真っ赤な服についてどう言っていますか。",
+    "t": "町の中央の岸にはだれがいましたか。",
     "p": [
-     "流行るかもしれない",
-     "売れない",
-     "高すぎる",
-     "こわれている"
+     "真っ赤な服を着た恋人たち",
+     "先生と生徒",
+     "漁師",
+     "観光客"
     ],
     "b": 0,
-    "j": "本文に「流行るかもしれません」とあります。"
+    "j": "本文に「真っ赤な服を着た恋人たちが投票の話をしていた」とあります。"
    }
   ]
  },
  {
   "hari": 38,
   "judul": "こうえんの あと",
-  "teks": "講演の後、少々頭痛がして、むかむかしました。うがいをして、書類が積もる台に向かいました。我々は思わず、悲劇の話に作家を見守りました。消費者の支払の料金は、サインで対処しました。凍る道で布を破る事故もありました。短気な者を助けて、実施を克服しました。",
-  "arti": "Setelah ceramah, saya agak sakit kepala dan mual. Saya berkumur lalu menuju meja tempat dokumen menumpuk. Kami tanpa sengaja mengawasi penulis saat membicarakan tragedi. Biaya pembayaran konsumen ditangani dengan tanda tangan. Di jalan yang membeku ada juga kecelakaan kain robek. Saya menolong orang pemarah dan mengatasi pelaksanaannya.",
+  "teks": "講演のあと、少々頭痛がしたので、うがいをして休んだ。我々の仕事は、消費者の料金の相談に対処することだ。書類が机に積もる日は、短気な者に当たってしまうこともある。作家のサインをもらった帰りの列車では、悲劇の小説を読んで、思わず泣いた。",
+  "arti": "Setelah ceramah, kepala saya agak sakit, jadi saya berkumur dan beristirahat. Pekerjaan kami adalah menangani konsultasi biaya dari konsumen. Pada hari dokumen menumpuk di meja, kadang saya melampiaskan pada orang yang pemarah. Di kereta pulang setelah mendapat tanda tangan penulis, saya membaca novel tragedi dan tanpa sengaja menangis.",
   "kata": [
    "講演",
    "少々",
    "頭痛",
-   "むかむか",
    "うがい",
+   "我々",
+   "消費者",
+   "料金",
+   "対処",
    "書類",
    "積もる",
-   "台",
-   "我々",
-   "思わず",
-   "悲劇",
-   "作家",
-   "見守る",
-   "消費者",
-   "支払",
-   "料金",
-   "サイン",
-   "対処",
-   "凍る",
-   "布",
-   "破る",
    "短気",
    "者",
-   "助ける",
-   "実施",
-   "克服"
+   "作家",
+   "サイン",
+   "列車",
+   "悲劇",
+   "思わず"
   ],
   "soal": [
    {
-    "t": "講演のあと、どう感じましたか。",
+    "t": "講演のあと、どうしましたか。",
     "p": [
-     "頭痛とむかむかがした",
-     "おなかがすいた",
-     "ねむくなった",
-     "うれしくなった"
+     "うがいをして休んだ",
+     "すぐに帰った",
+     "食事に行った",
+     "電話をした"
     ],
     "b": 0,
-    "j": "本文に「頭痛がして、むかむかしました」とあります。"
+    "j": "本文に「少々頭痛がしたので、うがいをして休んだ」とあります。"
    },
    {
-    "t": "台に向かう前に何をしましたか。",
+    "t": "「我々」の仕事は何ですか。",
     "p": [
-     "うがい",
-     "食事",
-     "入浴",
-     "電話"
+     "消費者の料金の相談に対処すること",
+     "小説を書くこと",
+     "列車を運転すること",
+     "講演をすること"
     ],
     "b": 0,
-    "j": "本文に「うがいをして」とあります。"
+    "j": "本文に「消費者の料金の相談に対処することだ」とあります。"
    },
    {
-    "t": "支払いの料金はどうしましたか。",
+    "t": "列車の中で何をしましたか。",
     "p": [
-     "サインで対処した",
-     "現金で払った",
-     "カードで払った",
-     "あとまわしにした"
+     "悲劇の小説を読んで泣いた",
+     "寝ていた",
+     "サインをもらった",
+     "友だちと話した"
     ],
     "b": 0,
-    "j": "本文に「サインで対処しました」とあります。"
+    "j": "本文に「悲劇の小説を読んで、思わず泣いた」とあります。"
    }
   ]
  },
  {
   "hari": 39,
   "judul": "はいくと きせつ",
-  "teks": "人気の俳句は、季節の気温と産地を描きます。大雨で大木が枯れて、国家も泣きました。心配しながら、謝る余裕もありません。仕事の通勤で、睡眠不足の成績を新たに聞き取りました。道徳の作法は、熱意で成功へ加えられます。学校の庭を埋める、まるでそっくりな夢でした。",
-  "arti": "Haiku populer menggambarkan suhu udara musim dan daerah asal produksi. Karena hujan deras pohon besar layu, dan negara pun menangis. Sambil khawatir, tidak ada kelapangan untuk meminta maaf. Saat pergi-pulang kerja, saya mendengar lagi tentang prestasi akibat kurang tidur. Tata krama moral ditambahkan dengan semangat menuju kesuksesan. Menguburkan taman sekolah, seperti mimpi yang persis sama.",
+  "teks": "俳句が人気で、学校の授業でも作る。季節の気温や大雨の様子を、新たな言葉で表すのは難しい。通勤の電車で睡眠不足の日は、仕事の成績が心配になる。成功するには、熱意と余裕が必要だと先生は言った。庭の大木が枯れた時は、まるで友だちを失ったようだった。",
+  "arti": "Haiku sedang populer dan dibuat juga dalam pelajaran sekolah. Menyatakan suhu udara musim dan keadaan hujan deras dengan kata-kata baru itu sulit. Pada hari kurang tidur di kereta pergi-pulang kerja, saya khawatir dengan prestasi kerja. Guru berkata bahwa untuk sukses diperlukan semangat dan kelapangan. Ketika pohon besar di halaman layu, rasanya seperti kehilangan seorang teman.",
   "kata": [
-   "人気",
    "俳句",
+   "人気",
+   "学校",
    "季節",
    "気温",
-   "産地",
    "大雨",
-   "大木",
-   "枯れる",
-   "国家",
-   "泣く",
-   "心配",
-   "謝る",
-   "余裕",
-   "仕事",
+   "新た",
    "通勤",
    "睡眠不足",
+   "仕事",
    "成績",
-   "新た",
-   "聞き取る",
-   "道徳",
-   "作法",
-   "熱意",
+   "心配",
    "成功",
-   "加える",
-   "学校",
-   "埋める",
-   "まるで",
-   "そっくり"
+   "熱意",
+   "余裕",
+   "大木",
+   "枯れる",
+   "まるで"
   ],
   "soal": [
    {
-    "t": "人気の俳句は何をえがきますか。",
+    "t": "学校の授業で何を作りますか。",
     "p": [
-     "季節の気温と産地",
-     "戦争",
-     "恋",
-     "星"
-    ],
-    "b": 0,
-    "j": "本文に「季節の気温と産地を描きます」とあります。"
-   },
-   {
-    "t": "大雨で大木はどうなりましたか。",
-    "p": [
-     "枯れた",
-     "たおれた",
-     "実がなった",
-     "のびた"
-    ],
-    "b": 0,
-    "j": "本文に「大雨で大木が枯れて」とあります。"
-   },
-   {
-    "t": "通勤のとき、何を聞き取りましたか。",
-    "p": [
-     "睡眠不足の成績",
-     "天気予報",
+     "俳句",
      "歌",
-     "お知らせ"
+     "絵",
+     "映画"
     ],
     "b": 0,
-    "j": "本文に「睡眠不足の成績を新たに聞き取りました」とあります。"
+    "j": "本文に「俳句が人気で、学校の授業でも作る」とあります。"
+   },
+   {
+    "t": "睡眠不足の日は何が心配になりますか。",
+    "p": [
+     "仕事の成績",
+     "天気",
+     "電車の時間",
+     "友だち"
+    ],
+    "b": 0,
+    "j": "本文に「仕事の成績が心配になる」とあります。"
+   },
+   {
+    "t": "成功するために必要なものは何と言われましたか。",
+    "p": [
+     "熱意と余裕",
+     "お金と時間",
+     "才能と運",
+     "友だちと家族"
+    ],
+    "b": 0,
+    "j": "本文に「熱意と余裕が必要だと先生は言った」とあります。"
    }
   ]
  },
  {
   "hari": 40,
-  "judul": "たいふうの あと",
-  "teks": "台風の続きの安心を、読者が編集に書きました。高速の温暖化の論争に、議員の姿勢は明確です。旧友は失業して、地方の墓で収穫を意識しました。ハンサムな男子はボーイと別れて、恐怖でにやにやしました。そして、異常な出身の支配を掲載して、温める料理を食べました。",
-  "arti": "Pembaca menulis di redaksi tentang rasa lega kelanjutan dari topan. Dalam kontroversi pemanasan global kecepatan tinggi, sikap anggota parlemen jelas. Teman lama menganggur dan menyadari panen di kuburan daerah. Pemuda tampan berpisah dengan anak laki-laki dan senyum-senyum sendiri karena takut. Lalu memuat kekuasaan asal yang tidak normal dan makan masakan yang menghangatkan.",
+  "judul": "たいふうの ろんそう",
+  "teks": "地方出身の議員が、温暖化と台風の被害について、明確な姿勢を示した。異常な天気に対する恐怖と、失業の不安が、読者の意識を変えている。編集者はこの論争の続きを新聞に掲載した。そして、高速道路が止まる日は、家で温める料理を食べて安心した。収穫の前には、墓参りに行く。",
+  "arti": "Seorang anggota parlemen asal daerah menunjukkan sikap yang jelas tentang pemanasan global dan kerusakan akibat topan. Ketakutan terhadap cuaca yang tidak normal dan kecemasan soal pengangguran mengubah kesadaran pembaca. Editor memuat kelanjutan kontroversi ini di koran. Lalu, pada hari jalan tol berhenti, saya makan masakan hangat di rumah dan merasa lega. Sebelum panen, saya pergi berziarah ke makam.",
   "kata": [
-   "台風",
-   "続き",
-   "安心",
-   "読者",
-   "編集",
-   "高速",
-   "温暖化",
-   "論争",
-   "議員",
-   "姿勢",
-   "明確",
-   "旧",
-   "失業",
    "地方",
-   "墓",
-   "収穫",
-   "意識",
-   "ハンサム",
-   "男子",
-   "ボーイ",
-   "別れる",
-   "恐怖",
-   "にやにや",
-   "そして",
-   "異常",
    "出身",
-   "支配",
+   "議員",
+   "温暖化",
+   "台風",
+   "明確",
+   "姿勢",
+   "異常",
+   "恐怖",
+   "失業",
+   "読者",
+   "意識",
+   "編集",
+   "論争",
+   "続き",
    "掲載",
-   "温める"
+   "高速",
+   "そして",
+   "温める",
+   "安心",
+   "収穫",
+   "墓"
   ],
   "soal": [
    {
-    "t": "編集に書いたのはだれですか。",
+    "t": "議員は何について姿勢を示しましたか。",
     "p": [
-     "読者",
-     "記者",
-     "議員",
-     "先生"
+     "温暖化と台風の被害",
+     "税金",
+     "教育",
+     "交通"
     ],
     "b": 0,
-    "j": "本文に「読者が編集に書きました」とあります。"
+    "j": "本文に「温暖化と台風の被害について、明確な姿勢を示した」とあります。"
    },
    {
-    "t": "議員の姿勢はどうですか。",
+    "t": "編集者は何を新聞に載せましたか。",
     "p": [
-     "明確",
-     "うたがわしい",
-     "おこっている",
-     "だまっている"
+     "論争の続き",
+     "天気予報",
+     "広告",
+     "小説"
     ],
     "b": 0,
-    "j": "本文に「議員の姿勢は明確です」とあります。"
+    "j": "本文に「この論争の続きを新聞に掲載した」とあります。"
    },
    {
-    "t": "旧友はどうしましたか。",
+    "t": "高速道路が止まる日、「私」は何をしましたか。",
     "p": [
-     "失業した",
-     "引っ越した",
-     "結婚した",
-     "引退した"
+     "温める料理を食べて安心した",
+     "墓参りに行った",
+     "会社に行った",
+     "旅行した"
     ],
     "b": 0,
-    "j": "本文に「旧友は失業して」とあります。"
+    "j": "本文に「温める料理を食べて安心した」とあります。"
    }
   ]
  }

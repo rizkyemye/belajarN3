@@ -2,34 +2,34 @@
  {
   "hari": 29,
   "judul": "はかせの けんきゅう",
-  "teks": "博士は、農業の研究を長期に続けています。徹夜をした朝も、丘の自然の現象を見ると、落ち着きます。研究の題名は、組織の決定で変わりました。看護師の友だちは、バッグにジュースと土産を入れて、オフィスに来ました。運賃は僅かですが、余分な荷物は片付けました。",
-  "arti": "Sang doktor terus meneliti pertanian dalam jangka panjang. Bahkan pagi setelah begadang, melihat gejala alam di bukit membuatnya tenang. Judul penelitian berubah karena keputusan organisasi. Teman perawat datang ke kantor dengan membawa jus dan oleh-oleh di tas. Ongkosnya hanya sedikit, tetapi barang berlebih sudah dibereskan.",
+  "teks": "博士は、農業の研究を長期にわたって続けている。先週は徹夜で論文の題名を考えて、やっと落ち着いた。研究の意欲は高いが、組織の決定で予算が僅かになった。それでも、丘の自然を見ると元気が出る。友人の看護師が、土産にジュースを持ってオフィスに来てくれた。バッグから出した余分な荷物を片付けながら、二人でこれからの流れを話した。",
+  "arti": "Sang doktor terus meneliti pertanian dalam jangka panjang. Minggu lalu ia begadang memikirkan judul makalah dan akhirnya tenang. Motivasi penelitiannya tinggi, tetapi karena keputusan organisasi anggarannya tinggal sedikit. Meski begitu, melihat alam di bukit membuatnya bersemangat. Temannya yang perawat datang ke kantor membawa jus sebagai oleh-oleh. Sambil membereskan barang berlebih dari tas, mereka berdua membicarakan alur ke depan.",
   "kata": [
    "博士",
    "農業",
    "研究",
    "長期",
    "徹夜",
-   "丘",
-   "自然",
-   "現象",
-   "落ち着く",
    "題名",
+   "落ち着く",
+   "意欲",
    "組織",
    "決定",
-   "看護師",
-   "バッグ",
-   "ジュース",
-   "土産",
-   "オフィス",
-   "運賃",
    "僅か",
+   "丘",
+   "自然",
+   "看護師",
+   "土産",
+   "ジュース",
+   "オフィス",
+   "バッグ",
    "余分",
-   "片付く"
+   "片付く",
+   "流れ"
   ],
   "soal": [
    {
-    "t": "博士は何を研究していますか。",
+    "t": "博士は何の研究を続けていますか。",
     "p": [
      "農業",
      "医学",
@@ -37,345 +37,314 @@
      "音楽"
     ],
     "b": 0,
-    "j": "本文に「農業の研究」とあります。"
+    "j": "本文に「農業の研究を長期にわたって続けている」とあります。"
    },
    {
-    "t": "徹夜のあと、何で落ち着きますか。",
+    "t": "どうして予算が少なくなりましたか。",
     "p": [
-     "丘の自然を見ること",
-     "コーヒーを飲むこと",
-     "昼寝すること",
-     "音楽を聞くこと"
+     "組織の決定があったから",
+     "研究をやめたから",
+     "看護師が来たから",
+     "題名を変えたから"
     ],
     "b": 0,
-    "j": "本文に「丘の自然の現象を見ると、落ち着きます」とあります。"
+    "j": "本文に「組織の決定で予算が僅かになった」とあります。"
    },
    {
-    "t": "看護師の友だちはバッグに何を入れましたか。",
+    "t": "看護師の友人は何を持ってきましたか。",
     "p": [
-     "ジュースとお土産",
-     "本とペン",
+     "ジュース",
+     "本",
      "薬",
-     "カメラ"
+     "花"
     ],
     "b": 0,
-    "j": "本文に「バッグにジュースと土産」とあります。"
+    "j": "本文に「土産にジュースを持ってオフィスに来てくれた」とあります。"
    }
   ]
  },
  {
   "hari": 30,
-  "judul": "そうじきと こづつみ",
-  "teks": "掃除機の設計の質を再び検討しました。名前を記入して、小包を出しに行きます。距離が遠いので、行きは自転車です。外交の仕事で、規制が拡大して、買い物の時間が支障になりました。紐で玉を結んで、舞台の悪魔の役割を大いに楽しみました。",
-  "arti": "Saya mempertimbangkan lagi kualitas desain penyedot debu. Saya menulis nama dan pergi mengirim paket. Karena jaraknya jauh, berangkatnya naik sepeda. Dalam pekerjaan diplomasi, peraturan meluas dan waktu belanja menjadi hambatan. Dengan tali saya mengikat bola, dan sangat menikmati peran iblis di panggung.",
+  "judul": "おばあさんの かいもの",
+  "teks": "祖父が入院したので、私は祖母の買い物を手伝っている。行きは自転車で、距離は遠くないが、帰りは荷物が重い。小包の送り状に名前を記入して、郵便局に出した。中身は紐で結んだ酸っぱい梅だ。あらゆる店を回ったが、質のいいものは少なかった。祖母は「大いに助かったよ。よろしくね」と言った。",
+  "arti": "Karena kakek dirawat di rumah sakit, saya membantu nenek berbelanja. Berangkatnya naik sepeda, jaraknya tidak jauh, tetapi pulangnya barang bawaan berat. Saya menulis nama pada label paket dan menyerahkannya ke kantor pos. Isinya prem asam yang diikat tali. Saya mengelilingi semua toko, tetapi yang berkualitas bagus sedikit. Nenek berkata, \"Sangat membantu. Mohon bantuannya selalu ya.\"",
   "kata": [
-   "掃除機",
-   "設計",
-   "質",
-   "再び",
-   "記入",
-   "小包",
-   "距離",
-   "行き",
-   "外交",
-   "規制",
-   "拡大",
+   "入院",
    "買い物",
-   "支障",
+   "行き",
+   "距離",
+   "小包",
+   "名",
+   "記入",
    "紐",
-   "玉",
-   "舞台",
-   "悪魔",
-   "役割",
-   "大いに"
+   "酸っぱい",
+   "あらゆる",
+   "質",
+   "大いに",
+   "よろしく"
   ],
   "soal": [
    {
-    "t": "何をもう一度検討しましたか。",
+    "t": "どうして祖母の買い物を手伝っていますか。",
     "p": [
-     "掃除機の設計の質",
-     "自転車の値段",
-     "電車の時間",
-     "小包の中身"
+     "祖父が入院したから",
+     "祖母が旅行に行くから",
+     "店が遠いから",
+     "自転車を買ったから"
     ],
     "b": 0,
-    "j": "本文に「掃除機の設計の質を再び検討」とあります。"
+    "j": "本文に「祖父が入院したので、私は祖母の買い物を手伝っている」とあります。"
    },
    {
-    "t": "どうして行きは自転車ですか。",
+    "t": "帰りはどうですか。",
     "p": [
-     "距離が遠いから",
-     "雨だから",
-     "安いから",
-     "健康にいいから"
+     "荷物が重い",
+     "道がわからない",
+     "雨がふる",
+     "ひまだ"
     ],
     "b": 0,
-    "j": "本文に「距離が遠いので、行きは自転車です」とあります。"
+    "j": "本文に「帰りは荷物が重い」とあります。"
    },
    {
-    "t": "舞台でどんな役を楽しみましたか。",
+    "t": "小包の中身は何ですか。",
     "p": [
-     "悪魔",
-     "王様",
-     "医者",
-     "どろぼう"
+     "酸っぱい梅",
+     "甘いお菓子",
+     "本",
+     "くつ"
     ],
     "b": 0,
-    "j": "本文に「舞台の悪魔の役割」とあります。"
+    "j": "本文に「中身は紐で結んだ酸っぱい梅だ」とあります。"
    }
   ]
  },
  {
   "hari": 31,
-  "judul": "まいごの あいず",
-  "teks": "家事の最中に、迷子の子を見つけました。予測は難しいですが、偶然、その一家の知り合いでした。風景は穏やかで、塔の近くで見送りました。学科の資料をコピーして、事務の人に任せました。試合の採用の話も、栄養の話も、等しく大切です。",
-  "arti": "Saat mengerjakan pekerjaan rumah, saya menemukan anak yang tersesat. Sulit diperkirakan, tetapi kebetulan ia kenalan keluarga itu. Pemandangannya tenang, dan saya mengantarnya pergi di dekat menara. Saya menyalin dokumen jurusan dan mempercayakannya kepada petugas kantor. Cerita tentang penerimaan tim pertandingan dan cerita gizi sama pentingnya.",
+  "judul": "まいごの おとこのこ",
+  "teks": "駅前で迷子の男の子を見つけた。偶然、同じ学科の先輩の一家の子だった。事務の人に連絡して、迎えが来るまで一緒に待った。穏やかな風景の中、塔の下で試合の話をした。男の子は「家事は母がしているよ」と言った。迎えが来て見送ると、今に雨が降りそうな空だった。",
+  "arti": "Di depan stasiun saya menemukan seorang anak laki-laki yang tersesat. Kebetulan ia anak dari keluarga senior satu jurusan. Saya menghubungi petugas kantor dan menunggu bersamanya sampai penjemput datang. Di tengah pemandangan yang tenang, kami membicarakan pertandingan di bawah menara. Anak itu berkata, \"Pekerjaan rumah dikerjakan ibu.\" Setelah penjemput datang dan saya mengantarnya pergi, langit tampak akan segera hujan.",
   "kata": [
-   "家事",
    "迷子",
-   "予測",
    "偶然",
-   "一家",
-   "風景",
-   "穏やか",
-   "塔",
-   "見送る",
    "学科",
-   "コピー",
+   "一家",
    "事務",
-   "任せる",
+   "穏やか",
+   "風景",
+   "塔",
    "試合",
-   "採用",
-   "栄養",
-   "等しい"
+   "家事",
+   "見送る",
+   "今に"
   ],
   "soal": [
    {
-    "t": "筆者はだれを見つけましたか。",
+    "t": "駅前で何を見つけましたか。",
     "p": [
-     "迷子",
-     "落とした財布",
+     "迷子の男の子",
+     "財布",
      "犬",
-     "先生"
+     "先輩"
     ],
     "b": 0,
-    "j": "本文に「迷子の子を見つけました」とあります。"
+    "j": "本文に「駅前で迷子の男の子を見つけた」とあります。"
    },
    {
-    "t": "どこで子どもを見送りましたか。",
+    "t": "男の子はだれの子でしたか。",
     "p": [
-     "塔の近く",
-     "駅",
-     "学校",
-     "病院"
+     "同じ学科の先輩の家族",
+     "先生",
+     "事務の人",
+     "駅員"
     ],
     "b": 0,
-    "j": "本文に「塔の近くで見送りました」とあります。"
+    "j": "本文に「同じ学科の先輩の一家の子だった」とあります。"
    },
    {
-    "t": "学科の資料をどうしましたか。",
+    "t": "見送ったあと、空はどうでしたか。",
     "p": [
-     "コピーして事務の人に任せた",
-     "捨てた",
-     "声に出して読んだ",
-     "売った"
+     "雨がふりそうだった",
+     "晴れていた",
+     "星が出ていた",
+     "雪がふっていた"
     ],
     "b": 0,
-    "j": "本文に「資料をコピーして、事務の人に任せました」とあります。"
+    "j": "本文に「今に雨が降りそうな空だった」とあります。"
    }
   ]
  },
  {
   "hari": 32,
-  "judul": "なつかしい えがお",
-  "teks": "社員の笑顔は、懐かしい気分にさせます。曇りの日は、霧の田を歩いて、特技を示します。座席を数えて、合計を出すのも、世話の一つです。怒りや障害にも、用心して、飽きない夢を持ちます。最中に歩道を通すのは、反則です。",
-  "arti": "Senyum para karyawan membuat perasaan rindu. Pada hari mendung, saya berjalan di sawah berkabut dan menunjukkan keahlian khusus. Menghitung kursi dan mengeluarkan total juga bagian dari pengurusan. Terhadap amarah dan hambatan pun, berhati-hati, dan punya mimpi yang tidak membosankan. Melewatkan sesuatu di trotoar saat sedang berlangsung adalah pelanggaran.",
+  "judul": "きりの あさ",
+  "teks": "曇りの朝、霧の中を歩いて、田の近くの会社に着いた。社員の笑顔を見ると、懐かしい気分になる。私の特技は、座席の数を数えて合計を出すことだ。仕事の最中に「しまった」と思う日もあるが、世話になった先輩の言葉で、用心するようになった。夢は、飽きずに続けることだ。",
+  "arti": "Pagi yang mendung, saya berjalan di tengah kabut dan tiba di perusahaan dekat sawah. Melihat senyum para karyawan, perasaan rindu muncul. Keahlian khusus saya adalah menghitung jumlah kursi dan mengeluarkan totalnya. Ada hari saat sedang bekerja saya berpikir \"waduh\", tetapi berkat kata-kata senior yang pernah membantu, saya jadi berhati-hati. Impian saya adalah terus melakukannya tanpa bosan.",
   "kata": [
+   "曇り",
+   "霧",
+   "田",
    "社員",
    "笑顔",
    "懐かしい",
    "気分",
-   "曇り",
-   "霧",
-   "田",
    "特技",
-   "示す",
    "座席",
    "数える",
    "合計",
-   "世話",
-   "怒り",
-   "障害",
-   "用心",
-   "飽きる",
-   "夢",
    "最中",
-   "歩道",
-   "通す",
-   "反則"
+   "しまった",
+   "世話",
+   "用心",
+   "夢",
+   "飽きる"
   ],
   "soal": [
    {
-    "t": "なつかしい気分にさせるものは何ですか。",
+    "t": "その朝の天気はどうでしたか。",
     "p": [
-     "社員の笑顔",
-     "雨",
-     "古い歌",
-     "写真"
+     "曇りで霧が出ていた",
+     "晴れていた",
+     "雨だった",
+     "雪だった"
     ],
     "b": 0,
-    "j": "本文に「社員の笑顔は、懐かしい気分にさせます」とあります。"
+    "j": "本文に「曇りの朝、霧の中を歩いて」とあります。"
    },
    {
-    "t": "その日の天気はどうでしたか。",
+    "t": "「私」の特技は何ですか。",
     "p": [
-     "くもり",
-     "晴れ",
-     "大雨",
-     "雪"
+     "座席の数を数えて合計を出すこと",
+     "歌を歌うこと",
+     "絵をかくこと",
+     "料理を作ること"
     ],
     "b": 0,
-    "j": "本文に「曇りの日」とあります。"
+    "j": "本文に「座席の数を数えて合計を出すこと」とあります。"
    },
    {
-    "t": "座席をどうしましたか。",
+    "t": "「私」の夢は何ですか。",
     "p": [
-     "数えた",
-     "売った",
-     "直した",
-     "ぬった"
+     "飽きずに続けること",
+     "会社を作ること",
+     "外国に住むこと",
+     "先輩になること"
     ],
     "b": 0,
-    "j": "本文に「座席を数えて」とあります。"
+    "j": "本文に「夢は、飽きずに続けることだ」とあります。"
    }
   ]
  },
  {
   "hari": 33,
-  "judul": "そつぎょうしきの わかれ",
-  "teks": "卒業式の別れは、四季の風景のようです。失恋の悲しみも、広がる率が減ります。正直に反省して、節約を探すのも、見通しの一つです。蒸す料理は、完全な生より、体にいいです。標識を見て、方々としゃべって、曖昧な年代を調べました。",
-  "arti": "Perpisahan di upacara kelulusan seperti pemandangan empat musim. Kesedihan patah hati pun, tingkat penyebarannya berkurang. Merenung dengan jujur dan mencari penghematan adalah bagian dari prospek. Masakan kukus lebih baik untuk tubuh daripada yang mentah. Saya melihat rambu, berbicara dengan banyak orang, dan menyelidiki era yang tidak jelas.",
+  "judul": "そつぎょうしきの ひ",
+  "teks": "卒業式の日、友だちとの別れが寂しくて、みんなで四季の写真を見ながらしゃべった。失恋した友だちは、正直に反省して「馬鹿だった」と笑った。就職の見通しはまだ曖昧だが、節約して前もって準備するつもりだ。手を振って別れる時、完全に子どもの頃に戻った気がした。",
+  "arti": "Pada hari kelulusan, perpisahan dengan teman terasa sepi, dan kami mengobrol sambil melihat foto empat musim. Teman yang patah hati merenung dengan jujur dan tertawa, \"Aku bodoh.\" Prospek mencari kerja masih belum jelas, tetapi saya berniat berhemat dan bersiap lebih dulu. Saat melambaikan tangan dan berpisah, saya merasa kembali sepenuhnya ke masa kecil.",
   "kata": [
    "卒業式",
    "別れ",
    "四季",
+   "しゃべる",
    "失恋",
-   "広がる",
-   "率",
    "正直",
    "反省",
-   "節約",
-   "探す",
+   "馬鹿",
    "見通し",
-   "蒸す",
-   "完全",
-   "生",
-   "標識",
-   "方々",
-   "しゃべる",
    "曖昧",
-   "年代"
+   "節約",
+   "前もって",
+   "振る",
+   "完全"
   ],
   "soal": [
    {
-    "t": "卒業式の別れは何にたとえられていますか。",
+    "t": "みんなは何を見ながらしゃべりましたか。",
     "p": [
-     "四季の風景",
-     "大雨",
-     "長い旅",
-     "悪い夢"
+     "四季の写真",
+     "卒業証書",
+     "テレビ",
+     "地図"
     ],
     "b": 0,
-    "j": "本文に「四季の風景のようです」とあります。"
+    "j": "本文に「四季の写真を見ながらしゃべった」とあります。"
    },
    {
-    "t": "蒸した料理は何と比べられていますか。",
+    "t": "失恋した友だちはどうしましたか。",
     "p": [
-     "生のもの",
-     "揚げたもの",
-     "冷たいもの",
-     "あまいもの"
+     "正直に反省して笑った",
+     "泣いて帰った",
+     "おこった",
+     "何も言わなかった"
     ],
     "b": 0,
-    "j": "本文に「完全な生より、体にいい」とあります。"
+    "j": "本文に「正直に反省して「馬鹿だった」と笑った」とあります。"
    },
    {
-    "t": "筆者は何を見て調べましたか。",
+    "t": "就職の見通しはどうですか。",
     "p": [
-     "標識とあいまいな年代",
-     "地図",
-     "レシピ",
-     "ニュース"
+     "まだ曖昧だ",
+     "とても明るい",
+     "もう決まった",
+     "あきらめた"
     ],
     "b": 0,
-    "j": "本文に「標識を見て ... 曖昧な年代を調べました」とあります。"
+    "j": "本文に「就職の見通しはまだ曖昧だ」とあります。"
    }
   ]
  },
  {
   "hari": 34,
   "judul": "しょうらいの ゆめ",
-  "teks": "科学の体力は、好調な映画のようです。将来、少なくとも肌の医療を単純にします。傾向の模様を見て、合図を出し、立ち上がりました。キャンセルの手数料を笑いながら、お互い、トランプで上達しました。苦しい気持ちを吐いて、体を動かして、表情が気に入りました。",
-  "arti": "Stamina sains seperti film yang sedang dalam kondisi baik. Di masa depan, setidaknya pelayanan medis untuk kulit akan dibuat sederhana. Melihat pola kecenderungan, saya memberi isyarat dan berdiri. Sambil menertawakan biaya administrasi pembatalan, kami saling meningkat dalam kartu remi. Menghela napas perasaan yang menyakitkan dan menggerakkan badan, saya menyukai ekspresi wajah itu.",
+  "teks": "将来は医療の仕事をしたくて、科学と体力の勉強を続けている。最近は好調だが、苦しい日もある。そんな時は友だちとトランプをして、お互いに笑う。表情を見れば、気分が分かる。旅行のキャンセルで手数料が掛かったが、少なくとも映画は見られた。",
+  "arti": "Di masa depan saya ingin bekerja di bidang medis, jadi saya terus belajar sains dan melatih stamina. Akhir-akhir ini kondisi baik, tetapi ada juga hari yang berat. Pada saat begitu saya bermain kartu remi dengan teman dan kami saling tertawa. Dari ekspresi wajah, perasaan bisa diketahui. Pembatalan perjalanan dikenai biaya administrasi, tetapi setidaknya kami bisa menonton film.",
   "kata": [
+   "将来",
+   "医療",
    "科学",
    "体力",
    "好調",
-   "映画",
-   "将来",
-   "少なくとも",
-   "肌",
-   "医療",
-   "単純",
-   "傾向",
-   "模様",
-   "合図",
-   "立ち上がる",
+   "苦しい",
+   "トランプ",
+   "お互い",
+   "笑う",
+   "表情",
    "キャンセル",
    "手数料",
-   "笑う",
-   "お互い",
-   "トランプ",
-   "上達",
-   "苦しい",
-   "吐く",
-   "動かす",
-   "表情",
-   "気に入る"
+   "少なくとも",
+   "映画"
   ],
   "soal": [
    {
-    "t": "傾向の模様を見たあと、何をしましたか。",
+    "t": "将来、どんな仕事をしたいですか。",
     "p": [
-     "合図を出して立ち上がった",
-     "帰った",
-     "ねた",
-     "食べた"
+     "医療の仕事",
+     "農業の仕事",
+     "先生の仕事",
+     "料理の仕事"
     ],
     "b": 0,
-    "j": "本文に「合図を出し、立ち上がりました」とあります。"
+    "j": "本文に「将来は医療の仕事をしたくて」とあります。"
    },
    {
-    "t": "何で上達しましたか。",
+    "t": "苦しい時、何をしますか。",
     "p": [
-     "トランプ",
-     "将棋",
-     "本",
-     "コンピューター"
+     "友だちとトランプをする",
+     "一人で寝る",
+     "旅行に行く",
+     "勉強をやめる"
     ],
     "b": 0,
-    "j": "本文に「トランプで上達しました」とあります。"
+    "j": "本文に「友だちとトランプをして、お互いに笑う」とあります。"
    },
    {
-    "t": "最後に何が気に入りましたか。",
+    "t": "旅行のキャンセルのあと、何ができましたか。",
     "p": [
-     "表情",
-     "服の色",
-     "天気",
-     "歌"
+     "映画を見ること",
+     "買い物",
+     "散歩",
+     "料理"
     ],
     "b": 0,
-    "j": "本文に「表情が気に入りました」とあります。"
+    "j": "本文に「少なくとも映画は見られた」とあります。"
    }
   ]
  }
