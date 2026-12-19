@@ -14,7 +14,7 @@ export const wajibHari = (data, hari) => {
   return langkahWajib(hari, { adaBunpou: d.bunpou.length > 0, adaDokkai: d.adaDokkai });
 };
 
-const tglIndah = (d) => new Intl.DateTimeFormat('id-ID', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(d);
+export const tglIndah = (d) => new Intl.DateTimeFormat('id-ID', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(d);
 
 /** Pasang layar Peta ke `el`. `k` = konteks dari main.mjs. */
 export function renderPeta(el, k) {
