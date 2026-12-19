@@ -67,13 +67,14 @@ let kanaData = null, kanaSvg = null;
 // --- Sinkron ke akun (tabel progres_v2). Lokal tetap jadi sumber utama; gagal = jalan terus, coba lagi nanti.
 let sink = null, statusSinkron = 'lokal';          // lokal | ok | gagal
 const bacaJson = (k, awal) => { try { const v = JSON.parse(baca(k)); return v == null ? awal : v; } catch (e) { return awal; } };
-const keadaanLokal = () => ({ mulai: baca(kunci('app_mulai_v2')), hari: bacaJson(kunci('app_progres_v2'), {}), salah: bacaJson(kunci('app_salah_v2'), []), cek: bacaJson(kunci('app_cek_v2'), []), kana: bacaJson(kunci('app_kana_v2'), {}) });
+const keadaanLokal = () => ({ mulai: baca(kunci('app_mulai_v2')), hari: bacaJson(kunci('app_progres_v2'), {}), salah: bacaJson(kunci('app_salah_v2'), []), cek: bacaJson(kunci('app_cek_v2'), []), kana: bacaJson(kunci('app_kana_v2'), {}), ujian: bacaJson(kunci('app_ujian_v2'), []) });
 const simpanKeadaan = (st) => {
   if (st.mulai) { mulai = st.mulai; tulis(kunci('app_mulai_v2'), st.mulai); }
   tulis(kunci('app_progres_v2'), JSON.stringify(st.hari));
   tulis(kunci('app_salah_v2'), JSON.stringify(st.salah));
   tulis(kunci('app_cek_v2'), JSON.stringify(st.cek || []));
   if (st.kana) tulis(kunci('app_kana_v2'), JSON.stringify(st.kana));
+  if (st.ujian) tulis(kunci('app_ujian_v2'), JSON.stringify(st.ujian));
 };
 const setStatus = (st) => { if (st !== statusSinkron) { statusSinkron = st; if ((location.hash || '') === '#profil') render(); } };
 function dorongKeAkun() {
