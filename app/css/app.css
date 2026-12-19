@@ -174,3 +174,19 @@ body.diam *{animation:none!important;transition:none!important}
 .kata-hari small{flex:none;width:100%;font-weight:700;color:var(--redup);font-size:12px}
 .chip{background:#f1fbe6;border:2px solid #cdeea4;border-radius:99px;padding:4px 10px;font-size:13px;font-weight:700}
 .chip small{display:inline;width:auto;color:var(--biru-b)}
+
+/* Pustaka, Latihan, Profil */
+.tab-pustaka{display:flex;gap:8px;padding:4px 20px 0}
+.tab-pustaka .pil{border:2px solid var(--abu);background:#fff;color:inherit;cursor:pointer;font:inherit;font-weight:900}
+.tab-pustaka .pil.biru{border-color:#1cb0f6;background:#ddf4ff;color:#1899d6}
+.cari{padding:10px 20px 0}
+.cari input,.daftar select{width:100%;height:46px;border:2px solid var(--abu);border-radius:14px;padding:0 14px;font:inherit;font-weight:700;background:#fff;color:inherit}
+.daftar select{width:auto;flex:1}
+.pustaka .grup{display:flex;flex-direction:column;gap:6px}
+.pustaka .grup h2{margin:8px 0 2px;font-size:14px;color:var(--redup)}
+.baris-kata{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border:2px solid var(--abu);border-radius:14px;padding:10px 14px;background:#fff}
+.baris-kata b{font-size:20px}.baris-kata small{color:var(--redup);font-weight:700}.baris-kata span{flex:1;min-width:120px;font-weight:700}
+details.baris-kata{display:block}details.baris-kata summary{cursor:pointer;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+details.baris-kata .rumus,details.baris-kata .contoh,details.baris-kata .teks-bacaan{margin-top:8px}
+.statistik{display:flex;gap:10px}.statistik>div{flex:1;text-align:center}.statistik b{display:block;font-size:26px}.statistik small{color:var(--redup);font-weight:700}
+.tautan:disabled{opacity:.5}button.tautan{width:100%;text-align:left;background:#fff;font:inherit;color:inherit;cursor:pointer}

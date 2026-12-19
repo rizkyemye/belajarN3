@@ -11,11 +11,11 @@ const TUTUP = Symbol('tutup');
 const JUDUL = { tes: 'Tes kemarin', sesi1: 'Sesi pagi', sesi2: 'Sesi siang', sesi3: 'Sesi malam', bunpou: 'Bunpou', dokkai: 'Dokkai', kuis: 'Kuis harian', ulang: 'Ulang cerdas', dokkai: 'Dokkai' };
 
 /** Jalankan alur hari `hari`, mulai dari `dari` (opsional). Selesai ketika ditutup atau hari beres. */
-export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, suara, gerak, salah, acak = Math.random }) {
+export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, suara, gerak, salah, latihan, acak = Math.random }) {
   const el = document.createElement('div');
   el.className = 'alur';
   el.setAttribute('role', 'dialog');
-  el.setAttribute('aria-label', 'Belajar Hari ' + hari);
+  el.setAttribute('aria-label', latihan ? latihan.judul : 'Belajar Hari ' + hari);
   el.innerHTML = `<div class="alur-atas"><button class="tutup" id="alur-tutup" type="button" aria-label="Tutup">×</button>
     <div class="bar"><i id="alur-bar" style="width:0%"></i></div></div><div class="alur-badan" id="alur-badan"></div>`;
   root.appendChild(el);
@@ -27,11 +27,11 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
   const persen = (x) => { bar.style.width = Math.round(x * 100) + '%'; };
   const ollie = (e, u) => maskot(e, u);
 
-  const wajib = wajibHari(data, hari);
+  const wajib = latihan ? [] : wajibHari(data, hari);
   const sudah = () => progres.selesaiLangkah(hari);
   const berikut = () => wajib.find((l) => !sudah().includes(l));
   const kolam = data.semua;
-  const kataHari = data.hari(hari).kotoba;
+  const kataHari = latihan ? [] : data.hari(hari).kotoba;
 
   // --- layar: kartu kosakata
   async function sesiKartu(idx) {
@@ -204,6 +204,20 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
     return `<div class="sakura-hujan" aria-hidden="true">${h}</div>`;
   }
 
+  // --- latihan bebas: satu kuis dari bahan yang diberikan, lalu tutup
+  if (latihan) {
+    try {
+      const paket = buatPaket(latihan.bahan, latihan.jumlah || 20, kolam, acak, salah.daftar());
+      if (paket.length) {
+        const h = await jalankanSoal(paket);
+        badan.innerHTML = `<div class="hasil">${ollie(h.benar / h.total >= 0.7 ? 'party' : 'happy', 120)}<h1>${esc(latihan.judul)} selesai</h1><p class="skor">${h.benar} dari ${h.total} benar</p></div>
+          <div class="aksi2"><button class="tombol" id="selesai-latihan" type="button">Selesai</button></div>`;
+        suara.bunyi('langkah');
+        await klik('#selesai-latihan');
+      }
+    } catch (e) { if (e !== TUTUP) throw e; } finally { el.remove(); }
+    return;
+  }
   const sudahBeres = !berikut();
   try {
     let l = dari && wajib.includes(dari) ? dari : berikut();

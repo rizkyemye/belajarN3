@@ -386,6 +386,43 @@ for (const tanpaAuth of [false, true]) {
   await ctx.close();
 }
 
+// --- Pustaka, Latihan, Profil (N5, hari ke-5; hari 1-4 sudah beres)
+{
+  const prog = {};
+  for (const h of [1, 2, 3, 4]) prog[h] = langkahWajib(h, { adaBunpou: true, adaDokkai: true });
+  const { page, ctx, galat } = await buka('N5', { mulaiHariLalu: 4, progres: prog, hash: '#pustaka' });
+  await page.waitForSelector('#cari');
+  if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/pustaka.png` });
+  cek('Pustaka: kosakata hari terbuka tampil', (await page.$$('.baris-kata')).length >= 100);
+  cek('Pustaka: hari belum terbuka tidak tampil', !(await page.$('.grup[data-hari="6"]')));
+  await page.fill('#cari', 'zzzzzz');
+  cek('Pustaka: pencarian tanpa hasil memberi pesan', /Tidak ada yang cocok/.test(await page.textContent('#isi-pustaka')));
+  await page.fill('#cari', '');
+  await page.click('[data-tab="bunpou"]');
+  cek('Pustaka: tab Bunpou tampil', (await page.$$('#isi-pustaka details')).length > 0);
+  await page.click('[data-tab="dokkai"]');
+  cek('Pustaka: tab Dokkai memuat bacaan', (await page.$$('#isi-pustaka details')).length >= 1);
+  await page.goto(page.url().replace('#pustaka', '#latihan'));
+  await page.waitForSelector('#lat-acak');
+  if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/latihan.png` });
+  await page.click('#lat-acak');
+  await page.waitForSelector('.soal');
+  cek('Latihan: kuis acak menampilkan soal', !!(await page.$('.soal')));
+  for (let i = 0; i < 20; i++) {
+    const b = await page.evaluate(() => Number(document.querySelector('.soal').dataset.benar));
+    await page.click(`.opsi[data-i="${b}"]`); await page.click('#lanjut-soal');
+  }
+  cek('Latihan: hasil kuis tampil', /Kuis acak selesai/.test(await page.textContent('.alur h1')));
+  await page.click('#selesai-latihan');
+  cek('Latihan: kembali ke menu setelah selesai', !!(await page.$('#lat-acak')) && !(await page.$('.alur')));
+  await page.goto(page.url().replace('#latihan', '#profil'));
+  await page.waitForSelector('#statistik');
+  if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/profil.png` });
+  cek('Profil: statistik hari beres', /4\s*hari beres/.test(await page.textContent('#statistik')));
+  cek('Pustaka/Latihan/Profil: tanpa galat JS', galat.length === 0, galat.join(' | '));
+  await ctx.close();
+}
+
 // --- Data gagal dimuat -> pesan ramah
 {
   const { page, ctx } = await buka('N3', { gagalData: true });

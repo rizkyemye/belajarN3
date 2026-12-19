@@ -2,22 +2,24 @@
 
 const tautan = (href, judul, sub) => `<a class="tautan" href="${href}">${judul}<small>${sub}</small></a>`;
 
-export function renderPustaka(el, { level }) {
-  const lv = level.toLowerCase();
-  el.innerHTML = `<div class="kepala"><h1>Pustaka</h1></div><div class="daftar">
-    ${tautan(`../${lv}/`, 'Semua materi', 'Kosakata, bunpou, dokkai, dan kanji di versi lengkap')}
-    ${tautan(`../${lv}/#bunpou`, 'Bunpou', 'Kumpulan tata bahasa')}
-    ${tautan(`../${lv}/#dokkai`, 'Dokkai', 'Latihan bacaan')}
-    ${tautan('../fitur/kanji.html', 'Kanji', 'Urutan goresan dan contoh')}</div>`;
-}
-
-export function renderLatihan(el) {
+/** Latihan: kuis dari kata yang sudah dibuka. `mulaiLatihan(opsi)` menjalankan kuis; `bahan(jenis, hari?)` memberi daftar kata. */
+export function renderLatihan(el, { sampai, jumlahSalah, bahan, mulaiLatihan }) {
+  const opsiHari = Array.from({ length: Math.max(0, sampai) }, (_, i) => `<option value="${sampai - i}">Hari ${sampai - i}</option>`).join('');
+  const kartu = (id, judul, sub, mati) => `<button class="tautan" id="${id}" type="button" ${mati ? 'disabled' : ''}>${judul}<small>${sub}</small></button>`;
   el.innerHTML = `<div class="kepala"><h1>Latihan</h1></div><div class="daftar">
-    ${tautan('../fitur/quiz.html', 'Kuis kosakata', 'Uji kata yang sudah dipelajari')}
-    ${tautan('../fitur/quiz-bunpou.html', 'Kuis bunpou', 'Uji tata bahasa')}
-    ${tautan('../fitur/review.html', 'Ulang kata', 'Jadwal ulang otomatis')}
+    ${kartu('lat-acak', 'Kuis acak', sampai < 1 ? 'Selesaikan sesi Hari 1 dulu' : `20 soal dari semua kata Hari 1–${sampai}`, sampai < 1)}
+    ${kartu('lat-salah', 'Kata yang sering salah', jumlahSalah ? `${jumlahSalah} kata menunggu diulang` : 'Belum ada kata yang salah. Bagus!', !jumlahSalah)}
+    <div class="kartu"><div class="redup">Kuis per hari</div><div class="baris" style="justify-content:flex-start;gap:8px">
+      <select id="lat-hari" aria-label="Pilih hari" ${sampai < 1 ? 'disabled' : ''}>${opsiHari}</select>
+      <button class="tombol" id="lat-mulai-hari" type="button" style="height:44px" ${sampai < 1 ? 'disabled' : ''}>Mulai</button></div></div>
+    <div class="redup" style="margin-top:6px">Alat lain</div>
     ${tautan('../fitur/tulis.html', 'Latihan tulis', 'Tulis kana dan kanji')}
-    ${tautan('../fitur/bicara.html', 'Bicara', 'Ngobrol dengan suara')}</div>`;
+    ${tautan('../fitur/bicara.html', 'Bicara', 'Ngobrol dengan suara')}
+    ${tautan('../fitur/kanji.html', 'Kanji', 'Urutan goresan dan contoh')}</div>`;
+  const jalan = (judul, daftar, jumlah) => { if (daftar.length) mulaiLatihan({ judul, bahan: daftar, jumlah }); };
+  el.querySelector('#lat-acak').addEventListener('click', () => jalan('Kuis acak', bahan('acak'), 20));
+  el.querySelector('#lat-salah').addEventListener('click', () => jalan('Kata yang sering salah', bahan('salah'), 20));
+  el.querySelector('#lat-mulai-hari').addEventListener('click', () => jalan('Kuis per hari', bahan('hari', Number(el.querySelector('#lat-hari').value)), 10));
 }
 
 const CATATAN_SINKRON = {
@@ -26,12 +28,14 @@ const CATATAN_SINKRON = {
   lokal: '<b>Hanya di perangkat ini</b><small>Masuk dengan akun supaya progres ikut tersimpan di server.</small>',
 };
 
-export function renderProfil(el, { level, pengguna, sinkron = 'lokal', masukHref = '../fitur/login.html', keluar, suaraAktif, kurangiGerak, ubahSuara, ubahGerak }) {
+export function renderProfil(el, { statistik = { hariBeres: 0, kata: 0, salah: 0 }, level, pengguna, sinkron = 'lokal', masukHref = '../fitur/login.html', keluar, suaraAktif, kurangiGerak, ubahSuara, ubahGerak }) {
   const chip = (lv) => `<a class="pil ${lv === level ? 'biru' : ''}" style="${lv === level ? '' : 'border:2px solid var(--abu)'}" href="?lv=${lv}#profil">${lv}</a>`;
   el.innerHTML = `<div class="kepala"><h1>Profil</h1></div><div class="daftar">
     <div class="kartu"><div class="redup">Akun</div><b>${pengguna ? pengguna : 'Belum masuk'}</b>
       ${pengguna ? '<button class="tombol abu" id="keluar" type="button" style="height:44px;margin-top:6px">Keluar</button>' : `<a class="tautan" href="${masukHref}">Masuk atau daftar</a>`}</div>
     <div class="kartu" id="catatan-sinkron">${CATATAN_SINKRON[pengguna ? sinkron : 'lokal'] || CATATAN_SINKRON.lokal}</div>
+    <div class="kartu" id="statistik"><div class="redup">Perjalananmu di ${level}</div>
+      <div class="statistik"><div><b>${statistik.hariBeres}</b><small>hari beres</small></div><div><b>${statistik.kata}</b><small>kata dipelajari</small></div><div><b>${statistik.salah}</b><small>kata perlu diulang</small></div></div></div>
     <div class="kartu"><div class="redup">Tingkat</div><div class="baris" style="justify-content:flex-start;gap:8px">${['N5', 'N4', 'N3'].map(chip).join('')}</div></div>
     <label class="saklar"><input type="checkbox" id="saklar-suara" ${suaraAktif ? 'checked' : ''}> Suara nyala</label>
     <label class="saklar"><input type="checkbox" id="saklar-gerak" ${kurangiGerak ? 'checked' : ''}> Kurangi gerakan</label></div>`;
