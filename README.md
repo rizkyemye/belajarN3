@@ -213,3 +213,14 @@ node --test 'tools/*.test.mjs'      # tes
 ```
 
 Kata tambahan ada di `tools/sumber/` (lihat `tools/sumber/README.md`). Situs lama tetap memakai `aset/data*.json`, tidak berubah.
+
+## App baru: Peta (beta)
+
+`app/` adalah aplikasi belajar baru (tema terang, maskot Ollie): peta dari hari ini sampai hari ujian untuk N5/N4/N3, memakai data `aset/v2/`. Buka `app/#peta`. Kode: `app/js/*.mjs` (logika murni, ada tes) dan `app/uji-peta.mjs` (uji layar Playwright).
+
+```
+node --test 'app/js/*.test.mjs' 'tools/*.test.mjs'   # tes logika
+node app/uji-peta.mjs                                 # uji layar (butuh Playwright)
+```
+
+Tahap ini baru menampilkan peta dan daftar langkah harian; alur terpandu, Tes kemarin, dan sinkron akun menyusul.
