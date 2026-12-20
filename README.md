@@ -92,7 +92,7 @@ node app/uji-peta.mjs                                                           
 
 ## 📱 Widget iPhone (Scriptable)
 
-- `widget/belajarn3.js`: hitung mundur JLPT, posisi di peta, hari beres, runtun. Isi **Parameter** widget dengan `N5`/`N4`/`N3`. Login lewat menu "Atur akun" (sandi di Keychain).
+- `widget/belajarn3.js`: widget Peta bergambar (jalur hari, node berwarna, Ollie di hari ini, runtun, hitung mundur JLPT). Gambar Ollie dari `aset/ollie-*.png` (`node tools/bangun-ollie-png.mjs`). Isi **Parameter** widget dengan `N5`/`N4`/`N3`. Login lewat menu "Atur akun" (sandi di Keychain).
 - `widget/kosakata.js`: kata acak dari daftar v2. Parameter: `N4`, `N5 1-10`, dst.
 - Salin ulang isi file ke Scriptable setiap widget diperbarui.
 

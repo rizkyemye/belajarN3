@@ -1,13 +1,14 @@
 // Variables used by Scriptable. These must be at the very top of the file. Do not edit.
-// icon-color: deep-purple; icon-glyph: book-open;
+// icon-color: green; icon-glyph: map-marked-alt;
 
 /* ============================================================================
    BelajarN3 — widget Scriptable untuk layar utama / layar kunci iPhone
 
-   Menampilkan: hitung mundur ke JLPT berikutnya, posisi di Peta ("Hari 12 · 3/7 langkah",
-   jumlah hari beres), hari beruntun (streak), menit belajar hari ini, dan 4 tombol cepat
-   (Peta · Pustaka · Latihan · Bicara). Statistik opsional: butuh login akun BelajarN3.
-   Level: isi kolom "Parameter" widget dengan N5, N4, atau N3 (kosong = N3).
+   Menampilkan Peta belajarmu seperti di app: jalur hari-hari yang berkelok, node berwarna
+   (hijau = beres, emas = hari ini, oranye = tertinggal, abu = terkunci) dan Ollie berdiri
+   di hari ini. Atasnya ada hari beruntun dan hitung mundur ke JLPT. Ketuk widget = buka Peta.
+   Peta butuh login akun BelajarN3 (lihat PASANG no. 3); tanpa akun, jalur tetap tampil
+   tanpa progres. Level: isi kolom "Parameter" widget dengan N5, N4, atau N3 (kosong = N3).
 
    PASANG
    1. Install "Scriptable" dari App Store.
@@ -19,7 +20,8 @@
    4. Layar utama → tahan → + → Scriptable → pilih ukuran → Edit Widget →
       Script: BelajarN3.
 
-   Catatan: tombol membuka situs di Safari (iOS tidak bisa membuka PWA dari widget).
+   Catatan: widget membuka situs di Safari (iOS tidak bisa membuka PWA dari widget).
+   Gambar Ollie diambil dari situs sekali lalu disimpan di iPhone.
    ============================================================================ */
 
 const SITUS = "https://rizkyemye.github.io/belajarN3/";
@@ -31,10 +33,17 @@ const DOMAIN = "@n3master.local";
 const K_USER = "belajarn3_user", K_SANDI = "belajarn3_sandi";
 const SEGAR_MENIT = 30;
 
+const JUMLAH_HARI = { N3: 80, N4: 33, N5: 34 };   // cadangan bila ringkasan belum termuat
+
+// Warna sama dengan situs/app
 const WARNA = {
-  latar1: new Color("#1e1b4b"), latar2: new Color("#4f46e5"),
-  teks: Color.white(), redup: new Color("#c7d2fe"), aksen: new Color("#f9a8d4"),
-  ubin: new Color("#ffffff", 0.14)
+  hijau: new Color("#58cc02"), hijauB: new Color("#58a700"),
+  emas: new Color("#ffc800"), emasB: new Color("#e5b400"), emasTeks: new Color("#5a4300"),
+  oranye: new Color("#ff9600"), oranyeB: new Color("#e58700"),
+  biru: new Color("#1cb0f6"), biruB: new Color("#1899d6"),
+  abu: new Color("#e5e5e5"), abuB: new Color("#cfcfcf"), abuTeks: new Color("#afafaf"),
+  teks: new Color("#3c3c3c"), redup: new Color("#6b6b6b"), putih: Color.white(),
+  latar: new Color("#ffffff"), langit: new Color("#f1fbe4")
 };
 
 /* ---------- tanggal ---------- */
@@ -90,13 +99,43 @@ function ringkasPeta(baris, ring, kini) {
   if (typeof kv.mulai !== "string") return null;                          // belum pernah memulai Peta
   const hari = hariKe(kv.mulai, kini);
   const selesaiHari = (n) => (Array.isArray(kv["hari:" + n]) ? kv["hari:" + n].length : 0);
-  let beres = 0;
-  for (let n = 1; n <= Math.max(ring.jumlahHari, hari - 1); n++) if (selesaiHari(n) >= langkahWajibTotal(n, ring)) beres++;
+  const beresHari = [];
+  for (let n = 1; n <= Math.max(ring.jumlahHari, hari - 1); n++) if (selesaiHari(n) >= langkahWajibTotal(n, ring)) beresHari.push(n);
   return {
     hari: hari, jumlahHari: ring.jumlahHari,
     selesai: Math.min(selesaiHari(hari), langkahWajibTotal(hari, ring)), total: langkahWajibTotal(hari, ring),
-    beres: beres, salah: Array.isArray(kv.salah) ? kv.salah.length : 0
+    beres: beresHari.length, beresHari: beresHari, salah: Array.isArray(kv.salah) ? kv.salah.length : 0
   };
+}
+
+/** Status node seperti di app. p = { hari, jumlahHari, beresHari }. */
+function statusNode(n, p) {
+  if (p.beresHari.indexOf(n) >= 0) return "selesai";
+  if (n > p.jumlahHari) return "ulang";
+  if (n === p.hari) return "hari-ini";
+  return n < p.hari ? "tertinggal" : "terkunci";
+}
+
+/** Titik-titik node untuk satu ukuran widget: [{ hari, x, y, r }] berurutan dari hari terkecil. */
+function susunPeta(kelas, hariIni, jumlahHari, W, H) {
+  const ukuran = { small: [4, 14, 30, 0], medium: [6, 15, 34, 0], large: [7, 16, 44, 50] }[kelas] || [6, 15, 34, 0];
+  const jml = Math.min(ukuran[0], jumlahHari), r = ukuran[1], atas = ukuran[2], bawah = ukuran[3];
+  const awal = Math.max(1, Math.min(hariIni - 1, jumlahHari - jml + 1));
+  const hasil = [];
+  for (let i = 0; i < jml; i++) {
+    let x, y;
+    if (kelas === "large") {
+      const y0 = H - bawah - r - 12, y1 = atas + r + 36;                  // atas disisakan untuk Ollie
+      y = y0 - (jml === 1 ? 0 : i * (y0 - y1) / (jml - 1));
+      x = W * 0.64 + 36 * Math.sin(i * 1.25 + 0.4);                   // jalur melenggok di kanan, Ollie di kiri
+    } else {
+      const pad = r + 10;
+      x = jml === 1 ? W / 2 : pad + i * (W - 2 * pad) / (jml - 1);
+      y = H - r - 12 - (i % 2 ? 0 : 18);
+    }
+    hasil.push({ hari: awal + i, x: x, y: y, r: r });
+  }
+  return hasil;
 }
 
 async function ambilStatistik(user, sandi, kini) {
@@ -151,6 +190,10 @@ async function muatStatistik(kini) {
 }
 
 /* ---------- tampilan ---------- */
+const UKURAN_WIDGET = { small: [158, 158], medium: [338, 158], large: [338, 354] };   // pt iPhone layar 6,1"
+const SKALA = 2;                                                                      // kanvas digambar 2x agar tajam
+const PUNCAK = { "selesai": ["hijau", "hijauB"], "hari-ini": ["emas", "emasB"], "tertinggal": ["oranye", "oranyeB"], "terkunci": ["abu", "abuB"], "ulang": ["biru", "biruB"] };
+
 function teks(induk, isi, ukuran, warna, tebal) {
   const t = induk.addText(String(isi));
   t.font = tebal ? Font.boldSystemFont(ukuran) : Font.systemFont(ukuran);
@@ -160,91 +203,129 @@ function teks(induk, isi, ukuran, warna, tebal) {
   return t;
 }
 
-function tombol(induk, kanji, label, path) {
-  const s = induk.addStack();
-  s.layoutVertically();
-  s.centerAlignContent();
-  s.backgroundColor = WARNA.ubin;
-  s.cornerRadius = 12;
-  s.setPadding(8, 4, 8, 4);
-  s.size = new Size(0, 0);
-  s.url = SITUS + path;
-  const k = s.addStack(); k.addSpacer(); teks(k, kanji, 20, WARNA.teks, true); k.addSpacer();
-  const l = s.addStack(); l.addSpacer(); teks(l, label, 10, WARNA.redup); l.addSpacer();
-  return s;
-}
-
-function barisStat(induk, st) {
-  if (!st) { teks(induk, "Atur akun di Scriptable untuk lihat streak", 10, WARNA.redup); return; }
-  if (st.galat) { teks(induk, "Statistik belum bisa dimuat", 10, WARNA.redup); return; }
-  teks(induk, "🔥 " + st.streak + " hari beruntun", 12, WARNA.teks, true);
-  teks(induk, "⏱ " + st.menitHariIni + " menit hari ini", 11, WARNA.redup);
-  if (st.peta) {
-    const p = st.peta;
-    teks(induk, "🗺 Hari " + p.hari + (p.hari > p.jumlahHari ? " (ulang)" : "") + " · " + p.selesai + "/" + p.total + " langkah", 11, WARNA.redup);
-    teks(induk, "✓ " + p.beres + " hari beres", 11, WARNA.redup);
-  } else {
-    teks(induk, "文 " + st.bunpou + " pola · 読 " + st.dokkai + " bacaan", 11, WARNA.redup);
+/* gambar Ollie diambil dari situs sekali, lalu disimpan; offline memakai simpanan */
+async function muatOllie(ekspresi) {
+  const berkas = fm.joinPath(fm.documentsDirectory(), "belajarn3-ollie-" + ekspresi + ".png");
+  try {
+    const gambar = await new Request(SITUS + "aset/ollie-" + ekspresi + ".png").loadImage();
+    fm.writeImage(berkas, gambar);
+    return gambar;
+  } catch (e) {
+    try { return fm.fileExists(berkas) ? fm.readImage(berkas) : null; } catch (e2) { return null; }
   }
 }
 
-function bangun(kelas, mm, st, kini) {
+function garis(dc, x1, y1, x2, y2, warna, lebar) {
+  const p = new Path();
+  p.move(new Point(x1 * SKALA, y1 * SKALA));
+  p.addLine(new Point(x2 * SKALA, y2 * SKALA));
+  dc.addPath(p);
+  dc.setStrokeColor(warna);
+  dc.setLineWidth(lebar * SKALA);
+  dc.strokePath();
+}
+function lingkaran(dc, x, y, r, warna) {
+  dc.setFillColor(warna);
+  dc.fillEllipse(new Rect((x - r) * SKALA, (y - r) * SKALA, 2 * r * SKALA, 2 * r * SKALA));
+}
+function tulis(dc, isi, x, y, w, h, ukuran, warna, tebal, rata) {
+  dc.setFont(tebal ? Font.boldSystemFont(ukuran * SKALA) : Font.systemFont(ukuran * SKALA));
+  dc.setTextColor(warna);
+  dc.setTextAlignedCenter && rata === "tengah" && dc.setTextAlignedCenter();
+  rata === "kanan" && dc.setTextAlignedRight && dc.setTextAlignedRight();
+  rata === "kiri" && dc.setTextAlignedLeft && dc.setTextAlignedLeft();
+  dc.drawTextInRect(String(isi), new Rect(x * SKALA, y * SKALA, w * SKALA, h * SKALA));
+}
+
+/** Gambar Peta ke satu gambar penuh widget. peta = { hari, jumlahHari, selesai, total, beresHari } atau null. */
+function gambarPeta(kelas, mm, st, ollie) {
+  const [W, H] = UKURAN_WIDGET[kelas];
+  const peta = st && !st.galat && st.peta ? st.peta : null;
+  const jumlahHari = peta ? peta.jumlahHari : JUMLAH_HARI[LEVEL];
+  const p = peta || { hari: 1, jumlahHari: jumlahHari, beresHari: [], selesai: 0, total: 0 };
+  const dc = new DrawContext();
+  dc.size = new Size(W * SKALA, H * SKALA);
+  dc.opaque = true;
+  dc.respectScreenScale = false;
+  dc.setFillColor(WARNA.latar);
+  dc.fillRect(new Rect(0, 0, W * SKALA, H * SKALA));
+  const atas = kelas === "large" ? 44 : kelas === "small" ? 30 : 34;
+  const bawah = kelas === "large" ? 50 : 0;
+  dc.setFillColor(WARNA.langit);
+  dc.fillRect(new Rect(0, atas * SKALA, W * SKALA, (H - atas - bawah) * SKALA));
+
+  // kepala hijau (seperti hero situs)
+  dc.setFillColor(WARNA.hijau);
+  dc.fillRect(new Rect(0, 0, W * SKALA, atas * SKALA));
+  dc.setFillColor(WARNA.hijauB);
+  dc.fillRect(new Rect(0, atas * SKALA, W * SKALA, 3 * SKALA));
+  const ukJudul = kelas === "small" ? 12 : 14;
+  tulis(dc, "Peta " + LEVEL + (peta && kelas !== "small" ? " · Hari " + p.hari : ""), 12, (atas - ukJudul - 4) / 2 + 1, W * 0.6, ukJudul + 6, ukJudul, WARNA.putih, true, "kiri");
+  const kanan = !st ? "Atur akun" : (st.galat ? "" : "🔥 " + st.streak + (kelas === "small" ? "" : " · JLPT " + mm.hari + "h"));
+  tulis(dc, kanan, W * 0.45, (atas - 11 - 4) / 2 + 1, W * 0.55 - 12, 17, 11, WARNA.putih, true, "kanan");
+
+  // jalur + node
+  const titik = susunPeta(kelas, p.hari, jumlahHari, W, H);
+  for (let i = 0; i + 1 < titik.length; i++) {
+    const a = titik[i], b = titik[i + 1];
+    const hijau = p.beresHari.indexOf(a.hari) >= 0 && p.beresHari.indexOf(b.hari) >= 0;
+    garis(dc, a.x, a.y, b.x, b.y, hijau ? WARNA.hijau : WARNA.abu, 7);
+  }
+  let posisiHariIni = null;
+  titik.forEach((t) => {
+    const stt = statusNode(t.hari, p);
+    const [atasW, bayangW] = PUNCAK[stt];
+    if (stt === "hari-ini") { dc.setFillColor(new Color("#ffc800", 0.25)); dc.fillEllipse(new Rect((t.x - t.r - 5) * SKALA, (t.y - t.r - 5) * SKALA, (2 * t.r + 10) * SKALA, (2 * t.r + 10) * SKALA)); }
+    lingkaran(dc, t.x, t.y + 3, t.r, WARNA[bayangW]);
+    lingkaran(dc, t.x, t.y, t.r, WARNA[atasW]);
+    const label = stt === "selesai" ? "✓" : String(t.hari);
+    const warnaLabel = stt === "hari-ini" ? WARNA.emasTeks : stt === "terkunci" ? WARNA.abuTeks : WARNA.putih;
+    tulis(dc, label, t.x - t.r, t.y - 8, 2 * t.r, 18, t.r > 15 ? 14 : 13, warnaLabel, true, "tengah");
+    if (t.hari === p.hari) posisiHariIni = t;
+  });
+
+  // Ollie berdiri di hari ini (bila hari ini di luar jendela, di node terakhir)
+  const t0 = posisiHariIni || titik[titik.length - 1];
+  const tinggiO = kelas === "large" ? 96 : kelas === "small" ? 56 : 62;
+  const lebarO = tinggiO * 120 / 146;
+  const geser = kelas === "large" ? 28 + lebarO / 2 - t0.x : 0;               // large: Ollie di sisi kiri, sejajar hari ini
+  const ox = t0.x + geser - lebarO / 2;
+  const oy = kelas === "large" ? Math.min(H - bawah - tinggiO - 4, Math.max(atas + 4, t0.y - tinggiO * 0.6)) : Math.max(atas + 2, t0.y - t0.r - tinggiO + 8);
+  if (ollie) dc.drawImageInRect(ollie, new Rect(ox * SKALA, oy * SKALA, lebarO * SKALA, tinggiO * SKALA));
+  else lingkaran(dc, t0.x + geser, oy + tinggiO * 0.55, tinggiO * 0.38, WARNA.putih);
+
+  // kaki besar: progres hari ini
+  if (kelas === "large") {
+    dc.setFillColor(WARNA.latar); dc.fillRect(new Rect(0, (H - bawah) * SKALA, W * SKALA, bawah * SKALA));
+    const ket = peta ? "Hari " + p.hari + (p.hari > p.jumlahHari ? " (ulang)" : "") + " · " + p.selesai + "/" + p.total + " langkah · ✓ " + peta.beres + " hari beres" : "Masuk dengan akun untuk melihat progres";
+    tulis(dc, ket, 14, H - bawah + 8, W - 28, 18, 12, WARNA.teks, true, "kiri");
+    const lebarBar = W - 28, isi = peta && p.total ? Math.min(1, p.selesai / p.total) : 0;
+    dc.setFillColor(WARNA.abu); dc.fillEllipse(new Rect(14 * SKALA, (H - 20) * SKALA, 12 * SKALA, 12 * SKALA)); dc.fillRect(new Rect(20 * SKALA, (H - 20) * SKALA, (lebarBar - 12) * SKALA, 12 * SKALA)); dc.fillEllipse(new Rect((14 + lebarBar - 12) * SKALA, (H - 20) * SKALA, 12 * SKALA, 12 * SKALA));
+    if (isi > 0) { dc.setFillColor(WARNA.hijau); const lb = Math.max(12, lebarBar * isi); dc.fillEllipse(new Rect(14 * SKALA, (H - 20) * SKALA, 12 * SKALA, 12 * SKALA)); dc.fillRect(new Rect(20 * SKALA, (H - 20) * SKALA, (lb - 12) * SKALA, 12 * SKALA)); dc.fillEllipse(new Rect((14 + lb - 12) * SKALA, (H - 20) * SKALA, 12 * SKALA, 12 * SKALA)); }
+  }
+  return dc.getImage();
+}
+
+function bangun(kelas, mm, st, kini, ollie) {
   const w = new ListWidget();
   w.url = SITUS + "app/?lv=" + LEVEL;
   w.refreshAfterDate = new Date(kini.getTime() + SEGAR_MENIT * 60000);
 
   if (kelas === "accessoryCircular") {
-    teks(w, mm.hari, 22, WARNA.teks, true);
-    teks(w, "hari", 10, WARNA.redup);
+    teks(w, mm.hari, 22, Color.white(), true);
+    teks(w, "hari", 10, Color.white());
     return w;
   }
   if (kelas === "accessoryRectangular" || kelas === "accessoryInline") {
-    teks(w, "JLPT " + LEVEL + " " + mm.hari + " hari lagi", 13, WARNA.teks, true);
-    if (st && !st.galat && st.peta) teks(w, "Hari " + st.peta.hari + " · " + st.peta.selesai + "/" + st.peta.total + " langkah", 12, WARNA.redup);
-    else if (st && !st.galat) teks(w, "🔥 " + st.streak + " hari · ⏱ " + st.menitHariIni + " mnt", 12, WARNA.redup);
+    teks(w, "JLPT " + LEVEL + " " + mm.hari + " hari lagi", 13, Color.white(), true);
+    if (st && !st.galat && st.peta) teks(w, "Hari " + st.peta.hari + " · " + st.peta.selesai + "/" + st.peta.total + " langkah", 12, Color.white());
+    else if (st && !st.galat) teks(w, "🔥 " + st.streak + " hari · ⏱ " + st.menitHariIni + " mnt", 12, Color.white());
     return w;
   }
 
-  const g = new LinearGradient();
-  g.colors = [WARNA.latar1, WARNA.latar2];
-  g.locations = [0, 1];
-  w.backgroundGradient = g;
-  w.setPadding(14, 14, 12, 14);
-
-  const kecil = kelas === "small";
-  const atas = w.addStack();
-  atas.centerAlignContent();
-  teks(atas, "BelajarN3", 11, WARNA.aksen, true);
-  atas.addSpacer();
-  if (st && st.lama) teks(atas, "offline", 9, WARNA.redup);
-  w.addSpacer(kecil ? 4 : 6);
-
-  const isi = w.addStack();
-  isi.layoutHorizontally();
-
-  const kiri = isi.addStack();
-  kiri.layoutVertically();
-  const hitung = kiri.addStack(); hitung.bottomAlignContent();
-  teks(hitung, mm.hari, kecil ? 34 : 38, WARNA.teks, true);
-  teks(hitung, " hari", 13, WARNA.redup);
-  const tgl = new DateFormatter(); tgl.locale = "id-ID"; tgl.dateFormat = "d MMM yyyy";
-  teks(kiri, "menuju JLPT · " + tgl.string(mm.tanggal), 10, WARNA.redup);
-  kiri.addSpacer(kecil ? 6 : 8);
-  barisStat(kiri, st);
-
-  if (kelas !== "small") {
-    isi.addSpacer(12);
-    const kanan = isi.addStack();
-    kanan.layoutVertically();
-    const b1 = kanan.addStack(); b1.spacing = 6;
-    tombol(b1, "🗺", "Peta", "app/?lv=" + LEVEL);
-    tombol(b1, "本", "Pustaka", "app/?lv=" + LEVEL + "#pustaka");
-    kanan.addSpacer(6);
-    const b2 = kanan.addStack(); b2.spacing = 6;
-    tombol(b2, "練", "Latihan", "app/?lv=" + LEVEL + "#latihan");
-    tombol(b2, "話", "Bicara", "app/?lv=" + LEVEL + "#bicara");
-  }
-  w.addSpacer();
+  const k = UKURAN_WIDGET[kelas] ? kelas : "medium";
+  w.setPadding(0, 0, 0, 0);
+  w.backgroundImage = gambarPeta(k, mm, st, ollie);
   return w;
 }
 
@@ -281,7 +362,7 @@ async function main() {
 
   if (config.runsInWidget) {
     const kelas = config.widgetFamily || "medium";
-    Script.setWidget(bangun(kelas, mm, await muatStatistik(kini), kini));
+    Script.setWidget(bangun(kelas, mm, await muatStatistik(kini), kini, await muatOllie("happy")));
     return;
   }
 
@@ -295,7 +376,7 @@ async function main() {
   if (pilih === 4) { hapusAkun(); return; }
   if (pilih < 0 || pilih > 2) return;
   const kelas = ["medium", "small", "large"][pilih];
-  const w = bangun(kelas, mm, await muatStatistik(kini), kini);
+  const w = bangun(kelas, mm, await muatStatistik(kini), kini, await muatOllie("happy"));
   if (kelas === "small") await w.presentSmall();
   else if (kelas === "large") await w.presentLarge();
   else await w.presentMedium();
