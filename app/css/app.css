@@ -24,7 +24,24 @@ button{font-family:inherit}
 /* peta */
 .petawrap{flex:1;position:relative;min-height:0;margin-top:4px}
 .peta{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.peta-latar{position:relative;width:100%}
 .peta-isi{position:relative;margin:0 auto}
+.peta .latar-hiasan{z-index:0}
+.peta-isi{z-index:1}
+@keyframes kedip{0%,100%{opacity:.25}50%{opacity:1}}
+.gerak-awan{animation:awan-geser ease-in-out infinite alternate}
+@keyframes awan-geser{from{transform:translateX(-18px)}to{transform:translateX(18px)}}
+.gerak-burung{animation:burung-terbang linear infinite}
+@keyframes burung-terbang{0%{transform:translate(-70px,8px);opacity:0}8%{opacity:1}92%{opacity:1}100%{transform:translate(430px,-26px);opacity:0}}
+.gerak-roket{animation:roket-naik ease-in infinite}
+@keyframes roket-naik{0%{transform:translateY(60px);opacity:0}12%{opacity:1}80%{opacity:1}100%{transform:translateY(-560px);opacity:0}}
+.gerak-ufo{animation:ufo-geser ease-in-out infinite alternate}
+@keyframes ufo-geser{from{transform:translate(-90px,6px)}to{transform:translate(90px,-12px)}}
+.gerak-meteor{animation:meteor linear infinite}
+@keyframes meteor{0%{transform:translateX(0);opacity:0}6%{opacity:1}34%{transform:translateX(260px);opacity:0}100%{transform:translateX(260px);opacity:0}}
+.label[data-zona=senja],.label[data-zona=malam],.label[data-zona=angkasa]{color:#d8d2ff}
+.label[data-zona=senja] b,.label[data-zona=malam] b,.label[data-zona=angkasa] b{color:#fff}
+.label[data-zona=langit]{color:#2f5f86}
 .peta svg{position:absolute;left:0;top:0;pointer-events:none}
 .node{position:absolute;border:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;cursor:pointer;color:#fff;transition:transform .12s}
 .node:active{transform:translateY(4px)}

@@ -2,6 +2,7 @@
 import { hitungPeta, tataLetak, runtun } from './peta.mjs';
 import { langkahWajib } from './progres.mjs';
 import { maskot } from './maskot.mjs';
+import { zonaPeta, svgLatar, gradienPeta } from './latar-peta.mjs';
 
 const BARIS = 84, ATAS = 40, LEBAR_MIN = 300, LEBAR_MAKS = 520;
 const CEKLIS = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -25,6 +26,7 @@ export function renderPeta(el, k) {
   const p = hitungPeta({ jumlahHari: data.jumlahHari, hariIni, hariUjianKe, selesai });
   const urut = [...p.node].reverse();                       // masa depan di atas
   const tinggi = ATAS * 2 + (urut.length - 1) * BARIS + 60;
+  const fMateri = Math.min(1, (data.jumlahHari + 0.5) / urut.length);   // bagian tinggi untuk materi; di atasnya (ulang + ujian) angkasa
   const tampil = (n) => (n.fase === 'ulang' && n.status === 'tertinggal' ? 'ulang' : n.status);
 
   const langkahHariIni = wajibHari(data, hariIni);
@@ -57,7 +59,7 @@ export function renderPeta(el, k) {
       const judul = st === 'ujian' ? 'Hari ujian' : `Hari ${n.hari}`;
       const ruang = Math.max(48, Math.min(96, kiri ? cx - s / 2 - 14 : LEBAR - (cx + s / 2) - 14));
       nodes += `<button class="node${n.status === 'hari-ini' ? ' goyang' : ''}" type="button" data-hari="${n.hari}" data-status="${st}" data-fase="${n.fase}" aria-label="${judul}, ${sub}" style="left:${cx - s / 2}px;top:${cy - s / 2}px;width:${s}px;height:${s}px;font-size:${s > 50 ? 22 : 15}px">${isi}</button>`;
-      nodes += `<div class="label" style="width:${ruang}px;top:${cy - 16}px;${kiri ? `right:${LEBAR - (cx - s / 2) + 10}px;text-align:right` : `left:${cx + s / 2 + 10}px`}"><b>${judul}</b>${sub}</div>`;
+      nodes += `<div class="label" data-zona="${zonaPeta((tinggi - cy) / (tinggi * fMateri))}" style="width:${ruang}px;top:${cy - 16}px;${kiri ? `right:${LEBAR - (cx - s / 2) + 10}px;text-align:right` : `left:${cx + s / 2 + 10}px`}"><b>${judul}</b>${sub}</div>`;
     }
     return { posisi, html: `<svg width="${LEBAR}" height="${tinggi}" viewBox="0 0 ${LEBAR} ${tinggi}" aria-hidden="true">${garis}</svg>${nodes}` };
   };
@@ -75,7 +77,7 @@ export function renderPeta(el, k) {
         <div class="baris redup"><span>Hari ${Math.min(hariIni, data.jumlahHari)} dari ${data.jumlahHari} materi</span><span>${p.persen}%</span></div>
       </div>
     </div>
-    <div class="petawrap"><div class="peta" id="peta"><div class="peta-isi" id="peta-isi" style="height:${tinggi}px"></div></div>
+    <div class="petawrap"><div class="peta" id="peta"><div class="peta-latar" id="peta-latar" style="height:${tinggi}px;background:${gradienPeta(fMateri)}"><div class="peta-isi" id="peta-isi" style="height:${tinggi}px"></div></div></div>
       <div class="ollie"><div class="gelembung">${ucapan}</div>${maskot(ekspresi, 64)}</div>
     </div>
     <div class="aksi"><button class="tombol" id="lanjut" type="button">Lanjut hari ini</button>
@@ -89,6 +91,7 @@ export function renderPeta(el, k) {
   const isiPeta = el.querySelector('#peta-isi');
   isiPeta.style.width = lebar + 'px';
   isiPeta.innerHTML = html;
+  el.querySelector('#peta-latar').insertAdjacentHTML('afterbegin', svgLatar(Math.max(lebar, gulir.clientWidth || lebar), tinggi, { diam: !k.gerak, f: fMateri }));
   const sekarang = posisi.find((x) => x.n.status === 'hari-ini') || posisi[posisi.length - 1];
   gulir.scrollTop = Math.max(0, sekarang.cy - gulir.clientHeight / 2);
 
