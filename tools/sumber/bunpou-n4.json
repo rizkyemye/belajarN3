@@ -222,5 +222,250 @@
 "day": 25,
 "furi": "最近、物の値段は上がるばかりです。",
 "jenis": "bunpou"
+},
+{
+"front": "〜てもいい",
+"back": "Boleh ~\n\n【Contoh Kalimat】\nここで写真を撮ってもいいですか。\n(Bolehkah memotret di sini?)",
+"day": 25,
+"furi": "ここで写真を撮ってもいいですか。",
+"jenis": "bunpou"
+},
+{
+"front": "〜てはいけない",
+"back": "Tidak boleh ~\n\n【Contoh Kalimat】\n教室で食べてはいけません。\n(Tidak boleh makan di kelas.)",
+"day": 25,
+"furi": "教室で食べてはいけません。",
+"jenis": "bunpou"
+},
+{
+"front": "〜たがる",
+"back": "Ingin ~ (orang ketiga)\n\n【Contoh Kalimat】\n弟は新しいゲームを買いたがっています。\n(Adik ingin sekali membeli game baru.)",
+"day": 25,
+"furi": "弟は新しいゲームを買いたがっています。",
+"jenis": "bunpou"
+},
+{
+"front": "〜たり〜たりする",
+"back": "Kadang ~ kadang ~\n\n【Contoh Kalimat】\n休みの日は、本を読んだり、映画を見たりします。\n(Di hari libur saya membaca buku, menonton film, dan sebagainya.)",
+"day": 26,
+"furi": "休みの日は、本を読んだり、映画を見たりします。",
+"jenis": "bunpou"
+},
+{
+"front": "〜と(条件)",
+"back": "Kalau ~ (otomatis, pasti)\n\n【Contoh Kalimat】\n春になると、桜が咲きます。\n(Kalau musim semi tiba, sakura mekar.)",
+"day": 26,
+"furi": "春になると、桜が咲きます。",
+"jenis": "bunpou"
+},
+{
+"front": "〜てくださいませんか",
+"back": "Maukah Anda ~ (permintaan sopan)\n\n【Contoh Kalimat】\nちょっと手伝ってくださいませんか。\n(Maukah Anda membantu sebentar?)",
+"day": 26,
+"furi": "ちょっと手伝ってくださいませんか。",
+"jenis": "bunpou"
+},
+{
+"front": "〜ていただけませんか",
+"back": "Bolehkah saya minta ~ (sangat sopan)\n\n【Contoh Kalimat】\nもう一度説明していただけませんか。\n(Bolehkah saya minta Anda menjelaskan sekali lagi?)",
+"day": 26,
+"furi": "もう一度説明していただけませんか。",
+"jenis": "bunpou"
+},
+{
+"front": "〜ような",
+"back": "Seperti ~ (modifikasi kata benda)\n\n【Contoh Kalimat】\n夢のような話ですね。\n(Ceritanya seperti mimpi, ya.)",
+"day": 27,
+"furi": "夢のような話ですね。",
+"jenis": "bunpou"
+},
+{
+"front": "〜みたいな",
+"back": "Seperti ~ (lisan)\n\n【Contoh Kalimat】\n彼みたいな人になりたいです。\n(Saya ingin menjadi orang seperti dia.)",
+"day": 27,
+"furi": "彼みたいな人になりたいです。",
+"jenis": "bunpou"
+},
+{
+"front": "〜でしょうか",
+"back": "Apakah ~ ya? (sopan)\n\n【Contoh Kalimat】\nこれはいくらでしょうか。\n(Ini harganya berapa, ya?)",
+"day": 27,
+"furi": "これはいくらでしょうか。",
+"jenis": "bunpou"
+},
+{
+"front": "〜つもりはない",
+"back": "Tidak berniat ~\n\n【Contoh Kalimat】\nあの会社に就職するつもりはありません。\n(Saya tidak berniat bekerja di perusahaan itu.)",
+"day": 27,
+"furi": "あの会社に就職するつもりはありません。",
+"jenis": "bunpou"
+},
+{
+"front": "お〜になる",
+"back": "~ (hormat, tindakan orang lain)\n\n【Contoh Kalimat】\n社長はもうお帰りになりました。\n(Direktur sudah pulang.)",
+"day": 28,
+"furi": "社長はもうお帰りになりました。",
+"jenis": "bunpou"
+},
+{
+"front": "お〜する",
+"back": "~ (rendah hati, tindakan sendiri)\n\n【Contoh Kalimat】\n荷物をお持ちします。\n(Saya bawakan barang Anda.)",
+"day": 28,
+"furi": "荷物をお持ちします。",
+"jenis": "bunpou"
+},
+{
+"front": "ご〜ください",
+"back": "Silakan ~ (sopan)\n\n【Contoh Kalimat】\nどうぞご安心ください。\n(Silakan tenang.)",
+"day": 28,
+"furi": "どうぞご安心ください。",
+"jenis": "bunpou"
+},
+{
+"front": "〜させてください",
+"back": "Izinkan saya ~\n\n【Contoh Kalimat】\n今日は早く帰らせてください。\n(Tolong izinkan saya pulang lebih awal hari ini.)",
+"day": 28,
+"furi": "今日は早く帰らせてください。",
+"jenis": "bunpou"
+},
+{
+"front": "〜させられる",
+"back": "Dipaksa melakukan ~\n\n【Contoh Kalimat】\n子どものとき、野菜を食べさせられました。\n(Waktu kecil, saya dipaksa makan sayur.)",
+"day": 29,
+"furi": "子どものとき、野菜を食べさせられました。",
+"jenis": "bunpou"
+},
+{
+"front": "〜と言っていた",
+"back": "Dia bilang ~\n\n【Contoh Kalimat】\n田中さんは、明日休むと言っていました。\n(Tanaka bilang besok libur.)",
+"day": 29,
+"furi": "田中さんは、明日休むと言っていました。",
+"jenis": "bunpou"
+},
+{
+"front": "〜なくてはならない",
+"back": "Harus ~\n\n【Contoh Kalimat】\n明日までに出さなくてはなりません。\n(Harus dikumpulkan paling lambat besok.)",
+"day": 29,
+"furi": "明日までに出さなくてはなりません。",
+"jenis": "bunpou"
+},
+{
+"front": "〜ていただく",
+"back": "Menerima bantuan ~ (sopan)\n\n【Contoh Kalimat】\n先生に本を貸していただきました。\n(Saya dipinjami buku oleh guru.)",
+"day": 29,
+"furi": "先生に本を貸していただきました。",
+"jenis": "bunpou"
+},
+{
+"front": "〜てやる",
+"back": "Melakukan untuk (bawahan / hewan)\n\n【Contoh Kalimat】\n犬に水を飲ませてやりました。\n(Saya memberi minum anjing.)",
+"day": 30,
+"furi": "犬に水を飲ませてやりました。",
+"jenis": "bunpou"
+},
+{
+"front": "〜ばよかった",
+"back": "Seandainya ~ (penyesalan)\n\n【Contoh Kalimat】\nもっと勉強すればよかったです。\n(Seandainya saya belajar lebih giat.)",
+"day": 30,
+"furi": "もっと勉強すればよかったです。",
+"jenis": "bunpou"
+},
+{
+"front": "〜たらよかった",
+"back": "Seandainya ~ (penyesalan)\n\n【Contoh Kalimat】\n傘を持ってきたらよかったです。\n(Seandainya saya bawa payung.)",
+"day": 30,
+"furi": "傘を持ってきたらよかったです。",
+"jenis": "bunpou"
+},
+{
+"front": "〜んです",
+"back": "Soalnya ~ (penjelasan)\n\n【Contoh Kalimat】\n頭が痛いんです。\n(Soalnya kepala saya sakit.)",
+"day": 30,
+"furi": "頭が痛いんです。",
+"jenis": "bunpou"
+},
+{
+"front": "〜ことはない",
+"back": "Tidak perlu ~\n\n【Contoh Kalimat】\n心配することはありません。\n(Tidak perlu khawatir.)",
+"day": 31,
+"furi": "心配することはありません。",
+"jenis": "bunpou"
+},
+{
+"front": "〜ばかりでなく",
+"back": "Tidak hanya ~ tetapi juga\n\n【Contoh Kalimat】\n彼は英語ばかりでなく、中国語も話せます。\n(Dia tidak hanya bisa bahasa Inggris, tetapi juga bahasa Mandarin.)",
+"day": 31,
+"furi": "彼は英語ばかりでなく、中国語も話せます。",
+"jenis": "bunpou"
+},
+{
+"front": "〜てしかたがない",
+"back": "~ sekali (tak tertahankan)\n\n【Contoh Kalimat】\n合格の結果が気になってしかたがありません。\n(Saya sangat penasaran dengan hasil kelulusan.)",
+"day": 31,
+"furi": "合格の結果が気になってしかたがありません。",
+"jenis": "bunpou"
+},
+{
+"front": "〜てたまらない",
+"back": "~ sekali (tak tertahankan)\n\n【Contoh Kalimat】\nのどがかわいてたまりません。\n(Saya haus sekali.)",
+"day": 31,
+"furi": "のどがかわいてたまりません。",
+"jenis": "bunpou"
+},
+{
+"front": "〜ないうちに",
+"back": "Sebelum ~ (belum terjadi)\n\n【Contoh Kalimat】\n忘れないうちに、メモしておきます。\n(Sebelum lupa, saya catat dulu.)",
+"day": 32,
+"furi": "忘れないうちに、メモしておきます。",
+"jenis": "bunpou"
+},
+{
+"front": "〜ようにと言う",
+"back": "Menyuruh agar ~\n\n【Contoh Kalimat】\n医者は、お酒を飲まないようにと言いました。\n(Dokter menyuruh agar tidak minum alkohol.)",
+"day": 32,
+"furi": "医者は、お酒を飲まないようにと言いました。",
+"jenis": "bunpou"
+},
+{
+"front": "〜はずだった",
+"back": "Seharusnya ~ (ternyata tidak)\n\n【Contoh Kalimat】\n今日、会議があるはずだったのに、中止になりました。\n(Seharusnya hari ini ada rapat, tetapi dibatalkan.)",
+"day": 32,
+"furi": "今日、会議があるはずだったのに、中止になりました。",
+"jenis": "bunpou"
+},
+{
+"front": "〜かな",
+"back": "~ ya? (gumaman)\n\n【Contoh Kalimat】\n明日は晴れるかな。\n(Besok cerah nggak ya?)",
+"day": 32,
+"furi": "明日は晴れるかな。",
+"jenis": "bunpou"
+},
+{
+"front": "〜そうにない",
+"back": "Sepertinya tidak akan ~\n\n【Contoh Kalimat】\n今日は仕事が終わりそうにありません。\n(Sepertinya pekerjaan hari ini tidak akan selesai.)",
+"day": 33,
+"furi": "今日は仕事が終わりそうにありません。",
+"jenis": "bunpou"
+},
+{
+"front": "〜ことにしている",
+"back": "Sudah memutuskan (kebiasaan) ~\n\n【Contoh Kalimat】\n毎朝、散歩することにしています。\n(Saya membiasakan jalan-jalan setiap pagi.)",
+"day": 33,
+"furi": "毎朝、散歩することにしています。",
+"jenis": "bunpou"
+},
+{
+"front": "〜かわりに",
+"back": "Sebagai ganti ~\n\n【Contoh Kalimat】\n父のかわりに、わたしが行きます。\n(Saya yang pergi menggantikan ayah.)",
+"day": 33,
+"furi": "父のかわりに、わたしが行きます。",
+"jenis": "bunpou"
+},
+{
+"front": "〜ておく(準備)",
+"back": "Melakukan lebih dulu ~\n\n【Contoh Kalimat】\nパーティーの前に、料理を作っておきます。\n(Sebelum pesta, saya siapkan masakan lebih dulu.)",
+"day": 33,
+"furi": "パーティーの前に、料理を作っておきます。",
+"jenis": "bunpou"
 }
 ]

@@ -1,5 +1,5 @@
 // Logika sesi belajar: pembagian sesi, antrian kartu, skor lulus, bahan Tes kemarin, daftar kata salah.
-import { catatSalah, catatBenar, jatuhTempo } from './srs.mjs';
+import { catatSalah, catatBenar, jatuhTempo, sudahLulus } from './srs.mjs';
 
 /** 3 sesi berurutan (pagi, siang, malam) isi hingga 10 kata. */
 export const bagiSesi = (kata) => [0, 1, 2].map((i) => kata.slice(i * 10, i * 10 + 10));
@@ -42,7 +42,7 @@ export function bukaSalah(simpan, srs) {
   const simpanSrs = (o) => { if (srs) srs.tulis(JSON.stringify(o)); };
   const hapus = (kunci) => simpan.tulis(JSON.stringify(muat().filter((x) => x !== kunci)));
   return {
-    daftar: () => muat(),
+    daftar: () => (srs ? muat().filter((k) => !sudahLulus(muatSrs(), k)) : muat()),
     /** Kata yang perlu diulang sekarang. Tanpa srs = seluruh daftar salah. */
     daftarTempo: () => (srs ? jatuhTempo(muatSrs(), muat(), srs.hariIni()) : muat()),
     tambah(kunci) { const a = muat(); if (!a.includes(kunci)) simpan.tulis(JSON.stringify([...a, kunci])); if (srs) simpanSrs(catatSalah(muatSrs(), kunci, srs.hariIni())); },

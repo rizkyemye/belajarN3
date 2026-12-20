@@ -158,3 +158,18 @@ test('ujian: tanpa riwayat, hasil gabung tidak memuat kunci ujian', () => {
   assert.equal('ujian' in gabung(kosong, kosong).hasil, false);
   assert.deepEqual(keBaris(kosong), []);
 });
+
+test('srs: jadwal ulang digabung per kata (jatuh terjauh menang), dikirim sebagai baris srs, dibaca kembali', () => {
+  const kosong = { mulai: null, hari: {}, salah: [], cek: [] };
+  const r = gabung({ ...kosong, srs: { 猫: { kotak: 1, jatuh: 10 }, 犬: { kotak: 0, jatuh: 5 } } }, { ...kosong, srs: { 猫: { kotak: 2, jatuh: 14 }, 鳥: { kotak: 0, jatuh: 7 } } });
+  assert.deepEqual(r.hasil.srs, { 猫: { kotak: 2, jatuh: 14 }, 犬: { kotak: 0, jatuh: 5 }, 鳥: { kotak: 0, jatuh: 7 } });
+  assert.equal(r.berubahLokal, true); assert.equal(r.perluDorong, true);
+  const baris = keBaris({ ...kosong, srs: { 猫: { kotak: 1, jatuh: 10 } } });
+  assert.deepEqual(baris, [{ kunci: 'srs', nilai: { 猫: { kotak: 1, jatuh: 10 } } }]);
+  assert.deepEqual(dariBaris(baris).srs, { 猫: { kotak: 1, jatuh: 10 } });
+});
+test('srs: kosong tidak memuat kunci srs dan abaikan entri rusak', () => {
+  const kosong = { mulai: null, hari: {}, salah: [], cek: [] };
+  assert.equal('srs' in gabung(kosong, kosong).hasil, false);
+  assert.deepEqual(gabung({ ...kosong, srs: { x: 'rusak', 猫: { kotak: 1, jatuh: 3 } } }, kosong).hasil.srs, { 猫: { kotak: 1, jatuh: 3 } });
+});
