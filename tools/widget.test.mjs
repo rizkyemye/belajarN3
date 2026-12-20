@@ -5,8 +5,8 @@ import fs from 'node:fs';
 // Ambil fungsi murni dari skrip Scriptable (tanpa API Scriptable) dan uji hitungannya.
 const src = fs.readFileSync(new URL('../widget/belajarn3.js', import.meta.url), 'utf8');
 const ambil = (nama) => new RegExp(`function ${nama}\\([\\s\\S]*?\\n}\\n`).exec(src)[0];
-const { hariKe, langkahWajibTotal, ringkasPeta } = new Function(
-  `${ambil('hariKe')}${ambil('langkahWajibTotal')}${ambil('ringkasPeta')}return { hariKe, langkahWajibTotal, ringkasPeta };`)();
+const { hariKe, langkahWajibTotal, ringkasPeta, susunPeta, statusNode } = new Function(
+  `${ambil('hariKe')}${ambil('langkahWajibTotal')}${ambil('ringkasPeta')}${ambil('susunPeta')}${ambil('statusNode')}return { hariKe, langkahWajibTotal, ringkasPeta, susunPeta, statusNode };`)();
 const ring = { jumlahHari: 80, bunpou: [1, 2, 3, 4, 5], dokkai: [1, 2, 3, 4, 5, 6] };
 
 test('hariKe: tanggal mulai = hari 1, hari baru mulai pukul 05.00', () => {
@@ -29,8 +29,36 @@ test('ringkasPeta: hari ini, langkah selesai, hari beres, kata salah', () => {
     { kunci: 'salah', nilai: ['猫', '犬'] },
   ];
   const p = ringkasPeta(baris, ring, new Date(2026, 11, 21, 12, 0));
-  assert.deepEqual(p, { hari: 2, jumlahHari: 80, selesai: 2, total: 6, beres: 1, salah: 2 });
+  assert.deepEqual(p, { hari: 2, jumlahHari: 80, selesai: 2, total: 6, beres: 1, beresHari: [1], salah: 2 });
 });
 test('ringkasPeta: belum mulai Peta = null', () => {
   assert.equal(ringkasPeta([], ring, new Date()), null);
+});
+
+test('statusNode: selesai, hari-ini, tertinggal, terkunci, ulang', () => {
+  const p = { hari: 5, jumlahHari: 80, beresHari: [1, 2, 3, 5] };
+  assert.equal(statusNode(2, p), 'selesai');
+  assert.equal(statusNode(4, p), 'tertinggal');
+  assert.equal(statusNode(5, p), 'selesai');          // beres menang atas hari-ini, sama seperti di app
+  assert.equal(statusNode(6, p), 'terkunci');
+  assert.equal(statusNode(5, { hari: 5, jumlahHari: 80, beresHari: [] }), 'hari-ini');
+  assert.equal(statusNode(81, { hari: 5, jumlahHari: 80, beresHari: [] }), 'ulang');
+});
+test('susunPeta: jendela node mengikuti hari ini dan tetap di dalam 1..jumlahHari', () => {
+  const hari = (k, h, n = 80) => susunPeta(k, h, n, 338, 158).map((x) => x.hari);
+  assert.deepEqual(hari('medium', 12), [11, 12, 13, 14, 15, 16]);
+  assert.deepEqual(hari('medium', 1), [1, 2, 3, 4, 5, 6]);
+  assert.deepEqual(hari('medium', 80), [75, 76, 77, 78, 79, 80]);
+  assert.deepEqual(hari('medium', 95), [75, 76, 77, 78, 79, 80]);      // fase ulang: hari ini di luar jendela
+  assert.equal(hari('small', 12).length, 4);
+  assert.equal(hari('large', 12).length, 7);
+  assert.deepEqual(hari('medium', 3, 4), [1, 2, 3, 4]);              // level sangat pendek
+});
+test('susunPeta: semua titik di dalam kanvas', () => {
+  for (const [k, W, H] of [['small', 158, 158], ['medium', 338, 158], ['large', 338, 354]]) {
+    for (const t of susunPeta(k, 12, 80, W, H)) {
+      assert.ok(t.x - t.r >= 0 && t.x + t.r <= W, `${k} x ${t.hari}`);
+      assert.ok(t.y - t.r >= 0 && t.y + t.r <= H, `${k} y ${t.hari}`);
+    }
+  }
 });
