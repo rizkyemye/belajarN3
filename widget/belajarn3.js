@@ -118,7 +118,7 @@ function statusNode(n, p) {
 
 /** Titik-titik node untuk satu ukuran widget: [{ hari, x, y, r }] berurutan dari hari terkecil. */
 function susunPeta(kelas, hariIni, jumlahHari, W, H) {
-  const ukuran = { small: [4, 14, 30, 0], medium: [6, 15, 34, 0], large: [7, 16, 44, 50] }[kelas] || [6, 15, 34, 0];
+  const ukuran = { small: [4, 15, 30, 0], medium: [6, 17, 34, 0], large: [7, 17, 44, 50] }[kelas] || [6, 15, 34, 0];
   const jml = Math.min(ukuran[0], jumlahHari), r = ukuran[1], atas = ukuran[2], bawah = ukuran[3];
   const awal = Math.max(1, Math.min(hariIni - 1, jumlahHari - jml + 1));
   const hasil = [];
@@ -237,7 +237,71 @@ function tulis(dc, isi, x, y, w, h, ukuran, warna, tebal, rata) {
   dc.drawTextInRect(String(isi), new Rect(x * SKALA, y * SKALA, w * SKALA, h * SKALA));
 }
 
-/** Gambar Peta ke satu gambar penuh widget. peta = { hari, jumlahHari, selesai, total, beresHari } atau null. */
+/** Warna di antara dua hex (t 0..1). */
+function campur(a, b, t) {
+  const n = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const x = n(a), y = n(b);
+  return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join("");
+}
+function gradien(dc, x, y, w, h, a, b) {
+  const n = 28;
+  for (let i = 0; i < n; i++) {
+    dc.setFillColor(new Color(campur(a, b, i / (n - 1))));
+    dc.fillRect(new Rect(x * SKALA, (y + h * i / n) * SKALA, w * SKALA, (h / n + 0.6) * SKALA));
+  }
+}
+function awan(dc, x, y, s) {
+  dc.setFillColor(new Color("#ffffff", 0.9));
+  [[0, 0, 11], [11, -4, 13], [24, 0, 10], [12, 4, 12]].forEach((c) => dc.fillEllipse(new Rect((x + (c[0] - c[2]) * s) * SKALA, (y + (c[1] - c[2] * 0.62) * s) * SKALA, 2 * c[2] * s * SKALA, 1.24 * c[2] * s * SKALA)));
+}
+function kotakBulat(dc, x, y, w, h, r, warna) {
+  const p = new Path();
+  p.addRoundedRect(new Rect(x * SKALA, y * SKALA, w * SKALA, h * SKALA), r * SKALA, r * SKALA);
+  dc.addPath(p);
+  dc.setFillColor(warna);
+  dc.fillPath();
+}
+function segitiga(dc, a, b, c, warna) {
+  const p = new Path();
+  p.move(new Point(a[0] * SKALA, a[1] * SKALA)); p.addLine(new Point(b[0] * SKALA, b[1] * SKALA)); p.addLine(new Point(c[0] * SKALA, c[1] * SKALA)); p.closeSubpath();
+  dc.addPath(p); dc.setFillColor(warna); dc.fillPath();
+}
+/** Garis mulus melewati deretan titik (kurva kuadrat lewat titik tengah). */
+function jalurMulus(dc, pts, warna, lebar) {
+  if (pts.length < 2) return;
+  const p = new Path();
+  p.move(new Point(pts[0].x * SKALA, pts[0].y * SKALA));
+  for (let i = 1; i < pts.length - 1; i++) {
+    const m = new Point((pts[i].x + pts[i + 1].x) / 2 * SKALA, (pts[i].y + pts[i + 1].y) / 2 * SKALA);
+    p.addQuadCurve(m, new Point(pts[i].x * SKALA, pts[i].y * SKALA));
+  }
+  p.addLine(new Point(pts[pts.length - 1].x * SKALA, pts[pts.length - 1].y * SKALA));
+  dc.addPath(p); dc.setStrokeColor(warna); dc.setLineWidth(lebar * SKALA); dc.strokePath();
+}
+function pil(dc, isi, xKanan, atas, ukuran) {
+  const w = String(isi).length * ukuran * 0.62 + 14, y = (atas - 19) / 2;
+  kotakBulat(dc, xKanan - w, y, w, 19, 9.5, new Color("#ffffff", 0.25));
+  tulis(dc, isi, xKanan - w, y + 3, w, 15, ukuran, WARNA.putih, true, "tengah");
+  return w;
+}
+
+/** Ekspresi Ollie: pesta bila hari ini beres, semangat bila runtun panjang. */
+function ekspresiOllie(st) {
+  if (st && !st.galat && st.peta && st.peta.total > 0 && st.peta.selesai >= st.peta.total) return "party";
+  if (st && !st.galat && st.streak >= 7) return "cheer";
+  return "happy";
+}
+
+/** Kalimat Ollie sesuai keadaan. */
+function kataOllie(st, p) {
+  if (!st) return "Masuk dulu ya!";
+  if (st.galat || !st.peta) return st.galat ? "Koneksi lagi macet" : "Ayo mulai Hari 1!";
+  if (p.hari > p.jumlahHari) return "Fase ulang, semangat!";
+  if (p.total > 0 && p.selesai >= p.total) return "Hari ini beres! 🎉";
+  return (p.total - p.selesai) + " langkah lagi!";
+}
+
+/** Gambar Peta ke satu gambar penuh widget. */
 function gambarPeta(kelas, mm, st, ollie) {
   const [W, H] = UKURAN_WIDGET[kelas];
   const peta = st && !st.galat && st.peta ? st.peta : null;
@@ -247,61 +311,94 @@ function gambarPeta(kelas, mm, st, ollie) {
   dc.size = new Size(W * SKALA, H * SKALA);
   dc.opaque = true;
   dc.respectScreenScale = false;
-  dc.setFillColor(WARNA.latar);
-  dc.fillRect(new Rect(0, 0, W * SKALA, H * SKALA));
   const atas = kelas === "large" ? 44 : kelas === "small" ? 30 : 34;
   const bawah = kelas === "large" ? 50 : 0;
-  dc.setFillColor(WARNA.langit);
-  dc.fillRect(new Rect(0, atas * SKALA, W * SKALA, (H - atas - bawah) * SKALA));
 
-  // kepala hijau (seperti hero situs)
-  dc.setFillColor(WARNA.hijau);
-  dc.fillRect(new Rect(0, 0, W * SKALA, atas * SKALA));
-  dc.setFillColor(WARNA.hijauB);
-  dc.fillRect(new Rect(0, atas * SKALA, W * SKALA, 3 * SKALA));
+  // langit + awan + bukit + kelopak sakura
+  gradien(dc, 0, 0, W, H - bawah, "#cdeffd", "#f1fbe4");
+  awan(dc, W * 0.62, atas + 12, kelas === "small" ? 0.7 : 0.9);
+  if (kelas !== "small") awan(dc, W * 0.12, atas + (kelas === "large" ? 40 : 30), 0.6);
+  dc.setFillColor(new Color("#b9ea8a")); dc.fillEllipse(new Rect(-W * 0.3 * SKALA, (H - bawah - 34) * SKALA, W * 1.0 * SKALA, 120 * SKALA));
+  dc.setFillColor(new Color("#9fdd6a")); dc.fillEllipse(new Rect(W * 0.35 * SKALA, (H - bawah - 26) * SKALA, W * 0.95 * SKALA, 110 * SKALA));
+  dc.setFillColor(new Color("#ffb3cf", 0.9));
+  [[0.08, 0.42], [0.3, 0.3], [0.52, 0.5], [0.78, 0.36], [0.92, 0.58], [0.2, 0.7]].forEach((f) => {
+    if (kelas === "small" && f[0] > 0.7) return;
+    dc.fillEllipse(new Rect(f[0] * W * SKALA, (atas + f[1] * (H - atas - bawah)) * SKALA, 6 * SKALA, 4 * SKALA));
+  });
+
+  // kepala hijau
+  dc.setFillColor(WARNA.hijau); dc.fillRect(new Rect(0, 0, W * SKALA, atas * SKALA));
+  dc.setFillColor(WARNA.hijauB); dc.fillRect(new Rect(0, atas * SKALA, W * SKALA, 3 * SKALA));
   const ukJudul = kelas === "small" ? 12 : 14;
-  tulis(dc, "Peta " + LEVEL + (peta && kelas !== "small" ? " · Hari " + p.hari : ""), 12, (atas - ukJudul - 4) / 2 + 1, W * 0.6, ukJudul + 6, ukJudul, WARNA.putih, true, "kiri");
-  const kanan = !st ? "Atur akun" : (st.galat ? "" : "🔥 " + st.streak + (kelas === "small" ? "" : " · JLPT " + mm.hari + "h"));
-  tulis(dc, kanan, W * 0.45, (atas - 11 - 4) / 2 + 1, W * 0.55 - 12, 17, 11, WARNA.putih, true, "kanan");
-
-  // jalur + node
-  const titik = susunPeta(kelas, p.hari, jumlahHari, W, H);
-  for (let i = 0; i + 1 < titik.length; i++) {
-    const a = titik[i], b = titik[i + 1];
-    const hijau = p.beresHari.indexOf(a.hari) >= 0 && p.beresHari.indexOf(b.hari) >= 0;
-    garis(dc, a.x, a.y, b.x, b.y, hijau ? WARNA.hijau : WARNA.abu, 7);
+  tulis(dc, "🗺 Peta " + LEVEL + (peta && kelas !== "small" ? " · Hari " + p.hari : ""), 12, (atas - ukJudul - 4) / 2 + 1, W * 0.6, ukJudul + 6, ukJudul, WARNA.putih, true, "kiri");
+  if (!st) pil(dc, "Atur akun", W - 10, atas, 11);
+  else if (!st.galat) {
+    let kanan = W - 10;
+    if (kelas !== "small") kanan -= pil(dc, "JLPT " + mm.hari + "h", kanan, atas, 11) + 6;
+    pil(dc, "🔥 " + st.streak, kanan, atas, 11);
   }
+
+  // jalan + node
+  const titik = susunPeta(kelas, p.hari, jumlahHari, W, H);
+  jalurMulus(dc, titik, new Color("#c9b98a"), 15);
+  jalurMulus(dc, titik, new Color("#fff3cf"), 10);
+  const hijauan = [];
+  for (const t of titik) { if (p.beresHari.indexOf(t.hari) >= 0) hijauan.push(t); else break; }
+  jalurMulus(dc, hijauan, WARNA.hijau, 7);
   let posisiHariIni = null;
   titik.forEach((t) => {
     const stt = statusNode(t.hari, p);
     const [atasW, bayangW] = PUNCAK[stt];
-    if (stt === "hari-ini") { dc.setFillColor(new Color("#ffc800", 0.25)); dc.fillEllipse(new Rect((t.x - t.r - 5) * SKALA, (t.y - t.r - 5) * SKALA, (2 * t.r + 10) * SKALA, (2 * t.r + 10) * SKALA)); }
-    lingkaran(dc, t.x, t.y + 3, t.r, WARNA[bayangW]);
+    if (stt === "hari-ini") lingkaran(dc, t.x, t.y, t.r + 6, new Color("#ffc800", 0.3));
+    lingkaran(dc, t.x, t.y + 3.5, t.r, WARNA[bayangW]);
     lingkaran(dc, t.x, t.y, t.r, WARNA[atasW]);
+    dc.setFillColor(new Color("#ffffff", stt === "terkunci" ? 0.55 : 0.3));
+    dc.fillEllipse(new Rect((t.x - t.r * 0.62) * SKALA, (t.y - t.r * 0.72) * SKALA, t.r * 0.9 * SKALA, t.r * 0.5 * SKALA));
     const label = stt === "selesai" ? "✓" : String(t.hari);
     const warnaLabel = stt === "hari-ini" ? WARNA.emasTeks : stt === "terkunci" ? WARNA.abuTeks : WARNA.putih;
-    tulis(dc, label, t.x - t.r, t.y - 8, 2 * t.r, 18, t.r > 15 ? 14 : 13, warnaLabel, true, "tengah");
+    tulis(dc, label, t.x - t.r, t.y - 8, 2 * t.r, 18, 14, warnaLabel, true, "tengah");
     if (t.hari === p.hari) posisiHariIni = t;
   });
-
-  // Ollie berdiri di hari ini (bila hari ini di luar jendela, di node terakhir)
+  // cincin titik langkah di sekitar hari ini
   const t0 = posisiHariIni || titik[titik.length - 1];
-  const tinggiO = kelas === "large" ? 96 : kelas === "small" ? 56 : 62;
+  if (posisiHariIni && peta && p.total > 0) {
+    const rr = t0.r + 11;
+    for (let i = 0; i < p.total; i++) {
+      const a = -Math.PI / 2 + i * 2 * Math.PI / p.total;
+      lingkaran(dc, t0.x + rr * Math.cos(a), t0.y + rr * Math.sin(a), 3.6, WARNA.putih);
+      lingkaran(dc, t0.x + rr * Math.cos(a), t0.y + rr * Math.sin(a), 2.6, i < p.selesai ? WARNA.hijau : WARNA.abuB);
+    }
+  }
+
+  // Ollie + gelembung
+  const tinggiO = kelas === "large" ? 100 : kelas === "small" ? 58 : 66;
   const lebarO = tinggiO * 120 / 146;
-  const geser = kelas === "large" ? 28 + lebarO / 2 - t0.x : 0;               // large: Ollie di sisi kiri, sejajar hari ini
+  const geser = kelas === "large" ? 30 + lebarO / 2 - t0.x : 0;
   const ox = t0.x + geser - lebarO / 2;
-  const oy = kelas === "large" ? Math.min(H - bawah - tinggiO - 4, Math.max(atas + 4, t0.y - tinggiO * 0.6)) : Math.max(atas + 2, t0.y - t0.r - tinggiO + 8);
+  const oy = kelas === "large" ? Math.min(H - bawah - tinggiO - 4, Math.max(atas + 40, t0.y - tinggiO * 0.55)) : Math.max(atas + 2, t0.y - t0.r - tinggiO + 6);
   if (ollie) dc.drawImageInRect(ollie, new Rect(ox * SKALA, oy * SKALA, lebarO * SKALA, tinggiO * SKALA));
   else lingkaran(dc, t0.x + geser, oy + tinggiO * 0.55, tinggiO * 0.38, WARNA.putih);
+  if (kelas !== "small") {
+    const kata = kataOllie(st, p), bw = Math.min(150, kata.length * 7.4 + 22), bh = 26;
+    let bx, by, kiri = false;
+    if (kelas === "large") { bx = 10; by = oy - bh - 8; }
+    else { bx = ox + lebarO + 6; by = oy + 6; if (bx + bw > W - 6) { bx = ox - bw - 6; kiri = true; } }
+    kotakBulat(dc, bx - 1.5, by - 1.5, bw + 3, bh + 3, 13, WARNA.abu);
+    kotakBulat(dc, bx, by, bw, bh, 12, WARNA.putih);
+    if (kelas === "large") segitiga(dc, [bx + 26, by + bh - 1], [bx + 42, by + bh - 1], [bx + 34, by + bh + 7], WARNA.putih);
+    else if (kiri) segitiga(dc, [bx + bw - 1, by + 7], [bx + bw - 1, by + 19], [bx + bw + 7, by + 13], WARNA.putih);
+    else segitiga(dc, [bx + 1, by + 7], [bx + 1, by + 19], [bx - 7, by + 13], WARNA.putih);
+    tulis(dc, kata, bx, by + 5, bw, 16, 11.5, WARNA.teks, true, "tengah");
+  }
 
-  // kaki besar: progres hari ini
+  // kaki besar: ringkasan + progres
   if (kelas === "large") {
     dc.setFillColor(WARNA.latar); dc.fillRect(new Rect(0, (H - bawah) * SKALA, W * SKALA, bawah * SKALA));
     const ket = peta ? "Hari " + p.hari + (p.hari > p.jumlahHari ? " (ulang)" : "") + " · " + p.selesai + "/" + p.total + " langkah · ✓ " + peta.beres + " hari beres" : "Masuk dengan akun untuk melihat progres";
     tulis(dc, ket, 14, H - bawah + 8, W - 28, 18, 12, WARNA.teks, true, "kiri");
     const lebarBar = W - 28, isi = peta && p.total ? Math.min(1, p.selesai / p.total) : 0;
-    dc.setFillColor(WARNA.abu); dc.fillEllipse(new Rect(14 * SKALA, (H - 20) * SKALA, 12 * SKALA, 12 * SKALA)); dc.fillRect(new Rect(20 * SKALA, (H - 20) * SKALA, (lebarBar - 12) * SKALA, 12 * SKALA)); dc.fillEllipse(new Rect((14 + lebarBar - 12) * SKALA, (H - 20) * SKALA, 12 * SKALA, 12 * SKALA));
-    if (isi > 0) { dc.setFillColor(WARNA.hijau); const lb = Math.max(12, lebarBar * isi); dc.fillEllipse(new Rect(14 * SKALA, (H - 20) * SKALA, 12 * SKALA, 12 * SKALA)); dc.fillRect(new Rect(20 * SKALA, (H - 20) * SKALA, (lb - 12) * SKALA, 12 * SKALA)); dc.fillEllipse(new Rect((14 + lb - 12) * SKALA, (H - 20) * SKALA, 12 * SKALA, 12 * SKALA)); }
+    kotakBulat(dc, 14, H - 20, lebarBar, 12, 6, WARNA.abu);
+    if (isi > 0) kotakBulat(dc, 14, H - 20, Math.max(12, lebarBar * isi), 12, 6, WARNA.hijau);
   }
   return dc.getImage();
 }
@@ -362,7 +459,8 @@ async function main() {
 
   if (config.runsInWidget) {
     const kelas = config.widgetFamily || "medium";
-    Script.setWidget(bangun(kelas, mm, await muatStatistik(kini), kini, await muatOllie("happy")));
+    const st = await muatStatistik(kini);
+    Script.setWidget(bangun(kelas, mm, st, kini, await muatOllie(ekspresiOllie(st))));
     return;
   }
 
@@ -376,7 +474,8 @@ async function main() {
   if (pilih === 4) { hapusAkun(); return; }
   if (pilih < 0 || pilih > 2) return;
   const kelas = ["medium", "small", "large"][pilih];
-  const w = bangun(kelas, mm, await muatStatistik(kini), kini, await muatOllie("happy"));
+  const st = await muatStatistik(kini);
+  const w = bangun(kelas, mm, st, kini, await muatOllie(ekspresiOllie(st)));
   if (kelas === "small") await w.presentSmall();
   else if (kelas === "large") await w.presentLarge();
   else await w.presentMedium();
