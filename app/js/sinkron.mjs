@@ -9,6 +9,15 @@ const gabungUjian = (a, b) => {
   return [...peta.values()].sort((x, y) => x.tgl - y.tgl).slice(-50);
 };
 
+const gabungSrs = (a, b) => {
+  const hasil = {};
+  for (const sumber of [a || {}, b || {}]) for (const [k, e] of Object.entries(sumber)) {
+    if (!e || !Number.isInteger(e.kotak) || !Number.isInteger(e.jatuh)) continue;
+    if (!hasil[k] || e.jatuh > hasil[k].jatuh) hasil[k] = { kotak: e.kotak, jatuh: e.jatuh };
+  }
+  return Object.fromEntries(Object.keys(hasil).sort().map((k) => [k, hasil[k]]));
+};
+
 /** Gabungkan keadaan lokal dan server. Langkah selesai tidak pernah hilang; tanggal mulai = yang paling awal. */
 export function gabung(lokal, jauh) {
   const hari = {};
@@ -26,6 +35,8 @@ export function gabung(lokal, jauh) {
   if (Object.keys(kana).length) hasil.kana = kana;
   const ujian = gabungUjian(lokal.ujian, jauh.ujian);  // riwayat simulasi ujian; hanya ada bila terisi
   if (ujian.length) hasil.ujian = ujian;
+  const srs = gabungSrs(lokal.srs, jauh.srs);        // jadwal ulang berjarak kata salah; hanya ada bila terisi
+  if (Object.keys(srs).length) hasil.srs = srs;
   const beda = (a, b) => JSON.stringify(norm(a)) !== JSON.stringify(norm(b));
   return { hasil, berubahLokal: beda(hasil, lokal), perluDorong: beda(hasil, jauh) };
 }
@@ -37,6 +48,7 @@ const norm = (s) => ({
   cek: [...(s.cek || [])].sort(),
   kana: Object.fromEntries(Object.keys(s.kana || {}).sort().map((n) => [n, [...s.kana[n]].sort()])),
   ujian: gabungUjian(s.ujian, []),
+  srs: gabungSrs(s.srs, {}),
 });
 
 /** Keadaan -> baris tabel (tanpa user_id/level). Hari tanpa langkah dan daftar kosong tidak dikirim. */
@@ -48,6 +60,7 @@ export function keBaris(s) {
   if ((s.cek || []).length) baris.push({ kunci: 'cek', nilai: s.cek });
   for (const n of Object.keys(s.kana || {})) if (Array.isArray(s.kana[n]) && s.kana[n].length) baris.push({ kunci: 'kana:' + n, nilai: s.kana[n] });
   if ((s.ujian || []).length) baris.push({ kunci: 'ujian', nilai: s.ujian });
+  if (Object.keys(gabungSrs(s.srs, {})).length) baris.push({ kunci: 'srs', nilai: gabungSrs(s.srs, {}) });
   return baris;
 }
 
@@ -58,6 +71,7 @@ export function dariBaris(baris) {
     else if (kunci === 'salah' && Array.isArray(nilai)) s.salah = nilai;
     else if (kunci === 'cek' && Array.isArray(nilai)) s.cek = nilai;
     else if (kunci === 'ujian' && Array.isArray(nilai)) s.ujian = nilai;
+    else if (kunci === 'srs' && nilai && typeof nilai === 'object' && !Array.isArray(nilai)) s.srs = nilai;
     else if (/^hari:\d+$/.test(kunci) && Array.isArray(nilai)) s.hari[kunci.slice(5)] = nilai;
     else if (/^kana:\d+$/.test(kunci) && Array.isArray(nilai)) (s.kana ||= {})[kunci.slice(5)] = nilai;
   }

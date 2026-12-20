@@ -98,69 +98,69 @@ Semua teks di bawah ditulis oleh AI dan belum dicek penutur asli. Mohon tandai k
 
 ### Hari 1: あにの だいがく
 
-兄は、四月に大学に入学しました。科学と工業を勉強しています。運転の練習も頑張っています。ガソリンを入れるときは、いつも苦労します。先月の試験は延期になりました。社会の問題を調べて、空気の影響についてレポートを書きます。必ず出します。
+兄は、四月に大学に入学しました。科学と工業を勉強しています。運転の練習も頑張っています。先月の試験は延期になりました。必ず社会の問題を調べて、空気の影響についてレポートを書きます。兄が笑うと、家族もうれしくなります。
 
 1. 先月の試験はどうなりましたか。
-   - 中止になった
    - **延期になった** (benar)
-   - 早くなった
-   - やり直しになった
-2. 姉のレポートは何についてですか。
+   - 簡単だった
+   - 合格した
+   - なくなった
+2. 兄は何についてレポートを書きますか。
    - **空気の影響** (benar)
-   - ガソリンの値段
-   - 大学の歴史
-   - 運転のしかた
+   - 運転の練習
+   - 試験の予定
+   - 家族のこと
 
 - [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
 
-### Hari 9: ゆうびんきょくで
+### Hari 9: ゆうびんきょく
 
-郵便局で、落とし物を探しました。住所を間違えて、荷物が見つかりませんでした。優しい店員が、引き出しの中を探して、品物を見つけました。急に、電車を乗り換えて、打ち合わせに行きました。会話の技術が上達して、すばらしいです。落ち着いて、洗濯を続けます。
+郵便局で働く友だちは、優しい人です。住所を間違える人が多くて、品物が届かないこともあります。落とし物は、探して見つかるまで続けます。駅で乗り換えるときも、会話の技術を上達させたいそうです。
 
-1. 荷物はどうして見つかりませんでしたか。
-   - 道でなくなった
-   - **住所をまちがえた** (benar)
-   - こわれた
-   - もう送った
-2. 筆者は何が上がったと思っていますか。
-   - **会話の力** (benar)
-   - 試験の点
-   - 給料
-   - 身長
+1. 友だちはどんな人ですか。
+   - 忙しい人
+   - 厳しい人
+   - **優しい人** (benar)
+   - 珍しい人
+2. 落とし物はどうしますか。
+   - 先生に渡す
+   - すぐ捨てる
+   - 買い取る
+   - **見つかるまで探す** (benar)
 
 - [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
 
-### Hari 17: こうこうせいの にっき
+### Hari 17: もみじの やま
 
-高校生の日記です。研究の説明を、受付で聞いて、申し込みました。親が亡くなって、妻が痩せました。税金の割合を、説明しました。条件が悪くて、怒りました。迷惑をかけて、すみません。紅葉の下で、ごちそうを用意して、踊りました。
+高校生の姉は、日記に研究の説明を書いています。親は、紅葉を見に行く用意をしました。受付で申し込むと、条件の説明がありました。踊る人もいて、にぎやかでした。夜は、親と一緒に温かいお茶を飲みました。
 
-1. 筆者は何を説明しましたか。
-   - **税金の割合** (benar)
+1. 姉は日記に何を書いていますか。
+   - 税金の話
    - 料理の作り方
-   - 電車の時間
-   - 本の内容
-2. 何の下でおどりましたか。
-   - 桜の木
-   - **紅葉** (benar)
-   - ビルの屋上
-   - かさ
+   - **研究の説明** (benar)
+   - 旅行の予定
+2. 受付で何がありましたか。
+   - 昼ご飯
+   - 試験
+   - 踊りの練習
+   - **条件の説明** (benar)
 
 - [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
 
-### Hari 25: こんやの けんきゅうしつ
+### Hari 25: けんきゅうしつ
 
-今夜、研究室で、会議を行います。電灯が故障しました。悲しい泣き声が聞こえて、気になりました。すりが、レジで、人形を盗みました。熱があって、約束を断りました。機会があれば、細かい話も拝見します。自由に、召し上がってください。返事は、忘れ物の後で、お願いします。申し訳ない。差し支えなければ、お願いします。
+研究室の電灯が故障して、今夜の会議を行う機会がなくなりました。約束をしていた先生に、返事を出しました。「申し訳ありません」と書くと、悲しい気持ちになりました。細かい忘れ物を取りに、レジの人に聞きました。
 
-1. 何がこわれましたか。
+1. 何が故障しましたか。
+   - 人形
    - レジ
+   - 電車
    - **電灯** (benar)
-   - ドア
-   - ピアノ
-2. 人形をぬすんだのはだれですか。
-   - お客さん
-   - **すり** (benar)
-   - 店員
-   - 小さい子
+2. 返事に何と書きましたか。
+   - さようなら
+   - おはよう
+   - **申し訳ありません** (benar)
+   - ありがとう
 
 - [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
 
@@ -172,9 +172,9 @@ Semua teks di bawah ditulis oleh AI dan belum dicek penutur asli. Mohon tandai k
 
 1. だれと水族館に行く約束をしましたか。
    - **父** (benar)
-   - 母
    - 友だち
    - おじいさん
+   - 母
 2. きのうの天気予報は何でしたか。
    - はれ
    - **雨** (benar)
@@ -183,54 +183,54 @@ Semua teks di bawah ditulis oleh AI dan belum dicek penutur asli. Mohon tandai k
 
 - [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
 
-### Hari 9: おばあさんの うち
+### Hari 9: あねの たんじょうび
 
-月曜日に、姉とお兄さんと、おばあさんの所に行きます。たぶんお父さんも来ます。おばあさんは速い電車が好きです。わたしはカメラを持って行きます。おばあさんは歌が好きで、いろいろな歌を歌います。わたしは小さなハンカチを渡します。
+月曜日は姉の誕生日でした。おばあさんは、ハンカチを一つ姉に渡しました。お父さんは新しいカメラをあげました。お兄さんは、姉の好きな歌を全部歌いました。姉はたぶん、いちばんうれしかったと思います。
 
-1. 月曜日、だれのところへ行きましたか。
-   - おじさん
-   - **おばあさん** (benar)
-   - 先生
-   - 友だち
-2. おばあさんに何をわたしましたか。
-   - カメラ
-   - 切手
-   - **小さいハンカチ** (benar)
+1. おばあさんは何をあげましたか。
    - 本
+   - カメラ
+   - **ハンカチ** (benar)
+   - 歌
+2. お兄さんは何をしましたか。
+   - 手紙を書いた
+   - カメラを買った
+   - 料理を作った
+   - **歌を歌った** (benar)
 
 - [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
 
-### Hari 17: やすみの ひ
+### Hari 18: どようびの え
 
-今日は、仕事が休みです。母と弟は、電話で話します。わたしは、漢字の宿題をします。空に鳥がいます。古い靴下とタオルを洗います。母は、ごはんを食べる前に、薬を飲みます。弟は、高い帽子を選びました。
+今年の土曜日は曇りでした。午後、近い公園で絵の練習をしました。黄色の鉛筆で、自動車の絵をかきました。名前を書くと、誰かが来て、絵を売ってほしいと言いました。日曜日は狭い部屋で、紙を切りました。
 
-1. 今日、何をしましたか。
-   - 会社の仕事
-   - **漢字の宿題** (benar)
-   - 料理
-   - 買い物
-2. 空に何がいますか。
-   - ひこうき
-   - 黒い雲
-   - **鳥** (benar)
-   - 星
+1. 土曜日の天気はどうでしたか。
+   - 雨
+   - はれ
+   - 雪
+   - **曇り** (benar)
+2. 黄色の鉛筆で何をかきましたか。
+   - **自動車** (benar)
+   - 名前
+   - 公園
+   - 部屋
 
 - [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
 
-### Hari 25: もりと うみ
+### Hari 26: みなとの びじゅつかん
 
-木曜日に、森と海へ行きます。春ですから、いい天気です。家で昼御飯を作って、丸いお弁当を並べます。電車は便利です。十日にも、友だちと遊びます。友だちは、泳ぐのが上手です。顔も、きれいです。わたしは泳ぎ方を教えます。歯を磨きます。
+南の港の近くに、美術館があります。初めて家族と行った日は、ちょうど曇っていました。入口の近くの交番で、道を聞きました。自分でギターを持って行ったので、少し重かったです。夜は作文を書いて寝ました。
 
-1. いつ森と海へ行きましたか。
-   - **木曜日** (benar)
-   - 月曜日
-   - 日曜日
-   - 10日
-2. 友だちに何を教えましたか。
-   - 料理の作り方
-   - 歯のみがき方
-   - **泳ぎ方** (benar)
-   - 電車の乗り方
+1. 美術館はどこにありますか。
+   - 駅の前
+   - 山の上
+   - 森の中
+   - **南の港の近く** (benar)
+2. 交番で何をしましたか。
+   - **道を聞いた** (benar)
+   - ギターを弾いた
+   - 寝た
+   - 作文を書いた
 
 - [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
 
@@ -299,6 +299,258 @@ B: あれは千五百円です。
 A: じゃあ、それをください。
 
 Soal: Aさんは何を買いますか。 → **青いシャツ** (lainnya: このシャツ / 赤いシャツ / 白いシャツ)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N5 n5-6
+
+A: すみません、トイレはどこですか。
+
+B: あそこの右です。
+
+A: ありがとうございます。
+
+Soal: トイレはどこですか。 → **右** (lainnya: 左 / 二階 / 外)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N5 n5-7
+
+A: 何を飲みますか。
+
+B: わたしはコーヒーにします。
+
+A: じゃあ、わたしはお茶をください。
+
+Soal: Bさんは何を飲みますか。 → **お茶** (lainnya: コーヒー / 水 / ジュース)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N5 n5-8
+
+A: 今日は何時に起きましたか。
+
+B: 七時に起きました。
+
+A: 早いですね。わたしは九時でした。
+
+Soal: Aさんは何時に起きましたか。 → **九時** (lainnya: 七時 / 六時 / 八時)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N5 n5-9
+
+A: 日曜日は何をしますか。
+
+B: 友だちと買い物に行きます。
+
+A: いいですね。わたしは家で本を読みます。
+
+Soal: Aさんは日曜日に何をしますか。 → **家で本を読む** (lainnya: 友だちと買い物 / 映画を見る / 勉強する)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N5 n5-10
+
+A: このりんごは いくらですか。
+
+B: 三つで三百円です。
+
+A: じゃあ、六つください。
+
+Soal: Aさんはりんごをいくつ買いますか。 → **六つ** (lainnya: 三つ / 四つ / 五つ)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N5 n5-11
+
+A: おなかがすきましたね。
+
+B: ええ。ラーメンを食べに行きませんか。
+
+A: いいですね。駅の近くの店に行きましょう。
+
+Soal: 二人は何を食べますか。 → **ラーメン** (lainnya: パン / すし / カレー)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N5 n5-12
+
+A: きのう、何時に寝ましたか。
+
+B: 十二時ごろ寝ました。
+
+A: 遅いですね。わたしは十時に寝ました。
+
+Soal: Bさんは何時ごろ寝ましたか。 → **十二時** (lainnya: 十一時 / 九時 / 十時)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N5 n5-13
+
+A: この かばんは いくらですか。
+
+B: 五千円です。
+
+A: ちょっと高いですね。もっと安いのはありますか。
+
+Soal: Aさんはどう思いましたか。 → **高いと思った** (lainnya: かわいいと思った / 安いと思った / 大きいと思った)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N5 n5-14
+
+A: 夏休みに どこへ 行きますか。
+
+B: 北海道へ行きます。
+
+A: いいですね。何で行きますか。
+
+B: 飛行機で行きます。
+
+Soal: Bさんは何で北海道へ行きますか。 → **飛行機** (lainnya: 電車 / 船 / 車)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N5 n5-15
+
+A: 日本語は 難しいですか。
+
+B: 漢字が難しいです。でも、おもしろいです。
+
+A: がんばってくださいね。
+
+Soal: Bさんは何が難しいと言いましたか。 → **漢字** (lainnya: 発音 / 文法 / 会話)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N5 n5-16
+
+A: すみません、今何時ですか。
+
+B: 三時十分です。
+
+A: ありがとうございます。四時に友だちと会います。
+
+Soal: 今、何時ですか。 → **三時十分** (lainnya: 四時 / 三時 / 二時十分)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N5 n5-17
+
+A: 明日、雨ですよ。
+
+B: そうですか。じゃあ、かさを持って行きます。
+
+A: わたしも持って行きます。
+
+Soal: 明日の天気はどうですか。 → **雨** (lainnya: くもり / はれ / 雪)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N5 n5-18
+
+A: お兄さんは何をしていますか。
+
+B: 会社で働いています。
+
+A: 何の会社ですか。
+
+B: 車の会社です。
+
+Soal: お兄さんは何の会社で働いていますか。 → **車の会社** (lainnya: 服の会社 / 本の会社 / 食べ物の会社)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N5 n5-19
+
+A: いっしょに 写真を とりませんか。
+
+B: いいですよ。どこでとりますか。
+
+A: あの木の前はどうですか。
+
+Soal: 二人はどこで写真をとりますか。 → **木の前** (lainnya: 海の近く / 学校の中 / 駅の前)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N5 n5-20
+
+A: 山田さんは どこですか。
+
+B: 今、会議室にいます。
+
+A: 何時に終わりますか。
+
+B: 四時ごろ終わります。
+
+Soal: 会議は何時ごろ終わりますか。 → **四時ごろ** (lainnya: 六時ごろ / 三時ごろ / 五時ごろ)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N5 n5-21
+
+A: きょうは 何曜日ですか。
+
+B: 木曜日です。
+
+A: じゃあ、あしたは金曜日ですね。
+
+Soal: 今日は何曜日ですか。 → **木曜日** (lainnya: 土曜日 / 水曜日 / 金曜日)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N5 n5-22
+
+A: お名前は 何ですか。
+
+B: 山田です。
+
+A: 山田さんは、どこから来ましたか。
+
+B: 大阪から来ました。
+
+Soal: 山田さんはどこから来ましたか。 → **大阪** (lainnya: 東京 / 京都 / 北海道)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N5 n5-23
+
+A: この 薬は 一日に 何回 飲みますか。
+
+B: 三回です。ごはんのあとに飲んでください。
+
+A: わかりました。
+
+Soal: 薬はいつ飲みますか。 → **ごはんのあと** (lainnya: 朝だけ / 寝る前 / ごはんの前)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N5 n5-24
+
+A: 週末は 何を しましたか。
+
+B: 友だちと山に行きました。
+
+A: どうでしたか。
+
+B: とても楽しかったです。
+
+Soal: 週末、Bさんは何をしましたか。 → **山に行った** (lainnya: 家にいた / 海に行った / 買い物をした)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N5 n5-25
+
+A: すみません、ここで 写真を とっても いいですか。
+
+B: すみません、ここはだめです。
+
+A: わかりました。
+
+B: 外ならいいですよ。
+
+Soal: 写真はどこならいいですか。 → **外** (lainnya: 中 / 二階 / ここ)
 
 - [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
 
@@ -372,6 +624,250 @@ Soal: Bさんはどうやって来ますか。 → **バス** (lainnya: 車 / �
 
 - [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
 
+### N4 n4-6
+
+A: 傘を持っていかなくていいですか。
+
+B: 天気予報では、午後から雨だそうですよ。
+
+A: じゃあ、持っていきます。
+
+Soal: Aさんはどうしますか。 → **傘を持っていく** (lainnya: 傘を持っていかない / 家にいる / タクシーに乗る)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N4 n4-7
+
+A: この本、読み終わったら貸してくれませんか。
+
+B: いいですよ。でも、来週まで友だちに貸す約束なんです。
+
+A: では、その後でお願いします。
+
+Soal: Aさんはいつ本を借りますか。 → **来週より後** (lainnya: すぐ / 今日 / 借りない)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N4 n4-8
+
+A: 田中さん、顔色が悪いですよ。
+
+B: 昨日の夜、よく寝られなかったんです。
+
+A: 今日は早く帰ったほうがいいですよ。
+
+Soal: Aさんは田中さんに何を勧めましたか。 → **早く帰る** (lainnya: 薬を飲む / 病院に行く / コーヒーを飲む)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N4 n4-9
+
+A: 駅まで歩いて何分ぐらいかかりますか。
+
+B: 十五分ぐらいです。バスなら五分ですよ。
+
+A: じゃあ、バスで行きます。
+
+Soal: Aさんはどうやって駅へ行きますか。 → **バスで** (lainnya: 歩いて / 自転車で / 電車で)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N4 n4-10
+
+A: 来週のパーティーに来られますか。
+
+B: すみません、その日は出張なんです。
+
+A: 残念ですね。また今度ぜひ。
+
+Soal: Bさんはなぜパーティーに行けませんか。 → **仕事で出張だから** (lainnya: 病気だから / 忙しい用事があるから / 知らなかったから)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N4 n4-11
+
+A: ご注文はお決まりですか。
+
+B: ええと、カレーとサラダをお願いします。
+
+A: お飲み物はいかがですか。
+
+B: コーヒーを食後にください。
+
+Soal: コーヒーはいつ飲みますか。 → **食べたあと** (lainnya: 食べる前 / 食べながら / 注文の前)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N4 n4-12
+
+A: 電話番号が変わったそうですね。
+
+B: ええ、先週、引っ越したんです。
+
+A: 新しい番号を教えてもらえますか。
+
+Soal: Bさんはなぜ電話番号が変わりましたか。 → **引っ越したから** (lainnya: 会社をやめたから / 携帯をなくしたから / 結婚したから)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N4 n4-13
+
+A: 駅の近くに新しい本屋ができたそうですよ。
+
+B: へえ。行ってみたいですね。
+
+A: じゃあ、今度の日曜日に行きましょう。
+
+Soal: 二人はいつ本屋に行きますか。 → **今度の日曜日** (lainnya: 今日 / 明日 / 来月)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N4 n4-14
+
+A: 今日は残業ですか。
+
+B: いいえ、早く帰って、夕飯を作らなければならないんです。
+
+A: 料理が上手なんですね。
+
+Soal: Bさんはなぜ早く帰りますか。 → **夕飯を作るから** (lainnya: 友だちに会うから / 病院に行くから / 買い物をするから)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N4 n4-15
+
+A: この荷物、重そうですね。持ちましょうか。
+
+B: ありがとうございます。助かります。
+
+A: どこまで運びますか。
+
+B: 二階の会議室までお願いします。
+
+Soal: 荷物をどこまで運びますか。 → **二階の会議室** (lainnya: 駅 / 一階の受付 / 家)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N4 n4-16
+
+A: 来週の会議、出られますか。
+
+B: 火曜日なら大丈夫ですが、水曜日は出張です。
+
+A: では、火曜日にしましょう。
+
+Soal: 会議は何曜日になりますか。 → **火曜日** (lainnya: 金曜日 / 月曜日 / 水曜日)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N4 n4-17
+
+A: このシャツ、ちょっと大きいですね。
+
+B: ほかのサイズもありますよ。
+
+A: じゃあ、小さいのを着てみます。
+
+Soal: Aさんはこれから何をしますか。 → **小さいサイズを着てみる** (lainnya: 帰る / 店を出る / 大きいのを買う)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N4 n4-18
+
+A: 宿題はもうやりましたか。
+
+B: まだです。映画を見てからやります。
+
+A: 遅くなると、疲れますよ。
+
+Soal: Bさんはいつ宿題をしますか。 → **映画のあと** (lainnya: 朝 / 映画の前 / 今すぐ)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N4 n4-19
+
+A: すみません、駅までの行き方を教えてください。
+
+B: この道をまっすぐ行って、二つ目の信号を右です。
+
+A: ありがとうございました。
+
+Soal: 駅へは、どこで右に曲がりますか。 → **二つ目の信号** (lainnya: 一つ目の信号 / 駅の前 / 三つ目の信号)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N4 n4-20
+
+A: どうして遅れたんですか。
+
+B: 電車が事故で止まっていたんです。
+
+A: 連絡してくれればよかったのに。
+
+Soal: Bさんはなぜ遅れましたか。 → **電車が止まったから** (lainnya: 寝坊したから / 病気だったから / 道に迷ったから)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N4 n4-21
+
+A: 明日の旅行、天気はどうでしょうか。
+
+B: 天気予報によると、午前中は雨で、午後は晴れるそうです。
+
+A: じゃあ、出発を午後にしましょうか。
+
+Soal: 二人はどうすることにしましたか。 → **午後に出発する** (lainnya: 明日だけ休む / 旅行をやめる / 午前に出発する)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N4 n4-22
+
+A: このレポート、もう読んでくれましたか。
+
+B: はい。内容はいいですが、最後の部分がちょっとわかりにくかったです。
+
+A: では、書き直します。
+
+Soal: Bさんはレポートをどう思いましたか。 → **最後が分かりにくい** (lainnya: とても短い / 全部悪い / 内容がない)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N4 n4-23
+
+A: 今度の休み、友だちと温泉に行く予定なんです。
+
+B: いいですね。どこの温泉ですか。
+
+A: 箱根です。電車で二時間ぐらいかかります。
+
+Soal: 箱根まで何で行きますか。 → **電車** (lainnya: 飛行機 / 車 / バス)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N4 n4-24
+
+A: すみません、この荷物を預かっていただけませんか。
+
+B: はい、どうぞ。いつ取りに来ますか。
+
+A: 五時ごろ来ます。
+
+Soal: Aさんは荷物をいつ取りに来ますか。 → **五時ごろ** (lainnya: 三時ごろ / 七時ごろ / 明日)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N4 n4-25
+
+A: 最近、よく眠れないんです。
+
+B: 寝る前にスマホを見ないほうがいいですよ。
+
+A: そうですか。今夜から試してみます。
+
+Soal: Bさんは何をすすめましたか。 → **寝る前にスマホを見ない** (lainnya: 薬を飲む / 早く起きる / コーヒーを飲む)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
 ### N3 n3-1
 
 A: 来週のプレゼン、準備は進んでいますか。
@@ -442,3 +938,415 @@ Soal: 会議はどうなりましたか。 → **四時から二階のホール�
 
 - [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
 
+### N3 n3-6
+
+A: 会議の時間、変更になったそうですね。
+
+B: ええ、三時から四時になりました。
+
+A: では、その前に資料を確認しておきます。
+
+Soal: 会議は何時になりましたか。 → **四時** (lainnya: 二時 / 三時 / 五時)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N3 n3-7
+
+A: 新しいレストランに行ってみましたか。
+
+B: ええ。料理は悪くなかったんですが、値段が高すぎました。
+
+A: そうですか。じゃあ、私は行かないことにします。
+
+Soal: Aさんはなぜ行かないことにしましたか。 → **値段が高いから** (lainnya: 料理がまずいから / 遠いから / 混んでいるから)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N3 n3-8
+
+A: 引っ越しの準備は進んでいますか。
+
+B: 荷物はほとんどまとめたんですが、本がまだなんです。
+
+A: 手伝いに行きましょうか。
+
+B: 助かります。土曜日にお願いします。
+
+Soal: AさんはいつBさんを手伝いますか。 → **土曜日** (lainnya: 今日 / 金曜日 / 日曜日)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N3 n3-9
+
+A: 最近、運動していますか。
+
+B: 忙しくて、なかなかできないんです。
+
+A: 私は毎朝、会社まで歩くようにしていますよ。
+
+Soal: Aさんは運動のために何をしていますか。 → **毎朝会社まで歩く** (lainnya: ジムに通う / 毎晩走る / 何もしない)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N3 n3-10
+
+A: この資料、間違いがあるみたいです。
+
+B: 本当ですか。どこですか。
+
+A: 三ページ目の数字です。
+
+B: すぐ直して、もう一度送ります。
+
+Soal: Bさんはこれから何をしますか。 → **数字を直して送り直す** (lainnya: 資料を捨てる / Aさんに電話する / 会議を延ばす)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N3 n3-11
+
+A: 部長、新しい企画の件ですが、予算が足りないようです。
+
+B: どのくらい足りませんか。
+
+A: 約二十万円です。
+
+B: わかりました。上に相談してみます。
+
+Soal: 部長は何をしますか。 → **上に相談する** (lainnya: 自分で払う / 企画をやめる / 予算を減らす)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N3 n3-12
+
+A: 最近、ネットで買い物をする人が増えましたね。
+
+B: そうですね。でも、実際に見ないと、不安なことがありませんか。
+
+A: 私は服だけは店で買うようにしています。
+
+Soal: Bさんはどんな物を店で買いますか。 → **服** (lainnya: 食べ物 / 電気製品 / 本)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N3 n3-13
+
+A: 先生、レポートの締め切りを延ばしていただけませんか。
+
+B: 理由を聞かせてください。
+
+A: 実は、先週、風邪で寝込んでいたんです。
+
+B: では、金曜日まで待ちましょう。
+
+Soal: レポートの締め切りはどうなりましたか。 → **金曜日まで延びた** (lainnya: 変わらなかった / 来月になった / 取り消された)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N3 n3-14
+
+A: この店、人気があるわりには、すいていますね。
+
+B: 平日の昼だからでしょう。
+
+A: 週末は予約しないと入れないそうですよ。
+
+Soal: 週末はどうですか。 → **予約が必要だ** (lainnya: すいている / 安くなる / 閉まっている)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N3 n3-15
+
+A: 引っ越し先は決まりましたか。
+
+B: 駅から遠いんですが、家賃が安い部屋にしました。
+
+A: 通勤が大変じゃないですか。
+
+B: 自転車を使うつもりです。
+
+Soal: Bさんは通勤にどうしますか。 → **自転車を使う** (lainnya: 車を買う / 歩く / 電車で行く)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N3 n3-16
+
+A: 会議の資料、コピーしておきましょうか。
+
+B: お願いします。人数分、十二部です。
+
+A: わかりました。配るのは私がやります。
+
+Soal: 資料は何部必要ですか。 → **十二部** (lainnya: 十部 / 二十部 / 二部)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N3 n3-17
+
+A: 天気予報では、午後から雨だと言っていましたよ。
+
+B: それなら、洗濯物は部屋の中に干したほうがいいですね。
+
+A: 傘も忘れないようにしないと。
+
+Soal: Bさんは洗濯物をどこに干しますか。 → **部屋の中** (lainnya: 外 / 会社 / ベランダ)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N3 n3-18
+
+A: 留学を考えているんですが、迷っています。
+
+B: 何を心配しているんですか。
+
+A: 言葉と生活費です。
+
+B: 奨学金を調べてみたらどうですか。
+
+Soal: Aさんは何をすすめられましたか。 → **奨学金を調べる** (lainnya: 仕事を探す / 留学をやめる / 日本語を勉強する)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N3 n3-19
+
+A: このアプリ、使い方がよくわからないんです。
+
+B: 設定を開いて、右上のボタンを押すだけですよ。
+
+A: あ、できました。ありがとうございます。
+
+Soal: ボタンはどこにありますか。 → **右上** (lainnya: 中央 / 左上 / 右下)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N3 n3-20
+
+A: 最近、運動不足で肩がこって困っています。
+
+B: ストレッチをするだけでも、ずいぶん違いますよ。
+
+A: じゃあ、毎朝やってみます。
+
+Soal: Aさんは毎朝何をしますか。 → **ストレッチ** (lainnya: ヨガの教室に通う / 水泳 / ジョギング)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N3 n3-21
+
+A: 昨日の試合、見ましたか。
+
+B: 見ましたよ。最後の五分で逆転したのには驚きました。
+
+A: 私も思わず声を出してしまいました。
+
+Soal: 試合はどうなりましたか。 → **最後に逆転した** (lainnya: 中止になった / ずっと負けていた / 引き分けだった)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N3 n3-22
+
+A: 新しいプロジェクトのメンバーは決まりましたか。
+
+B: まだ二人足りないんです。
+
+A: 経験者を探したほうがいいですね。
+
+B: ええ、課長に相談してみます。
+
+Soal: まだ何が足りませんか。 → **メンバー** (lainnya: 予算 / 時間 / 部屋)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N3 n3-23
+
+A: この近くにコンビニはありますか。
+
+B: はい、その角を曲がるとすぐですよ。
+
+A: 夜も開いていますか。
+
+B: 二十四時間営業です。
+
+Soal: そのコンビニはいつ開いていますか。 → **二十四時間** (lainnya: 朝だけ / 夜だけ / 平日だけ)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N3 n3-24
+
+A: 来月から、会議の時間が一時間早くなるそうです。
+
+B: えっ、九時からですか。
+
+A: いえ、八時からです。
+
+B: それは大変ですね。
+
+Soal: 来月から会議は何時に始まりますか。 → **八時** (lainnya: 十時 / 七時 / 九時)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+### N3 n3-25
+
+A: どうしてこのレストランを選んだんですか。
+
+B: 口コミの評価が高かったからです。
+
+A: でも、予約が取れなかったんじゃないですか。
+
+B: 二週間前に電話したんです。
+
+Soal: Bさんはいつ予約しましたか。 → **二週間前** (lainnya: 昨日 / 一か月前 / 当日)
+
+- [ ] Alami  - [ ] Level sesuai  - [ ] Soal tepat  Catatan: 
+
+## Pola bunpou tambahan N5 (76 pola)
+
+- **〜より** (hari 15) — Dibanding ~: 【Contoh Kalimat】 電車はバスより速いです。
+- **〜のほうが** (hari 15) — ~ lebih (dibanding): 【Contoh Kalimat】 わたしは犬のほうが好きです。
+- **〜のが好きです** (hari 16) — Suka melakukan ~: 【Contoh Kalimat】 本を読むのが好きです。
+- **〜ことができます** (hari 16) — Bisa ~: 【Contoh Kalimat】 わたしは漢字を書くことができます。
+- **〜でしょう** (hari 16) — ~ kan? / mungkin ~: 【Contoh Kalimat】 明日は雨でしょう。
+- **〜と思います** (hari 16) — Saya kira ~: 【Contoh Kalimat】 田中さんは来ると思います。
+- **〜かもしれません** (hari 17) — Mungkin ~: 【Contoh Kalimat】 あの店は休みかもしれません。
+- **〜たら** (hari 17) — Kalau / setelah ~: 【Contoh Kalimat】 お金があったら、旅行に行きたいです。
+- **〜まえに** (hari 17) — Sebelum ~: 【Contoh Kalimat】 寝るまえに、本を読みます。
+- **〜てから** (hari 17) — Setelah melakukan ~: 【Contoh Kalimat】 ごはんを食べてから、勉強します。
+- **〜とき** (hari 18) — Ketika ~: 【Contoh Kalimat】 暇なとき、映画を見ます。
+- **〜あとで** (hari 18) — Setelah ~: 【Contoh Kalimat】 授業のあとで、昼ごはんを食べます。
+- **〜だけ** (hari 18) — Hanya ~: 【Contoh Kalimat】 水だけ飲みます。
+- **〜しか〜ません** (hari 18) — Hanya ~ (tidak ada selain): 【Contoh Kalimat】 お金が百円しかありません。
+- **〜すぎます** (hari 19) — Terlalu ~: 【Contoh Kalimat】 昨日、食べすぎました。
+- **〜やすいです** (hari 19) — Mudah ~: 【Contoh Kalimat】 この本は読みやすいです。
+- **〜にくいです** (hari 19) — Sulit ~: 【Contoh Kalimat】 この靴は歩きにくいです。
+- **〜てもらいます** (hari 19) — Menerima bantuan dari ~: 【Contoh Kalimat】 友だちに宿題を教えてもらいました。
+- **〜てあげます** (hari 20) — Melakukan untuk orang lain ~: 【Contoh Kalimat】 妹に本を読んであげます。
+- **〜つもりです** (hari 20) — Berniat ~: 【Contoh Kalimat】 来年、日本へ行くつもりです。
+- **〜ことにします** (hari 20) — Memutuskan untuk ~: 【Contoh Kalimat】 毎朝、走ることにしました。
+- **〜と言いました** (hari 20) — Mengatakan bahwa ~: 【Contoh Kalimat】 先生は、あした試験があると言いました。
+- **〜ませんでした** (hari 21) — Tidak ~ (lampau): 【Contoh Kalimat】 昨日は、どこへも行きませんでした。
+- **〜くなります** (hari 21) — Menjadi ~ (i-adjektiva): 【Contoh Kalimat】 冬になると、寒くなります。
+- **〜になります** (hari 21) — Menjadi ~: 【Contoh Kalimat】 来年、二十歳になります。
+- **〜でも** (hari 21) — ~ pun (misalnya): 【Contoh Kalimat】 コーヒーでも飲みませんか。
+- **〜に〜があります** (hari 22) — Di ~ ada ~: 【Contoh Kalimat】 机の上に本があります。
+- **〜てもいいですか** (hari 22) — Bolehkah ~?: 【Contoh Kalimat】 ここに座ってもいいですか。
+- **〜たほうがいいです** (hari 22) — Sebaiknya ~: 【Contoh Kalimat】 早く寝たほうがいいです。
+- **〜ないほうがいいです** (hari 22) — Sebaiknya tidak ~: 【Contoh Kalimat】 今日は出かけないほうがいいです。
+- **〜ですか** (hari 23) — Apakah ~?: 【Contoh Kalimat】 あの人は先生ですか。
+- **〜ですね** (hari 23) — ~ ya (persetujuan): 【Contoh Kalimat】 今日は暑いですね。
+- **〜たり〜たりします** (hari 23) — Kadang ~ kadang ~: 【Contoh Kalimat】 日曜日は、洗濯したり、掃除したりします。
+- **〜てきます** (hari 23) — Pergi lalu kembali ~: 【Contoh Kalimat】 ちょっとコンビニへ行ってきます。
+- **〜はどうですか** (hari 24) — Bagaimana kalau ~?: 【Contoh Kalimat】 明日はどうですか。
+- **〜はいかがですか** (hari 24) — Bagaimana dengan ~? (sopan): 【Contoh Kalimat】 お茶はいかがですか。
+- **〜も〜も** (hari 24) — ~ juga ~ juga: 【Contoh Kalimat】 わたしも妹も学生です。
+- **〜や〜など** (hari 24) — ~ dan ~ dan sebagainya: 【Contoh Kalimat】 机の上に本やペンなどがあります。
+- **〜ぐらい** (hari 25) — Sekitar ~: 【Contoh Kalimat】 毎日、一時間ぐらい勉強します。
+- **〜ごろ** (hari 25) — Sekitar (waktu) ~: 【Contoh Kalimat】 七時ごろ、起きます。
+- **〜ずつ** (hari 25) — ~ masing-masing: 【Contoh Kalimat】 毎日、漢字を五つずつ覚えます。
+- **〜まで** (hari 25) — Sampai ~: 【Contoh Kalimat】 駅まで歩いて行きます。
+- **〜までに** (hari 26) — Paling lambat ~: 【Contoh Kalimat】 五時までに帰ります。
+- **〜にします** (hari 26) — Memilih ~: 【Contoh Kalimat】 わたしはコーヒーにします。
+- **〜くします** (hari 26) — Membuat jadi ~ (i-adjektiva): 【Contoh Kalimat】 部屋を明るくします。
+- **〜たばかりです** (hari 26) — Baru saja ~: 【Contoh Kalimat】 今、起きたばかりです。
+- **〜ところです** (hari 27) — Sedang / baru akan ~: 【Contoh Kalimat】 今、ごはんを食べているところです。
+- **〜そうです** (hari 27) — Kelihatannya ~: 【Contoh Kalimat】 このケーキはおいしそうです。
+- **〜かったです** (hari 27) — ~ (lampau, i-adjektiva): 【Contoh Kalimat】 昨日の映画はおもしろかったです。
+- **〜くないです** (hari 27) — Tidak ~ (i-adjektiva): 【Contoh Kalimat】 この部屋は広くないです。
+- **〜じゃありません** (hari 28) — Bukan ~: 【Contoh Kalimat】 わたしは先生じゃありません。
+- **〜なら** (hari 28) — Kalau ~ (topik): 【Contoh Kalimat】 日本へ行くなら、京都がいいですよ。
+- **〜と(条件)** (hari 28) — Kalau ~ (pasti terjadi): 【Contoh Kalimat】 春になると、暖かくなります。
+- **〜ば** (hari 28) — Kalau ~ (pengandaian): 【Contoh Kalimat】 安ければ、買います。
+- **〜て、〜** (hari 29) — ~ lalu ~ (urutan): 【Contoh Kalimat】 朝起きて、顔を洗って、ごはんを食べます。
+- **〜くて** (hari 29) — ~ dan ~ (i-adjektiva): 【Contoh Kalimat】 この店は安くて、おいしいです。
+- **〜ので** (hari 29) — Karena ~: 【Contoh Kalimat】 雨なので、家にいます。
+- **〜のに** (hari 29) — Padahal ~: 【Contoh Kalimat】 勉強したのに、わかりませんでした。
+- **〜けど** (hari 30) — Tetapi ~ (lisan): 【Contoh Kalimat】 高いけど、買います。
+- **〜ないと** (hari 30) — Kalau tidak ~ (harus): 【Contoh Kalimat】 もう帰らないと。
+- **〜じゃないですか** (hari 30) — ~ bukan? (penegasan): 【Contoh Kalimat】 これ、おいしいじゃないですか。
+- **〜たいです(希望)** (hari 30) — Ingin ~: 【Contoh Kalimat】 日本へ行きたいです。
+- **〜がします** (hari 31) — Terasa / tercium ~: 【Contoh Kalimat】 いいにおいがします。
+- **〜に見えます** (hari 31) — Tampak ~: 【Contoh Kalimat】 彼は二十歳に見えます。
+- **〜ようです** (hari 31) — Sepertinya ~: 【Contoh Kalimat】 雨が降っているようです。
+- **〜だろう** (hari 31) — Kira-kira ~ (bentuk biasa): 【Contoh Kalimat】 明日は晴れるだろう。
+- **〜かしら** (hari 32) — ~ ya? (gumaman, perempuan): 【Contoh Kalimat】 これでいいかしら。
+- **〜なんて** (hari 32) — Seperti ~ (hal semacam itu): 【Contoh Kalimat】 そんなことなんて、知りません。
+- **〜というのは** (hari 32) — Yang dimaksud ~: 【Contoh Kalimat】 「さくら」というのは花の名前です。
+- **〜ほしいです** (hari 32) — Ingin punya ~: 【Contoh Kalimat】 新しいかばんがほしいです。
+- **〜てあります** (hari 33) — Sudah ~ (hasil tersisa): 【Contoh Kalimat】 窓が開けてあります。
+- **〜ておきます** (hari 33) — Menyiapkan lebih dulu ~: 【Contoh Kalimat】 前もって、切符を買っておきます。
+- **〜てみます** (hari 33) — Mencoba ~: 【Contoh Kalimat】 この料理を食べてみます。
+- **〜かどうか** (hari 33) — Apakah ~ atau tidak: 【Contoh Kalimat】 来るかどうか、わかりません。
+- **〜まま** (hari 34) — Tetap dalam keadaan ~: 【Contoh Kalimat】 電気をつけたまま、寝ました。
+- **〜から(理由2)** (hari 34) — Karena ~ (pernyataan tegas): 【Contoh Kalimat】 寒いから、ドアを閉めてください。
+
+- [ ] Pola dan contoh alami  Catatan: 
+
+## Pola bunpou tambahan N4 (67 pola)
+
+- **〜てから** (hari 17) — Setelah melakukan ~: 【Contoh Kalimat】 手を洗ってから、ごはんを食べます。
+- **〜たら** (hari 17) — Kalau / setelah ~: 【Contoh Kalimat】 雨が降ったら、家にいます。
+- **〜ことがある** (hari 17) — Pernah / kadang-kadang ~: 【Contoh Kalimat】 京都に行ったことがあります。
+- **〜によると** (hari 18) — Menurut ~ (sumber berita): 【Contoh Kalimat】 天気予報によると、明日は雨だそうです。
+- **〜たほうがいい** (hari 18) — Sebaiknya melakukan ~: 【Contoh Kalimat】 早く寝たほうがいいですよ。
+- **〜ないほうがいい** (hari 18) — Sebaiknya tidak melakukan ~: 【Contoh Kalimat】 夜、コーヒーを飲まないほうがいいです。
+- **〜かもしれない** (hari 18) — Mungkin ~: 【Contoh Kalimat】 明日は雪が降るかもしれません。
+- **〜でしょう** (hari 19) — ~ kan? / mungkin ~: 【Contoh Kalimat】 あの人は先生でしょう。
+- **〜まえに** (hari 19) — Sebelum ~: 【Contoh Kalimat】 寝るまえに、歯をみがきます。
+- **〜あとで** (hari 19) — Setelah ~: 【Contoh Kalimat】 仕事のあとで、友だちに会います。
+- **〜とき** (hari 19) — Ketika ~: 【Contoh Kalimat】 子どものとき、よく泳ぎました。
+- **〜うちに** (hari 20) — Selagi ~: 【Contoh Kalimat】 若いうちに、いろいろな国へ行きたいです。
+- **〜だけ** (hari 20) — Hanya ~: 【Contoh Kalimat】 水だけ飲みました。
+- **〜しか〜ない** (hari 20) — Hanya ~ (tidak ada selain): 【Contoh Kalimat】 お金が千円しかありません。
+- **〜ほど** (hari 20) — Sampai sebanyak ~ / seperti ~: 【Contoh Kalimat】 死ぬほど疲れました。
+- **〜ても** (hari 21) — Meskipun ~: 【Contoh Kalimat】 雨が降っても、行きます。
+- **〜ようにする** (hari 21) — Berusaha agar ~: 【Contoh Kalimat】 毎日、野菜を食べるようにしています。
+- **〜ことになる** (hari 21) — Diputuskan / jadinya ~: 【Contoh Kalimat】 来月、大阪へ転勤することになりました。
+- **〜ことができる** (hari 21) — Bisa ~: 【Contoh Kalimat】 わたしは泳ぐことができます。
+- **〜なさい** (hari 22) — Lakukan ~ (perintah halus): 【Contoh Kalimat】 早く宿題をしなさい。
+- **〜かどうか** (hari 22) — Apakah ~ atau tidak: 【Contoh Kalimat】 彼が来るかどうか、わかりません。
+- **〜という** (hari 22) — Yang disebut ~: 【Contoh Kalimat】 「さくら」という名前の犬を飼っています。
+- **〜と思う** (hari 22) — Saya kira ~: 【Contoh Kalimat】 明日は晴れると思います。
+- **〜はずがない** (hari 23) — Tidak mungkin ~: 【Contoh Kalimat】 彼がそんなことを言うはずがありません。
+- **〜ずに** (hari 23) — Tanpa melakukan ~: 【Contoh Kalimat】 朝ごはんを食べずに、出かけました。
+- **〜たまま** (hari 23) — Dalam keadaan tetap ~: 【Contoh Kalimat】 窓を開けたまま、寝てしまいました。
+- **〜によって** (hari 23) — Tergantung / oleh ~: 【Contoh Kalimat】 人によって、考え方がちがいます。
+- **〜として** (hari 24) — Sebagai ~: 【Contoh Kalimat】 留学生として、日本に来ました。
+- **〜について** (hari 24) — Mengenai ~: 【Contoh Kalimat】 日本の文化について調べています。
+- **〜に対して** (hari 24) — Terhadap ~: 【Contoh Kalimat】 お客さんに対して、丁寧に話します。
+- **〜くらい** (hari 24) — Sekitar / sampai ~: 【Contoh Kalimat】 駅まで十分くらいかかります。
+- **〜ばかりだ** (hari 25) — Terus menerus ~ (makin ~): 【Contoh Kalimat】 最近、物の値段は上がるばかりです。
+- **〜てもいい** (hari 25) — Boleh ~: 【Contoh Kalimat】 ここで写真を撮ってもいいですか。
+- **〜てはいけない** (hari 25) — Tidak boleh ~: 【Contoh Kalimat】 教室で食べてはいけません。
+- **〜たがる** (hari 25) — Ingin ~ (orang ketiga): 【Contoh Kalimat】 弟は新しいゲームを買いたがっています。
+- **〜たり〜たりする** (hari 26) — Kadang ~ kadang ~: 【Contoh Kalimat】 休みの日は、本を読んだり、映画を見たりします。
+- **〜と(条件)** (hari 26) — Kalau ~ (otomatis, pasti): 【Contoh Kalimat】 春になると、桜が咲きます。
+- **〜てくださいませんか** (hari 26) — Maukah Anda ~ (permintaan sopan): 【Contoh Kalimat】 ちょっと手伝ってくださいませんか。
+- **〜ていただけませんか** (hari 26) — Bolehkah saya minta ~ (sangat sopan): 【Contoh Kalimat】 もう一度説明していただけませんか。
+- **〜ような** (hari 27) — Seperti ~ (modifikasi kata benda): 【Contoh Kalimat】 夢のような話ですね。
+- **〜みたいな** (hari 27) — Seperti ~ (lisan): 【Contoh Kalimat】 彼みたいな人になりたいです。
+- **〜でしょうか** (hari 27) — Apakah ~ ya? (sopan): 【Contoh Kalimat】 これはいくらでしょうか。
+- **〜つもりはない** (hari 27) — Tidak berniat ~: 【Contoh Kalimat】 あの会社に就職するつもりはありません。
+- **お〜になる** (hari 28) — ~ (hormat, tindakan orang lain): 【Contoh Kalimat】 社長はもうお帰りになりました。
+- **お〜する** (hari 28) — ~ (rendah hati, tindakan sendiri): 【Contoh Kalimat】 荷物をお持ちします。
+- **ご〜ください** (hari 28) — Silakan ~ (sopan): 【Contoh Kalimat】 どうぞご安心ください。
+- **〜させてください** (hari 28) — Izinkan saya ~: 【Contoh Kalimat】 今日は早く帰らせてください。
+- **〜させられる** (hari 29) — Dipaksa melakukan ~: 【Contoh Kalimat】 子どものとき、野菜を食べさせられました。
+- **〜と言っていた** (hari 29) — Dia bilang ~: 【Contoh Kalimat】 田中さんは、明日休むと言っていました。
+- **〜なくてはならない** (hari 29) — Harus ~: 【Contoh Kalimat】 明日までに出さなくてはなりません。
+- **〜ていただく** (hari 29) — Menerima bantuan ~ (sopan): 【Contoh Kalimat】 先生に本を貸していただきました。
+- **〜てやる** (hari 30) — Melakukan untuk (bawahan / hewan): 【Contoh Kalimat】 犬に水を飲ませてやりました。
+- **〜ばよかった** (hari 30) — Seandainya ~ (penyesalan): 【Contoh Kalimat】 もっと勉強すればよかったです。
+- **〜たらよかった** (hari 30) — Seandainya ~ (penyesalan): 【Contoh Kalimat】 傘を持ってきたらよかったです。
+- **〜んです** (hari 30) — Soalnya ~ (penjelasan): 【Contoh Kalimat】 頭が痛いんです。
+- **〜ことはない** (hari 31) — Tidak perlu ~: 【Contoh Kalimat】 心配することはありません。
+- **〜ばかりでなく** (hari 31) — Tidak hanya ~ tetapi juga: 【Contoh Kalimat】 彼は英語ばかりでなく、中国語も話せます。
+- **〜てしかたがない** (hari 31) — ~ sekali (tak tertahankan): 【Contoh Kalimat】 合格の結果が気になってしかたがありません。
+- **〜てたまらない** (hari 31) — ~ sekali (tak tertahankan): 【Contoh Kalimat】 のどがかわいてたまりません。
+- **〜ないうちに** (hari 32) — Sebelum ~ (belum terjadi): 【Contoh Kalimat】 忘れないうちに、メモしておきます。
+- **〜ようにと言う** (hari 32) — Menyuruh agar ~: 【Contoh Kalimat】 医者は、お酒を飲まないようにと言いました。
+- **〜はずだった** (hari 32) — Seharusnya ~ (ternyata tidak): 【Contoh Kalimat】 今日、会議があるはずだったのに、中止になりました。
+- **〜かな** (hari 32) — ~ ya? (gumaman): 【Contoh Kalimat】 明日は晴れるかな。
+- **〜そうにない** (hari 33) — Sepertinya tidak akan ~: 【Contoh Kalimat】 今日は仕事が終わりそうにありません。
+- **〜ことにしている** (hari 33) — Sudah memutuskan (kebiasaan) ~: 【Contoh Kalimat】 毎朝、散歩することにしています。
+- **〜かわりに** (hari 33) — Sebagai ganti ~: 【Contoh Kalimat】 父のかわりに、わたしが行きます。
+- **〜ておく(準備)** (hari 33) — Melakukan lebih dulu ~: 【Contoh Kalimat】 パーティーの前に、料理を作っておきます。
+
+- [ ] Pola dan contoh alami  Catatan: 
