@@ -82,6 +82,10 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   cek('N3: node 11 dan 12 = selesai', (await status(11)) === 'selesai' && (await status(12)) === 'selesai');
   cek('N3: node hari 14 = terkunci', (await status(14)) === 'terkunci');
   cek('N3: 80 node materi', (await page.locator('[data-fase="materi"]').count()) === 80);
+  await page.waitForTimeout(900);
+  cek('Scroll reveal: node hari ini sudah tampil, node jauh di luar layar belum', (await page.locator('.node[data-hari="13"]').evaluate((e) => e.classList.contains('tampil'))) && !(await page.locator('.node[data-hari="80"]').evaluate((e) => e.classList.contains('tampil'))));
+  await page.locator('.node[data-hari="80"]').scrollIntoViewIfNeeded(); await page.waitForTimeout(900);
+  cek('Scroll reveal: node muncul setelah digulir ke sana', await page.locator('.node[data-hari="80"]').evaluate((e) => e.classList.contains('tampil') && getComputedStyle(e).opacity === '1'));
   cek('N3: ada node ujian', (await page.locator('[data-status="ujian"]').count()) === 1);
   const kartu = (await page.textContent('#app').catch(() => '')) || '';
   cek('N3: hitung mundur dan progres tampil', /hari lagi/.test(kartu) && /Hari 13 dari 80/.test(kartu), kartu.slice(0, 120));
