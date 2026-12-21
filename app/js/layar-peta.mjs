@@ -111,6 +111,8 @@ export function renderPeta(el, k) {
   const sekarang = posisi.find((x) => x.n.status === 'hari-ini') || posisi[posisi.length - 1];
   gulir.scrollTop = Math.max(0, sekarang.cy + pt - gulir.clientHeight / 2);
 
+  if (k.gerak && typeof IntersectionObserver === 'function') ungkapSaatGulir(el, gulir);
+
   const klik = (hari, node) => { k.suara.bunyi('pop'); if (k.gerak) efek(node); k.bukaLembar(hari); };
   el.querySelectorAll('.node').forEach((b) => b.addEventListener('click', () => {
     const st = b.dataset.status;
@@ -126,4 +128,16 @@ function efek(node) {
   r.className = 'ring';
   node.appendChild(r);
   setTimeout(() => r.remove(), 800);
+}
+
+/** Efek scroll reveal: node dan labelnya muncul (membesar + memudar masuk) saat masuk layar waktu peta digulir. */
+function ungkapSaatGulir(el, gulir) {
+  const io = new IntersectionObserver((daftar) => {
+    for (const e of daftar) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add('tampil');
+      io.unobserve(e.target);
+    }
+  }, { root: gulir, rootMargin: '0px 0px -8% 0px', threshold: 0.15 });
+  el.querySelectorAll('.node, .label').forEach((x) => { x.classList.add('rv'); io.observe(x); });
 }
