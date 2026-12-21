@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bagiSesi, antrianKartu, lulus, kataTes, bukaSalah } from './sesi.mjs';
+import { bagiSesi, antrianKartu, lulus, kataTes, bukaSalah, BATAS_LULUS, butuhBenar } from './sesi.mjs';
 
 const kata = (n, day = 1) => Array.from({ length: n }, (_, i) => ({ front: `k${day}-${i}`, day, jenis: 'kotoba' }));
 
@@ -37,9 +37,11 @@ test('antrianKartu: sisa menghitung kartu yang belum dijawab', () => {
   assert.equal(a.sisa(), 3);
 });
 
-test('lulus: 14/20 lulus, 13/20 tidak, total 0 tidak', () => {
-  assert.equal(lulus(14, 20), true);
-  assert.equal(lulus(13, 20), false);
+test('lulus: batas 90% (18 dari 20 lulus, 17 tidak), total 0 tidak', () => {
+  assert.equal(BATAS_LULUS, 0.9);
+  assert.equal(lulus(18, 20), true);
+  assert.equal(lulus(17, 20), false);
+  assert.equal(butuhBenar(20), 18); assert.equal(butuhBenar(10), 9); assert.equal(butuhBenar(15), 14);
   assert.equal(lulus(0, 0), false);
 });
 
