@@ -111,7 +111,7 @@ export function renderPeta(el, k) {
   const sekarang = posisi.find((x) => x.n.status === 'hari-ini') || posisi[posisi.length - 1];
   gulir.scrollTop = Math.max(0, sekarang.cy + pt - gulir.clientHeight / 2);
 
-  if (k.gerak && typeof IntersectionObserver === 'function') ungkapSaatGulir(el, gulir);
+  if (k.gerak && typeof IntersectionObserver === 'function') ungkapSaatGulir(el, gulir, { atas: pt, bawah: pb });
 
   const klik = (hari, node) => { k.suara.bunyi('pop'); if (k.gerak) efek(node); k.bukaLembar(hari); };
   el.querySelectorAll('.node').forEach((b) => b.addEventListener('click', () => {
@@ -131,13 +131,16 @@ function efek(node) {
 }
 
 /** Efek scroll reveal: node dan labelnya muncul (membesar + memudar masuk) saat masuk layar waktu peta digulir. */
-function ungkapSaatGulir(el, gulir) {
+function ungkapSaatGulir(el, gulir, { atas, bawah }) {
+  // Area pandang = di antara bilah kaca atas dan bawah, supaya efek tidak terjadi di balik bilah.
   const io = new IntersectionObserver((daftar) => {
     for (const e of daftar) {
       if (!e.isIntersecting) continue;
       e.target.classList.add('tampil');
       io.unobserve(e.target);
     }
-  }, { root: gulir, rootMargin: '0px 0px -8% 0px', threshold: 0.15 });
+  }, { root: gulir, rootMargin: `-${atas + 24}px 0px -${bawah + 24}px 0px`, threshold: 0.6 });
   el.querySelectorAll('.node, .label').forEach((x) => { x.classList.add('rv'); io.observe(x); });
+  // Layar pertama juga ikut muncul bertahap, dari bawah ke atas.
+  requestAnimationFrame(() => el.querySelectorAll('.rv.tampil').forEach((x, i) => { x.style.transitionDelay = `${Math.min(i, 12) * 45}ms`; }));
 }
