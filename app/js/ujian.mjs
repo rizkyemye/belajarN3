@@ -9,6 +9,8 @@ const TABEL = {
   N4: { goi: 30, bunpou: 15, bacaan: 3, dengar: 10, menit: [20, 15, 20], menitDengar: 10 },
   N3: { goi: 35, bunpou: 18, bacaan: 4, dengar: 12, menit: [20, 15, 25], menitDengar: 12 },
 };
+/** Jumlah percakapan di bagian mendengar simulasi ujian: separuh soal; sisanya kalimat pendek. */
+export const DIALOG_UJIAN = Object.fromEntries(Object.entries(TABEL).map(([lv, t]) => [lv, Math.ceil(t.dengar / 2)]));
 export const NAMA_BAGIAN = { goi: 'Kosakata (語彙)', bunpou: 'Tata bahasa (文法)', dokkai: 'Bacaan (読解)', dengar: 'Mendengar (聴解)' };
 
 const kocok = (a, acak) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(acak() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
