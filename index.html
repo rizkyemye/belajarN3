@@ -79,6 +79,11 @@ footer a{color:var(--biru-b);font-weight:900;text-decoration:none}
 }
 @media (max-width:520px){.atas nav a:not(.masuk){display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;scroll-behavior:auto}}
+/* Transisi elemen bersama (View Transitions lintas halaman): angka tingkat di kartu landing meluncur jadi lencana di halaman masuk. */
+@view-transition{navigation:auto}
+::view-transition-group(tingkat){animation-duration:.6s;animation-timing-function:cubic-bezier(.34,1.25,.64,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none !important}}
 </style>
 <script src="aset/analitik.js" defer></script>
 </head>
@@ -170,6 +175,16 @@ footer a{color:var(--biru-b);font-weight:900;text-decoration:none}
 import { maskot } from "./app/js/maskot.mjs";
 const o = document.getElementById("ollie");
 if (o) o.innerHTML = maskot("party", 260);
+</script>
+<script>
+/* Sebelum pindah ke halaman masuk, beri nama transisi pada angka tingkat kartu yang diklik. */
+addEventListener('pageswap', function (e) {
+  if (!e.viewTransition || !e.activation) return;
+  var u; try { u = new URL(e.activation.entry.url); } catch (x) { return; }
+  var lv = (u.searchParams.get('level') || '').toLowerCase();
+  var el = lv && document.querySelector('.level .kartu.' + lv + ' .lv');
+  if (el) el.style.viewTransitionName = 'tingkat';
+});
 </script>
 </body>
 </html>

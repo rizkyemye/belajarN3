@@ -64,6 +64,12 @@ body.gerbang .n3-pesan{font-size:.88rem !important;font-weight:700 !important}
   .judul-hero{font-size:2rem}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+/* Transisi elemen bersama (View Transitions lintas halaman): angka tingkat di kartu landing meluncur jadi lencana di halaman masuk. */
+@view-transition{navigation:auto}
+::view-transition-group(tingkat){animation-duration:.6s;animation-timing-function:cubic-bezier(.34,1.25,.64,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none !important}}
+#lencanaTingkat{view-transition-name:tingkat}
 </style>
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../aset/ikon-180.png">
