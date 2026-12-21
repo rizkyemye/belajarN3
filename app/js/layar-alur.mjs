@@ -1,7 +1,7 @@
 // Alur belajar terpandu: overlay layar penuh yang menjalankan langkah-langkah satu hari berurutan.
 import { maskot } from './maskot.mjs';
 import { buatPaket, uraiKata } from './soal.mjs';
-import { bagiSesi, antrianKartu, lulus, kataTes } from './sesi.mjs';
+import { bagiSesi, antrianKartu, lulus, kataTes, butuhBenar } from './sesi.mjs';
 import { kataUlang } from './ulang.mjs';
 import { wajibHari } from './layar-peta.mjs';
 import { pintuMasuk } from './progres.mjs';
@@ -178,7 +178,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
       if (!paket.length) return { selesai: true };
       const h = await jalankanSoal(paket);
       const ok = lulus(h.benar, h.total);
-      const perlu = Math.ceil(h.total * 0.7 - 1e-9);
+      const perlu = butuhBenar(h.total);
       badan.innerHTML = `<div class="hasil">${ollie(ok ? 'party' : 'oops', 120)}<h1>${ok ? 'Lulus!' : 'Belum lulus'}</h1>
           <p class="skor">${h.benar} dari ${h.total} benar (${Math.round((h.benar / h.total) * 100)}%)</p>
           <p class="redup">${ok ? 'Sesi hari ini sudah terbuka.' : `Butuh minimal ${perlu} benar. Soalnya diacak ulang, coba lagi!`}</p></div>
@@ -253,7 +253,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
         const ok = lulus(h.benar, h.total);
         hasil = { benar: h.benar, total: h.total, lulus: ok };
         badan.innerHTML = `<div class="hasil">${ollie(ok ? 'party' : 'oops', 120)}<h1>${latihan.kartu ? (ok ? 'Lulus!' : 'Belum lulus') : esc(latihan.judul) + ' selesai'}</h1><p class="skor">${h.benar} dari ${h.total} benar</p>
-          ${latihan.kartu ? `<p class="redup">${ok ? 'Pelajaran berikutnya sudah terbuka.' : 'Butuh minimal ' + Math.ceil(h.total * 0.7 - 1e-9) + ' benar. Coba lagi ya!'}</p>` : ''}</div>
+          ${latihan.kartu ? `<p class="redup">${ok ? 'Pelajaran berikutnya sudah terbuka.' : 'Butuh minimal ' + butuhBenar(h.total) + ' benar. Coba lagi ya!'}</p>` : ''}</div>
           <div class="aksi2"><button class="tombol" id="selesai-latihan" type="button">Selesai</button></div>`;
         suara.bunyi(ok || !latihan.kartu ? 'langkah' : 'salah');
         await klik('#selesai-latihan');

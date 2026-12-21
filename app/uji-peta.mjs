@@ -132,8 +132,11 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   cek('Tes: semua salah -> belum lulus', /Belum lulus/.test(await page.textContent('.alur h1')));
   cek('Tes: 5 jenis soal muncul', tipe.size === 5, [...tipe].join(','));
   await page.click('#ulang');
-  for (let i = 0; i < 20; i++) await jawab(i < 14);
-  cek('Tes: 14 dari 20 benar -> lulus', /Lulus/.test(await page.textContent('.alur h1')));
+  for (let i = 0; i < 20; i++) await jawab(i < 17);
+  cek('Tes: 17 dari 20 benar (85%) -> belum lulus, butuh 18', /Belum lulus/.test(await page.textContent('.alur h1')) && /minimal 18 benar/.test(await page.textContent('.alur')));
+  await page.click('#ulang');
+  for (let i = 0; i < 20; i++) await jawab(i < 18);
+  cek('Tes: 18 dari 20 benar (90%) -> lulus', /Lulus/.test(await page.textContent('.alur h1')));
   await page.click('#lanjut-hasil');                       // layar "Tes kemarin beres"
   await page.click('#lanjut-hasil');
   // sesi pagi, siang, malam: 10 kartu masing-masing (Ingat semua)

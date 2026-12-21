@@ -21,8 +21,10 @@ export function antrianKartu(kata) {
   };
 }
 
-/** Lulus bila benar >= 70% (14 dari 20). */
-export const lulus = (benar, total, batas = 0.7) => total > 0 && benar >= Math.ceil(total * batas - 1e-9);
+/** Batas lulus kuis/tes sebelum membuka hari atau pelajaran berikutnya: 90% (18 dari 20). */
+export const BATAS_LULUS = 0.9;
+export const butuhBenar = (total, batas = BATAS_LULUS) => Math.ceil(total * batas - 1e-9);
+export const lulus = (benar, total, batas = BATAS_LULUS) => total > 0 && benar >= butuhBenar(total, batas);
 
 /** Kata Tes kemarin untuk `hari`: kosakata dua hari sebelumnya; Hari 1-2 tanpa tes. */
 export function kataTes(data, hari) {
