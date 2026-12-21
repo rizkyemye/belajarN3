@@ -86,6 +86,18 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   cek('Scroll reveal: node hari ini sudah tampil, node jauh di luar layar belum', (await page.locator('.node[data-hari="13"]').evaluate((e) => e.classList.contains('tampil'))) && !(await page.locator('.node[data-hari="80"]').evaluate((e) => e.classList.contains('tampil'))));
   await page.locator('.node[data-hari="80"]').scrollIntoViewIfNeeded(); await page.waitForTimeout(900);
   cek('Scroll reveal: node muncul setelah digulir ke sana', await page.locator('.node[data-hari="80"]').evaluate((e) => e.classList.contains('tampil') && getComputedStyle(e).opacity === '1'));
+  // Efek harus terjadi di area yang kelihatan, bukan di balik bilah kaca atas/bawah.
+  const tersembunyi = await page.evaluate(async () => {
+    const g = document.querySelector('#peta');
+    const atas = document.querySelector('.kepala').getBoundingClientRect().bottom, bawah = document.querySelector('.aksi').getBoundingClientRect().top;
+    let salah = 0, jumlah = 0;
+    const mo = new MutationObserver((ms) => ms.forEach((m) => { const t = m.target; if (t.classList.contains('tampil') && t.classList.contains('node')) { jumlah++; const r = t.getBoundingClientRect(); if (r.top < atas - 2 || r.bottom > bawah + 2) salah++; } }));
+    document.querySelectorAll('.node.rv').forEach((n) => mo.observe(n, { attributes: true, attributeFilter: ['class'] }));
+    g.scrollTop = 0; await new Promise((r) => setTimeout(r, 200));
+    for (let y = 0; y < g.scrollHeight; y += 60) { g.scrollTop = y; await new Promise((r) => setTimeout(r, 40)); }
+    return { salah, jumlah };
+  });
+  cek('Scroll reveal: node tidak muncul di balik bilah kaca', tersembunyi.jumlah > 5 && tersembunyi.salah === 0, JSON.stringify(tersembunyi));
   cek('N3: ada node ujian', (await page.locator('[data-status="ujian"]').count()) === 1);
   const kartu = (await page.textContent('#app').catch(() => '')) || '';
   cek('N3: hitung mundur dan progres tampil', /hari lagi/.test(kartu) && /Hari 13 dari 80/.test(kartu), kartu.slice(0, 120));
