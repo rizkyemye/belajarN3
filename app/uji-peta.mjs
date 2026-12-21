@@ -727,6 +727,26 @@ for (const tanpaAuth of [false, true]) {
   await ctx.close();
 }
 
+// --- Transisi elemen bersama: kartu level di landing -> lencana di halaman masuk
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+  const page = await ctx.newPage();
+  page.setDefaultTimeout(4000);
+  await page.addInitScript(() => {
+    addEventListener('pagereveal', (e) => { sessionStorage.setItem('vt-reveal', e.viewTransition ? '1' : '0'); });
+  });
+  await page.route('**/supabase-config.js*', (r) => r.fulfill({ contentType: 'text/javascript', body: `window.N3_SUPABASE={url:'https://palsu.supabase.co',anonKey:'k'};` }));
+  await page.route('**/*supabase*.js*', (r) => r.request().url().includes('config') ? r.fallback() : r.fulfill({ contentType: 'text/javascript', body: SUPABASE_PALSU }));
+  await page.goto(`${URL_DASAR}/index.html`);
+  await page.evaluate(() => addEventListener('pageswap', () => { const el = document.querySelector('.level .lv[style*="view-transition-name"]'); if (el) sessionStorage.setItem('vt-nama', el.textContent); }));   // dipasang setelah pendengar milik halaman
+  await page.locator('.level .kartu.n4 .tb').click();
+  await page.waitForURL(/login\.html\?level=N4/);
+  await page.waitForTimeout(800);
+  const vt = await page.evaluate(() => ({ reveal: sessionStorage.getItem('vt-reveal'), nama: sessionStorage.getItem('vt-nama'), tujuan: getComputedStyle(document.getElementById('lencanaTingkat')).viewTransitionName }));
+  cek('Transisi level: halaman masuk menerima view transition, angka N4 jadi elemen bersama', vt.reveal === '1' && vt.nama === 'N4' && vt.tujuan === 'tingkat', JSON.stringify(vt));
+  await ctx.close();
+}
+
 // --- Halaman masuk (fitur/login.html): tampilan, tautan, tanpa galat
 {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
