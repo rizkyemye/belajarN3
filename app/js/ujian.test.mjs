@@ -87,3 +87,8 @@ test('susunUjian: opsi dengar menambah bagian mendengar di akhir', () => {
   assert.deepEqual(u.bagian.map((b) => b.id), ['goi', 'bunpou', 'dokkai', 'dengar']);
   assert.equal(u.bagian[3].detik, 720); assert.ok(u.bagian[3].paket.every((s) => s.tipe === 'dengar'));
 });
+
+test('DIALOG_UJIAN: separuh soal mendengar berupa percakapan (N5 4, N4 5, N3 6)', async () => {
+  const { DIALOG_UJIAN } = await import('./ujian.mjs');
+  assert.deepEqual(DIALOG_UJIAN, { N5: 4, N4: 5, N3: 6 });
+});
