@@ -124,6 +124,7 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   cek('N3: ketuk node membuka lembar hari 13', /Hari 13/.test((await page.textContent('.lembar').catch(() => '')) || ''));
   cek('N3: lembar berisi 9 langkah wajib (termasuk soal bunpou dan kuis kanji)', (await page.locator('.lembar .langkah').count()) === 9, String(await page.locator('.lembar .langkah').count()));
   cek('N3: soal bunpou dan kuis kanji ada di daftar wajib', (await page.locator('.lembar .langkah[data-langkah="bunpou-soal"]').count()) === 1 && (await page.locator('.lembar .langkah[data-langkah="kanji-soal"]').count()) === 1);
+  cek('Lembar hari baru: semua langkah terkunci kecuali yang pertama (Tes kemarin)', (await page.locator('.lembar .langkah:not(.locked)').count()) === 1 && (await page.locator('.lembar .langkah:not(.locked)').first().getAttribute('data-langkah')) === 'tes', await page.locator('.lembar .langkah.locked').count() + ' terkunci');
   cek('N3: tanpa error halaman dari app/', galat.filter((m) => !/supabase/i.test(m)).length === 0, galat.join(' | '));
   await ctx.close();
 }
@@ -239,7 +240,7 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
 // --- Sinkron akun (2B): tarik dari server, dorong perubahan, status di Profil
 {
   const hariLalu = efektif(); hariLalu.setDate(hariLalu.getDate() - 5);
-  const { page, ctx, galat } = await buka('N3', { mulaiHariLalu: 2, akun: { baris: [{ kunci: 'hari:1', nilai: ['sesi1', 'sesi2'] }, { kunci: 'mulai', nilai: teks(hariLalu) }, { kunci: 'salah', nilai: ['猫'] }] } });
+  const { page, ctx, galat } = await buka('N3', { mulaiHariLalu: 2, akun: { baris: [{ kunci: 'hari:1', nilai: ['sesi1', 'sesi2', 'sesi3', 'bunpou', 'bunpou-soal', 'kanji-soal', 'dokkai'] }, { kunci: 'mulai', nilai: teks(hariLalu) }, { kunci: 'salah', nilai: ['猫'] }] } });
   page.setDefaultTimeout(4000);
   await page.waitForSelector('.node', { timeout: 5000 }).catch(() => {});
   await page.waitForFunction(() => (localStorage.getItem('app_progres_v2:tes:N3') || '').includes('sesi2'), null, { timeout: 5000 }).catch(() => {});
@@ -252,7 +253,7 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   cek('Profil: tombol Keluar ada untuk akun masuk', !!(await page.$('#keluar')));
   await page.click('.nav a[href="#peta"]');
   await page.waitForSelector('.node');
-  // kuis Hari 1 bebas urutan: selesaikan lalu pastikan terkirim ke akun
+  // kuis Hari 1 (semua langkah sebelumnya sudah dari akun, jadi kuis terbuka): selesaikan lalu pastikan terkirim ke akun
   await page.click('[data-hari="1"]', { force: true });
   await page.click('.langkah[data-langkah="kuis"]');
   await page.click('#mulai');
