@@ -10,13 +10,13 @@ const info = { 中: { k: '中', on: 'チュウ', kun: 'なか', kata: [] }, 水:
 const kb = { harian: { N3: { hari: { 1: ['中', '水'], 2: ['火', '山', '川'] } } }, contoh: Object.fromEntries(Object.entries(info).map(([k, v]) => [k, { on: v.on, kun: v.kun, artiKata: '', kata: [] }])), kanji: {} };
 const data = (extra = {}) => ({ level: 'N3', bunpouSoal: bank, kanjiBacaan: kb, semua, hari: (n) => ({ kotoba: semua.slice((n - 1) * 5, n * 5) }), ...extra });
 
-test('paketTesKemarin: 20 soal campuran kosakata + kanji + bunpou, tiap bagian ada', () => {
+test('paketTesKemarin: 20 soal campuran kosakata + bunpou (tanpa soal kanji)', () => {
   const p = paketTesKemarin({ data: data(), hari: 3, kolam: semua, acak: benih(), hariKanji: 1 });
   assert.equal(p.length, 20);
   const tipe = (t) => p.filter((s) => s.tipe === t).length;
-  assert.ok(tipe('on') + tipe('kun') >= 1, 'ada soal kanji');
+  assert.equal(tipe('on') + tipe('kun'), 0, 'tidak ada soal kanji');
   assert.ok(tipe('lengkapi') >= 1 && tipe('bintang') >= 1, 'ada soal bunpou');
-  assert.ok(p.length - tipe('on') - tipe('kun') - tipe('lengkapi') - tipe('bintang') >= 10, 'mayoritas kosakata');
+  assert.ok(p.length - tipe('lengkapi') - tipe('bintang') >= 10, 'mayoritas kosakata');
 });
 
 test('paketTesKemarin: tanpa bank bunpou/kanji tetap 20 soal kosakata; hari < 3 kosong', () => {

@@ -2,7 +2,6 @@
 import { maskot } from './maskot.mjs';
 import { buatPaket, uraiKata } from './soal.mjs';
 import { paketBunpou, jelaskanBunpou } from './bunpou-soal.mjs';
-import { paketKanjiHari } from './kanji.mjs';
 import { paketTesKemarin } from './tes-kemarin.mjs';
 import { bagiSesi, antrianKartu, lulus, butuhBenar } from './sesi.mjs';
 import { kataUlang } from './ulang.mjs';
@@ -12,7 +11,7 @@ import { ucapSoal } from './suara-mp3.mjs';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const TUTUP = Symbol('tutup');
-const JUDUL = { 'bunpou-soal': 'Soal bunpou ★', 'kanji-soal': 'Kuis kanji on・kun', tes: 'Tes kemarin', sesi1: 'Sesi pagi', sesi2: 'Sesi siang', sesi3: 'Sesi malam', bunpou: 'Bunpou', dokkai: 'Dokkai', kuis: 'Kuis harian', ulang: 'Ulang cerdas', dokkai: 'Dokkai' };
+const JUDUL = { 'bunpou-soal': 'Soal bunpou ★', tes: 'Tes kemarin', sesi1: 'Sesi pagi', sesi2: 'Sesi siang', sesi3: 'Sesi malam', bunpou: 'Bunpou', dokkai: 'Dokkai', kuis: 'Kuis harian', ulang: 'Ulang cerdas', dokkai: 'Dokkai' };
 
 /** Jalankan alur hari `hari`, mulai dari `dari` (opsional). Selesai ketika ditutup atau hari beres. */
 export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, suara, gerak, salah, latihan, hariKanji = 1, acak = Math.random }) {
@@ -194,12 +193,11 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
       if (ok) return { selesai: true };
     }
   }
-  const sesiTes = () => sesiGerbang(() => paketTesKemarin({ data, hari, kolam, acak, sering: salah.sering(), tempo: salah.daftarTempo(), opsiSoal, hariKanji }), 'Sesi hari ini sudah terbuka.');
+  const sesiTes = () => sesiGerbang(() => paketTesKemarin({ data, hari, kolam, acak, sering: salah.sering(), tempo: salah.daftarTempo(), opsiSoal }), 'Sesi hari ini sudah terbuka.');
 
   // --- soal bunpou ★ dan kuis kanji on・kun: langkah wajib dengan gerbang nilai yang sama (tidak bisa dilewati)
   const EKSTRA = {
     'bunpou-soal': () => paketBunpou(data.bunpouSoal, hari, {}, acak, salah.daftarTempo()),
-    'kanji-soal': () => paketKanjiHari(data.kanjiBacaan, data.level, hari, hariKanji, 10, acak, salah.daftarTempo()),
   };
   async function sesiEkstra(id) {
     const r = await sesiGerbang(EKSTRA[id], 'Langkah berikutnya sudah terbuka.');
