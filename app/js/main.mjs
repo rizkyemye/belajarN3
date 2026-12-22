@@ -25,7 +25,7 @@ import { paketDengar, paketDialog } from './dengar.mjs';
 import { bisaUcap } from './ucap.mjs';
 import { renderBicara, mulaiBicara } from './layar-bicara.mjs';
 import { siapkanKartu } from './bicara-app.mjs';
-import { kanjiPerHari, rincianKanji, daftarTulis } from './kanji.mjs';
+import { kanjiPerHari, rincianKanji, daftarTulis, paketBacaan } from './kanji.mjs';
 import { wajibHari, tglIndah } from './layar-peta.mjs';
 
 const app = document.getElementById('app');
@@ -162,8 +162,16 @@ function tampilKanji(isi) {
     const gerak = () => bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() });
     const hari = kanjiPerHari(kd.harian, level);
     const tulisKanji = (huruf, judul) => { const daftar = daftarTulis(huruf, kd.svg, info); if (daftar.length) mulaiTulis(app, { judul, daftar, suara, gerak: gerak() }); };
+    const kuisBacaan = (huruf, judul, jumlah) => {
+      const paket = paketBacaan(huruf, info, hari.flatMap((h) => h.huruf), jumlah);
+      if (!paket.length) return;
+      suara.bukaKunci();
+      mulaiAlur(app, { latihan: { judul, catatan: 'Pilih bacaan onyomi atau kunyomi yang benar.', paket }, data, progres, jumlahHari: data.jumlahHari, suara, gerak: gerak(), salah: bukaSalah({ baca: () => '[]', tulis: () => {} }) });
+    };
     renderKanji(isi, {
-      level, hari, ada: (k) => !!(kd.svg[k] && kd.svg[k].s),
+      level, hari,
+      kuisHari: (n) => kuisBacaan(hari.find((h) => h.hari === n).huruf, `Kuis bacaan kanji · hari ${n}`, 10),
+      kuisCampur: () => kuisBacaan(hari.flatMap((h) => h.huruf), 'Kuis bacaan kanji · campur', 15), ada: (k) => !!(kd.svg[k] && kd.svg[k].s),
       tulisHari: (n) => { suara.bukaKunci(); tulisKanji(hari.find((h) => h.hari === n).huruf, `Tulis kanji hari ${n}`); },
       buka: (k) => {
         suara.bukaKunci();

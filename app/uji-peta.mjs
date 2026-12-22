@@ -568,6 +568,16 @@ for (const tanpaAuth of [false, true]) {
   await page.waitForSelector('.kj');
   cek('Kanji: 17 hari untuk N5', (await page.$$('.kj-hari')).length === 17);
   cek('Kanji: hari 1 berisi 10 kanji', (await page.$$('.kj-hari:first-child .kj')).length === 10);
+  await page.click('#kj-kuis-campur');
+  await page.waitForSelector('.soal');
+  cek('Kuis bacaan kanji: soal onyomi/kunyomi, bukan soal kosakata harian', /yomi/.test(await page.textContent('.alur')) && /Kuis bacaan kanji/.test(await page.getAttribute('.alur', 'aria-label')));
+  for (let i = 0; i < 15; i++) {
+    const b = await page.evaluate(() => Number(document.querySelector('.soal').dataset.benar));
+    await page.click(`.opsi[data-i="${b}"]`); await page.click('#lanjut-soal');
+  }
+  cek('Kuis bacaan kanji: 15 soal, semua benar, hasil tampil', /15 dari 15 benar/.test(await page.textContent('.alur')));
+  await page.click('#selesai-latihan');
+  cek('Kuis bacaan kanji: kembali ke daftar kanji', (await page.$$('.kj-hari')).length === 17);
   cek('Kanji: nav Belajar tetap aktif', /Belajar/.test(await page.textContent('.nav a.aktif')));
   if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/kanji-daftar.png` });
   await page.click('.kj[data-k="中"]');

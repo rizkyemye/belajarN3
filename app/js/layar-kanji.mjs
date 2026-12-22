@@ -2,14 +2,18 @@
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 /** `hari` = [{hari, huruf}]; `ada(k)` = kanji punya data goresan. */
-export function renderKanji(el, { level, hari, buka, tulisHari, ada = () => true }) {
+export function renderKanji(el, { level, hari, buka, tulisHari, kuisHari, kuisCampur, ada = () => true }) {
   const kosong = !hari.length;
   el.innerHTML = `<div class="kepala"><a class="kembali" href="#belajar">‹ Pembelajaran</a><h1>Kanji ${esc(level)}</h1>
     <div class="redup">${kosong ? 'Belum ada daftar kanji untuk tingkat ini.' : 'Ketuk kanji untuk melihat urutan goresan, bacaan, dan contoh kata.'}</div></div>
+    ${kosong ? '' : `<div class="kartu kj-kuis"><div class="baris"><div><b>Kuis bacaan on・kun</b><div class="redup">Tebak onyomi dan kunyomi. Terpisah dari kuis harian.</div></div>
+      <button class="tombol" type="button" id="kj-kuis-campur">Mulai</button></div></div>`}
     <div class="daftar">${hari.map((h) => `<div class="kartu kj-hari"><div class="baris"><b>Hari ${h.hari}</b>
-      <button class="tombol abu kj-tulis" type="button" data-hari="${h.hari}" ${h.huruf.some(ada) ? '' : 'disabled'}>✎ Tulis</button></div>
+      <span><button class="tombol abu kj-kuis-hari" type="button" data-hari="${h.hari}">Kuis</button> <button class="tombol abu kj-tulis" type="button" data-hari="${h.hari}" ${h.huruf.some(ada) ? '' : 'disabled'}>✎ Tulis</button></span></div>
       <div class="kj-grid">${h.huruf.map((k) => `<button type="button" class="kj" data-k="${esc(k)}" aria-label="Kanji ${esc(k)}">${esc(k)}</button>`).join('')}</div></div>`).join('')}</div>`;
   el.querySelectorAll('.kj').forEach((b) => b.addEventListener('click', () => buka(b.dataset.k)));
+  const kc = el.querySelector('#kj-kuis-campur'); if (kc) kc.addEventListener('click', () => kuisCampur());
+  el.querySelectorAll('.kj-kuis-hari').forEach((b) => b.addEventListener('click', () => kuisHari(Number(b.dataset.hari))));
   el.querySelectorAll('.kj-tulis').forEach((b) => b.addEventListener('click', () => tulisHari(Number(b.dataset.hari))));
 }
 

@@ -31,3 +31,38 @@ export function daftarTulis(huruf, svg, info) {
     return { k, r: `${k}　${i.arti || ''}`.trim(), s: svg[k].s };
   });
 }
+
+const BACAAN = { on: { label: 'Onyomi (音読み): bacaan yang benar?', bidang: 'on' }, kun: { label: 'Kunyomi (訓読み): bacaan yang benar?', bidang: 'kun' } };
+const ada = (t) => !!t && t !== '-';
+const kocok = (a, acak) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(acak() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+
+/**
+ * Kuis bacaan kanji (terpisah dari kuis kosakata harian): tiap kanji ditanya onyomi dan/atau kunyomi-nya.
+ * `info(k)` = rincianKanji; `kolam` = kanji lain sebagai bahan pengecoh. Soal tanpa 3 pengecoh dilewati.
+ * Bentuk soal sama dengan soal.mjs, jadi bisa dijalankan alur kuis yang ada.
+ */
+export function paketBacaan(huruf, info, kolam, jumlah, acak = Math.random) {
+  const calon = [];
+  for (const k of huruf) {
+    const i = info(k);
+    if (!i) continue;
+    for (const tipe of ['on', 'kun']) if (ada(i[tipe])) calon.push({ k, i, tipe });
+  }
+  const hasil = [];
+  for (const c of kocok(calon, acak)) {
+    if (hasil.length >= jumlah) break;
+    const benar = c.i[c.tipe];
+    const pengecoh = [];
+    for (const lain of kocok(kolam, acak)) {
+      if (pengecoh.length === 3) break;
+      if (lain === c.k) continue;
+      const t = (info(lain) || {})[c.tipe];
+      if (ada(t) && t !== benar && !pengecoh.includes(t)) pengecoh.push(t);
+    }
+    if (pengecoh.length < 3) continue;
+    const pilihan = kocok([benar, ...pengecoh], acak);
+    const k0 = c.i.kata && c.i.kata[0];
+    hasil.push({ tipe: c.tipe, label: BACAAN[c.tipe].label, tanya: c.k, pilihan, benar: pilihan.indexOf(benar), kunci: '', contoh: k0 ? `${k0.w}: ${k0.a}` : '', contohArti: c.i.arti || '' });
+  }
+  return hasil;
+}
