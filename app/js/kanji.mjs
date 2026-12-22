@@ -79,3 +79,9 @@ export function paketKanjiHari(kb, level, hari, mulaiHari = 1, jumlah = 10, acak
   if (!h) return [];
   return paketBacaan(h.huruf, (k) => rincianKanji(k, kb.contoh, kb.kanji), semua.flatMap((x) => x.huruf), jumlah, acak);
 }
+
+/** Ada daftar kanji untuk hari Peta `hari` (mengikuti `mulaiHari`, lihat paketKanjiHari)? */
+export function adaKanjiHari(kb, level, hari, mulaiHari = 1) {
+  const idx = hari - mulaiHari + 1;
+  return !!kb && idx >= 1 && kanjiPerHari(kb.harian, level).some((x) => x.hari === idx && x.huruf.length > 0);
+}

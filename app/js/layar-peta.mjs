@@ -1,6 +1,9 @@
 // Layar Peta: kartu hitung mundur + jalur node + Ollie + tombol "Lanjut hari ini".
 import { hitungPeta, tataLetak, runtun } from './peta.mjs';
 import { langkahWajib } from './progres.mjs';
+import { jumlahTersedia } from './bunpou-soal.mjs';
+import { adaKanjiHari } from './kanji.mjs';
+import { hariMulaiKanji } from './soal.mjs';
 import { maskot } from './maskot.mjs';
 import { zonaPeta, svgLatar, gradienPeta } from './latar-peta.mjs';
 
@@ -12,7 +15,12 @@ const BENDERA = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke=
 export const wajibHari = (data, hari) => {
   if (hari > data.jumlahHari) return ['ulang'];          // fase ulang: satu langkah Ulang cerdas
   const d = data.hari(hari);
-  return langkahWajib(hari, { adaBunpou: d.bunpou.length > 0, adaDokkai: d.adaDokkai });
+  const bp = jumlahTersedia(data.bunpouSoal, hari);
+  return langkahWajib(hari, {
+    adaBunpou: d.bunpou.length > 0, adaDokkai: d.adaDokkai,
+    adaBunpouSoal: bp.lengkapi + bp.bintang > 0,
+    adaKanjiSoal: adaKanjiHari(data.kanjiBacaan, data.level, hari, hariMulaiKanji(data.level)),
+  });
 };
 
 export const tglIndah = (d) => new Intl.DateTimeFormat('id-ID', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(d);
