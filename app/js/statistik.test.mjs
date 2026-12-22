@@ -11,6 +11,7 @@ test('kelompokSoal: tipe soal dipetakan ke kemampuan', () => {
   assert.equal(kelompokSoal('bintang'), 'bunpou');
   assert.equal(kelompokSoal('dokkai'), 'bacaan');
   assert.equal(kelompokSoal('dengar'), 'mendengar');
+  assert.equal(kelompokSoal('kalimat'), 'menulis');
   assert.equal(kelompokSoal('aneh'), null);
 });
 

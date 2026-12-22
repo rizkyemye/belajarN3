@@ -119,7 +119,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
   }
 
   async function sesiKuis() {
-    const paket = buatPaket(kataHari, 10, kolam, acak, salah.daftar(), opsiSoal);
+    const paket = buatPaket(kataHari, 10, kolam, acak, salah.sering(), opsiSoal);
     if (!paket.length) return { selesai: true };
     const h = await jalankanSoal(paket);
     badan.innerHTML = `<div class="hasil">${ollie(h.benar / h.total >= 0.7 ? 'party' : 'happy', 120)}<h1>Kuis selesai</h1><p class="skor">${h.benar} dari ${h.total} benar</p></div>
@@ -166,8 +166,8 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
   }
 
   async function sesiUlang() {
-    const { bahan } = kataUlang(data, hari, salah.daftar());
-    const paket = buatPaket(bahan, 20, kolam, acak, salah.daftar(), opsiSoal);
+    const { bahan } = kataUlang(data, hari, salah.daftarTempo());
+    const paket = buatPaket(bahan, 20, kolam, acak, salah.sering(), opsiSoal);
     if (!paket.length) return { selesai: true };
     const h = await jalankanSoal(paket);
     badan.innerHTML = `<div class="hasil">${ollie(h.benar / h.total >= 0.7 ? 'party' : 'happy', 120)}<h1>Ulang selesai</h1><p class="skor">${h.benar} dari ${h.total} benar</p><p class="redup">Kata yang salah akan muncul lagi di ulang berikutnya.</p></div>
@@ -194,7 +194,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
       if (ok) return { selesai: true };
     }
   }
-  const sesiTes = () => sesiGerbang(() => paketTesKemarin({ data, hari, kolam, acak, sering: salah.daftar(), tempo: salah.daftarTempo(), opsiSoal, hariKanji }), 'Sesi hari ini sudah terbuka.');
+  const sesiTes = () => sesiGerbang(() => paketTesKemarin({ data, hari, kolam, acak, sering: salah.sering(), tempo: salah.daftarTempo(), opsiSoal, hariKanji }), 'Sesi hari ini sudah terbuka.');
 
   // --- soal bunpou ★ dan kuis kanji on・kun: langkah wajib dengan gerbang nilai yang sama (tidak bisa dilewati)
   const EKSTRA = {
@@ -266,7 +266,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
         suara.bunyi('klik');
         await kartuHuruf(latihan.kartu);
       }
-      const paket = latihan.paket || buatPaket(latihan.bahan, latihan.jumlah || 20, kolam, acak, salah.daftar());
+      const paket = latihan.paket || buatPaket(latihan.bahan, latihan.jumlah || 20, kolam, acak, salah.sering());
       if (paket.length) {
         const h = await jalankanSoal(paket);
         const ok = lulus(h.benar, h.total);

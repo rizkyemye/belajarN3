@@ -1,7 +1,7 @@
 // Statistik akurasi per kemampuan (kosakata, kanji, bunpou, bacaan, mendengar). Murni: keadaan = { kemampuan: { b: benar, t: total } }.
 
-const PETA = { 'jp-id': 'kosakata', 'id-jp': 'kosakata', 'kanji-kana': 'kosakata', 'arti-kanji': 'kosakata', 'kanji-arti': 'kosakata', on: 'kanji', kun: 'kanji', lengkapi: 'bunpou', bintang: 'bunpou', dokkai: 'bacaan', dengar: 'mendengar' };
-export const NAMA = { kosakata: 'Kosakata', kanji: 'Kanji', bunpou: 'Bunpou', bacaan: 'Bacaan', mendengar: 'Mendengar' };
+const PETA = { 'jp-id': 'kosakata', 'id-jp': 'kosakata', 'kanji-kana': 'kosakata', 'arti-kanji': 'kosakata', 'kanji-arti': 'kosakata', on: 'kanji', kun: 'kanji', lengkapi: 'bunpou', bintang: 'bunpou', dokkai: 'bacaan', dengar: 'mendengar', kalimat: 'menulis' };
+export const NAMA = { kosakata: 'Kosakata', kanji: 'Kanji', bunpou: 'Bunpou', bacaan: 'Bacaan', mendengar: 'Mendengar', menulis: 'Menulis kalimat' };
 export const kelompokSoal = (tipe) => PETA[tipe] || null;
 
 export function catatStat(state, tipe, betul) {

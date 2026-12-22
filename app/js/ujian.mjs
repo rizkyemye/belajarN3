@@ -1,6 +1,7 @@
 // Simulasi hari ujian: tiga bagian berwaktu (kosakata, tata bahasa, bacaan) dari materi yang sudah terbuka, dengan penilaian ala JLPT.
 import { buatPaket } from './soal.mjs';
 import { paketDengar } from './dengar.mjs';
+import { paketBunpou } from './bunpou-soal.mjs';
 
 export const BATAS_TOTAL = 0.6;         // lulus total >= 60%
 export const BATAS_BAGIAN = 19 / 60;    // tiap bagian >= 19/60 (batas minimum JLPT)
@@ -55,13 +56,22 @@ export function soalIsian(b, kolam, acak = Math.random) {
 }
 
 /** Susun ujian dari materi hari 1..hariBuka. Bagian yang materinya tak cukup tetap ada tetapi lebih pendek. */
-export function susunUjian(data, level, hariBuka, acak = Math.random, { dengar = false, dialog = [] } = {}) {
+/** Soal tanggapan cepat (即時応答): satu kalimat didengar, pilih balasan yang tepat. `b` = balasan benar, `s` = dua pengecoh. */
+export function paketCepat(daftar, jumlah, acak = Math.random) {
+  return kocok(daftar || [], acak).slice(0, jumlah).map((x) => {
+    const pilihan = kocok([x.b, ...x.s], acak);
+    return { tipe: 'dengar', label: 'Tanggapan cepat', tanya: 'Dengarkan, lalu pilih balasan yang tepat', suara: x.u, pilihan, benar: pilihan.indexOf(x.b), kunci: '', contoh: x.u, contohArti: x.b };
+  });
+}
+
+export function susunUjian(data, level, hariBuka, acak = Math.random, { dengar = false, dialog = [], cepat = [], bunpouSoal = null } = {}) {
   const t = TABEL[level] || TABEL.N3;
   const hari = Array.from({ length: Math.max(0, hariBuka) }, (_, i) => i + 1);
   const kotoba = hari.flatMap((n) => data.hari(n).kotoba);
   const bunpou = hari.flatMap((n) => data.hari(n).bunpou);
   const goi = buatPaket(kotoba, t.goi, data.semua, acak);
-  const bp = kocok(bunpou, acak).map((b, i) => (i % 2 ? soalBunpou(b, bunpou, acak) : soalIsian(b, bunpou, acak) || soalBunpou(b, bunpou, acak))).filter(Boolean).slice(0, t.bunpou);
+  const bank = paketBunpou(bunpouSoal, hariBuka, { lengkapi: Math.ceil(t.bunpou / 4), bintang: Math.ceil(t.bunpou / 4) }, acak).slice(0, Math.floor(t.bunpou / 2));   // gaya JLPT asli: lengkapi + bintang
+  const bp = [...bank, ...kocok(bunpou, acak).map((b, i) => (i % 2 ? soalBunpou(b, bunpou, acak) : soalIsian(b, bunpou, acak) || soalBunpou(b, bunpou, acak))).filter(Boolean)].slice(0, t.bunpou);
   const bacaan = kocok(hari.map((n) => data.dokkai(n)).filter(Boolean), acak).slice(0, t.bacaan);
   const dok = bacaan.flatMap((e) => e.soal.map((q) => {
     const urut = kocok([0, 1, 2, 3], acak);
@@ -69,7 +79,7 @@ export function susunUjian(data, level, hariBuka, acak = Math.random, { dengar =
   }));
   const [m1, m2, m3] = t.menit.map((m) => m * 60);
   const bagian = [{ id: 'goi', nama: NAMA_BAGIAN.goi, detik: m1, paket: goi }, { id: 'bunpou', nama: NAMA_BAGIAN.bunpou, detik: m2, paket: bp }, { id: 'dokkai', nama: NAMA_BAGIAN.dokkai, detik: m3, paket: dok }];
-  if (dengar) bagian.push({ id: 'dengar', nama: NAMA_BAGIAN.dengar, detik: t.menitDengar * 60, paket: [...dialog, ...paketDengar(kotoba, Math.max(0, t.dengar - dialog.length), data.semua, acak)] });
+  if (dengar) bagian.push({ id: 'dengar', nama: NAMA_BAGIAN.dengar, detik: t.menitDengar * 60, paket: ((cp) => [...dialog, ...cp, ...paketDengar(kotoba, Math.max(0, t.dengar - dialog.length - cp.length), data.semua, acak)])(paketCepat(cepat, Math.floor((t.dengar - dialog.length) / 2), acak)) });
   return { bagian };
 }
 

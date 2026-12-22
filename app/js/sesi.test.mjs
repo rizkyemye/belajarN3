@@ -81,3 +81,13 @@ test('bukaSalah + srs: kata yang pertama kali dijawab benar ikut dijadwalkan ula
   s.tambah('猫'); assert.deepEqual(s.daftarTempo(), []); // salah lagi -> kotak 0, jatuh besok
   assert.deepEqual(JSON.parse(isi), ['猫']);
 });
+
+test('bukaSalah + srs: sering() hanya kata yang pernah salah; daftarTempo() mencakup semua yang jatuh tempo', () => {
+  let isi = null, jadwal = null, hari = 5;
+  const s = bukaSalah({ baca: () => isi, tulis: (v) => { isi = v; } }, { baca: () => jadwal, tulis: (v) => { jadwal = v; }, hariIni: () => hari });
+  s.benar('猫'); s.tambah('犬');
+  assert.deepEqual(s.sering(), ['犬']);
+  assert.deepEqual(s.daftar().sort(), ['犬', '猫']);
+  hari = 6;
+  assert.deepEqual(s.daftarTempo().sort(), ['犬', '猫']);
+});

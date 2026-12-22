@@ -11,19 +11,21 @@ export function renderBelajar(el, { level, kanaSelesai = 0, kanaTotal = 10 }) {
 }
 
 /** Latihan: kuis dari kata yang sudah dibuka. `mulaiLatihan(opsi)` menjalankan kuis; `bahan(jenis, hari?)` memberi daftar kata. */
-export function renderLatihan(el, { sampai, jumlahSalah, jumlahSalahSemua = jumlahSalah, bahan, mulaiLatihan, mulaiUjian, mulaiDengar, level = '' }) {
+export function renderLatihan(el, { sampai, jumlahSalah, jumlahSalahSemua = jumlahSalah, bahan, mulaiLatihan, mulaiUjian, mulaiDengar, mulaiKalimat, level = '' }) {
   const opsiHari = Array.from({ length: Math.max(0, sampai) }, (_, i) => `<option value="${sampai - i}">Hari ${sampai - i}</option>`).join('');
   const kartu = (id, judul, sub, mati) => `<button class="tautan" id="${id}" type="button" ${mati ? 'disabled' : ''}>${judul}<small>${sub}</small></button>`;
   el.innerHTML = `<div class="kepala"><h1>Latihan</h1></div><div class="daftar">
     ${kartu('lat-acak', 'Kuis acak', sampai < 1 ? 'Selesaikan sesi Hari 1 dulu' : `20 soal dari semua kata Hari 1–${sampai}`, sampai < 1)}
     ${kartu('lat-salah', 'Kata yang sering salah', jumlahSalah ? `${jumlahSalah} kata menunggu diulang` : jumlahSalahSemua ? `${jumlahSalahSemua} kata terjadwal, belum jatuh tempo (boleh diulang lebih awal)` : 'Belum ada kata yang salah. Bagus!', !jumlahSalahSemua)}
     ${kartu('lat-dengar', 'Latihan mendengar', sampai < 1 ? 'Selesaikan sesi Hari 1 dulu' : mulaiDengar ? 'Dengarkan kalimat, pilih artinya (10 soal)' : 'Suara tidak didukung di peramban ini', sampai < 1 || !mulaiDengar)}
+    ${kartu('lat-kalimat', 'Tulis kalimat', !mulaiKalimat ? 'Bank kalimat belum dimuat' : sampai < 1 ? 'Selesaikan sesi Hari 1 dulu' : 'Lihat artinya, ketik kalimat Jepangnya (8 soal)', sampai < 1 || !mulaiKalimat)}
     ${kartu('lat-ujian', 'Simulasi ujian ' + level, sampai < 3 ? 'Terbuka setelah Hari 3' : 'Kosakata, tata bahasa, dan bacaan dengan batas waktu', sampai < 3 || !mulaiUjian)}
     <div class="kartu"><div class="redup">Kuis per hari</div><div class="baris" style="justify-content:flex-start;gap:8px">
       <select id="lat-hari" aria-label="Pilih hari" ${sampai < 1 ? 'disabled' : ''}>${opsiHari}</select>
       <button class="tombol" id="lat-mulai-hari" type="button" style="height:44px" ${sampai < 1 ? 'disabled' : ''}>Mulai</button></div></div></div>`;
   const jalan = (judul, daftar, jumlah) => { if (daftar.length) mulaiLatihan({ judul, bahan: daftar, jumlah }); };
   el.querySelector('#lat-dengar').addEventListener('click', () => { if (mulaiDengar) mulaiDengar(); });
+  el.querySelector('#lat-kalimat').addEventListener('click', () => { if (mulaiKalimat) mulaiKalimat(); });
   el.querySelector('#lat-ujian').addEventListener('click', () => { if (mulaiUjian) mulaiUjian(); });
   el.querySelector('#lat-acak').addEventListener('click', () => jalan('Kuis acak', bahan('acak'), 20));
   el.querySelector('#lat-salah').addEventListener('click', () => jalan('Kata yang sering salah', bahan('salah'), 20));

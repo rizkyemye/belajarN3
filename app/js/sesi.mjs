@@ -44,6 +44,8 @@ export function bukaSalah(simpan, srs) {
   const simpanSrs = (o) => { if (srs) srs.tulis(JSON.stringify(o)); };
   const hapus = (kunci) => simpan.tulis(JSON.stringify(muat().filter((x) => x !== kunci)));
   return {
+    /** Kata yang pernah salah dan belum lulus (bobot soal 'sering salah'). */
+    sering: () => (srs ? muat().filter((k) => !sudahLulus(muatSrs(), k)) : muat()),
     /** Semua kata yang masih dalam jadwal ulang: yang pernah salah dan yang dijawab benar lalu dijadwalkan. */
     daftar: () => {
       if (!srs) return muat();
