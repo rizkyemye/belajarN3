@@ -41,7 +41,7 @@ const kocok = (a, acak) => { const b = [...a]; for (let i = b.length - 1; i > 0;
  * `info(k)` = rincianKanji; `kolam` = kanji lain sebagai bahan pengecoh. Soal tanpa 3 pengecoh dilewati.
  * Bentuk soal sama dengan soal.mjs, jadi bisa dijalankan alur kuis yang ada.
  */
-export function paketBacaan(huruf, info, kolam, jumlah, acak = Math.random) {
+export function paketBacaan(huruf, info, kolam, jumlah, acak = Math.random, sering = []) {
   const calon = [];
   for (const k of huruf) {
     const i = info(k);
@@ -49,7 +49,8 @@ export function paketBacaan(huruf, info, kolam, jumlah, acak = Math.random) {
     for (const tipe of ['on', 'kun']) if (ada(i[tipe])) calon.push({ k, i, tipe });
   }
   const hasil = [];
-  for (const c of kocok(calon, acak)) {
+  const tempo = new Set(sering), urut = kocok(calon, acak);
+  for (const c of [...urut.filter((x) => tempo.has(`kj:${x.k}:${x.tipe}`)), ...urut.filter((x) => !tempo.has(`kj:${x.k}:${x.tipe}`))]) {
     if (hasil.length >= jumlah) break;
     const benar = c.i[c.tipe];
     const pengecoh = [];
@@ -62,7 +63,7 @@ export function paketBacaan(huruf, info, kolam, jumlah, acak = Math.random) {
     if (pengecoh.length < 3) continue;
     const pilihan = kocok([benar, ...pengecoh], acak);
     const k0 = c.i.kata && c.i.kata[0];
-    hasil.push({ tipe: c.tipe, label: BACAAN[c.tipe].label, tanya: c.k, pilihan, benar: pilihan.indexOf(benar), kunci: '', contoh: k0 ? `${k0.w}: ${k0.a}` : '', contohArti: c.i.arti || '' });
+    hasil.push({ tipe: c.tipe, label: BACAAN[c.tipe].label, tanya: c.k, pilihan, benar: pilihan.indexOf(benar), kunci: `kj:${c.k}:${c.tipe}`, contoh: k0 ? `${k0.w}: ${k0.a}` : '', contohArti: c.i.arti || '' });
   }
   return hasil;
 }
@@ -71,13 +72,13 @@ export function paketBacaan(huruf, info, kolam, jumlah, acak = Math.random) {
  * Kuis bacaan untuk langkah tambahan di alur harian. Kanji hari ke-N mengikuti hari Peta;
  * N5 baru mulai setelah kana selesai (hari 8 = daftar kanji hari 1). `kb` = {harian, contoh, kanji}.
  */
-export function paketKanjiHari(kb, level, hari, mulaiHari = 1, jumlah = 10, acak = Math.random) {
+export function paketKanjiHari(kb, level, hari, mulaiHari = 1, jumlah = 10, acak = Math.random, sering = []) {
   const idx = hari - mulaiHari + 1;
   if (!kb || idx < 1) return [];
   const semua = kanjiPerHari(kb.harian, level);
   const h = semua.find((x) => x.hari === idx);
   if (!h) return [];
-  return paketBacaan(h.huruf, (k) => rincianKanji(k, kb.contoh, kb.kanji), semua.flatMap((x) => x.huruf), jumlah, acak);
+  return paketBacaan(h.huruf, (k) => rincianKanji(k, kb.contoh, kb.kanji), semua.flatMap((x) => x.huruf), jumlah, acak, sering);
 }
 
 /** Ada daftar kanji untuk hari Peta `hari` (mengikuti `mulaiHari`, lihat paketKanjiHari)? */

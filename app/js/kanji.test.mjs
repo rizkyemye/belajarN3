@@ -70,3 +70,11 @@ test('paketKanjiHari: kanji hari itu; N5 menunda sampai mulaiHari; hari tanpa da
   assert.deepEqual(paketKanjiHari(kb, 'N5', 30, 8), []);
   assert.deepEqual(paketKanjiHari(null, 'N5', 8, 8), []);
 });
+
+test('paketBacaan: tiap soal punya kunci jadwal ulang kj:huruf:tipe, dan soal yang jatuh tempo didahulukan', () => {
+  const huruf = ['中', '主', '水', '火', '山'], kolam = [...huruf, '円'];
+  const semua = paketBacaan(huruf, infoBac, kolam, 20, benih());
+  assert.ok(semua.every((s) => s.kunci === `kj:${s.tanya}:${s.tipe}`));
+  const paket = paketBacaan(huruf, infoBac, kolam, 2, benih(9), ['kj:山:kun', 'kj:火:on']);
+  assert.deepEqual(paket.map((s) => s.kunci).sort(), ['kj:山:kun', 'kj:火:on']);
+});

@@ -184,3 +184,13 @@ test('kanjiTulis: hari kanji yang sudah ditulis digabung (union), dikirim sebaga
   assert.deepEqual(dariBaris(baris).kanjiTulis, [2, 5]);
   assert.equal('kanjiTulis' in gabung(kosong, kosong).hasil, false);
 });
+
+test('stat: akurasi per kemampuan digabung (angka terbesar), dikirim sebagai satu baris, dan dibaca kembali', () => {
+  const kosong = { mulai: null, hari: {}, salah: [], cek: [] };
+  const r = gabung({ ...kosong, stat: { bunpou: { b: 4, t: 6 } } }, { ...kosong, stat: { bunpou: { b: 3, t: 9 }, kanji: { b: 1, t: 1 } } });
+  assert.deepEqual(r.hasil.stat, { bunpou: { b: 4, t: 9 }, kanji: { b: 1, t: 1 } });
+  const baris = keBaris({ ...kosong, stat: { kanji: { b: 2, t: 3 } } });
+  assert.deepEqual(baris.find((x) => x.kunci === 'stat').nilai, { kanji: { b: 2, t: 3 } });
+  assert.deepEqual(dariBaris(baris).stat, { kanji: { b: 2, t: 3 } });
+  assert.equal('stat' in gabung(kosong, kosong).hasil, false);
+});

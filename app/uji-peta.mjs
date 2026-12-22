@@ -43,11 +43,22 @@ const efektif = () => new Date(Date.now() - 5 * 3600 * 1000);   // ganti hari ja
 const browser = await chromium.launch();
 
 // Langkah wajib setelah Bunpou: soal bunpou ★ dan kuis kanji on・kun. Yang pertama dikerjakan penuh (semua benar), sisanya asal selesai.
+let gerbangDiuji = false;
 async function kerjakanEkstra(page) {
   while (/Soal bunpou|Kuis kanji/.test(await page.textContent('.alur h1'))) {
     const judul = await page.textContent('.alur h1');
+    if (/beres/.test(judul)) { await page.click('#lanjut-hasil'); continue; }   // layar "beres!" setelah gerbang nilai lulus
     cek(`Wajib "${judul}": tidak ada tombol lewati`, (await page.$('#lewati-tambahan')) === null && (await page.$('#lewati')) === null);
     await page.click('#mulai');
+    if (!gerbangDiuji) {           // gerbang nilai: jawaban salah semua -> belum lulus, soal diacak ulang, lalu coba lagi
+      gerbangDiuji = true;
+      while (await page.$('.soal')) {
+        const b = await page.evaluate(() => Number(document.querySelector('.soal').dataset.benar));
+        await page.click(`.opsi[data-i="${(b + 1) % 4}"]`); await page.click('#lanjut-soal');
+      }
+      cek('Gerbang: nilai di bawah 90% -> "Belum lulus" dan tidak bisa lanjut', /Belum lulus/.test(await page.textContent('.alur h1')) && (await page.$('#lanjut-hasil')) === null);
+      await page.click('#ulang'); await page.waitForSelector('.soal');
+    }
     let n = 0, label = '';
     while (await page.$('.soal')) {
       label += await page.textContent('.soal .kecil');
@@ -682,7 +693,8 @@ for (const tanpaAuth of [false, true]) {
         await page.waitForSelector('.soal');
         if (process.env.FOTO && b === 2) await page.screenshot({ path: `${process.env.FOTO}/ujian-dokkai.png` });
         const benar = await page.evaluate(() => Number(document.querySelector('.soal').dataset.benar));
-        await page.click(`.opsi[data-i="${jawab(benar)}"]`);
+        const jumlahOpsi = await page.$$eval('.opsi', (e) => e.length);
+        await page.click(`.opsi[data-i="${jawab(benar, jumlahOpsi)}"]`);
         const akhir = /Selesai bagian/.test(await page.textContent('#lanjut-ujian'));
         await page.click('#lanjut-ujian');
         if (akhir) break;
@@ -698,7 +710,7 @@ for (const tanpaAuth of [false, true]) {
   cek('Ujian: kembali ke menu', !!(await page.$('#lat-ujian')) && !(await page.$('.alur')));
   const s1 = await salahLokal();
   cek('Ujian: tanpa kesalahan tidak menambah kata salah', !s1 || s1 === '[]', String(s1));
-  await jalankan((b) => (b + 1) % 4);
+  await jalankan((b, n) => (b + 1) % n);
   await page.waitForSelector('#lihat-salah');
   cek('Ujian: semua salah = belum lulus', /Belum lulus/.test(await page.textContent('.alur h1')));
   await page.click('#lihat-salah');
@@ -803,6 +815,38 @@ for (const tanpaAuth of [false, true]) {
   cek('Login: tautan kredit ada', (await page.locator('a[href="./kredit.html"]').count()) === 1);
   cek('Login: tanpa sesi, kotak isian terisi (bukan kosong)', ((await page.innerHTML('#kotakLogin')) || '').length > 20);
   cek('Login: tanpa galat JS & tanpa 404', galat.length === 0 && hilang.length === 0, galat.concat(hilang).join(' | '));
+  await ctx.close();
+}
+
+// --- Latihan menulis kalimat, statistik kemampuan, penjelasan jawaban, jadwal ulang semua materi
+{
+  const { page, ctx, galat } = await buka('N5', { mulaiHariLalu: 40, hash: '#latihan' });
+  await page.waitForSelector('#lat-kalimat');
+  cek('Latihan: kartu "Tulis kalimat" aktif', !(await page.isDisabled('#lat-kalimat')));
+  const bank = await page.evaluate(async () => (await (await fetch('../aset/v2/bunpou-soal.json')).json()).N5);
+  const jawabanDari = (arti) => { const a = bank.lengkapi.find((x) => x.t === arti); if (a) return a.k.replace('＿', a.p[0]); const b = bank.bintang.find((x) => x.t === arti); return b.pre + b.c.join('') + b.post; };
+  await page.click('#lat-kalimat');
+  await page.waitForSelector('#kl-isi');
+  await page.fill('#kl-isi', 'x'); await page.click('#kl-periksa');
+  cek('Menulis kalimat: jawaban salah -> contoh jawaban + tombol "Jawabanku juga benar"', (await page.$('.umpan.gagal')) !== null && (await page.$('#kl-juga')) !== null);
+  await page.click('#kl-lanjut');
+  let n = 1;
+  while (await page.$('#kl-isi')) {
+    const arti = await page.textContent('.soal .tanya');
+    await page.fill('#kl-isi', jawabanDari(arti)); await page.press('#kl-isi', 'Enter');
+    if (!(await page.$('.umpan.ok'))) cek('Menulis kalimat: jawaban tepat dinilai benar', false, arti);
+    await page.click('#kl-lanjut'); n++;
+  }
+  cek('Menulis kalimat: 8 soal selesai', n === 8, String(n));
+  await page.click('#kl-tutup');
+  const st = await page.evaluate(() => ({ stat: JSON.parse(localStorage.getItem('app_stat_v2:tes:N5') || '{}'), srs: JSON.parse(localStorage.getItem('app_srs_v2:tes:N5') || '{}'), salah: JSON.parse(localStorage.getItem('app_salah_v2:tes:N5') || '[]') }));
+  cek('Statistik: kemampuan "menulis" tercatat 8 soal, 7 benar', st.stat.menulis && st.stat.menulis.t === 8 && st.stat.menulis.b === 7, JSON.stringify(st.stat));
+  cek('Jadwal ulang: kalimat yang benar sejak awal ikut terjadwal, salah masuk daftar', Object.keys(st.srs).filter((k) => k.startsWith('kl:')).length === 8 && st.salah.filter((k) => k.startsWith('kl:')).length === 1, JSON.stringify(st.salah));
+  await page.click('.nav a[href="#profil"]');
+  await page.waitForSelector('#kemampuan');
+  cek('Profil: kartu akurasi per kemampuan menampilkan baris Menulis kalimat', /Menulis kalimat/.test(await page.textContent('#kemampuan')) && (await page.$$('#kemampuan .kmp')).length >= 1, await page.textContent('#kemampuan'));
+  cek('Profil: "kata perlu diulang" tidak menghitung kalimat/soal bunpou', (await page.textContent('#statistik .statistik div:nth-child(3) b')) === '0', await page.textContent('#statistik .statistik'));
+  cek('Tanpa galat skrip (menulis kalimat)', galat.length === 0, galat.join(' | '));
   await ctx.close();
 }
 

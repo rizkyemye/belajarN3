@@ -4,24 +4,42 @@
 
 const kocok = (a, acak) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(acak() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const terbuka = (daftar, hari) => (daftar || []).filter((x) => x.d <= hari);
+/** Acak, tetapi yang kuncinya ada di `sering` (jatuh tempo) di depan. */
+const utamakan = (daftar, kunciDari, sering, acak) => {
+  const ada = new Set(sering || []), a = kocok(daftar, acak);
+  return [...a.filter((x) => ada.has(kunciDari(x))), ...a.filter((x) => !ada.has(kunciDari(x)))];
+};
+const kunciLengkapi = (x) => `bp:${x.k}`;
+const kunciBintang = (x) => `bp:${x.pre}${x.c.join('')}${x.post}`;
 
 export const jumlahTersedia = (bank, hari) => (bank ? { lengkapi: terbuka(bank.lengkapi, hari).length, bintang: terbuka(bank.bintang, hari).length } : { lengkapi: 0, bintang: 0 });
 
 function soalLengkapi(x, acak) {
   const pilihan = kocok(x.p, acak);
-  return { tipe: 'lengkapi', label: 'Lengkapi kalimat', tanya: `${x.k}（${x.t}）`, pilihan, benar: pilihan.indexOf(x.p[0]), kunci: '', contoh: x.k.replace('＿', x.p[0]), contohArti: x.t };
+  return { tipe: 'lengkapi', label: 'Lengkapi kalimat', tanya: `${x.k}（${x.t}）`, pilihan, benar: pilihan.indexOf(x.p[0]), kunci: kunciLengkapi(x), d: x.d, contoh: x.k.replace('＿', x.p[0]), contohArti: x.t };
 }
 
 function soalBintang(x, acak) {
   const pilihan = kocok(x.c, acak);
-  return { tipe: 'bintang', label: 'Soal bintang ★: pilih yang masuk ke ★', tanya: `${x.pre}＿ ＿ ★ ＿${x.post}（${x.t}）`, pilihan, benar: pilihan.indexOf(x.c[2]), kunci: '', contoh: x.pre + x.c.join('') + x.post, contohArti: x.t };
+  return { tipe: 'bintang', label: 'Soal bintang ★: pilih yang masuk ke ★', tanya: `${x.pre}＿ ＿ ★ ＿${x.post}（${x.t}）`, pilihan, benar: pilihan.indexOf(x.c[2]), kunci: kunciBintang(x), d: x.d, contoh: x.pre + x.c.join('') + x.post, contohArti: x.t };
 }
 
 /** Paket latihan: `lengkapi` soal lengkapi kalimat, lalu `bintang` soal bintang, dari soal yang sudah terbuka sampai `hari`. */
-export function paketBunpou(bank, hari, { lengkapi = 5, bintang = 5 } = {}, acak = Math.random) {
+export function paketBunpou(bank, hari, { lengkapi = 5, bintang = 5 } = {}, acak = Math.random, sering = []) {
   if (!bank || !(hari >= 1)) return [];
   return [
-    ...kocok(terbuka(bank.lengkapi, hari), acak).slice(0, lengkapi).map((x) => soalLengkapi(x, acak)),
-    ...kocok(terbuka(bank.bintang, hari), acak).slice(0, bintang).map((x) => soalBintang(x, acak)),
+    ...utamakan(terbuka(bank.lengkapi, hari), kunciLengkapi, sering, acak).slice(0, lengkapi).map((x) => soalLengkapi(x, acak)),
+    ...utamakan(terbuka(bank.bintang, hari), kunciBintang, sering, acak).slice(0, bintang).map((x) => soalBintang(x, acak)),
   ];
+}
+
+/** Penjelasan jawaban: pola hari `s.d` yang muncul di kalimat benar (atau semua pola hari itu), dengan arti dan rumusnya. `polaHari` = [{front, back}]. */
+export function jelaskanBunpou(s, polaHari, rumus) {
+  if (!polaHari || !polaHari.length) return '';
+  const batang = (f) => String(f).replace(/[〜～]/g, '').split(/[／/・]/).map((x) => x.trim()).filter(Boolean);
+  const cocok = polaHari.filter((p) => batang(p.front).some((b) => String(s.contoh || '').includes(b)));
+  return (cocok.length ? cocok : polaHari).map((p) => {
+    const r = rumus ? rumus(p.front) : '';
+    return `Pola: ${p.front} — ${String(p.back).split('\n\n')[0]}${r ? `\nRumus: ${r}` : ''}`;
+  }).join('\n');
 }

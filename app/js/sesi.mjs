@@ -1,5 +1,5 @@
 // Logika sesi belajar: pembagian sesi, antrian kartu, skor lulus, bahan Tes kemarin, daftar kata salah.
-import { catatSalah, catatBenar, jatuhTempo, sudahLulus } from './srs.mjs';
+import { catatSalah, catatBenar, jatuhTempo, sudahLulus, jadwalkan } from './srs.mjs';
 
 /** 3 sesi berurutan (pagi, siang, malam) isi hingga 10 kata. */
 export const bagiSesi = (kata) => [0, 1, 2].map((i) => kata.slice(i * 10, i * 10 + 10));
@@ -44,14 +44,26 @@ export function bukaSalah(simpan, srs) {
   const simpanSrs = (o) => { if (srs) srs.tulis(JSON.stringify(o)); };
   const hapus = (kunci) => simpan.tulis(JSON.stringify(muat().filter((x) => x !== kunci)));
   return {
-    daftar: () => (srs ? muat().filter((k) => !sudahLulus(muatSrs(), k)) : muat()),
-    /** Kata yang perlu diulang sekarang. Tanpa srs = seluruh daftar salah. */
-    daftarTempo: () => (srs ? jatuhTempo(muatSrs(), muat(), srs.hariIni()) : muat()),
+    /** Kata yang pernah salah dan belum lulus (bobot soal 'sering salah'). */
+    sering: () => (srs ? muat().filter((k) => !sudahLulus(muatSrs(), k)) : muat()),
+    /** Semua kata yang masih dalam jadwal ulang: yang pernah salah dan yang dijawab benar lalu dijadwalkan. */
+    daftar: () => {
+      if (!srs) return muat();
+      const st = muatSrs();
+      return [...new Set([...muat(), ...Object.keys(st)])].filter((k) => !sudahLulus(st, k));
+    },
+    /** Kata yang perlu diulang sekarang (jatuh tempo, atau salah lama yang belum punya jadwal). Tanpa srs = seluruh daftar salah. */
+    daftarTempo: () => {
+      if (!srs) return muat();
+      const st = muatSrs(), h = srs.hariIni();
+      return [...new Set([...jatuhTempo(st, muat(), h), ...Object.keys(st).filter((k) => !sudahLulus(st, k) && st[k].jatuh <= h)])];
+    },
     tambah(kunci) { const a = muat(); if (!a.includes(kunci)) simpan.tulis(JSON.stringify([...a, kunci])); if (srs) simpanSrs(catatSalah(muatSrs(), kunci, srs.hariIni())); },
     hapus,
     /** Dijawab benar: dengan srs naik kotak dan baru keluar dari daftar setelah lulus; tanpa srs langsung dihapus. */
     benar(kunci) {
       if (!srs) return hapus(kunci);
+      if (!muatSrs()[kunci]) { simpanSrs(jadwalkan(muatSrs(), kunci, srs.hariIni())); return; }   // benar sejak awal: jadwalkan, tidak masuk daftar salah
       const { state, lulus } = catatBenar(muatSrs(), kunci, srs.hariIni());
       simpanSrs(state);
       if (lulus) hapus(kunci);

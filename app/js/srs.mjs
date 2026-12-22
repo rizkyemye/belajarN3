@@ -19,3 +19,6 @@ export function catatBenar(state, kata, hari) {
 /** Kata dari `daftar` yang perlu diulang pada `hari`: sudah jatuh tempo atau belum pernah dijadwalkan. */
 export const sudahLulus = (state, kata) => !!state[kata] && state[kata].kotak >= INTERVAL.length;
 export const jatuhTempo = (state, daftar, hari) => daftar.filter((k) => !sudahLulus(state, k) && (!state[k] || state[k].jatuh <= hari));
+
+/** Kata yang dijawab benar tanpa pernah salah: jadwalkan ulang besok (kotak 0). Kata yang sudah terjadwal tidak diubah. */
+export const jadwalkan = (state, kata, hari) => (state[kata] ? state : { ...state, [kata]: { kotak: 0, jatuh: hari + INTERVAL[0] } });

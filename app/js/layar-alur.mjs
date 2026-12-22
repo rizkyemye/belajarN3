@@ -1,7 +1,7 @@
 // Alur belajar terpandu: overlay layar penuh yang menjalankan langkah-langkah satu hari berurutan.
 import { maskot } from './maskot.mjs';
 import { buatPaket, uraiKata } from './soal.mjs';
-import { paketBunpou } from './bunpou-soal.mjs';
+import { paketBunpou, jelaskanBunpou } from './bunpou-soal.mjs';
 import { paketKanjiHari } from './kanji.mjs';
 import { paketTesKemarin } from './tes-kemarin.mjs';
 import { bagiSesi, antrianKartu, lulus, butuhBenar } from './sesi.mjs';
@@ -88,6 +88,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
   }
 
   // --- layar: kuis / tes (pilihan ganda, 5 jenis)
+  const jelas = (s) => (s.d ? jelaskanBunpou(s, (data.hari(s.d) || {}).bunpou, data.rumus) : '');
   async function jalankanSoal(paket) {
     let benar = 0;
     for (let i = 0; i < paket.length; i++) {
@@ -104,11 +105,12 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
       badan.querySelector(`.opsi[data-i="${s.benar}"]`).classList.add('benar');
       if (!betul) badan.querySelector(`.opsi[data-i="${pilih}"]`).classList.add('salah');
       suara.bunyi(betul ? 'benar' : 'salah');
+      if (data.catatStat) data.catatStat(s.tipe, betul);
       if (betul) { benar++; if (s.kunci) salah.benar(s.kunci); } else if (s.kunci) salah.tambah(s.kunci);
       const um = badan.querySelector('#umpan');
       um.hidden = false;
       um.className = 'umpan ' + (betul ? 'ok' : 'gagal');
-      um.innerHTML = `<div class="umpan-isi">${ollie(betul ? 'cheer' : 'oops', 56)}<div><b>${betul ? 'Benar!' : 'Jawaban: ' + esc(s.pilihan[s.benar])}</b>${s.contoh ? `<small>${esc(s.contoh)}${s.contohArti ? '<br>' + esc(s.contohArti) : ''}</small>` : ''}</div></div>
+      um.innerHTML = `<div class="umpan-isi">${ollie(betul ? 'cheer' : 'oops', 56)}<div><b>${betul ? 'Benar!' : 'Jawaban: ' + esc(s.pilihan[s.benar])}</b>${s.contoh ? `<small>${esc(s.contoh)}${s.contohArti ? '<br>' + esc(s.contohArti) : ''}</small>${jelas(s) ? `<small class="jelas">${esc(jelas(s)).replace(/\n/g, '<br>')}</small>` : ''}` : ''}</div></div>
         <button class="tombol" id="lanjut-soal" type="button">Lanjut</button>`;
       await klik('#lanjut-soal');
     }
@@ -117,7 +119,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
   }
 
   async function sesiKuis() {
-    const paket = buatPaket(kataHari, 10, kolam, acak, salah.daftar(), opsiSoal);
+    const paket = buatPaket(kataHari, 10, kolam, acak, salah.sering(), opsiSoal);
     if (!paket.length) return { selesai: true };
     const h = await jalankanSoal(paket);
     badan.innerHTML = `<div class="hasil">${ollie(h.benar / h.total >= 0.7 ? 'party' : 'happy', 120)}<h1>Kuis selesai</h1><p class="skor">${h.benar} dari ${h.total} benar</p></div>
@@ -164,8 +166,8 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
   }
 
   async function sesiUlang() {
-    const { bahan } = kataUlang(data, hari, salah.daftar());
-    const paket = buatPaket(bahan, 20, kolam, acak, salah.daftar(), opsiSoal);
+    const { bahan } = kataUlang(data, hari, salah.daftarTempo());
+    const paket = buatPaket(bahan, 20, kolam, acak, salah.sering(), opsiSoal);
     if (!paket.length) return { selesai: true };
     const h = await jalankanSoal(paket);
     badan.innerHTML = `<div class="hasil">${ollie(h.benar / h.total >= 0.7 ? 'party' : 'happy', 120)}<h1>Ulang selesai</h1><p class="skor">${h.benar} dari ${h.total} benar</p><p class="redup">Kata yang salah akan muncul lagi di ulang berikutnya.</p></div>
@@ -175,34 +177,34 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
     return { selesai: true };
   }
 
-  async function sesiTes() {
+  /** Gerbang nilai yang sama untuk Tes kemarin, soal bunpou, dan kuis kanji: lulus bila >= BATAS_LULUS, soal diacak ulang bila belum. */
+  async function sesiGerbang(buat, lulusTeks) {
     for (;;) {
-      const paket = paketTesKemarin({ data, hari, kolam, acak, sering: salah.daftar(), opsiSoal, hariKanji });
+      const paket = buat();
       if (!paket.length) return { selesai: true };
       const h = await jalankanSoal(paket);
       const ok = lulus(h.benar, h.total);
       const perlu = butuhBenar(h.total);
       badan.innerHTML = `<div class="hasil">${ollie(ok ? 'party' : 'oops', 120)}<h1>${ok ? 'Lulus!' : 'Belum lulus'}</h1>
           <p class="skor">${h.benar} dari ${h.total} benar (${Math.round((h.benar / h.total) * 100)}%)</p>
-          <p class="redup">${ok ? 'Sesi hari ini sudah terbuka.' : `Butuh minimal ${perlu} benar. Soalnya diacak ulang, coba lagi!`}</p></div>
+          <p class="redup">${ok ? lulusTeks : `Butuh minimal ${perlu} benar. Soalnya diacak ulang, coba lagi!`}</p></div>
         <div class="aksi2"><button class="tombol" id="${ok ? 'lanjut-hasil' : 'ulang'}" type="button">${ok ? 'Lanjut' : 'Coba lagi'}</button></div>`;
       suara.bunyi(ok ? 'langkah' : 'salah');
       await klik(ok ? '#lanjut-hasil' : '#ulang');
       if (ok) return { selesai: true };
     }
   }
+  const sesiTes = () => sesiGerbang(() => paketTesKemarin({ data, hari, kolam, acak, sering: salah.sering(), tempo: salah.daftarTempo(), opsiSoal, hariKanji }), 'Sesi hari ini sudah terbuka.');
 
-  // --- soal bunpou ★ dan kuis kanji on・kun: langkah wajib (tidak bisa dilewati, tetapi tanpa batas nilai)
+  // --- soal bunpou ★ dan kuis kanji on・kun: langkah wajib dengan gerbang nilai yang sama (tidak bisa dilewati)
   const EKSTRA = {
-    'bunpou-soal': () => paketBunpou(data.bunpouSoal, hari, {}, acak),
-    'kanji-soal': () => paketKanjiHari(data.kanjiBacaan, data.level, hari, hariKanji, 10, acak),
+    'bunpou-soal': () => paketBunpou(data.bunpouSoal, hari, {}, acak, salah.daftarTempo()),
+    'kanji-soal': () => paketKanjiHari(data.kanjiBacaan, data.level, hari, hariKanji, 10, acak, salah.daftarTempo()),
   };
   async function sesiEkstra(id) {
-    const paket = EKSTRA[id]();
-    if (!paket.length) return { selesai: true };
-    await jalankanSoal(paket);
+    const r = await sesiGerbang(EKSTRA[id], 'Langkah berikutnya sudah terbuka.');
     persen(1);
-    return { selesai: true };
+    return r;
   }
 
   async function jalankan(l) {
@@ -264,7 +266,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
         suara.bunyi('klik');
         await kartuHuruf(latihan.kartu);
       }
-      const paket = latihan.paket || buatPaket(latihan.bahan, latihan.jumlah || 20, kolam, acak, salah.daftar());
+      const paket = latihan.paket || buatPaket(latihan.bahan, latihan.jumlah || 20, kolam, acak, salah.sering());
       if (paket.length) {
         const h = await jalankanSoal(paket);
         const ok = lulus(h.benar, h.total);

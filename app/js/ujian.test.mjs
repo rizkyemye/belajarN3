@@ -92,3 +92,25 @@ test('DIALOG_UJIAN: separuh soal mendengar berupa percakapan (N5 4, N4 5, N3 6)'
   const { DIALOG_UJIAN } = await import('./ujian.mjs');
   assert.deepEqual(DIALOG_UJIAN, { N5: 4, N4: 5, N3: 6 });
 });
+
+test('susunUjian: tanggapan cepat masuk bagian mendengar, jawaban benar sesuai bank, 3 pilihan unik', () => {
+  const d = dataPalsu(20);
+  const cepat = [{ u: 'お名前は？', b: '田中です。', s: ['はい、そうです。', 'いいえ、ありがとう。'] }, { u: 'いま何時？', b: '三時です。', s: ['三月です。', '三人です。'] }];
+  const u = susunUjian(d, 'N3', 20, Math.random, { dengar: true, cepat });
+  const dg = u.bagian[3].paket.filter((s) => s.label === 'Tanggapan cepat');
+  assert.equal(dg.length, 2);
+  for (const s of dg) {
+    assert.equal(s.tipe, 'dengar'); assert.equal(s.pilihan.length, 3); assert.equal(new Set(s.pilihan).size, 3);
+    assert.equal(s.pilihan[s.benar], cepat.find((c) => c.u === s.suara).b);
+  }
+  assert.equal(u.bagian[3].paket.length, 12);   // jumlah soal mendengar tetap
+});
+
+test('susunUjian: bagian tata bahasa memakai soal lengkapi/bintang dari bank bila ada, jumlah tetap', () => {
+  const d = dataPalsu(20);
+  const bank = { lengkapi: [{ d: 1, k: '私＿学生です。', p: ['は', 'を', 'に', 'で'], t: 'x' }], bintang: [{ d: 1, pre: 'これは', c: ['私の', '友だちが', '持っている', '本'], post: 'です。', t: 'y' }] };
+  const u = susunUjian(d, 'N3', 20, Math.random, { bunpouSoal: bank });
+  const bp = u.bagian[1].paket;
+  assert.ok(bp.some((s) => s.tipe === 'lengkapi') && bp.some((s) => s.tipe === 'bintang'));
+  assert.ok(bp.length <= 18);
+});

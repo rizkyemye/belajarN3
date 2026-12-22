@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { paketBunpou, jumlahTersedia } from './bunpou-soal.mjs';
+import { paketBunpou, jumlahTersedia, jelaskanBunpou } from './bunpou-soal.mjs';
 
 const benih = (s = 11) => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
 const bank = {
@@ -43,4 +43,26 @@ test('bank nyata: tiap tingkat valid (4 pilihan unik, ★ di slot ketiga dari 4 
     for (const x of j[lv].lengkapi) { assert.equal(x.k.split('＿').length, 2, x.k); assert.equal(new Set(x.p).size, 4, x.k); assert.ok(x.t); }
     for (const x of j[lv].bintang) { assert.equal(x.c.length, 4); assert.equal(new Set(x.c).size, 4, x.c.join()); assert.ok(x.t); }
   }
+});
+
+test('paketBunpou: tiap soal punya kunci bp:..., dan soal yang jatuh tempo (sering) didahulukan', () => {
+  const semua = paketBunpou(bank, 7, { lengkapi: 7, bintang: 7 }, benih());
+  assert.ok(semua.every((s) => /^bp:/.test(s.kunci)));
+  assert.equal(new Set(semua.map((s) => s.kunci)).size, 14);
+  const target = semua.filter((s) => s.tipe === 'lengkapi')[3].kunci, tb = semua.filter((s) => s.tipe === 'bintang')[5].kunci;
+  const paket = paketBunpou(bank, 7, { lengkapi: 1, bintang: 1 }, benih(3), [target, tb]);
+  assert.deepEqual(paket.map((s) => s.kunci), [target, tb]);
+});
+
+test('jelaskanBunpou: pola hari itu yang muncul di kalimat dipilih, lengkap dengan arti dan rumus; tanpa kecocokan pakai semua pola hari itu', () => {
+  const polaHari = [{ front: '〜あまり', back: 'terlalu banyak\n\n【Contoh Kalimat】x' }, { front: '〜ために', back: 'untuk\n\nx' }];
+  const rumus = (f) => ({ '〜あまり': 'N + の + あまり', '〜ために': 'V + ために' })[f] || '';
+  const s = { d: 3, contoh: '心配のあまり泣いた。' };
+  assert.equal(jelaskanBunpou(s, polaHari, rumus), 'Pola: 〜あまり — terlalu banyak\nRumus: N + の + あまり');
+  const lain = jelaskanBunpou({ d: 3, contoh: '全然ちがう文。' }, polaHari, rumus);
+  assert.match(lain, /〜あまり/); assert.match(lain, /〜ために/);
+  assert.equal(jelaskanBunpou(s, [], rumus), '');
+});
+test('paketBunpou: tiap soal membawa hari terbukanya (d) untuk penjelasan', () => {
+  assert.ok(paketBunpou(bank, 7, { lengkapi: 3, bintang: 3 }, benih()).every((s) => Number.isInteger(s.d)));
 });

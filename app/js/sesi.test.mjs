@@ -65,3 +65,29 @@ test('bukaSalah: tambah, hapus, simpan di penyimpanan, tahan data rusak', () => 
   isi = '{rusak';
   assert.deepEqual(bukaSalah(simpan).daftar(), []);
 });
+
+test('bukaSalah + srs: kata yang pertama kali dijawab benar ikut dijadwalkan ulang (tidak hanya kata yang salah)', () => {
+  let isi = null, jadwal = null, hari = 10;
+  const s = bukaSalah({ baca: () => isi, tulis: (v) => { isi = v; } }, { baca: () => jadwal, tulis: (v) => { jadwal = v; }, hariIni: () => hari });
+  s.benar('猫');
+  assert.deepEqual(JSON.parse(jadwal)['猫'], { kotak: 0, jatuh: 11 });
+  assert.deepEqual(s.daftarTempo(), []);                 // belum jatuh tempo hari ini
+  assert.deepEqual(s.daftar(), ['猫']);                  // tetapi tercatat sebagai terjadwal
+  hari = 11;
+  assert.deepEqual(s.daftarTempo(), ['猫']);             // besok waktunya mengulang
+  s.benar('猫'); assert.equal(JSON.parse(jadwal)['猫'].kotak, 1);
+  for (let i = 0; i < 4; i++) s.benar('猫');             // naik sampai lulus
+  assert.deepEqual(s.daftar(), []);
+  s.tambah('猫'); assert.deepEqual(s.daftarTempo(), []); // salah lagi -> kotak 0, jatuh besok
+  assert.deepEqual(JSON.parse(isi), ['猫']);
+});
+
+test('bukaSalah + srs: sering() hanya kata yang pernah salah; daftarTempo() mencakup semua yang jatuh tempo', () => {
+  let isi = null, jadwal = null, hari = 5;
+  const s = bukaSalah({ baca: () => isi, tulis: (v) => { isi = v; } }, { baca: () => jadwal, tulis: (v) => { jadwal = v; }, hariIni: () => hari });
+  s.benar('猫'); s.tambah('犬');
+  assert.deepEqual(s.sering(), ['犬']);
+  assert.deepEqual(s.daftar().sort(), ['犬', '猫']);
+  hari = 6;
+  assert.deepEqual(s.daftarTempo().sort(), ['犬', '猫']);
+});
