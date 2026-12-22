@@ -296,3 +296,4 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 
 .kj-tanda{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:#d7ffb8;color:#3c8a00;font-size:12px;font-weight:900;vertical-align:middle}
 .kmp{display:grid;grid-template-columns:84px 1fr 44px;gap:2px 10px;align-items:center;margin-top:10px}.kmp>span{font-weight:800}.kmp-bar{height:10px;border-radius:99px;background:rgba(120,140,170,.22);overflow:hidden}.kmp-bar>i{display:block;height:100%;border-radius:99px;background:var(--hijau,#58cc02)}.kmp>b{text-align:right}.kmp>small{grid-column:2/4;color:var(--redup);font-weight:700;margin-top:-2px}.kmp-fokus{margin:12px 0 0;font-weight:700}
+.umpan .jelas{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed rgba(120,140,170,.4);font-weight:700}
