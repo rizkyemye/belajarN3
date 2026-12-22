@@ -293,3 +293,5 @@ details.baris-kata .rumus,details.baris-kata .contoh,details.baris-kata .teks-ba
 /* status bar iPhone transparan (PWA): pita warna di belakang jam dan baterai */
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:#58cc02;z-index:60;pointer-events:none}
 @media (max-width:899px) and (min-height:521px){body:has(.isi.peta-layar)::before{background:linear-gradient(rgba(8,4,40,.5),rgba(8,4,40,0))}}
+
+.kj-tanda{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:#d7ffb8;color:#3c8a00;font-size:12px;font-weight:900;vertical-align:middle}

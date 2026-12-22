@@ -69,7 +69,7 @@ let kanaData = null, kanaSvg = null;
 // --- Sinkron ke akun (tabel progres_v2). Lokal tetap jadi sumber utama; gagal = jalan terus, coba lagi nanti.
 let sink = null, statusSinkron = 'lokal';          // lokal | ok | gagal
 const bacaJson = (k, awal) => { try { const v = JSON.parse(baca(k)); return v == null ? awal : v; } catch (e) { return awal; } };
-const keadaanLokal = () => ({ mulai: baca(kunci('app_mulai_v2')), hari: bacaJson(kunci('app_progres_v2'), {}), salah: bacaJson(kunci('app_salah_v2'), []), cek: bacaJson(kunci('app_cek_v2'), []), kana: bacaJson(kunci('app_kana_v2'), {}), ujian: bacaJson(kunci('app_ujian_v2'), []), srs: bacaJson(kunci('app_srs_v2'), {}) });
+const keadaanLokal = () => ({ mulai: baca(kunci('app_mulai_v2')), hari: bacaJson(kunci('app_progres_v2'), {}), salah: bacaJson(kunci('app_salah_v2'), []), cek: bacaJson(kunci('app_cek_v2'), []), kana: bacaJson(kunci('app_kana_v2'), {}), ujian: bacaJson(kunci('app_ujian_v2'), []), srs: bacaJson(kunci('app_srs_v2'), {}), kanjiTulis: bacaJson(kunci('app_kanji_v2'), []) });
 const simpanKeadaan = (st) => {
   if (st.mulai) { mulai = st.mulai; tulis(kunci('app_mulai_v2'), st.mulai); }
   tulis(kunci('app_progres_v2'), JSON.stringify(st.hari));
@@ -78,6 +78,7 @@ const simpanKeadaan = (st) => {
   if (st.kana) tulis(kunci('app_kana_v2'), JSON.stringify(st.kana));
   if (st.ujian) tulis(kunci('app_ujian_v2'), JSON.stringify(st.ujian));
   if (st.srs) tulis(kunci('app_srs_v2'), JSON.stringify(st.srs));
+  if (st.kanjiTulis) tulis(kunci('app_kanji_v2'), JSON.stringify(st.kanjiTulis));
 };
 const setStatus = (st) => { if (st !== statusSinkron) { statusSinkron = st; if ((location.hash || '') === '#profil') render(); } };
 function dorongKeAkun() {
@@ -161,7 +162,7 @@ function tampilKanji(isi) {
     const info = (k) => rincianKanji(k, kd.contoh, kd.kanji);
     const gerak = () => bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() });
     const hari = kanjiPerHari(kd.harian, level);
-    const tulisKanji = (huruf, judul) => { const daftar = daftarTulis(huruf, kd.svg, info); if (daftar.length) mulaiTulis(app, { judul, daftar, suara, gerak: gerak() }); };
+    const tulisKanji = async (huruf, judul) => { const daftar = daftarTulis(huruf, kd.svg, info); return daftar.length ? mulaiTulis(app, { judul, daftar, suara, gerak: gerak() }) : null; };
     const kuisBacaan = (huruf, judul, jumlah) => {
       const paket = paketBacaan(huruf, info, hari.flatMap((h) => h.huruf), jumlah);
       if (!paket.length) return;
@@ -172,7 +173,16 @@ function tampilKanji(isi) {
       level, hari,
       kuisHari: (n) => kuisBacaan(hari.find((h) => h.hari === n).huruf, `Kuis bacaan kanji · hari ${n}`, 10),
       kuisCampur: () => kuisBacaan(hari.flatMap((h) => h.huruf), 'Kuis bacaan kanji · campur', 15), ada: (k) => !!(kd.svg[k] && kd.svg[k].s),
-      tulisHari: (n) => { suara.bukaKunci(); tulisKanji(hari.find((h) => h.hari === n).huruf, `Tulis kanji hari ${n}`); },
+      selesai: new Set(bacaJson(kunci('app_kanji_v2'), [])),
+      tulisHari: async (n) => {
+        suara.bukaKunci();
+        const r = await tulisKanji(hari.find((h) => h.hari === n).huruf, `Tulis kanji hari ${n}`);
+        if (r && r.lengkap) {   // semua kanji hari itu ditulis lulus tanpa dilewati -> beri tanda
+          const sudah = new Set(bacaJson(kunci('app_kanji_v2'), [])); sudah.add(n);
+          tulis(kunci('app_kanji_v2'), JSON.stringify([...sudah].sort((a, b) => a - b)));
+          dorongKeAkun(); tampilKanji(isi);
+        }
+      },
       buka: (k) => {
         suara.bukaKunci();
         const rinci = info(k) || { k, kata: [] };
@@ -327,6 +337,12 @@ async function mulaiApp() {
   } catch (e) {
     return pesanGagal();
   }
+  data.level = level;
+  // Bank soal bunpou (bintang + lengkapi): tambahan, jadi gagal memuat tidak menghalangi peta.
+  try { const r = await fetch('../aset/v2/bunpou-soal.json'); if (r.ok) data.bunpouSoal = (await r.json())[level] || null; } catch (e) { data.bunpouSoal = null; }
+  // Data kanji untuk kuis bacaan harian (tambahan): dimuat diam-diam, tanpa menunda peta.
+  Promise.all(['kanji-harian', 'kanji-contoh', 'kanji'].map((n) => fetch(`../aset/${n}.json`).then((r) => { if (!r.ok) throw new Error('x'); return r.json(); })))
+    .then(([harian, contoh, kanji]) => { data.kanjiBacaan = { harian, contoh, kanji }; }, () => {});
   render();
   sinkronAkun();
 }

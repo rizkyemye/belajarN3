@@ -104,7 +104,8 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   await page.click('[data-hari="13"]', { force: true });
   await page.waitForSelector('.lembar', { timeout: 3000 }).catch(() => {});
   cek('N3: ketuk node membuka lembar hari 13', /Hari 13/.test((await page.textContent('.lembar').catch(() => '')) || ''));
-  cek('N3: lembar berisi 7 langkah', (await page.locator('.lembar .langkah').count()) === 7, String(await page.locator('.lembar .langkah').count()));
+  cek('N3: lembar berisi 7 langkah wajib', (await page.locator('.lembar .langkah:not([data-langkah$="-soal"])').count()) === 7, String(await page.locator('.lembar .langkah:not([data-langkah$="-soal"])').count()));
+  cek('N3: lembar memuat 2 langkah tambahan (soal bunpou, kuis kanji)', (await page.locator('.lembar .langkah[data-langkah$="-soal"]').count()) === 2, String(await page.locator('.lembar .langkah[data-langkah$="-soal"]').count()));
   cek('N3: tanpa error halaman dari app/', galat.filter((m) => !/supabase/i.test(m)).length === 0, galat.join(' | '));
   await ctx.close();
 }
@@ -169,6 +170,23 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
     if (process.env.FOTO && !globalThis.__f2) { globalThis.__f2 = 1; await page.screenshot({ path: `${process.env.FOTO}/alur-bunpou.png` }); }
     cek('Bunpou: rumus pola tampil', !!(await page.$('.kartu-kata .rumus')) && /\+/.test(await page.textContent('.kartu-kata .rumus')));
     while (await page.$('#paham')) await page.click('#paham');
+    // langkah tambahan setelah Bunpou (soal bunpou ★, kuis kanji): yang pertama dikerjakan penuh, sisanya dilewati
+    while (await page.$('#lewati-tambahan')) {
+      const judul = await page.textContent('.alur h1');
+      globalThis.__ekstra = globalThis.__ekstra || {};
+      if (globalThis.__ekstra[judul]) { await page.click('#lewati-tambahan'); continue; }
+      globalThis.__ekstra[judul] = 1;
+      await page.click('#mulai');
+      let n = 0, label = '';
+      while (await page.$('.soal')) {
+        label += await page.textContent('.soal .kecil');
+        const b = await page.evaluate(() => Number(document.querySelector('.soal').dataset.benar));
+        await page.click(`.opsi[data-i="${b}"]`); await page.click('#lanjut-soal'); n++;
+      }
+      cek(`Tambahan "${judul}": ${n} soal, semua benar`, n >= 4 && /benar/.test(await page.textContent('.alur')), `${n} soal; ${label.slice(0, 60)}`);
+      if (/bunpou/i.test(judul)) cek('Soal bunpou: ada soal bintang ★ dan lengkapi kalimat', /bintang/.test(label) && /Lengkapi/.test(label), label.slice(0, 120));
+      await page.click('#lanjut-hasil');
+    }
     await page.click('#lanjut-hasil');
   }
   if (/Dokkai/.test(await page.textContent('.alur h1'))) {     // N3 kini punya dokkai tiap hari
@@ -318,6 +336,7 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   while ((await page.textContent('.alur h1')).includes('Bunpou')) {
     await page.click('#mulai');
     while (await page.$('#paham')) await page.click('#paham');
+    while (await page.$('#lewati-tambahan')) await page.click('#lewati-tambahan');   // langkah tambahan setelah Bunpou
     await page.click('#lanjut-hasil');
   }
   cek('Dokkai: langkah Dokkai dimulai setelah bunpou', /Dokkai/.test(await page.textContent('.alur h1')));
@@ -372,7 +391,7 @@ for (const [width, height] of [[1024, 768], [1280, 800], [1440, 900], [1920, 108
   const u = await page.evaluate(() => {
     const r = (q) => { const e = document.querySelector(q); if (!e) return null; const b = e.getBoundingClientRect(); return { l: b.left, r: b.right, t: b.top, b: b.bottom, w: b.width }; };
     return { lebarDok: document.documentElement.scrollWidth, iw: innerWidth, nav: r('.nav'), panel: r('#panel'), peta: r('#peta'), tirai: !!document.querySelector('.tirai'),
-      langkah: document.querySelectorAll('#panel .langkah').length, teksPanel: (document.querySelector('#panel') || {}).textContent || '' };
+      langkah: document.querySelectorAll('#panel .langkah:not([data-langkah$="-soal"])').length, teksPanel: (document.querySelector('#panel') || {}).textContent || '' };
   });
   if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/desktop-${width}x${height}.png` });
   const sel = `Desktop ${width}x${height}`;
@@ -578,6 +597,10 @@ for (const tanpaAuth of [false, true]) {
   cek('Kuis bacaan kanji: 15 soal, semua benar, hasil tampil', /15 dari 15 benar/.test(await page.textContent('.alur')));
   await page.click('#selesai-latihan');
   cek('Kuis bacaan kanji: kembali ke daftar kanji', (await page.$$('.kj-hari')).length === 17);
+  cek('Kanji: belum ada tanda sebelum hari ditulis semua', (await page.$$('.kj-tanda')).length === 0);
+  await page.evaluate(() => localStorage.setItem('app_kanji_v2:tes:N5', '[1,3]'));
+  await page.reload(); await page.waitForSelector('.kj');
+  cek('Kanji: hari yang sudah ditulis semua diberi tanda ✓ (hari 1 dan 3)', (await page.$$('.kj-tanda')).length === 2 && /Sudah ditulis/.test(await page.textContent('.kj-hari:first-child')) && !/Sudah ditulis/.test(await page.textContent('.kj-hari:nth-child(2)')));
   cek('Kanji: nav Belajar tetap aktif', /Belajar/.test(await page.textContent('.nav a.aktif')));
   if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/kanji-daftar.png` });
   await page.click('.kj[data-k="中"]');

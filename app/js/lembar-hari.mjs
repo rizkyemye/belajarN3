@@ -2,6 +2,8 @@
 import { maskot } from './maskot.mjs';
 import { wajibHari } from './layar-peta.mjs';
 import { langkahTerkunci } from './progres.mjs';
+import { paketKanjiHari } from './kanji.mjs';
+import { hariMulaiKanji } from './soal.mjs';
 import { DAFTAR_H7, dalamH7 } from './ulang.mjs';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -32,13 +34,18 @@ function isiHari({ hari, data, progres, jumlahHari, hariUjian, cek = [] }, denga
       const nomor = kelas === 'done' ? '✓' : kelas === 'locked' ? '🔒' : i + 1;
       return `<div class="langkah ${kelas}" data-langkah="${l}"><span class="no">${nomor}</span><div><b>${info[l][0]}</b><small>${info[l][1]}</small></div></div>`;
     }).join('');
+    if (hari <= jumlahHari) {
+      const baris = (id, judul, ket, ada) => { if (!ada) return ''; const ok = sudah.includes(id); return `<div class="langkah ${ok ? 'done' : ''}" data-langkah="${id}"><span class="no">${ok ? '✓' : '★'}</span><div><b>${judul} (tambahan)</b><small>${ket} · tidak wajib</small></div></div>`; };
+      isi += baris('bunpou-soal', 'Soal bunpou ★', '5 soal bintang + 5 lengkapi kalimat', !!(data.bunpouSoal && data.bunpouSoal.lengkapi.some((x) => x.d <= hari)))
+        + baris('kanji-soal', 'Kuis kanji on・kun', 'Tebak onyomi dan kunyomi kanji hari ini', paketKanjiHari(data.kanjiBacaan, data.level, hari, hariMulaiKanji(data.level), 1).length > 0);
+    }
   }
   const beres = wajibHari(data, hari).every((l) => sudah.includes(l));
   const h7 = hariUjian && dalamH7(hari, hariUjian)
     ? `<div class="cek" id="cek-h7"><b>Checklist H-7</b><small>Siapkan hari ujianmu</small>${DAFTAR_H7.map((x) => `<label class="saklar"><input type="checkbox" data-cek="${x.id}" ${cek.includes(x.id) ? 'checked' : ''}> ${x.teks}</label>`).join('')}</div>` : '';
   return `${denganTutup ? '<div class="pegang"></div>' : ''}
       <div class="judul"><div>${maskot(beres ? 'party' : 'happy', 52)}</div>
-        <div><h1>Hari ${hari}</h1><div class="redup">${beres ? 'Semua langkah beres!' : `${sudah.length} langkah beres`}</div></div>
+        <div><h1>Hari ${hari}</h1><div class="redup">${beres ? 'Semua langkah beres!' : `${sudah.filter((l) => wajibHari(data, hari).includes(l)).length} langkah beres`}</div></div>
         ${denganTutup ? '<button class="tutup" type="button" aria-label="Tutup" data-tutup>×</button>' : ''}</div>
       <div style="display:flex;flex-direction:column;gap:8px">${isi}</div>
       <button class="tombol" id="mulai-hari" type="button">${beres ? 'Ulangi' : sudah.length ? 'Lanjut' : 'Mulai'}</button>${h7}`;
