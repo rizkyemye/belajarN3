@@ -82,10 +82,11 @@ test('pintuMasuk: mengarahkan ke langkah pertama yang belum selesai bila langkah
   assert.equal(pintuMasuk('kuis', W3, ['tes', 'sesi1', 'sesi2', 'sesi3', 'bunpou']), 'kuis');
 });
 
-test('langkahWajib: soal bunpou dan kuis kanji jadi langkah wajib tepat setelah Bunpou', () => {
-  const p = { adaBunpou: true, adaDokkai: true, adaBunpouSoal: true, adaKanjiSoal: true };
-  assert.deepEqual(langkahWajib(1, p), ['sesi1', 'sesi2', 'sesi3', 'bunpou', 'bunpou-soal', 'kanji-soal', 'dokkai', 'kuis']);
-  assert.deepEqual(langkahWajib(3, { ...p, adaBunpou: false, adaBunpouSoal: false }), ['tes', 'sesi1', 'sesi2', 'sesi3', 'kanji-soal', 'dokkai', 'kuis']);
+test('langkahWajib: soal bunpou jadi langkah wajib tepat setelah Bunpou; tidak ada kuis kanji', () => {
+  const p = { adaBunpou: true, adaDokkai: true, adaBunpouSoal: true };
+  assert.deepEqual(langkahWajib(1, p), ['sesi1', 'sesi2', 'sesi3', 'bunpou', 'bunpou-soal', 'dokkai', 'kuis']);
+  assert.deepEqual(langkahWajib(3, { ...p, adaBunpou: false, adaBunpouSoal: false }), ['tes', 'sesi1', 'sesi2', 'sesi3', 'dokkai', 'kuis']);
+  assert.ok(!langkahWajib(5, { ...p, adaKanjiSoal: true }).includes('kanji-soal'));
   assert.deepEqual(langkahWajib(2, { adaBunpou: true, adaDokkai: false }), ['sesi1', 'sesi2', 'sesi3', 'bunpou', 'kuis']);
 });
 

@@ -2,8 +2,6 @@
 import { hitungPeta, tataLetak, runtun, hariGeser } from './peta.mjs';
 import { langkahWajib } from './progres.mjs';
 import { jumlahTersedia } from './bunpou-soal.mjs';
-import { adaKanjiHari } from './kanji.mjs';
-import { hariMulaiKanji } from './soal.mjs';
 import { maskot } from './maskot.mjs';
 import { zonaPeta, svgLatar, gradienPeta } from './latar-peta.mjs';
 
@@ -19,7 +17,6 @@ export const wajibHari = (data, hari) => {
   return langkahWajib(hari, {
     adaBunpou: d.bunpou.length > 0, adaDokkai: d.adaDokkai,
     adaBunpouSoal: bp.lengkapi + bp.bintang > 0,
-    adaKanjiSoal: adaKanjiHari(data.kanjiBacaan, data.level, hari, hariMulaiKanji(data.level)),
   });
 };
 

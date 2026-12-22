@@ -25,7 +25,7 @@ import { paketDengar, paketDialog } from './dengar.mjs';
 import { bisaUcap } from './ucap.mjs';
 import { renderBicara, mulaiBicara } from './layar-bicara.mjs';
 import { siapkanKartu } from './bicara-app.mjs';
-import { kanjiPerHari, rincianKanji, daftarTulis, paketBacaan } from './kanji.mjs';
+import { kanjiPerHari, rincianKanji, daftarTulis } from './kanji.mjs';
 import { catatStat, gabungStat, ringkasStat } from './statistik.mjs';
 import { paketKalimat } from './kalimat.mjs';
 import { mulaiKalimat } from './layar-kalimat.mjs';
@@ -172,16 +172,9 @@ function tampilKanji(isi) {
     const gerak = () => bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() });
     const hari = kanjiPerHari(kd.harian, level);
     const tulisKanji = async (huruf, judul) => { const daftar = daftarTulis(huruf, kd.svg, info); return daftar.length ? mulaiTulis(app, { judul, daftar, suara, gerak: gerak() }) : null; };
-    const kuisBacaan = (huruf, judul, jumlah) => {
-      const paket = paketBacaan(huruf, info, hari.flatMap((h) => h.huruf), jumlah);
-      if (!paket.length) return;
-      suara.bukaKunci();
-      mulaiAlur(app, { latihan: { judul, catatan: 'Pilih bacaan onyomi atau kunyomi yang benar.', paket }, data, progres, jumlahHari: data.jumlahHari, suara, gerak: gerak(), salah: bukaSalah({ baca: () => '[]', tulis: () => {} }) });
-    };
     renderKanji(isi, {
       level, hari,
-      kuisHari: (n) => kuisBacaan(hari.find((h) => h.hari === n).huruf, `Kuis bacaan kanji · hari ${n}`, 10),
-      kuisCampur: () => kuisBacaan(hari.flatMap((h) => h.huruf), 'Kuis bacaan kanji · campur', 15), ada: (k) => !!(kd.svg[k] && kd.svg[k].s),
+      ada: (k) => !!(kd.svg[k] && kd.svg[k].s),
       selesai: new Set(bacaJson(kunci('app_kanji_v2'), [])),
       tulisHari: async (n) => {
         suara.bukaKunci();
@@ -374,11 +367,6 @@ async function mulaiApp() {
   try { const r = await fetch('../aset/v2/bunpou-soal.json'); if (r.ok) data.bunpouSoal = (await r.json())[level] || null; } catch (e) { data.bunpouSoal = null; }
   try { const r = await fetch('../aset/v2/bacaan-panjang.json'); if (r.ok) data.bacaanPanjang = (await r.json())[level] || []; } catch (e) { data.bacaanPanjang = []; }
   try { const r = await fetch('../aset/v2/tanggap-cepat.json'); if (r.ok) data.tanggapCepat = (await r.json())[level] || []; } catch (e) { data.tanggapCepat = []; }
-  // Data kanji untuk kuis bacaan harian: ikut menentukan langkah wajib, jadi dimuat sebelum Peta digambar (gagal = langkah kanji dilewati).
-  try {
-    const [harian, contoh, kanji] = await Promise.all(['kanji-harian', 'kanji-contoh', 'kanji'].map((n) => fetch(`../aset/${n}.json`).then((r) => { if (!r.ok) throw new Error('x'); return r.json(); })));
-    data.kanjiBacaan = { harian, contoh, kanji };
-  } catch (e) { data.kanjiBacaan = null; }
   migrasiWajib();
   render();
   sinkronAkun();
