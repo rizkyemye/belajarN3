@@ -42,6 +42,24 @@ const efektif = () => new Date(Date.now() - 5 * 3600 * 1000);   // ganti hari ja
 
 const browser = await chromium.launch();
 
+// Langkah wajib setelah Bunpou: soal bunpou ★ dan kuis kanji on・kun. Yang pertama dikerjakan penuh (semua benar), sisanya asal selesai.
+async function kerjakanEkstra(page) {
+  while (/Soal bunpou|Kuis kanji/.test(await page.textContent('.alur h1'))) {
+    const judul = await page.textContent('.alur h1');
+    cek(`Wajib "${judul}": tidak ada tombol lewati`, (await page.$('#lewati-tambahan')) === null && (await page.$('#lewati')) === null);
+    await page.click('#mulai');
+    let n = 0, label = '';
+    while (await page.$('.soal')) {
+      label += await page.textContent('.soal .kecil');
+      const b = await page.evaluate(() => Number(document.querySelector('.soal').dataset.benar));
+      await page.click(`.opsi[data-i="${b}"]`); await page.click('#lanjut-soal'); n++;
+    }
+    cek(`Wajib "${judul}": ${n} soal selesai`, n >= 4, label.slice(0, 80));
+    if (/bunpou/.test(judul)) cek('Soal bunpou: ada soal bintang ★ dan lengkapi kalimat', /bintang/.test(label) && /Lengkapi/.test(label), label.slice(0, 120));
+    await page.click('#lanjut-hasil');
+  }
+}
+
 async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false, hash = '', tanpaAuth = false, akun = null, sekarang = null, ukuran = { width: 390, height: 844 } } = {}) {
   const ctx = await browser.newContext({ viewport: ukuran, serviceWorkers: 'block' });
   const page = await ctx.newPage();
@@ -104,8 +122,8 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   await page.click('[data-hari="13"]', { force: true });
   await page.waitForSelector('.lembar', { timeout: 3000 }).catch(() => {});
   cek('N3: ketuk node membuka lembar hari 13', /Hari 13/.test((await page.textContent('.lembar').catch(() => '')) || ''));
-  cek('N3: lembar berisi 7 langkah wajib', (await page.locator('.lembar .langkah:not([data-langkah$="-soal"])').count()) === 7, String(await page.locator('.lembar .langkah:not([data-langkah$="-soal"])').count()));
-  cek('N3: lembar memuat 2 langkah tambahan (soal bunpou, kuis kanji)', (await page.locator('.lembar .langkah[data-langkah$="-soal"]').count()) === 2, String(await page.locator('.lembar .langkah[data-langkah$="-soal"]').count()));
+  cek('N3: lembar berisi 9 langkah wajib (termasuk soal bunpou dan kuis kanji)', (await page.locator('.lembar .langkah').count()) === 9, String(await page.locator('.lembar .langkah').count()));
+  cek('N3: soal bunpou dan kuis kanji ada di daftar wajib', (await page.locator('.lembar .langkah[data-langkah="bunpou-soal"]').count()) === 1 && (await page.locator('.lembar .langkah[data-langkah="kanji-soal"]').count()) === 1);
   cek('N3: tanpa error halaman dari app/', galat.filter((m) => !/supabase/i.test(m)).length === 0, galat.join(' | '));
   await ctx.close();
 }
@@ -147,7 +165,8 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   };
   for (let i = 0; i < 20; i++) await jawab(false);
   cek('Tes: semua salah -> belum lulus', /Belum lulus/.test(await page.textContent('.alur h1')));
-  cek('Tes: 5 jenis soal muncul', tipe.size === 5, [...tipe].join(','));
+  cek('Tes: 5 jenis soal kosakata muncul', ['jp-id', 'id-jp', 'kanji-kana', 'arti-kanji', 'kanji-arti'].every((t) => tipe.has(t)), [...tipe].join(','));
+  cek('Tes kemarin memuat soal kanji (on/kun) dan bunpou (lengkapi/bintang)', (tipe.has('on') || tipe.has('kun')) && tipe.has('lengkapi') && tipe.has('bintang'), [...tipe].join(','));
   await page.click('#ulang');
   for (let i = 0; i < 20; i++) await jawab(i < 17);
   cek('Tes: 17 dari 20 benar (85%) -> belum lulus, butuh 18', /Belum lulus/.test(await page.textContent('.alur h1')) && /minimal 18 benar/.test(await page.textContent('.alur')));
@@ -170,25 +189,9 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
     if (process.env.FOTO && !globalThis.__f2) { globalThis.__f2 = 1; await page.screenshot({ path: `${process.env.FOTO}/alur-bunpou.png` }); }
     cek('Bunpou: rumus pola tampil', !!(await page.$('.kartu-kata .rumus')) && /\+/.test(await page.textContent('.kartu-kata .rumus')));
     while (await page.$('#paham')) await page.click('#paham');
-    // langkah tambahan setelah Bunpou (soal bunpou ★, kuis kanji): yang pertama dikerjakan penuh, sisanya dilewati
-    while (await page.$('#lewati-tambahan')) {
-      const judul = await page.textContent('.alur h1');
-      globalThis.__ekstra = globalThis.__ekstra || {};
-      if (globalThis.__ekstra[judul]) { await page.click('#lewati-tambahan'); continue; }
-      globalThis.__ekstra[judul] = 1;
-      await page.click('#mulai');
-      let n = 0, label = '';
-      while (await page.$('.soal')) {
-        label += await page.textContent('.soal .kecil');
-        const b = await page.evaluate(() => Number(document.querySelector('.soal').dataset.benar));
-        await page.click(`.opsi[data-i="${b}"]`); await page.click('#lanjut-soal'); n++;
-      }
-      cek(`Tambahan "${judul}": ${n} soal, semua benar`, n >= 4 && /benar/.test(await page.textContent('.alur')), `${n} soal; ${label.slice(0, 60)}`);
-      if (/bunpou/i.test(judul)) cek('Soal bunpou: ada soal bintang ★ dan lengkapi kalimat', /bintang/.test(label) && /Lengkapi/.test(label), label.slice(0, 120));
-      await page.click('#lanjut-hasil');
-    }
     await page.click('#lanjut-hasil');
   }
+  await kerjakanEkstra(page);
   if (/Dokkai/.test(await page.textContent('.alur h1'))) {     // N3 kini punya dokkai tiap hari
     await page.click('#mulai'); await page.click('#mulai-soal');
     for (let i = 0; i < 3; i++) {
@@ -336,9 +339,9 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   while ((await page.textContent('.alur h1')).includes('Bunpou')) {
     await page.click('#mulai');
     while (await page.$('#paham')) await page.click('#paham');
-    while (await page.$('#lewati-tambahan')) await page.click('#lewati-tambahan');   // langkah tambahan setelah Bunpou
     await page.click('#lanjut-hasil');
   }
+  await kerjakanEkstra(page);
   cek('Dokkai: langkah Dokkai dimulai setelah bunpou', /Dokkai/.test(await page.textContent('.alur h1')));
   await page.click('#mulai');
   cek('Dokkai: judul dan teks bacaan tampil', /すいぞくかん/.test(await page.textContent('.bacaan h1')) && /水族館/.test(await page.textContent('.teks-bacaan')));
@@ -391,14 +394,14 @@ for (const [width, height] of [[1024, 768], [1280, 800], [1440, 900], [1920, 108
   const u = await page.evaluate(() => {
     const r = (q) => { const e = document.querySelector(q); if (!e) return null; const b = e.getBoundingClientRect(); return { l: b.left, r: b.right, t: b.top, b: b.bottom, w: b.width }; };
     return { lebarDok: document.documentElement.scrollWidth, iw: innerWidth, nav: r('.nav'), panel: r('#panel'), peta: r('#peta'), tirai: !!document.querySelector('.tirai'),
-      langkah: document.querySelectorAll('#panel .langkah:not([data-langkah$="-soal"])').length, teksPanel: (document.querySelector('#panel') || {}).textContent || '' };
+      langkah: document.querySelectorAll('#panel .langkah').length, teksPanel: (document.querySelector('#panel') || {}).textContent || '' };
   });
   if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/desktop-${width}x${height}.png` });
   const sel = `Desktop ${width}x${height}`;
   cek(`${sel}: tanpa gulir horizontal`, u.lebarDok <= u.iw);
   cek(`${sel}: menu di sisi kiri`, u.nav && u.nav.l < 40 && u.nav.w < 320 && u.nav.t < 60, JSON.stringify(u.nav));
   cek(`${sel}: panel hari ini di kanan`, u.panel && u.peta && u.panel.l >= u.peta.r - 1 && /Hari 13/.test(u.teksPanel), JSON.stringify(u.panel));
-  cek(`${sel}: panel berisi 7 langkah hari ini`, u.langkah === 7, String(u.langkah));
+  cek(`${sel}: panel berisi 9 langkah hari ini`, u.langkah === 9, String(u.langkah));
   cek(`${sel}: tanpa tirai/lembar bawah`, !u.tirai);
   await page.click('[data-hari="1"]', { force: true });
   const teks1 = (await page.textContent('#panel h1')).trim();

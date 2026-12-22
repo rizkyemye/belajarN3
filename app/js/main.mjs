@@ -1,6 +1,6 @@
 // Cangkang aplikasi: router hash, status global, dan perangkaian modul.
 import { muatLevel } from './data.mjs';
-import { bukaProgres, simpananLokal } from './progres.mjs';
+import { bukaProgres, simpananLokal, langkahWajib, migrasiWajibBaru } from './progres.mjs';
 import { ujianBerikut, nomorHari, selisihHari, runtun } from './peta.mjs';
 import { buatSuara } from './suara.mjs';
 import { bolehGerak } from './gerak.mjs';
@@ -79,6 +79,7 @@ const simpanKeadaan = (st) => {
   if (st.ujian) tulis(kunci('app_ujian_v2'), JSON.stringify(st.ujian));
   if (st.srs) tulis(kunci('app_srs_v2'), JSON.stringify(st.srs));
   if (st.kanjiTulis) tulis(kunci('app_kanji_v2'), JSON.stringify(st.kanjiTulis));
+  migrasiWajib();   // hari lama dari perangkat lain ikut dianggap beres
 };
 const setStatus = (st) => { if (st !== statusSinkron) { statusSinkron = st; if ((location.hash || '') === '#profil') render(); } };
 function dorongKeAkun() {
@@ -330,6 +331,19 @@ function render() {
   if (lebarDesktop.matches) ctx.bukaLembar(hariDipilih && hariDipilih <= hariIni ? hariDipilih : hariIni);
 }
 
+/** Hari yang sudah beres sebelum soal bunpou/kuis kanji jadi wajib tetap dianggap beres (batas dicatat sekali per tingkat). */
+function migrasiWajib() {
+  if (!data || !data.level) return;
+  const lama = (h) => (h > data.jumlahHari ? ['ulang'] : langkahWajib(h, { adaBunpou: data.hari(h).bunpou.length > 0, adaDokkai: data.hari(h).adaDokkai }));
+  let batas = baca(kunci('app_wajibbaru_v1'));
+  if (batas === null || batas === undefined || batas === '') {
+    batas = 0;
+    for (let h = 1; h <= data.jumlahHari; h++) if (progres.hariBeres(h, lama(h))) batas = h;
+    tulis(kunci('app_wajibbaru_v1'), String(batas));
+  }
+  migrasiWajibBaru(progres, { jumlahHari: data.jumlahHari, batas: Number(batas), wajibLama: lama, wajibBaru: (h) => wajibHari(data, h).filter((l) => l.endsWith('-soal')) });
+}
+
 async function mulaiApp() {
   app.innerHTML = '<p class="memuat">Memuat peta…</p>';
   try {
@@ -340,9 +354,12 @@ async function mulaiApp() {
   data.level = level;
   // Bank soal bunpou (bintang + lengkapi): tambahan, jadi gagal memuat tidak menghalangi peta.
   try { const r = await fetch('../aset/v2/bunpou-soal.json'); if (r.ok) data.bunpouSoal = (await r.json())[level] || null; } catch (e) { data.bunpouSoal = null; }
-  // Data kanji untuk kuis bacaan harian (tambahan): dimuat diam-diam, tanpa menunda peta.
-  Promise.all(['kanji-harian', 'kanji-contoh', 'kanji'].map((n) => fetch(`../aset/${n}.json`).then((r) => { if (!r.ok) throw new Error('x'); return r.json(); })))
-    .then(([harian, contoh, kanji]) => { data.kanjiBacaan = { harian, contoh, kanji }; }, () => {});
+  // Data kanji untuk kuis bacaan harian: ikut menentukan langkah wajib, jadi dimuat sebelum Peta digambar (gagal = langkah kanji dilewati).
+  try {
+    const [harian, contoh, kanji] = await Promise.all(['kanji-harian', 'kanji-contoh', 'kanji'].map((n) => fetch(`../aset/${n}.json`).then((r) => { if (!r.ok) throw new Error('x'); return r.json(); })));
+    data.kanjiBacaan = { harian, contoh, kanji };
+  } catch (e) { data.kanjiBacaan = null; }
+  migrasiWajib();
   render();
   sinkronAkun();
 }

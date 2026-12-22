@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { langkahWajib, bukaProgres, simpananLokal } from './progres.mjs';
+import { langkahWajib, bukaProgres, simpananLokal, migrasiWajibBaru } from './progres.mjs';
 
 const memori = (awal = null) => { let s = awal; return { baca: () => s, tulis: (x) => { s = x; }, ambil: () => s }; };
 
@@ -77,4 +77,25 @@ test('pintuMasuk: mengarahkan ke prasyarat pertama yang belum selesai', () => {
   assert.equal(pintuMasuk('sesi3', W3, ['tes', 'sesi1']), 'sesi2');
   assert.equal(pintuMasuk('sesi2', W1, ['sesi1']), 'sesi2');
   assert.equal(pintuMasuk('kuis', W3, []), 'kuis');
+});
+
+test('langkahWajib: soal bunpou dan kuis kanji jadi langkah wajib tepat setelah Bunpou', () => {
+  const p = { adaBunpou: true, adaDokkai: true, adaBunpouSoal: true, adaKanjiSoal: true };
+  assert.deepEqual(langkahWajib(1, p), ['sesi1', 'sesi2', 'sesi3', 'bunpou', 'bunpou-soal', 'kanji-soal', 'dokkai', 'kuis']);
+  assert.deepEqual(langkahWajib(3, { ...p, adaBunpou: false, adaBunpouSoal: false }), ['tes', 'sesi1', 'sesi2', 'sesi3', 'kanji-soal', 'dokkai', 'kuis']);
+  assert.deepEqual(langkahWajib(2, { adaBunpou: true, adaDokkai: false }), ['sesi1', 'sesi2', 'sesi3', 'bunpou', 'kuis']);
+});
+
+test('migrasiWajibBaru: hari lama yang sudah beres tidak jadi belum beres; hari sesudah batas tidak disentuh', () => {
+  let simpan = '{}';
+  const pr = bukaProgres({ baca: () => simpan, tulis: (v) => { simpan = v; } });
+  const lama = (h) => ['sesi1', 'kuis'], baru = (h) => ['sesi1', 'bunpou-soal', 'kuis'];
+  pr.tandai(1, 'sesi1'); pr.tandai(1, 'kuis');      // hari 1 beres (lama)
+  pr.tandai(2, 'sesi1');                              // hari 2 belum beres
+  pr.tandai(3, 'sesi1'); pr.tandai(3, 'kuis');       // hari 3 beres tetapi di atas batas
+  migrasiWajibBaru(pr, { jumlahHari: 3, batas: 2, wajibLama: lama, wajibBaru: baru });
+  assert.equal(pr.hariBeres(1, baru(1)), true);
+  assert.equal(pr.hariBeres(2, baru(2)), false);
+  assert.equal(pr.hariBeres(3, baru(3)), false);
+  assert.deepEqual(pr.selesaiLangkah(2), ['sesi1']);
 });
