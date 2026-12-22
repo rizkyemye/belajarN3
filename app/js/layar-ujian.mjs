@@ -1,5 +1,5 @@
 // Simulasi hari ujian: layar penuh. Jawaban tidak dikoreksi di tengah jalan; waktu per bagian berjalan mundur.
-import { ucapJepang } from './ucap.mjs';
+import { ucapSoal } from './suara-mp3.mjs';
 import { nilaiUjian, sisaDetik, NAMA_BAGIAN } from './ujian.mjs';
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -56,7 +56,7 @@ export async function mulaiUjian(root, { level, ujian, suara, salahkan = () => {
             <div class="opsi-daftar">${s.pilihan.map((p, j) => `<button class="opsi" type="button" data-i="${j}">${esc(p)}</button>`).join('')}</div></div>
             <div class="aksi2"><button class="tombol" id="lanjut-ujian" type="button" disabled>${i === b.paket.length - 1 ? 'Selesai bagian' : 'Lanjut'}</button></div>`;
           let pilih = null;
-          if (s.suara) { badan.querySelector('#putar').addEventListener('click', () => ucapJepang(s.suara)); ucapJepang(s.suara); }
+          if (s.suara) { badan.querySelector('#putar').addEventListener('click', () => ucapSoal(s)); ucapSoal(s); }
           const opsi = badan.querySelectorAll('.opsi'), lanjut = badan.querySelector('#lanjut-ujian');
           opsi.forEach((o) => o.addEventListener('click', () => {
             pilih = Number(o.dataset.i); suara.bunyi('klik');

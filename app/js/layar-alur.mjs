@@ -8,7 +8,7 @@ import { bagiSesi, antrianKartu, lulus, butuhBenar } from './sesi.mjs';
 import { kataUlang } from './ulang.mjs';
 import { wajibHari } from './layar-peta.mjs';
 import { pintuMasuk } from './progres.mjs';
-import { ucapJepang } from './ucap.mjs';
+import { ucapSoal } from './suara-mp3.mjs';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const TUTUP = Symbol('tutup');
@@ -98,7 +98,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
           <div class="tanya">${esc(s.tanya)}</div>${s.suara ? '<button class="tombol abu putar" id="putar" type="button">🔊 Putar kalimat</button>' : ''}
           <div class="opsi-daftar">${s.pilihan.map((p, j) => `<button class="opsi" type="button" data-i="${j}">${esc(p)}</button>`).join('')}</div></div>
         <div class="umpan" id="umpan" hidden></div>`;
-      if (s.suara) { badan.querySelector('#putar').addEventListener('click', () => ucapJepang(s.suara)); ucapJepang(s.suara); }
+      if (s.suara) { badan.querySelector('#putar').addEventListener('click', () => ucapSoal(s)); ucapSoal(s); }
       const pilih = await tahan(new Promise((r) => badan.querySelectorAll('.opsi').forEach((b) => b.addEventListener('click', () => r(Number(b.dataset.i)), { once: true }))));
       const betul = pilih === s.benar;
       badan.querySelectorAll('.opsi').forEach((b) => { b.disabled = true; });
