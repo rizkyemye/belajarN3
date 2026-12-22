@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { uraiKata, tipeTersedia, buatSoal, buatPaket, TIPE } from './soal.mjs';
+import { uraiKata, tipeTersedia, buatSoal, buatPaket, hariMulaiKanji, TIPE } from './soal.mjs';
 
 const acakBenih = (s = 7) => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
 const k = (front, back, extra = {}) => ({ front, back: back + '\n\n【Contoh Kalimat】\n例文です。\n(Ini contoh.)', jenis: 'kotoba', day: 1, ...extra });
@@ -98,4 +98,22 @@ test('buatPaket: jumlah lebih besar dari kata -> kata diulang, soal tetap valid'
 });
 test('buatPaket: kata semuanya mustahil dibuat soal -> berhenti, bukan menggantung', () => {
   assert.deepEqual(buatPaket([k('x', '')], 5, DAFTAR, acakBenih()), []);
+});
+
+test('buatPaket tanpaKanji: tidak ada soal tipe kanji, kata berkanji tetap dipertanyakan lewat kana', () => {
+  const paket = buatPaket(DAFTAR.slice(0, 8), 40, DAFTAR, acakBenih(3), [], { tanpaKanji: true });
+  assert.ok(paket.length >= 8);
+  for (const s of paket) assert.ok(['jp-id', 'id-jp'].includes(s.tipe), s.tipe);
+  assert.ok(paket.every((s) => !/[\u4e00-\u9fff]/.test(s.tanya) || s.tipe === 'jp-id'));
+});
+
+test('buatPaket tanpa opsi: tipe kanji tetap muncul (perilaku lama)', () => {
+  const paket = buatPaket(DAFTAR.slice(0, 8), 40, DAFTAR, acakBenih(3));
+  assert.ok(paket.some((s) => s.tipe.includes('kanji')));
+});
+
+test('hariMulaiKanji: N5 baru membuka soal kanji setelah kana (hari 8), tingkat lain dari awal', () => {
+  assert.equal(hariMulaiKanji('N5'), 8);
+  assert.equal(hariMulaiKanji('N4'), 1);
+  assert.equal(hariMulaiKanji('N3'), 1);
 });

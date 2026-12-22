@@ -12,7 +12,7 @@ const TUTUP = Symbol('tutup');
 const JUDUL = { tes: 'Tes kemarin', sesi1: 'Sesi pagi', sesi2: 'Sesi siang', sesi3: 'Sesi malam', bunpou: 'Bunpou', dokkai: 'Dokkai', kuis: 'Kuis harian', ulang: 'Ulang cerdas', dokkai: 'Dokkai' };
 
 /** Jalankan alur hari `hari`, mulai dari `dari` (opsional). Selesai ketika ditutup atau hari beres. */
-export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, suara, gerak, salah, latihan, acak = Math.random }) {
+export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, suara, gerak, salah, latihan, hariKanji = 1, acak = Math.random }) {
   const el = document.createElement('div');
   el.className = 'alur';
   el.setAttribute('role', 'dialog');
@@ -30,6 +30,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
 
   const wajib = latihan ? [] : wajibHari(data, hari);
   const sudah = () => progres.selesaiLangkah(hari);
+  const opsiSoal = { tanpaKanji: !latihan && hari < hariKanji };   // N5: soal kanji menunggu kana selesai
   const berikut = () => wajib.find((l) => !sudah().includes(l));
   const kolam = data.semua;
   const kataHari = latihan ? [] : data.hari(hari).kotoba;
@@ -113,7 +114,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
   }
 
   async function sesiKuis() {
-    const paket = buatPaket(kataHari, 10, kolam, acak, salah.daftar());
+    const paket = buatPaket(kataHari, 10, kolam, acak, salah.daftar(), opsiSoal);
     if (!paket.length) return { selesai: true };
     const h = await jalankanSoal(paket);
     badan.innerHTML = `<div class="hasil">${ollie(h.benar / h.total >= 0.7 ? 'party' : 'happy', 120)}<h1>Kuis selesai</h1><p class="skor">${h.benar} dari ${h.total} benar</p></div>
@@ -161,7 +162,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
 
   async function sesiUlang() {
     const { bahan } = kataUlang(data, hari, salah.daftar());
-    const paket = buatPaket(bahan, 20, kolam, acak, salah.daftar());
+    const paket = buatPaket(bahan, 20, kolam, acak, salah.daftar(), opsiSoal);
     if (!paket.length) return { selesai: true };
     const h = await jalankanSoal(paket);
     badan.innerHTML = `<div class="hasil">${ollie(h.benar / h.total >= 0.7 ? 'party' : 'happy', 120)}<h1>Ulang selesai</h1><p class="skor">${h.benar} dari ${h.total} benar</p><p class="redup">Kata yang salah akan muncul lagi di ulang berikutnya.</p></div>
@@ -174,7 +175,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
   async function sesiTes() {
     for (;;) {
       const bahan = kataTes(data, hari);
-      const paket = buatPaket(bahan, 20, kolam, acak, salah.daftar());
+      const paket = buatPaket(bahan, 20, kolam, acak, salah.daftar(), opsiSoal);
       if (!paket.length) return { selesai: true };
       const h = await jalankanSoal(paket);
       const ok = lulus(h.benar, h.total);

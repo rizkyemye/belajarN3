@@ -26,6 +26,10 @@ export function uraiKata(k) {
   return hasil;
 }
 
+/** Hari pertama soal bertipe kanji dibuka. N5 menunggu kana selesai dipelajari; tingkat lain langsung. */
+export const hariMulaiKanji = (level) => (level === 'N5' ? 8 : 1);
+const TIPE_KANJI = ['kanji-kana', 'arti-kanji', 'kanji-arti'];
+
 export function tipeTersedia(k) {
   const u = uraiKata(k);
   if (!u.arti) return [];
@@ -71,7 +75,7 @@ export function buatSoal(kata, tipe, kolam, acak = Math.random) {
  * `jumlah` soal dari `daftar`. Kata di `sering` (pernah salah) berpeluang 3x lebih besar.
  * Jenis soal dibagi merata. Kata baru diulang hanya bila `jumlah` melebihi banyak kata.
  */
-export function buatPaket(daftar, jumlah, kolam, acak = Math.random, sering = []) {
+export function buatPaket(daftar, jumlah, kolam, acak = Math.random, sering = [], { tanpaKanji = false } = {}) {
   if (!daftar.length) return [];
   const bobot = (k) => (sering.includes(uraiKata(k).front) ? 3 : 1);
   const hasil = [], pakai = {};
@@ -79,7 +83,7 @@ export function buatPaket(daftar, jumlah, kolam, acak = Math.random, sering = []
   while (hasil.length < jumlah && gagal <= daftar.length * 3) {
     if (!sisa.length) sisa = [...daftar].map((k) => ({ k, kunci: acak() / bobot(k) })).sort((a, b) => a.kunci - b.kunci).map((x) => x.k);
     const kata = sisa.shift();
-    const urut = kocok(tipeTersedia(kata), acak).sort((a, b) => (pakai[a] || 0) - (pakai[b] || 0));
+    const urut = kocok(tipeTersedia(kata).filter((t) => !(tanpaKanji && TIPE_KANJI.includes(t))), acak).sort((a, b) => (pakai[a] || 0) - (pakai[b] || 0));
     let soal = null;
     for (const t of urut) { soal = buatSoal(kata, t, kolam, acak); if (soal) { pakai[t] = (pakai[t] || 0) + 1; break; } }
     if (soal) hasil.push(soal); else gagal++;
