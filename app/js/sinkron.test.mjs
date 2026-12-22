@@ -173,3 +173,14 @@ test('srs: kosong tidak memuat kunci srs dan abaikan entri rusak', () => {
   assert.equal('srs' in gabung(kosong, kosong).hasil, false);
   assert.deepEqual(gabung({ ...kosong, srs: { x: 'rusak', 猫: { kotak: 1, jatuh: 3 } } }, kosong).hasil.srs, { 猫: { kotak: 1, jatuh: 3 } });
 });
+
+test('kanjiTulis: hari kanji yang sudah ditulis digabung (union), dikirim sebagai satu baris, dan dibaca kembali', () => {
+  const kosong = { mulai: null, hari: {}, salah: [], cek: [] };
+  const r = gabung({ ...kosong, kanjiTulis: [3, 1] }, { ...kosong, kanjiTulis: [2, 3] });
+  assert.deepEqual(r.hasil.kanjiTulis, [1, 2, 3]);
+  assert.equal(r.berubahLokal, true);
+  const baris = keBaris({ ...kosong, kanjiTulis: [2, 5] });
+  assert.deepEqual(baris, [{ kunci: 'kanji', nilai: [2, 5] }]);
+  assert.deepEqual(dariBaris(baris).kanjiTulis, [2, 5]);
+  assert.equal('kanjiTulis' in gabung(kosong, kosong).hasil, false);
+});

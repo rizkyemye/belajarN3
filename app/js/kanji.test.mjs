@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { kanjiPerHari, rincianKanji, daftarTulis, paketBacaan } from './kanji.mjs';
+import { kanjiPerHari, rincianKanji, daftarTulis, paketBacaan, paketKanjiHari } from './kanji.mjs';
 
 const harian = { N5: { hari: { 2: ['茶', '酒'], 1: ['川', '中'] } }, N4: { hari: {} } };
 
@@ -60,4 +60,13 @@ test('paketBacaan: kanji tanpa kunyomi tidak ditanyai kunyomi; kanji tak dikenal
 
 test('paketBacaan: pengecoh kurang dari 3 -> soal itu dilewati, bukan soal rusak', () => {
   assert.deepEqual(paketBacaan(['中'], infoBac, ['中', '水'], 5, benih()), []);
+});
+
+test('paketKanjiHari: kanji hari itu; N5 menunda sampai mulaiHari; hari tanpa daftar -> []', () => {
+  const kb = { harian: { N5: { hari: { 1: ['中', '主', '水', '火', '山'], 2: ['円'] } } }, contoh: Object.fromEntries(Object.values(BAC).map((v) => [v.k, { on: v.on, kun: v.kun, artiKata: '', kata: v.kata }])), kanji: {} };
+  const p = paketKanjiHari(kb, 'N5', 8, 8, 10, benih());
+  assert.ok(p.length >= 6 && p.every((s) => '中主水火山'.includes(s.tanya)));
+  assert.deepEqual(paketKanjiHari(kb, 'N5', 7, 8), []);
+  assert.deepEqual(paketKanjiHari(kb, 'N5', 30, 8), []);
+  assert.deepEqual(paketKanjiHari(null, 'N5', 8, 8), []);
 });

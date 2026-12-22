@@ -37,6 +37,8 @@ export function gabung(lokal, jauh) {
   if (ujian.length) hasil.ujian = ujian;
   const srs = gabungSrs(lokal.srs, jauh.srs);        // jadwal ulang berjarak kata salah; hanya ada bila terisi
   if (Object.keys(srs).length) hasil.srs = srs;
+  const kanjiTulis = [...new Set([...(lokal.kanjiTulis || []), ...(jauh.kanjiTulis || [])])].sort((x, y) => x - y);   // hari kanji yang sudah ditulis semua
+  if (kanjiTulis.length) hasil.kanjiTulis = kanjiTulis;
   const beda = (a, b) => JSON.stringify(norm(a)) !== JSON.stringify(norm(b));
   return { hasil, berubahLokal: beda(hasil, lokal), perluDorong: beda(hasil, jauh) };
 }
@@ -49,6 +51,7 @@ const norm = (s) => ({
   kana: Object.fromEntries(Object.keys(s.kana || {}).sort().map((n) => [n, [...s.kana[n]].sort()])),
   ujian: gabungUjian(s.ujian, []),
   srs: gabungSrs(s.srs, {}),
+  kanjiTulis: [...new Set(s.kanjiTulis || [])].sort((x, y) => x - y),
 });
 
 /** Keadaan -> baris tabel (tanpa user_id/level). Hari tanpa langkah dan daftar kosong tidak dikirim. */
@@ -61,6 +64,7 @@ export function keBaris(s) {
   for (const n of Object.keys(s.kana || {})) if (Array.isArray(s.kana[n]) && s.kana[n].length) baris.push({ kunci: 'kana:' + n, nilai: s.kana[n] });
   if ((s.ujian || []).length) baris.push({ kunci: 'ujian', nilai: s.ujian });
   if (Object.keys(gabungSrs(s.srs, {})).length) baris.push({ kunci: 'srs', nilai: gabungSrs(s.srs, {}) });
+  if ((s.kanjiTulis || []).length) baris.push({ kunci: 'kanji', nilai: s.kanjiTulis });
   return baris;
 }
 
@@ -71,6 +75,7 @@ export function dariBaris(baris) {
     else if (kunci === 'salah' && Array.isArray(nilai)) s.salah = nilai;
     else if (kunci === 'cek' && Array.isArray(nilai)) s.cek = nilai;
     else if (kunci === 'ujian' && Array.isArray(nilai)) s.ujian = nilai;
+    else if (kunci === 'kanji' && Array.isArray(nilai)) s.kanjiTulis = nilai;
     else if (kunci === 'srs' && nilai && typeof nilai === 'object' && !Array.isArray(nilai)) s.srs = nilai;
     else if (/^hari:\d+$/.test(kunci) && Array.isArray(nilai)) s.hari[kunci.slice(5)] = nilai;
     else if (/^kana:\d+$/.test(kunci) && Array.isArray(nilai)) (s.kana ||= {})[kunci.slice(5)] = nilai;

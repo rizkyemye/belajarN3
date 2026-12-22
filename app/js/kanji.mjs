@@ -66,3 +66,16 @@ export function paketBacaan(huruf, info, kolam, jumlah, acak = Math.random) {
   }
   return hasil;
 }
+
+/**
+ * Kuis bacaan untuk langkah tambahan di alur harian. Kanji hari ke-N mengikuti hari Peta;
+ * N5 baru mulai setelah kana selesai (hari 8 = daftar kanji hari 1). `kb` = {harian, contoh, kanji}.
+ */
+export function paketKanjiHari(kb, level, hari, mulaiHari = 1, jumlah = 10, acak = Math.random) {
+  const idx = hari - mulaiHari + 1;
+  if (!kb || idx < 1) return [];
+  const semua = kanjiPerHari(kb.harian, level);
+  const h = semua.find((x) => x.hari === idx);
+  if (!h) return [];
+  return paketBacaan(h.huruf, (k) => rincianKanji(k, kb.contoh, kb.kanji), semua.flatMap((x) => x.huruf), jumlah, acak);
+}
