@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { kanjiPerHari, rincianKanji, daftarTulis } from './kanji.mjs';
+import { kanjiPerHari, rincianKanji, daftarTulis, paketBacaan } from './kanji.mjs';
 
 const harian = { N5: { hari: { 2: ['茶', '酒'], 1: ['川', '中'] } }, N4: { hari: {} } };
 
@@ -29,4 +29,35 @@ test('daftarTulis hanya memuat kanji yang punya data goresan', () => {
   const info = (k) => ({ k, arti: 'a-' + k });
   const d = daftarTulis(['中', '龍'], svg, info);
   assert.equal(d.length, 1); assert.equal(d[0].k, '中'); assert.deepEqual(d[0].s, ['M0,0']); assert.match(d[0].r, /中/);
+});
+
+const BAC = {
+  中: { k: '中', on: 'チュウ', kun: 'なか・うち', kata: [{ w: '中学校', a: 'ちゅうがっこう - SMP' }] },
+  主: { k: '主', on: 'シュ・ス', kun: 'ぬし・おも', kata: [] },
+  水: { k: '水', on: 'スイ', kun: 'みず', kata: [] },
+  火: { k: '火', on: 'カ', kun: 'ひ', kata: [] },
+  山: { k: '山', on: 'サン', kun: 'やま', kata: [] },
+  円: { k: '円', on: 'エン', kun: '-', kata: [] },
+};
+const infoBac = (k) => BAC[k] || null;
+const benih = (s = 5) => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+
+test('paketBacaan: soal onyomi dan kunyomi, jawaban benar ada di pilihan, 4 pilihan unik', () => {
+  const paket = paketBacaan(['中', '主', '水', '火', '山'], infoBac, ['中', '主', '水', '火', '山', '円'], 10, benih());
+  assert.ok(paket.length >= 8);
+  assert.ok(paket.some((s) => s.tipe === 'on') && paket.some((s) => s.tipe === 'kun'));
+  for (const s of paket) {
+    assert.equal(s.pilihan.length, 4); assert.equal(new Set(s.pilihan).size, 4);
+    const i = BAC[s.tanya]; assert.equal(s.pilihan[s.benar], s.tipe === 'on' ? i.on : i.kun);
+    assert.match(s.label, s.tipe === 'on' ? /On/ : /Kun/);
+  }
+});
+
+test('paketBacaan: kanji tanpa kunyomi tidak ditanyai kunyomi; kanji tak dikenal dilewati', () => {
+  const paket = paketBacaan(['円', '龍'], infoBac, Object.keys(BAC), 10, benih());
+  assert.ok(paket.every((s) => s.tanya === '円' && s.tipe === 'on'));
+});
+
+test('paketBacaan: pengecoh kurang dari 3 -> soal itu dilewati, bukan soal rusak', () => {
+  assert.deepEqual(paketBacaan(['中'], infoBac, ['中', '水'], 5, benih()), []);
 });
