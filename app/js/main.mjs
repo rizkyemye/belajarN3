@@ -74,7 +74,8 @@ let sink = null, statusSinkron = 'lokal';          // lokal | ok | gagal
 const bacaJson = (k, awal) => { try { const v = JSON.parse(baca(k)); return v == null ? awal : v; } catch (e) { return awal; } };
 /** Daftar jadwal ulang berisi kata dan juga soal bunpou/kanji (kunci bp:/kj:); hitungan 'kata' hanya kata. */
 const soalKata = (daftar) => daftar.filter((k) => !/^(bp|kj|kl):/.test(k));
-const keadaanLokal = () => ({ mulai: baca(kunci('app_mulai_v2')), hari: bacaJson(kunci('app_progres_v2'), {}), salah: bacaJson(kunci('app_salah_v2'), []), cek: bacaJson(kunci('app_cek_v2'), []), kana: bacaJson(kunci('app_kana_v2'), {}), ujian: bacaJson(kunci('app_ujian_v2'), []), srs: bacaJson(kunci('app_srs_v2'), {}), kanjiTulis: bacaJson(kunci('app_kanji_v2'), []), stat: bacaJson(kunci('app_stat_v2'), {}) });
+const liburHari = () => Math.max(0, parseInt(baca(kunci('app_libur_v2')) || '0', 10) || 0);
+const keadaanLokal = () => ({ mulai: baca(kunci('app_mulai_v2')), hari: bacaJson(kunci('app_progres_v2'), {}), salah: bacaJson(kunci('app_salah_v2'), []), cek: bacaJson(kunci('app_cek_v2'), []), kana: bacaJson(kunci('app_kana_v2'), {}), ujian: bacaJson(kunci('app_ujian_v2'), []), srs: bacaJson(kunci('app_srs_v2'), {}), kanjiTulis: bacaJson(kunci('app_kanji_v2'), []), stat: bacaJson(kunci('app_stat_v2'), {}), libur: liburHari() });
 const simpanKeadaan = (st) => {
   if (st.mulai) { mulai = st.mulai; tulis(kunci('app_mulai_v2'), st.mulai); }
   tulis(kunci('app_progres_v2'), JSON.stringify(st.hari));
@@ -84,6 +85,7 @@ const simpanKeadaan = (st) => {
   if (st.ujian) tulis(kunci('app_ujian_v2'), JSON.stringify(st.ujian));
   if (st.srs) tulis(kunci('app_srs_v2'), JSON.stringify(st.srs));
   if (st.kanjiTulis) tulis(kunci('app_kanji_v2'), JSON.stringify(st.kanjiTulis));
+  if (st.libur > liburHari()) tulis(kunci('app_libur_v2'), String(st.libur));
   if (st.stat) tulis(kunci('app_stat_v2'), JSON.stringify(gabungStat(bacaJson(kunci('app_stat_v2'), {}), st.stat)));
   migrasiWajib();   // hari lama dari perangkat lain ikut dianggap beres
 };
@@ -227,7 +229,7 @@ function render() {
   const isi = rangka(layar === 'kana' || layar === 'kanji' || layar === 'bicara' ? 'belajar' : NAV.some(([h]) => h === layar) ? layar : 'peta');
   if (layar === 'kana') return tampilKana(isi);
   if (layar === 'kanji') return tampilKanji(isi);
-  const hariBuka = Math.max(0, Math.min(data.jumlahHari, nomorHari(mulai, hariEfektifTeks())));
+  const hariBuka = Math.max(0, Math.min(data.jumlahHari, Math.max(1, nomorHari(mulai, hariEfektifTeks()) - liburHari())));
   if (layar === 'bicara') return tampilBicara(isi, hariBuka);
   if (layar === 'belajar') {
     const kanaSelesai = level === 'N5' && kanaData ? idSelesai(kanaData.pelajaran, progresKana).length : 0;
@@ -256,7 +258,7 @@ function render() {
       mulaiUjian: async () => {
         suara.bukaKunci();
         const dd = await muatDialog();
-        const hasilUjian = await mulaiUjian(app, { level, ujian: susunUjian(data, level, hariBuka, Math.random, { dengar: bisaUcap(), dialog: paketDialog(dd[level], DIALOG_UJIAN[level]), cepat: data.tanggapCepat, bunpouSoal: data.bunpouSoal }), suara, salahkan: (k) => salah.tambah(k) });
+        const hasilUjian = await mulaiUjian(app, { level, ujian: susunUjian(data, level, hariBuka, Math.random, { dengar: bisaUcap(), dialog: paketDialog(dd[level], DIALOG_UJIAN[level]), cepat: data.tanggapCepat, bunpouSoal: data.bunpouSoal, panjang: data.bacaanPanjang }), suara, salahkan: (k) => salah.tambah(k) });
         if (hasilUjian) tulis(kunci('app_ujian_v2'), JSON.stringify([...bacaJson(kunci('app_ujian_v2'), []), { tgl: Date.now(), lulus: hasilUjian.lulus }].slice(-50)));
         dorongKeAkun(); render();
       },
@@ -264,6 +266,7 @@ function render() {
         const kotoba = (n) => data.hari(n).kotoba;
         if (jenis === 'salah') { const t = salah.daftarTempo(); const s = new Set(t.length ? t : salah.daftar()); return data.semua.filter((k) => s.has(k.front)); }
         if (jenis === 'hari') return kotoba(h);
+        if (jenis === 'lama') return Array.from({ length: Math.max(0, hariBuka - 7) }, (_, i) => kotoba(i + 1)).flat();   // lebih dari seminggu lalu
         return Array.from({ length: hariBuka }, (_, i) => kotoba(i + 1)).flat();
       },
       mulaiLatihan: async (latihan) => {
@@ -313,8 +316,9 @@ function render() {
   const [y, m, d] = efektif.split('-').map(Number);
   const sekarang = new Date(y, m - 1, d);
   const ujian = ujianBerikut(sekarang);
-  const hariIni = nomorHari(mulai, efektif);
+  const hariIni = Math.max(1, nomorHari(mulai, efektif) - liburHari());
   const ctx = {
+    geserJadwal: (n) => { tulis(kunci('app_libur_v2'), String(liburHari() + n)); dorongKeAkun(); render(); },
     level, data, progres, hariIni, ujian, suara, gerak: bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() }),
     hariUjianKe: hariIni + selisihHari(sekarang, ujian),
     mulai: async (h, dari) => {
@@ -368,6 +372,7 @@ async function mulaiApp() {
   data.catatStat = (tipe, betul) => { const lama = bacaJson(kunci('app_stat_v2'), {}); const baru = catatStat(lama, tipe, betul); if (baru !== lama) tulis(kunci('app_stat_v2'), JSON.stringify(baru)); };
   // Bank soal bunpou (bintang + lengkapi): tambahan, jadi gagal memuat tidak menghalangi peta.
   try { const r = await fetch('../aset/v2/bunpou-soal.json'); if (r.ok) data.bunpouSoal = (await r.json())[level] || null; } catch (e) { data.bunpouSoal = null; }
+  try { const r = await fetch('../aset/v2/bacaan-panjang.json'); if (r.ok) data.bacaanPanjang = (await r.json())[level] || []; } catch (e) { data.bacaanPanjang = []; }
   try { const r = await fetch('../aset/v2/tanggap-cepat.json'); if (r.ok) data.tanggapCepat = (await r.json())[level] || []; } catch (e) { data.tanggapCepat = []; }
   // Data kanji untuk kuis bacaan harian: ikut menentukan langkah wajib, jadi dimuat sebelum Peta digambar (gagal = langkah kanji dilewati).
   try {

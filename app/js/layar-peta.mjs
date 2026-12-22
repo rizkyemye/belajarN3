@@ -1,5 +1,5 @@
 // Layar Peta: kartu hitung mundur + jalur node + Ollie + tombol "Lanjut hari ini".
-import { hitungPeta, tataLetak, runtun } from './peta.mjs';
+import { hitungPeta, tataLetak, runtun, hariGeser } from './peta.mjs';
 import { langkahWajib } from './progres.mjs';
 import { jumlahTersedia } from './bunpou-soal.mjs';
 import { adaKanjiHari } from './kanji.mjs';
@@ -40,6 +40,7 @@ export function renderPeta(el, k) {
   const langkahHariIni = wajibHari(data, hariIni);
   const sisaLangkah = langkahHariIni.filter((l) => !progres.selesaiLangkah(hariIni).includes(l)).length;
   const tertinggal = p.node.filter((n) => n.status === 'tertinggal' && n.fase === 'materi');
+  const geser = k.geserJadwal && hariIni <= data.jumlahHari ? hariGeser(hariIni, tertinggal.length ? tertinggal[0].hari : null) : 0;
   let ekspresi = 'cheer', ucapan = `Ayo, tinggal ${sisaLangkah} langkah lagi!`;
   if (hariIni > data.jumlahHari) { ekspresi = 'happy'; ucapan = 'Fase ulang: jaga ingatanmu!'; }
   else if (sisaLangkah === 0) { ekspresi = 'party'; ucapan = 'Hari ini beres!'; }
@@ -89,6 +90,7 @@ export function renderPeta(el, k) {
       <div class="ollie"><div class="gelembung">${ucapan}</div>${maskot(ekspresi, 64)}</div>
     </div>
     <div class="aksi"><button class="tombol" id="lanjut" type="button">Lanjut hari ini</button>
+      ${geser ? `<button class="tombol abu" id="geser" type="button">Tertinggal ${geser} hari? Mulai lagi dari Hari ${hariIni - geser}</button>` : ''}
       <div class="redup" style="text-align:center">Hari ${hariIni} · ${sisaLangkah} langkah tersisa</div></div>
     <aside class="panel" id="panel" aria-live="polite"></aside>`;
   el.classList.add('peta-layar');
@@ -128,6 +130,8 @@ export function renderPeta(el, k) {
     klik(Number(b.dataset.hari), b);
   }));
   el.querySelector('#lanjut').addEventListener('click', () => { k.suara.bunyi('klik'); k.mulai(hariIni); });
+  const tombolGeser = el.querySelector('#geser');
+  if (tombolGeser) tombolGeser.addEventListener('click', () => { if (window.confirm(`Geser jadwal ${geser} hari? Hari ini jadi Hari ${hariIni - geser}. Progres tidak hilang.`)) k.geserJadwal(geser); });
 }
 
 function efek(node) {

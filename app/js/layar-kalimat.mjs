@@ -1,8 +1,10 @@
 // Latihan menulis kalimat: layar penuh. Lihat arti, ketik kalimat Jepang, lalu bandingkan dengan jawaban contoh.
-import { nilaiKalimat } from './kalimat.mjs';
+import { nilaiKalimat, bedaKalimat } from './kalimat.mjs';
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const TUTUP = Symbol('tutup');
+const potong = (seg) => seg.map((p) => (p.x ? `<mark>${esc(p.t)}</mark>` : esc(p.t))).join('');
+const tandaBeda = (jawab, kalimat) => { if (!String(jawab).trim()) return ''; const b = bedaKalimat(jawab, kalimat); return `<small class="beda">Jawabanmu: ${potong(b.jawab)}<br>Contoh: ${potong(b.contoh)}</small>`; };
 
 /** `paket` dari paketKalimat. `salahkan(kunci)`/`benarkan(kunci)` memperbarui jadwal ulang; `catat(betul)` mencatat statistik. */
 export async function mulaiKalimat(root, { paket, suara, salahkan = () => {}, benarkan = () => {}, catat = () => {} }) {
@@ -35,7 +37,7 @@ export async function mulaiKalimat(root, { paket, suara, salahkan = () => {}, be
       const um = badan.querySelector('#umpan');
       um.hidden = false;
       um.className = 'umpan ' + (nilai === 'benar' ? 'ok' : 'gagal');
-      um.innerHTML = `<div class="umpan-isi"><div><b>${nilai === 'benar' ? 'Benar!' : nilai === 'hampir' ? 'Hampir benar' : 'Belum tepat'}</b><small>Contoh jawaban: ${esc(s.kalimat)}</small></div></div>`;
+      um.innerHTML = `<div class="umpan-isi"><div><b>${nilai === 'benar' ? 'Benar!' : nilai === 'hampir' ? 'Hampir benar' : 'Belum tepat'}</b><small>Contoh jawaban: ${esc(s.kalimat)}</small>${nilai === 'benar' ? '' : tandaBeda(isi.value, s.kalimat)}</div></div>`;
       badan.querySelector('.aksi2').innerHTML = nilai === 'benar' ? '<button class="tombol" id="kl-lanjut" type="button">Lanjut</button>'
         : '<button class="tombol abu" id="kl-juga" type="button">Jawabanku juga benar</button><button class="tombol" id="kl-lanjut" type="button">Lanjut</button>';
       suara.bunyi(nilai === 'benar' ? 'benar' : 'salah');

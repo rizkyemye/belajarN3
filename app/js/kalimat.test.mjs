@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { paketKalimat, normalisasi, nilaiKalimat } from './kalimat.mjs';
+import { paketKalimat, normalisasi, nilaiKalimat, bedaKalimat } from './kalimat.mjs';
 
 const benih = (s = 7) => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
 const bank = {
@@ -30,4 +30,14 @@ test('nilaiKalimat: benar bila sama, hampir bila mirip >= 80%, selain itu salah,
   assert.equal(nilaiKalimat('これは私の友だちが持っている本てす。', 'これは私の友だちが持っている本です。'), 'hampir');
   assert.equal(nilaiKalimat('学生', '私は学生です。'), 'salah');
   assert.equal(nilaiKalimat('  ', '私は学生です。'), 'salah');
+});
+
+test('bedaKalimat: tandai huruf yang berbeda di jawaban dan di contoh (LCS), kalimat sama -> tanpa tanda', () => {
+  const b = bedaKalimat('私は学生てす', '私は学生です。');
+  assert.deepEqual(b.jawab.filter((s) => s.x).map((s) => s.t), ['て']);
+  assert.deepEqual(b.contoh.filter((s) => s.x).map((s) => s.t), ['で']);
+  assert.equal(b.jawab.map((s) => s.t).join(''), '私は学生てす');
+  assert.equal(b.contoh.map((s) => s.t).join(''), '私は学生です。');
+  assert.ok(bedaKalimat('私は学生です。', '私は学生です。').jawab.every((s) => !s.x));
+  assert.deepEqual(bedaKalimat('', 'あい').contoh.filter((s) => s.x).map((s) => s.t), ['あい']);
 });

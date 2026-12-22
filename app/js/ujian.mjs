@@ -64,7 +64,7 @@ export function paketCepat(daftar, jumlah, acak = Math.random) {
   });
 }
 
-export function susunUjian(data, level, hariBuka, acak = Math.random, { dengar = false, dialog = [], cepat = [], bunpouSoal = null } = {}) {
+export function susunUjian(data, level, hariBuka, acak = Math.random, { dengar = false, dialog = [], cepat = [], bunpouSoal = null, panjang = [] } = {}) {
   const t = TABEL[level] || TABEL.N3;
   const hari = Array.from({ length: Math.max(0, hariBuka) }, (_, i) => i + 1);
   const kotoba = hari.flatMap((n) => data.hari(n).kotoba);
@@ -72,7 +72,8 @@ export function susunUjian(data, level, hariBuka, acak = Math.random, { dengar =
   const goi = buatPaket(kotoba, t.goi, data.semua, acak);
   const bank = paketBunpou(bunpouSoal, hariBuka, { lengkapi: Math.ceil(t.bunpou / 4), bintang: Math.ceil(t.bunpou / 4) }, acak).slice(0, Math.floor(t.bunpou / 2));   // gaya JLPT asli: lengkapi + bintang
   const bp = [...bank, ...kocok(bunpou, acak).map((b, i) => (i % 2 ? soalBunpou(b, bunpou, acak) : soalIsian(b, bunpou, acak) || soalBunpou(b, bunpou, acak))).filter(Boolean)].slice(0, t.bunpou);
-  const bacaan = kocok(hari.map((n) => data.dokkai(n)).filter(Boolean), acak).slice(0, t.bacaan);
+  const panjangPilih = kocok(panjang || [], acak).slice(0, 1);   // satu bacaan panjang menggantikan satu bacaan biasa
+  const bacaan = [...kocok(hari.map((n) => data.dokkai(n)).filter(Boolean), acak).slice(0, t.bacaan - panjangPilih.length), ...panjangPilih];
   const dok = bacaan.flatMap((e) => e.soal.map((q) => {
     const urut = kocok([0, 1, 2, 3], acak);
     return { tipe: 'dokkai', label: 'Soal bacaan', bacaan: { judul: e.judul, teks: e.teks }, tanya: q.tanya, pilihan: urut.map((i) => q.pilihan[i]), benar: urut.indexOf(q.benar), kunci: '', contoh: q.jelas || '', contohArti: '' };

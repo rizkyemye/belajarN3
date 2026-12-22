@@ -17,6 +17,7 @@ export function renderLatihan(el, { sampai, jumlahSalah, jumlahSalahSemua = juml
   el.innerHTML = `<div class="kepala"><h1>Latihan</h1></div><div class="daftar">
     ${kartu('lat-acak', 'Kuis acak', sampai < 1 ? 'Selesaikan sesi Hari 1 dulu' : `20 soal dari semua kata Hari 1–${sampai}`, sampai < 1)}
     ${kartu('lat-salah', 'Kata yang sering salah', jumlahSalah ? `${jumlahSalah} kata menunggu diulang` : jumlahSalahSemua ? `${jumlahSalahSemua} kata terjadwal, belum jatuh tempo (boleh diulang lebih awal)` : 'Belum ada kata yang salah. Bagus!', !jumlahSalahSemua)}
+    ${kartu('lat-lama', 'Ulang kata lama', sampai < 8 ? 'Terbuka setelah Hari 8' : `20 kata dari Hari 1–${sampai - 7} yang mulai terlupa`, sampai < 8)}
     ${kartu('lat-dengar', 'Latihan mendengar', sampai < 1 ? 'Selesaikan sesi Hari 1 dulu' : mulaiDengar ? 'Dengarkan kalimat, pilih artinya (10 soal)' : 'Suara tidak didukung di peramban ini', sampai < 1 || !mulaiDengar)}
     ${kartu('lat-kalimat', 'Tulis kalimat', !mulaiKalimat ? 'Bank kalimat belum dimuat' : sampai < 1 ? 'Selesaikan sesi Hari 1 dulu' : 'Lihat artinya, ketik kalimat Jepangnya (8 soal)', sampai < 1 || !mulaiKalimat)}
     ${kartu('lat-ujian', 'Simulasi ujian ' + level, sampai < 3 ? 'Terbuka setelah Hari 3' : 'Kosakata, tata bahasa, dan bacaan dengan batas waktu', sampai < 3 || !mulaiUjian)}
@@ -27,6 +28,7 @@ export function renderLatihan(el, { sampai, jumlahSalah, jumlahSalahSemua = juml
   el.querySelector('#lat-dengar').addEventListener('click', () => { if (mulaiDengar) mulaiDengar(); });
   el.querySelector('#lat-kalimat').addEventListener('click', () => { if (mulaiKalimat) mulaiKalimat(); });
   el.querySelector('#lat-ujian').addEventListener('click', () => { if (mulaiUjian) mulaiUjian(); });
+  el.querySelector('#lat-lama').addEventListener('click', () => jalan('Ulang kata lama', bahan('lama'), 20));
   el.querySelector('#lat-acak').addEventListener('click', () => jalan('Kuis acak', bahan('acak'), 20));
   el.querySelector('#lat-salah').addEventListener('click', () => jalan('Kata yang sering salah', bahan('salah'), 20));
   el.querySelector('#lat-mulai-hari').addEventListener('click', () => jalan('Kuis per hari', bahan('hari', Number(el.querySelector('#lat-hari').value)), 10));

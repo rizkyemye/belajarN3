@@ -600,7 +600,7 @@ for (const tanpaAuth of [false, true]) {
 {
   const { page, ctx, galat } = await buka('N5', { hash: '#kanji' });
   await page.waitForSelector('.kj');
-  cek('Kanji: 17 hari untuk N5', (await page.$$('.kj-hari')).length === 17);
+  cek('Kanji: 20 hari untuk N5', (await page.$$('.kj-hari')).length === 20);
   cek('Kanji: hari 1 berisi 10 kanji', (await page.$$('.kj-hari:first-child .kj')).length === 10);
   await page.click('#kj-kuis-campur');
   await page.waitForSelector('.soal');
@@ -611,7 +611,7 @@ for (const tanpaAuth of [false, true]) {
   }
   cek('Kuis bacaan kanji: 15 soal, semua benar, hasil tampil', /15 dari 15 benar/.test(await page.textContent('.alur')));
   await page.click('#selesai-latihan');
-  cek('Kuis bacaan kanji: kembali ke daftar kanji', (await page.$$('.kj-hari')).length === 17);
+  cek('Kuis bacaan kanji: kembali ke daftar kanji', (await page.$$('.kj-hari')).length === 20);
   cek('Kanji: belum ada tanda sebelum hari ditulis semua', (await page.$$('.kj-tanda')).length === 0);
   await page.evaluate(() => localStorage.setItem('app_kanji_v2:tes:N5', '[1,3]'));
   await page.reload(); await page.waitForSelector('.kj');
@@ -823,12 +823,14 @@ for (const tanpaAuth of [false, true]) {
   const { page, ctx, galat } = await buka('N5', { mulaiHariLalu: 40, hash: '#latihan' });
   await page.waitForSelector('#lat-kalimat');
   cek('Latihan: kartu "Tulis kalimat" aktif', !(await page.isDisabled('#lat-kalimat')));
+  cek('Latihan: kartu "Ulang kata lama" aktif setelah Hari 8', !(await page.isDisabled('#lat-lama')));
   const bank = await page.evaluate(async () => (await (await fetch('../aset/v2/bunpou-soal.json')).json()).N5);
   const jawabanDari = (arti) => { const a = bank.lengkapi.find((x) => x.t === arti); if (a) return a.k.replace('＿', a.p[0]); const b = bank.bintang.find((x) => x.t === arti); return b.pre + b.c.join('') + b.post; };
   await page.click('#lat-kalimat');
   await page.waitForSelector('#kl-isi');
   await page.fill('#kl-isi', 'x'); await page.click('#kl-periksa');
   cek('Menulis kalimat: jawaban salah -> contoh jawaban + tombol "Jawabanku juga benar"', (await page.$('.umpan.gagal')) !== null && (await page.$('#kl-juga')) !== null);
+  cek('Menulis kalimat: bagian yang beda ditandai', (await page.$$('.umpan .beda mark')).length >= 1);
   await page.click('#kl-lanjut');
   let n = 1;
   while (await page.$('#kl-isi')) {
@@ -847,6 +849,21 @@ for (const tanpaAuth of [false, true]) {
   cek('Profil: kartu akurasi per kemampuan menampilkan baris Menulis kalimat', /Menulis kalimat/.test(await page.textContent('#kemampuan')) && (await page.$$('#kemampuan .kmp')).length >= 1, await page.textContent('#kemampuan'));
   cek('Profil: "kata perlu diulang" tidak menghitung kalimat/soal bunpou', (await page.textContent('#statistik .statistik div:nth-child(3) b')) === '0', await page.textContent('#statistik .statistik'));
   cek('Tanpa galat skrip (menulis kalimat)', galat.length === 0, galat.join(' | '));
+  await ctx.close();
+}
+
+// --- Geser jadwal bila tertinggal >= 3 hari
+{
+  const { page, ctx, galat } = await buka('N3', { mulaiHariLalu: 9 });
+  await page.waitForSelector('.node');
+  page.on('dialog', (d) => d.accept());
+  cek('Geser jadwal: tombol muncul saat tertinggal >= 3 hari', (await page.$('#geser')) !== null, await page.textContent('.aksi'));
+  await page.click('#geser');
+  await page.waitForFunction(() => /Hari 1 ·/.test(document.querySelector('.aksi').textContent), null, { timeout: 4000 }).catch(() => {});
+  const libur = await page.evaluate(() => localStorage.getItem('app_libur_v2:tes:N3'));
+  cek('Geser jadwal: hari ini kembali ke hari pertama yang belum beres, tersimpan sebagai libur', /Hari 1 ·/.test(await page.textContent('.aksi')) && Number(libur) >= 3, libur + ' ' + await page.textContent('.aksi'));
+  cek('Geser jadwal: tombol hilang setelah digeser', (await page.$('#geser')) === null);
+  cek('Tanpa galat skrip (geser jadwal)', galat.length === 0, galat.join(' | '));
   await ctx.close();
 }
 
