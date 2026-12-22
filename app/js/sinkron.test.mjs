@@ -194,3 +194,13 @@ test('stat: akurasi per kemampuan digabung (angka terbesar), dikirim sebagai sat
   assert.deepEqual(dariBaris(baris).stat, { kanji: { b: 2, t: 3 } });
   assert.equal('stat' in gabung(kosong, kosong).hasil, false);
 });
+
+test('libur: jumlah hari yang digeser digabung (angka terbesar), dikirim sebagai satu baris, dan dibaca kembali', () => {
+  const kosong = { mulai: null, hari: {}, salah: [], cek: [] };
+  assert.equal(gabung({ ...kosong, libur: 2 }, { ...kosong, libur: 5 }).hasil.libur, 5);
+  assert.equal('libur' in gabung(kosong, kosong).hasil, false);
+  const baris = keBaris({ ...kosong, libur: 3 });
+  assert.equal(baris.find((x) => x.kunci === 'libur').nilai, 3);
+  assert.equal(dariBaris(baris).libur, 3);
+  assert.equal(keBaris({ ...kosong, libur: 0 }).some((x) => x.kunci === 'libur'), false);
+});

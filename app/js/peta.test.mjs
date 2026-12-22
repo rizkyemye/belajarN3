@@ -86,3 +86,11 @@ test('tataLetak: baris berjarak tetap dan simpangan membesar mengikuti lebar', (
   const sim = (p, l) => Math.max(...p.map((x) => Math.abs(x.cx - l / 2)));
   assert.ok(sim(b, 430) > sim(a, 320));
 });
+
+import { hariGeser } from './peta.mjs';
+test('hariGeser: jumlah hari yang digeser agar hari ini = hari pertama yang belum beres; nol bila tertinggal kurang dari 3 hari', () => {
+  assert.equal(hariGeser(20, 12), 8);
+  assert.equal(hariGeser(20, 18), 0);
+  assert.equal(hariGeser(20, 20), 0);
+  assert.equal(hariGeser(20, null), 0);
+});

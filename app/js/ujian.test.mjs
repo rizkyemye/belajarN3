@@ -114,3 +114,13 @@ test('susunUjian: bagian tata bahasa memakai soal lengkapi/bintang dari bank bil
   assert.ok(bp.some((s) => s.tipe === 'lengkapi') && bp.some((s) => s.tipe === 'bintang'));
   assert.ok(bp.length <= 18);
 });
+
+test('susunUjian: bacaan panjang menggantikan satu bacaan biasa, jumlah soal bacaan tidak melebihi bagian', () => {
+  const d = dataPalsu(20);
+  const panjang = [{ judul: 'Panjang', teks: 'あ'.repeat(200), soal: [1, 2, 3].map((i) => ({ tanya: 'q' + i, pilihan: ['a', 'b', 'c', 'd'], benar: 0, jelas: 'j' })) }];
+  const u = susunUjian(d, 'N3', 20, Math.random, { panjang });
+  const dok = u.bagian[2].paket;
+  assert.ok(dok.some((s) => s.bacaan.judul === 'Panjang'));
+  assert.ok(dok.length <= 12);
+  assert.equal(susunUjian(d, 'N3', 20, Math.random, {}).bagian[2].paket.some((s) => s.bacaan.judul === 'Panjang'), false);
+});

@@ -30,3 +30,18 @@ export function nilaiKalimat(jawab, kalimat) {
   if (a === b) return 'benar';
   return 1 - jarak(a, b) / Math.max(a.length, b.length) >= 0.8 ? 'hampir' : 'salah';
 }
+
+/** Beda huruf per huruf (LCS) antara jawaban dan contoh: kembalian {jawab, contoh}, tiap bagian {t, x} dengan x = berbeda. Murni. */
+export function bedaKalimat(jawab, kalimat) {
+  const a = [...String(jawab || '').trim()], b = [...String(kalimat || '')];
+  const d = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) d[i][j] = a[i] === b[j] ? d[i + 1][j + 1] + 1 : Math.max(d[i + 1][j], d[i][j + 1]);
+  const xa = a.map(() => true), xb = b.map(() => true);
+  for (let i = 0, j = 0; i < a.length && j < b.length;) {
+    if (a[i] === b[j]) { xa[i] = xb[j] = false; i++; j++; } else if (d[i + 1][j] >= d[i][j + 1]) i++; else j++;
+  }
+  const tanda = /[\s。、．，.,!！?？「」『』・]/;   // tanda baca tidak dihitung beda
+  xa.forEach((v, i) => { if (tanda.test(a[i])) xa[i] = false; }); xb.forEach((v, i) => { if (tanda.test(b[i])) xb[i] = false; });
+  const gabung = (h, x) => { const r = []; h.forEach((t, i) => { const l = r[r.length - 1]; if (l && l.x === x[i]) l.t += t; else r.push({ t, x: x[i] }); }); return r; };
+  return { jawab: gabung(a, xa), contoh: gabung(b, xb) };
+}

@@ -42,6 +42,9 @@ export function selisihHari(a, b) {
   return Math.round((polos(b) - polos(a)) / HARI_MS);
 }
 
+/** Geser jadwal: berapa hari digeser supaya `hariIni` = `hariPertamaBelum` (hari pertama yang belum beres). 0 bila tertinggal < 3 hari. */
+export const hariGeser = (hariIni, hariPertamaBelum) => (hariPertamaBelum && hariIni - hariPertamaBelum >= 3 ? hariIni - hariPertamaBelum : 0);
+
 /** Nomor hari dari teks 'YYYY-MM-DD': tanggal mulai = hari 1, minimal 1. */
 export function nomorHari(mulai, kini) {
   const t = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
