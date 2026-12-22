@@ -53,20 +53,14 @@ export function bukaProgres(simpan) {
   };
 }
 
-/** Sesi kosakata terkunci sampai Tes kemarin lulus (bila hari itu punya tes), lalu berurutan: siang setelah pagi, malam setelah siang. */
+/** Langkah terkunci sampai SEMUA langkah wajib sebelumnya selesai. Langkah yang sudah selesai tidak pernah terkunci. */
 export function langkahTerkunci(l, wajib, sudah) {
-  if (!/^sesi\d$/.test(l)) return false;
-  if (wajib.includes('tes') && !sudah.includes('tes')) return true;
-  const n = Number(l.slice(4));
-  return n > 1 && !sudah.includes('sesi' + (n - 1));
+  const i = wajib.indexOf(l);
+  if (i < 0 || sudah.includes(l)) return false;
+  return wajib.slice(0, i).some((x) => !sudah.includes(x));
 }
 
-/** Langkah yang benar-benar dibuka saat `l` diminta: prasyarat pertama yang belum selesai, atau `l` sendiri. */
+/** Langkah yang benar-benar dibuka saat `l` diminta: `l` sendiri bila terbuka, selain itu langkah pertama yang belum selesai. */
 export function pintuMasuk(l, wajib, sudah) {
-  let sekarang = l;
-  while (langkahTerkunci(sekarang, wajib, sudah)) {
-    if (wajib.includes('tes') && !sudah.includes('tes')) return 'tes';
-    sekarang = 'sesi' + (Number(sekarang.slice(4)) - 1);
-  }
-  return sekarang;
+  return langkahTerkunci(l, wajib, sudah) ? wajib.find((x) => !sudah.includes(x)) : l;
 }

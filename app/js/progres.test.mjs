@@ -58,25 +58,28 @@ test('simpananLokal: localStorage tidak ada/melempar -> baca null, tulis diam', 
 
 import { langkahTerkunci, pintuMasuk } from './progres.mjs';
 const W3 = ['tes', 'sesi1', 'sesi2', 'sesi3', 'bunpou', 'kuis'], W1 = ['sesi1', 'sesi2', 'sesi3', 'kuis'];
-test('langkahTerkunci: sesi menunggu Tes kemarin, lalu sesi sebelumnya', () => {
+test('langkahTerkunci: tiap langkah baru terbuka setelah SEMUA langkah sebelumnya selesai', () => {
+  assert.equal(langkahTerkunci('tes', W3, []), false);          // langkah pertama selalu terbuka
   assert.equal(langkahTerkunci('sesi1', W3, []), true);
   assert.equal(langkahTerkunci('sesi1', W3, ['tes']), false);
-  assert.equal(langkahTerkunci('sesi2', W3, ['tes']), true);
-  assert.equal(langkahTerkunci('sesi2', W3, ['tes', 'sesi1']), false);
   assert.equal(langkahTerkunci('sesi3', W3, ['tes', 'sesi1']), true);
-  assert.equal(langkahTerkunci('sesi3', W3, ['tes', 'sesi1', 'sesi2']), false);
+  assert.equal(langkahTerkunci('bunpou', W3, ['tes', 'sesi1', 'sesi2']), true);
+  assert.equal(langkahTerkunci('bunpou', W3, ['tes', 'sesi1', 'sesi2', 'sesi3']), false);
+  assert.equal(langkahTerkunci('kuis', W3, ['tes', 'sesi1', 'sesi2', 'sesi3']), true);
+  assert.equal(langkahTerkunci('kuis', W3, ['tes', 'sesi1', 'sesi2', 'sesi3', 'bunpou']), false);
 });
-test('langkahTerkunci: Hari 1-2 tanpa tes; bunpou, kuis, tes tidak pernah terkunci', () => {
+test('langkahTerkunci: Hari 1-2 tanpa tes; langkah yang sudah selesai tidak pernah terkunci', () => {
   assert.equal(langkahTerkunci('sesi1', W1, []), false);
   assert.equal(langkahTerkunci('sesi2', W1, []), true);
-  for (const l of ['tes', 'bunpou', 'kuis']) assert.equal(langkahTerkunci(l, W3, []), false);
+  assert.equal(langkahTerkunci('kuis', W1, ['kuis']), false);   // hari lama yang kuisnya sudah selesai
+  assert.equal(langkahTerkunci('ulang', ['ulang'], []), false);
 });
-test('pintuMasuk: mengarahkan ke prasyarat pertama yang belum selesai', () => {
+test('pintuMasuk: mengarahkan ke langkah pertama yang belum selesai bila langkah diminta terkunci', () => {
   assert.equal(pintuMasuk('sesi3', W3, []), 'tes');
   assert.equal(pintuMasuk('sesi3', W3, ['tes']), 'sesi1');
-  assert.equal(pintuMasuk('sesi3', W3, ['tes', 'sesi1']), 'sesi2');
+  assert.equal(pintuMasuk('kuis', W3, ['tes', 'sesi1', 'sesi2', 'sesi3']), 'bunpou');
   assert.equal(pintuMasuk('sesi2', W1, ['sesi1']), 'sesi2');
-  assert.equal(pintuMasuk('kuis', W3, []), 'kuis');
+  assert.equal(pintuMasuk('kuis', W3, ['tes', 'sesi1', 'sesi2', 'sesi3', 'bunpou']), 'kuis');
 });
 
 test('langkahWajib: soal bunpou dan kuis kanji jadi langkah wajib tepat setelah Bunpou', () => {
