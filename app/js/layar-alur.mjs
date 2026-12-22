@@ -104,6 +104,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
       badan.querySelector(`.opsi[data-i="${s.benar}"]`).classList.add('benar');
       if (!betul) badan.querySelector(`.opsi[data-i="${pilih}"]`).classList.add('salah');
       suara.bunyi(betul ? 'benar' : 'salah');
+      if (data.catatStat) data.catatStat(s.tipe, betul);
       if (betul) { benar++; if (s.kunci) salah.benar(s.kunci); } else if (s.kunci) salah.tambah(s.kunci);
       const um = badan.querySelector('#umpan');
       um.hidden = false;
@@ -175,34 +176,34 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
     return { selesai: true };
   }
 
-  async function sesiTes() {
+  /** Gerbang nilai yang sama untuk Tes kemarin, soal bunpou, dan kuis kanji: lulus bila >= BATAS_LULUS, soal diacak ulang bila belum. */
+  async function sesiGerbang(buat, lulusTeks) {
     for (;;) {
-      const paket = paketTesKemarin({ data, hari, kolam, acak, sering: salah.daftar(), opsiSoal, hariKanji });
+      const paket = buat();
       if (!paket.length) return { selesai: true };
       const h = await jalankanSoal(paket);
       const ok = lulus(h.benar, h.total);
       const perlu = butuhBenar(h.total);
       badan.innerHTML = `<div class="hasil">${ollie(ok ? 'party' : 'oops', 120)}<h1>${ok ? 'Lulus!' : 'Belum lulus'}</h1>
           <p class="skor">${h.benar} dari ${h.total} benar (${Math.round((h.benar / h.total) * 100)}%)</p>
-          <p class="redup">${ok ? 'Sesi hari ini sudah terbuka.' : `Butuh minimal ${perlu} benar. Soalnya diacak ulang, coba lagi!`}</p></div>
+          <p class="redup">${ok ? lulusTeks : `Butuh minimal ${perlu} benar. Soalnya diacak ulang, coba lagi!`}</p></div>
         <div class="aksi2"><button class="tombol" id="${ok ? 'lanjut-hasil' : 'ulang'}" type="button">${ok ? 'Lanjut' : 'Coba lagi'}</button></div>`;
       suara.bunyi(ok ? 'langkah' : 'salah');
       await klik(ok ? '#lanjut-hasil' : '#ulang');
       if (ok) return { selesai: true };
     }
   }
+  const sesiTes = () => sesiGerbang(() => paketTesKemarin({ data, hari, kolam, acak, sering: salah.daftar(), tempo: salah.daftarTempo(), opsiSoal, hariKanji }), 'Sesi hari ini sudah terbuka.');
 
-  // --- soal bunpou ★ dan kuis kanji on・kun: langkah wajib (tidak bisa dilewati, tetapi tanpa batas nilai)
+  // --- soal bunpou ★ dan kuis kanji on・kun: langkah wajib dengan gerbang nilai yang sama (tidak bisa dilewati)
   const EKSTRA = {
-    'bunpou-soal': () => paketBunpou(data.bunpouSoal, hari, {}, acak),
-    'kanji-soal': () => paketKanjiHari(data.kanjiBacaan, data.level, hari, hariKanji, 10, acak),
+    'bunpou-soal': () => paketBunpou(data.bunpouSoal, hari, {}, acak, salah.daftarTempo()),
+    'kanji-soal': () => paketKanjiHari(data.kanjiBacaan, data.level, hari, hariKanji, 10, acak, salah.daftarTempo()),
   };
   async function sesiEkstra(id) {
-    const paket = EKSTRA[id]();
-    if (!paket.length) return { selesai: true };
-    await jalankanSoal(paket);
+    const r = await sesiGerbang(EKSTRA[id], 'Langkah berikutnya sudah terbuka.');
     persen(1);
-    return { selesai: true };
+    return r;
   }
 
   async function jalankan(l) {

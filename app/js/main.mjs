@@ -26,6 +26,7 @@ import { bisaUcap } from './ucap.mjs';
 import { renderBicara, mulaiBicara } from './layar-bicara.mjs';
 import { siapkanKartu } from './bicara-app.mjs';
 import { kanjiPerHari, rincianKanji, daftarTulis, paketBacaan } from './kanji.mjs';
+import { catatStat, gabungStat, ringkasStat } from './statistik.mjs';
 import { wajibHari, tglIndah } from './layar-peta.mjs';
 
 const app = document.getElementById('app');
@@ -69,7 +70,9 @@ let kanaData = null, kanaSvg = null;
 // --- Sinkron ke akun (tabel progres_v2). Lokal tetap jadi sumber utama; gagal = jalan terus, coba lagi nanti.
 let sink = null, statusSinkron = 'lokal';          // lokal | ok | gagal
 const bacaJson = (k, awal) => { try { const v = JSON.parse(baca(k)); return v == null ? awal : v; } catch (e) { return awal; } };
-const keadaanLokal = () => ({ mulai: baca(kunci('app_mulai_v2')), hari: bacaJson(kunci('app_progres_v2'), {}), salah: bacaJson(kunci('app_salah_v2'), []), cek: bacaJson(kunci('app_cek_v2'), []), kana: bacaJson(kunci('app_kana_v2'), {}), ujian: bacaJson(kunci('app_ujian_v2'), []), srs: bacaJson(kunci('app_srs_v2'), {}), kanjiTulis: bacaJson(kunci('app_kanji_v2'), []) });
+/** Daftar jadwal ulang berisi kata dan juga soal bunpou/kanji (kunci bp:/kj:); hitungan 'kata' hanya kata. */
+const soalKata = (daftar) => daftar.filter((k) => !/^(bp|kj):/.test(k));
+const keadaanLokal = () => ({ mulai: baca(kunci('app_mulai_v2')), hari: bacaJson(kunci('app_progres_v2'), {}), salah: bacaJson(kunci('app_salah_v2'), []), cek: bacaJson(kunci('app_cek_v2'), []), kana: bacaJson(kunci('app_kana_v2'), {}), ujian: bacaJson(kunci('app_ujian_v2'), []), srs: bacaJson(kunci('app_srs_v2'), {}), kanjiTulis: bacaJson(kunci('app_kanji_v2'), []), stat: bacaJson(kunci('app_stat_v2'), {}) });
 const simpanKeadaan = (st) => {
   if (st.mulai) { mulai = st.mulai; tulis(kunci('app_mulai_v2'), st.mulai); }
   tulis(kunci('app_progres_v2'), JSON.stringify(st.hari));
@@ -79,6 +82,7 @@ const simpanKeadaan = (st) => {
   if (st.ujian) tulis(kunci('app_ujian_v2'), JSON.stringify(st.ujian));
   if (st.srs) tulis(kunci('app_srs_v2'), JSON.stringify(st.srs));
   if (st.kanjiTulis) tulis(kunci('app_kanji_v2'), JSON.stringify(st.kanjiTulis));
+  if (st.stat) tulis(kunci('app_stat_v2'), JSON.stringify(gabungStat(bacaJson(kunci('app_stat_v2'), {}), st.stat)));
   migrasiWajib();   // hari lama dari perangkat lain ikut dianggap beres
 };
 const setStatus = (st) => { if (st !== statusSinkron) { statusSinkron = st; if ((location.hash || '') === '#profil') render(); } };
@@ -204,7 +208,7 @@ function tampilBicara(isi, hariBuka) {
     if ((location.hash || '') !== '#bicara') return;
     kartuBicaraCache = kartuBicaraCache || siapkanKartu(data.semua.filter((e) => e.jenis === 'kotoba'));
     renderBicara(isi, {
-      kartu: kartuBicaraCache, hariBuka, salahDaftar: () => salah.daftar(),
+      kartu: kartuBicaraCache, hariBuka, salahDaftar: () => soalKata(salah.daftar()),
       mulai: async (judul, daftar) => {
         if (!daftar.length) return;
         suara.bukaKunci();
@@ -231,7 +235,7 @@ function render() {
   if (layar === 'pustaka') return renderPustaka(isi, { data, sampai: hariBuka });
   if (layar === 'latihan') {
     return renderLatihan(isi, {
-      sampai: hariBuka, jumlahSalah: salah.daftarTempo().length, jumlahSalahSemua: salah.daftar().length, level,
+      sampai: hariBuka, jumlahSalah: soalKata(salah.daftarTempo()).length, jumlahSalahSemua: soalKata(salah.daftar()).length, level,
       mulaiDengar: bisaUcap() ? async () => {
         suara.bukaKunci();
         const bahan = Array.from({ length: hariBuka }, (_, i) => data.hari(i + 1).kotoba).flat();
@@ -269,7 +273,8 @@ function render() {
     let kanaSelesai = 0;
     for (let i = 1; i <= 10; i++) if (selesaiPelajaran(progresKana.selesaiLangkah(i))) kanaSelesai++;
     return renderProfil(isi, {
-      statistik: { hariBeres, kata, salah: salah.daftar().length },
+      statistik: { hariBeres, kata, salah: soalKata(salah.daftar()).length },
+      kemampuan: ringkasStat(bacaJson(kunci('app_stat_v2'), {})),
       pencapaian: tinjau({ hariBeres, kata, runtunTerbaik: runtun(beres, hariBuka).terbaik, kanaSelesai, ujianSelesai: riwayatUjian.length, ujianLulus: riwayatUjian.filter((u) => u.lulus).length }),
       level, pengguna, suaraAktif: suaraAktif(), kurangiGerak: kurangiGerak(),
       sinkron: statusSinkron, masukHref: '../fitur/login.html?kembali=' + encodeURIComponent(location.pathname + location.search),
@@ -352,6 +357,7 @@ async function mulaiApp() {
     return pesanGagal();
   }
   data.level = level;
+  data.catatStat = (tipe, betul) => { const lama = bacaJson(kunci('app_stat_v2'), {}); const baru = catatStat(lama, tipe, betul); if (baru !== lama) tulis(kunci('app_stat_v2'), JSON.stringify(baru)); };
   // Bank soal bunpou (bintang + lengkapi): tambahan, jadi gagal memuat tidak menghalangi peta.
   try { const r = await fetch('../aset/v2/bunpou-soal.json'); if (r.ok) data.bunpouSoal = (await r.json())[level] || null; } catch (e) { data.bunpouSoal = null; }
   // Data kanji untuk kuis bacaan harian: ikut menentukan langkah wajib, jadi dimuat sebelum Peta digambar (gagal = langkah kanji dilewati).

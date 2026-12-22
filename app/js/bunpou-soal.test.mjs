@@ -44,3 +44,12 @@ test('bank nyata: tiap tingkat valid (4 pilihan unik, ★ di slot ketiga dari 4 
     for (const x of j[lv].bintang) { assert.equal(x.c.length, 4); assert.equal(new Set(x.c).size, 4, x.c.join()); assert.ok(x.t); }
   }
 });
+
+test('paketBunpou: tiap soal punya kunci bp:..., dan soal yang jatuh tempo (sering) didahulukan', () => {
+  const semua = paketBunpou(bank, 7, { lengkapi: 7, bintang: 7 }, benih());
+  assert.ok(semua.every((s) => /^bp:/.test(s.kunci)));
+  assert.equal(new Set(semua.map((s) => s.kunci)).size, 14);
+  const target = semua.filter((s) => s.tipe === 'lengkapi')[3].kunci, tb = semua.filter((s) => s.tipe === 'bintang')[5].kunci;
+  const paket = paketBunpou(bank, 7, { lengkapi: 1, bintang: 1 }, benih(3), [target, tb]);
+  assert.deepEqual(paket.map((s) => s.kunci), [target, tb]);
+});

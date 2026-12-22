@@ -1,6 +1,7 @@
 // Sinkron progres Peta ke akun (tabel progres_v2). Lokal didahulukan: gagal jaringan = tetap jalan,
 // perubahan dikirim pada kesempatan berikutnya. Keadaan = { mulai, hari:{n:[langkah]}, salah:[], cek:[] }.
 
+import { gabungStat } from './statistik.mjs';
 const gabungDaftar = (a, b) => [...new Set([...(a || []), ...(b || [])])];
 
 const gabungUjian = (a, b) => {
@@ -39,6 +40,8 @@ export function gabung(lokal, jauh) {
   if (Object.keys(srs).length) hasil.srs = srs;
   const kanjiTulis = [...new Set([...(lokal.kanjiTulis || []), ...(jauh.kanjiTulis || [])])].sort((x, y) => x - y);   // hari kanji yang sudah ditulis semua
   if (kanjiTulis.length) hasil.kanjiTulis = kanjiTulis;
+  const stat = gabungStat(lokal.stat, jauh.stat);      // akurasi per kemampuan; hanya ada bila terisi
+  if (Object.keys(stat).length) hasil.stat = stat;
   const beda = (a, b) => JSON.stringify(norm(a)) !== JSON.stringify(norm(b));
   return { hasil, berubahLokal: beda(hasil, lokal), perluDorong: beda(hasil, jauh) };
 }
@@ -52,6 +55,7 @@ const norm = (s) => ({
   ujian: gabungUjian(s.ujian, []),
   srs: gabungSrs(s.srs, {}),
   kanjiTulis: [...new Set(s.kanjiTulis || [])].sort((x, y) => x - y),
+  stat: gabungStat(s.stat, {}),
 });
 
 /** Keadaan -> baris tabel (tanpa user_id/level). Hari tanpa langkah dan daftar kosong tidak dikirim. */
@@ -65,6 +69,7 @@ export function keBaris(s) {
   if ((s.ujian || []).length) baris.push({ kunci: 'ujian', nilai: s.ujian });
   if (Object.keys(gabungSrs(s.srs, {})).length) baris.push({ kunci: 'srs', nilai: gabungSrs(s.srs, {}) });
   if ((s.kanjiTulis || []).length) baris.push({ kunci: 'kanji', nilai: s.kanjiTulis });
+  if (Object.keys(gabungStat(s.stat, {})).length) baris.push({ kunci: 'stat', nilai: gabungStat(s.stat, {}) });
   return baris;
 }
 
@@ -76,6 +81,7 @@ export function dariBaris(baris) {
     else if (kunci === 'cek' && Array.isArray(nilai)) s.cek = nilai;
     else if (kunci === 'ujian' && Array.isArray(nilai)) s.ujian = nilai;
     else if (kunci === 'kanji' && Array.isArray(nilai)) s.kanjiTulis = nilai;
+    else if (kunci === 'stat' && nilai && typeof nilai === 'object' && !Array.isArray(nilai)) s.stat = nilai;
     else if (kunci === 'srs' && nilai && typeof nilai === 'object' && !Array.isArray(nilai)) s.srs = nilai;
     else if (/^hari:\d+$/.test(kunci) && Array.isArray(nilai)) s.hari[kunci.slice(5)] = nilai;
     else if (/^kana:\d+$/.test(kunci) && Array.isArray(nilai)) (s.kana ||= {})[kunci.slice(5)] = nilai;
