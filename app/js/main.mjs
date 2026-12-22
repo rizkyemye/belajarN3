@@ -19,6 +19,7 @@ import { tinjau } from './pencapaian.mjs';
 import { selesaiPelajaran } from './kana.mjs';
 import { buatIcs, parseJam } from './pengingat.mjs';
 import { mulaiUjian } from './layar-ujian.mjs';
+import { hariMulaiKanji } from './soal.mjs';
 import { susunUjian, DIALOG_UJIAN } from './ujian.mjs';
 import { paketDengar, paketDialog } from './dengar.mjs';
 import { bisaUcap } from './ucap.mjs';
@@ -286,7 +287,7 @@ function render() {
     hariUjianKe: hariIni + selisihHari(sekarang, ujian),
     mulai: async (h, dari) => {
       suara.bukaKunci();
-      await mulaiAlur(app, { hari: h, dari, data, progres, jumlahHari: data.jumlahHari, suara, gerak: bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() }), salah });
+      await mulaiAlur(app, { hari: h, dari, hariKanji: hariMulaiKanji(level), data, progres, jumlahHari: data.jumlahHari, suara, gerak: bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() }), salah });
       dorongKeAkun();
       render();
     },
