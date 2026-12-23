@@ -1,23 +1,18 @@
-// Choukai harian: 3 soal dengar per hari. Murni; suara diputar oleh layar.
-//   1) percakapan (bank percakapan berurutan; setelah habis, bacaan Dokkai lama diperdengarkan)  2) tanggapan cepat  3) kalimat dari kata hari itu
+// Choukai harian: 3 soal dengar per hari, semuanya memakai kosakata hari itu. Murni; suara diputar oleh layar.
+//   1) percakapan  2) tanggapan cepat  (aset/v2/choukai-harian.json, satu entri per hari)  3) kalimat contoh dari kata hari itu
+// Bila bahan harian gagal dimuat, 1 dan 2 memakai bank umum secara bergiliran.
 import { paketDialog, paketDengar } from './dengar.mjs';
 import { paketCepat } from './ujian.mjs';
+import { uraiKata } from './soal.mjs';
 
 const giliran = (daftar, hari) => (Array.isArray(daftar) && daftar.length ? [daftar[(hari - 1) % daftar.length]] : []);
 
-function soalCerita(e, acak) {
-  if (!e || !e.soal || !e.soal.length) return [];
-  const baris = (e.teks.replace(/\n/g, '').match(/[^。！？]+[。！？]+[」』]?|[^。！？]+$/g) || []).map((t) => ({ p: 'A', t: t.trim() }));
-  const q = e.soal[0];
-  return paketDialog([{ baris, tanya: q.tanya, pilihan: q.pilihan, benar: q.benar }], 1, acak).map((s) => ({ ...s, label: 'Dengarkan cerita', contoh: e.teks, contohArti: e.arti || '' }));
-}
-
-export function paketChoukai({ hari, dialog, cepat, dokkai = () => null, kotoba = [], kolam = [] }, acak = Math.random) {
-  const n = Array.isArray(dialog) ? dialog.length : 0;
-  const cerita = hari > n ? soalCerita(dokkai(hari - n), acak) : [];
-  return [
-    ...(cerita.length ? cerita : paketDialog(giliran(dialog, hari), 1, acak)),
-    ...paketCepat(giliran(cepat, hari), 1, acak),
-    ...paketDengar(kotoba, 1, kolam, acak),
-  ];
+export function paketChoukai({ hari, harian = null, dialog, cepat, kotoba = [], kolam = [] }, acak = Math.random) {
+  const arti = new Map(kotoba.map((k) => [k.front, uraiKata(k).arti]));
+  const kataHari = (e) => (e.kata || []).filter((k) => arti.get(k)).map((k) => `${k} = ${arti.get(k).split(';')[0]}`).join(' · ');
+  const pilih = (bank, umum, paket) => {
+    const khusus = harian && harian[bank] && harian[bank][hari - 1];
+    return khusus ? paket([khusus], 1, acak).map((s) => ({ ...s, kataHari: kataHari(khusus) })) : paket(giliran(umum, hari), 1, acak);
+  };
+  return [...pilih('dialog', dialog, paketDialog), ...pilih('cepat', cepat, paketCepat), ...paketDengar(kotoba, 1, kolam, acak)];
 }

@@ -112,7 +112,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
       const um = badan.querySelector('#umpan'), kenapa = jelaskanSalah(s, pilih, data.bunpouPengecoh);
       um.hidden = false;
       um.className = 'umpan ' + (betul ? 'ok' : 'gagal');
-      um.innerHTML = `<div class="umpan-isi">${ollie(betul ? 'cheer' : 'oops', 56)}<div><b>${betul ? 'Benar!' : 'Jawaban: ' + esc(s.pilihan[s.benar])}</b>${s.contoh ? `<small>${esc(s.contoh)}${s.contohArti ? '<br>' + esc(s.contohArti) : ''}</small>${kenapa ? `<small class="jelas kenapa">${esc(kenapa).replace(/\n/g, '<br>')}</small>` : ''}${jelas(s) ? `<small class="jelas">${esc(jelas(s)).replace(/\n/g, '<br>')}</small>` : ''}` : ''}<div class="lapor"></div></div></div>
+      um.innerHTML = `<div class="umpan-isi">${ollie(betul ? 'cheer' : 'oops', 56)}<div><b>${betul ? 'Benar!' : 'Jawaban: ' + esc(s.pilihan[s.benar])}</b>${s.contoh ? `<small>${esc(s.contoh)}${s.contohArti ? '<br>' + esc(s.contohArti) : ''}</small>${kenapa ? `<small class="jelas kenapa">${esc(kenapa).replace(/\n/g, '<br>')}</small>` : ''}${s.kataHari ? `<small class="jelas kata-hari">Kata hari ini: ${esc(s.kataHari)}</small>` : ''}${jelas(s) ? `<small class="jelas">${esc(jelas(s)).replace(/\n/g, '<br>')}</small>` : ''}` : ''}<div class="lapor"></div></div></div>
         <button class="tombol" id="lanjut-soal" type="button">Lanjut</button>`;
       if (data.lapor) pasangLapor(um.querySelector('.lapor'), (alasan) => data.lapor(buatLaporan({ level: data.level, hari, soal: s, pilih, alasan })));
       await klik('#lanjut-soal');
@@ -172,8 +172,8 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
   // --- layar: choukai (3 soal dengar). Tanpa suara di perangkat, teksnya ditampilkan supaya langkah tetap bisa selesai.
   async function sesiChoukai() {
     bukaKunciSuara();                                // masih dalam ketukan tombol Mulai
-    const bahan = data.muatDialog ? await tahan(data.muatDialog()) : {};
-    let paket = paketChoukai({ hari, dialog: bahan[data.level], cepat: data.tanggapCepat, dokkai: data.dokkai, kotoba: kataHari, kolam }, acak);
+    const [bahan, harian] = await tahan(Promise.all([data.muatDialog ? data.muatDialog() : {}, data.muatChoukai ? data.muatChoukai() : null]));
+    let paket = paketChoukai({ hari, harian, dialog: bahan[data.level], cepat: data.tanggapCepat, kotoba: kataHari, kolam }, acak);
     if (!paket.length) return { selesai: true };
     if (!bisaUcap()) paket = paket.map((s) => ({ ...s, tanya: `${s.contoh}\n${s.tanya}`, label: s.label + ' (perangkat ini tidak punya suara)' }));
     const h = await jalankanSoal(paket);

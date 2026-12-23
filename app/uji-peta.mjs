@@ -80,6 +80,10 @@ async function kerjakanEkstra(page) {
   }
 }
 
+const HARIAN = JSON.parse(fs.readFileSync(new URL('../aset/v2/choukai-harian.json', import.meta.url), 'utf8'));
+const INDEKS_HARIAN = [...Object.values(HARIAN.dialog).flat().flatMap((d) => [...d.baris.map((_, i) => `${d.id}-${i + 1}.mp3`), `${d.id}-tanya.mp3`]), ...Object.values(HARIAN.cepat).flat().map((c) => `${c.id}-1.mp3`)];
+const WAV_HENING = Buffer.from('UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==', 'base64');
+
 // Choukai: 3 soal dengar, transkrip baru muncul sesudah menjawab.
 async function kerjakanChoukai(page) {
   const mp3 = []; page.on('request', (r) => { if (r.url().endsWith('.mp3')) mp3.push(r.url().split('/').pop()); });
@@ -87,12 +91,13 @@ async function kerjakanChoukai(page) {
   await page.click('#mulai');
   await page.waitForSelector('.soal');       // percakapan dimuat dulu
   await page.waitForTimeout(400);
-  cek('Choukai: percakapan memakai rekaman mp3', mp3.some((f) => /^n[345]-1-1\.mp3$/.test(f)) || mp3.some((f) => /-1\.mp3$/.test(f)), mp3.join(','));
+  cek('Choukai: percakapan hari itu memakai rekaman mp3', mp3.some((f) => /^hd-n[345]-\d+-1\.mp3$/.test(f)), mp3.join(','));
   let n = 0;
   while (await page.$('.soal')) {
     const s = await page.evaluate(() => ({ b: Number(document.querySelector('.soal').dataset.benar), t: document.querySelector('.soal').dataset.tipe, putar: !!document.querySelector('#putar') }));
     if (s.t !== 'dengar' || !s.putar) cek('Choukai: soal dengar dengan tombol putar', false, JSON.stringify(s));
     await page.click(`.opsi[data-i="${s.b}"]`);
+    if (n < 2) cek(`Choukai: soal ${n + 1} menampilkan arti kata hari ini`, / = /.test(await page.textContent('.kata-hari').catch(() => '')));
     if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/choukai-${n}.png` });
     await page.click('#lanjut-soal'); n++;
   }
@@ -103,6 +108,9 @@ async function kerjakanChoukai(page) {
 
 async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false, hash = '', tanpaAuth = false, akun = null, sekarang = null, ukuran = { width: 390, height: 844 } } = {}) {
   const ctx = await browser.newContext({ viewport: ukuran, serviceWorkers: 'block' });
+  // Rekaman choukai harian dianggap sudah ada (berkasnya dibuat terpisah di PC pemilik).
+  await ctx.route('**/aset/suara/indeks.json', async (rt) => { const a = await (await rt.fetch()).json(); await rt.fulfill({ json: [...a, ...INDEKS_HARIAN] }); });
+  await ctx.route(/\/aset\/suara\/h[dc]-.*\.mp3$/, (rt) => rt.fulfill({ contentType: 'audio/wav', body: WAV_HENING }));
   const page = await ctx.newPage();
   page.setDefaultTimeout(2500);
   const galat = [];

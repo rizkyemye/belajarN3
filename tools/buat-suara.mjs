@@ -27,6 +27,12 @@ export function susunPekerjaan(dialog, level = null, cepat = {}) {
   return kerja;
 }
 
+/** Bank umum + choukai harian jadi satu daftar per tingkat. */
+export function gabungBahan(dialog, cepat, harian) {
+  const satu = (a, b) => Object.fromEntries(Object.keys(a).map((lv) => [lv, [...a[lv], ...(b[lv] || [])]]));
+  return { dialog: satu(dialog, harian.dialog), cepat: satu(cepat, harian.cepat) };
+}
+
 const ada = (p) => access(p).then(() => true, () => false);
 
 async function utama() {
@@ -39,30 +45,30 @@ async function utama() {
     console.error('Perlu ELEVENLABS_API_KEY (env) dan --suara-a, --suara-b (Voice ID). Atau pakai --coba.');
     process.exit(1);
   }
-  const dialog = JSON.parse(await readFile(AKAR + 'aset/v2/dengar-dialog.json', 'utf8'));
-  let kerja = susunPekerjaan(dialog, arg('level'), JSON.parse(await readFile(AKAR + 'aset/v2/tanggap-cepat.json', 'utf8')));
+  const baca = async (f) => JSON.parse(await readFile(AKAR + 'aset/v2/' + f, 'utf8'));
+  const { dialog, cepat } = gabungBahan(await baca('dengar-dialog.json'), await baca('tanggap-cepat.json'), await baca('choukai-harian.json'));
+  const semuaKerja = susunPekerjaan(dialog, arg('level'), cepat), dir = AKAR + 'aset/suara/', kerja = [];
+  for (const k of semuaKerja) if (!(await ada(dir + k.berkas))) kerja.push(k);
   const batas = Number(arg('batas')) || Infinity;
   const karakter = kerja.reduce((n, k) => n + k.teks.length, 0);
-  console.log(`${kerja.length} file, ${karakter} karakter (kira-kira ${karakter} kredit ElevenLabs).`);
+  console.log(`${kerja.length} file baru (${semuaKerja.length - kerja.length} sudah ada), ${karakter} karakter (kira-kira ${karakter} kredit ElevenLabs).`);
   if (coba) return;
 
-  const dir = AKAR + 'aset/suara/';
   await mkdir(dir, { recursive: true });
   let baru = 0;
   for (const k of kerja) {
     if (baru >= batas) break;
-    if (await ada(dir + k.berkas)) continue;
     const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${suara[k.pembicara]}?output_format=mp3_44100_64`, {
       method: 'POST',
       headers: { 'xi-api-key': kunci, 'content-type': 'application/json' },
       body: JSON.stringify({ text: k.teks, model_id: MODEL, language_code: 'ja' }),
     });
-    if (!r.ok) { console.error(`GAGAL ${k.berkas}: ${r.status} ${(await r.text()).slice(0, 200)}`); process.exit(1); }
+    if (!r.ok) { console.error(`GAGAL ${k.berkas}: ${r.status} ${(await r.text()).slice(0, 200)}`); process.exitCode = 1; break; }   // indeks tetap ditulis untuk yang sudah jadi
     await writeFile(dir + k.berkas, Buffer.from(await r.arrayBuffer()));
     baru++;
     console.log(`ok ${k.berkas}`);
   }
-  const semua = (await Promise.all(kerja.map(async (k) => [k.berkas, await ada(dir + k.berkas)]))).filter(([, a]) => a).map(([b]) => b);
+  const semua = (await Promise.all(semuaKerja.map(async (k) => [k.berkas, await ada(dir + k.berkas)]))).filter(([, a]) => a).map(([b]) => b);
   await writeFile(dir + 'indeks.json', JSON.stringify(semua));
   console.log(`Selesai: ${baru} baru, ${semua.length} total di aset/suara/.`);
 }
