@@ -303,3 +303,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 /* penjelasan panjang: panel menempel di bawah, isinya yang digulir, tombol Lanjut selalu terlihat */
 .umpan{position:sticky;bottom:-16px;z-index:1}.umpan-isi{max-height:44vh;overflow:auto;overscroll-behavior:contain}.umpan-isi:has(.jelas){align-items:flex-start}
 .soal .tanya{white-space:pre-line}
+/* laporkan soal */
+.lapor{margin-top:8px}.lapor-buka{border:0;background:none;padding:10px 0;margin:-6px 0;font:inherit;font-size:13px;font-weight:800;color:var(--redup);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lapor-pilih{display:flex;flex-wrap:wrap;gap:8px}.lapor-pilih button{min-height:44px;padding:8px 12px;border:2px solid var(--abu);border-radius:12px;background:#fff;color:inherit;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.lapor-ok{font-size:13px;font-weight:800;color:var(--redup)}
