@@ -85,6 +85,8 @@ node app/uji-peta.mjs                                                           
 ### Data
 
 - `node tools/bangun-dokkai.mjs n3|n4|n5` memvalidasi dan membangun `aset/v2/dokkai-*.json` dari `tools/sumber/dokkai/`
+- `python3 tools/bangun-furigana.py` membangun `aset/v2/furigana-*.json` (jalankan setiap teks dokkai/choukai berubah; koreksi bacaan di `tools/sumber/furigana-koreksi.txt`)
+- Kesalahan bacaan/arti kosakata dibetulkan di `tools/sumber/koreksi-kotoba.json`, lalu `node tools/cetak-ulang.mjs`
 - `node tools/bangun-kana.mjs` membangun `aset/v2/kana-n5.json`
 - `node tools/bangun-ringkas.mjs` membangun `aset/v2/ringkas.json` untuk widget (ada tes yang menjaga sinkron)
 

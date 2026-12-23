@@ -136,8 +136,8 @@
 {
 "hari": 4,
 "judul": "やおやで",
-"teks": "このあいだ、八百屋で魚を買いました。荷物は軽かったです。会社の若い人も、同じ八百屋で買い物をしていました。家へ帰って、いちばん厚い辞書で新しい言葉を調べました。",
-"arti": "Beberapa waktu lalu, saya membeli ikan di toko sayur. Barang bawaannya ringan. Orang muda dari kantor juga berbelanja di toko sayur yang sama. Setelah pulang, saya mencari kata baru di kamus yang paling tebal.",
+"teks": "このあいだ、八百屋で野菜を買いました。となりの店で、魚も買いました。荷物は軽かったです。会社の若い人も、同じ八百屋で買い物をしていました。家へ帰って、いちばん厚い辞書で新しい言葉を調べました。",
+"arti": "Beberapa waktu lalu, saya membeli sayur di toko sayur. Saya juga membeli ikan di toko sebelahnya. Barang bawaannya ringan. Orang muda dari kantor juga berbelanja di toko sayur yang sama. Setelah pulang, saya mencari kata baru di kamus yang paling tebal.",
 "kata": [
 "このあいだ",
 "八百屋",
@@ -159,10 +159,10 @@
 "洋服",
 "本",
 "肉",
-"魚"
+"野菜"
 ],
 "b": 3,
-"j": "本文に「八百屋で魚を買いました」とあります。"
+"j": "本文に「八百屋で野菜を買いました」とあります。"
 },
 {
 "t": "家で何をしましたか。",
@@ -532,7 +532,7 @@
 "カレー"
 ],
 "b": 2,
-"j": "本文に「ボールペンをおとして、無くしてしまいました」とあります。"
+"j": "本文に「ボールペンをおとす失敗をして、無くしてしまいました」とあります。"
 }
 ]
 },

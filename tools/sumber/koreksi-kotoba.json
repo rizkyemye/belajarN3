@@ -1,0 +1,166 @@
+{
+ "N5": {
+  "七日": {
+   "furi": "<ruby>一週間<rt>いっしゅうかん</rt></ruby>は<ruby>七日<rt>なのか</rt></ruby>です。"
+  },
+  "七つ": {
+   "furi": "<ruby>一<rt>ひと</rt></ruby>つ、<ruby>二<rt>ふた</rt></ruby>つ、<ruby>三<rt>みっ</rt></ruby>つ、<ruby>四<rt>よっ</rt></ruby>つ、<ruby>五<rt>いつ</rt></ruby>つ、<ruby>六<rt>むっ</rt></ruby>つ、<ruby>七<rt>なな</rt></ruby>つ、<ruby>八<rt>やっ</rt></ruby>つ、<ruby>九<rt>ここの</rt></ruby>つ、<ruby>十<rt>じゅう</rt></ruby>。"
+  },
+  "四日": {
+   "furi": "<ruby>雨<rt>あめ</rt></ruby>は<ruby>四<rt>よっ</rt></ruby><ruby>日間<rt>かかん</rt></ruby><ruby>降り<rt>ふり</rt></ruby><ruby>続い<rt>つづい</rt></ruby>た。"
+  },
+  "伯父": {
+   "furi": "<ruby>伯父<rt>おじ</rt></ruby>は<ruby>医者<rt>いしゃ</rt></ruby>です。",
+   "kata_kana": "おじ"
+  },
+  "あれ": {
+   "furi": "<ruby>何<rt>なん</rt></ruby>だあれは？"
+  },
+  "晩ご飯": {
+   "furi": "<ruby>晩<rt>ばん</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>は<ruby>七<rt>しち</rt></ruby><ruby>時<rt>じ</rt></ruby>に<ruby>食<rt>た</rt></ruby>べます。"
+  },
+  "箱": {
+   "furi": "<ruby>箱<rt>はこ</rt></ruby>を<ruby>開け<rt>あけ</rt></ruby>て。"
+  },
+  "廊下": {
+   "furi": "<ruby>廊下<rt>ろうか</rt></ruby>に<ruby>箱<rt>はこ</rt></ruby>がある。"
+  },
+  "鳴く": {
+   "furi": "<ruby>羊<rt>ひつじ</rt></ruby>は<ruby>何<rt>なん</rt></ruby>て<ruby>鳴く<rt>なく</rt></ruby>の？"
+  },
+  "六つ": {
+   "furi": "りんごを<ruby>六<rt>むっ</rt></ruby>つ<ruby>買<rt>か</rt></ruby>いました。"
+  },
+  "出る": {
+   "furi": "<ruby>何時<rt>なんじ</rt></ruby>に<ruby>出る<rt>でる</rt></ruby>？"
+  }
+ },
+ "N4": {
+  "以下": {
+   "furi": "18<ruby>歳<rt>さい</rt></ruby><ruby>以下<rt>いか</rt></ruby>は<ruby>入<rt>い</rt></ruby>れません。"
+  },
+  "特急": {
+   "furi": "<ruby>特急<rt>とっきゅう</rt></ruby>のホームは<ruby>何<rt>なん</rt></ruby><ruby>番<rt>ばん</rt></ruby>ですか。"
+  },
+  "引き出し": {
+   "furi": "<ruby>机<rt>つくえ</rt></ruby>の<ruby>引き出し<rt>ひきだし</rt></ruby>が<ruby>開い<rt>あい</rt></ruby>ている。"
+  },
+  "湖": {
+   "furi": "この<ruby>湖<rt>みずうみ</rt></ruby>は<ruby>深い<rt>ふかい</rt></ruby>。"
+  },
+  "こと": {
+   "furi": "<ruby>何<rt>なん</rt></ruby>てことだ！"
+  },
+  "だから": {
+   "furi": "だから<ruby>何<rt>なん</rt></ruby>なの？"
+  },
+  "深い": {
+   "furi": "この<ruby>湖<rt>みずうみ</rt></ruby>は<ruby>深い<rt>ふかい</rt></ruby>。"
+  }
+ },
+ "N3": {
+  "軒": {
+   "back": "satuan untuk menghitung rumah/bangunan\n\n【Contoh Kalimat】\n彼の家は２軒先です。\n(Rumahnya dua pintu dari sini.)",
+   "furi": "<ruby>彼<rt>かれ</rt></ruby>の<ruby>家<rt>いえ</rt></ruby>は２<ruby>軒先<rt>けんさき</rt></ruby>です。"
+  },
+  "悔しい": {
+   "furi": "あと<ruby>一<rt>いっ</rt></ruby><ruby>点<rt>てん</rt></ruby>で<ruby>負<rt>ま</rt></ruby>けて、<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>悔<rt>くや</rt></ruby>しい。"
+  },
+  "盛り": {
+   "back": "puncak; masa paling aktif\n\n【Contoh Kalimat】\n彼は働き盛りだ。\n(Dia sedang puncak produktif.)"
+  },
+  "度": {
+   "furi": "<ruby>仏<rt>ほとけ</rt></ruby>の<ruby>顔<rt>かお</rt></ruby>も<ruby>三<rt>さん</rt></ruby><ruby>度<rt>ど</rt></ruby>。"
+  },
+  "食材": {
+   "furi": "<ruby>市場<rt>いちば</rt></ruby>で<ruby>新鮮<rt>しんせん</rt></ruby>な<ruby>食材<rt>しょくざい</rt></ruby>を<ruby>買っ<rt>かっ</rt></ruby>てきました。"
+  },
+  "来": {
+   "back": "mendatang (awalan, mis. 来週); datang\n\n【Contoh Kalimat】\n来て下さい。\n(Silakan datang.)"
+  },
+  "分野": {
+   "furi": "<ruby>君<rt>きみ</rt></ruby>の<ruby>専攻分野<rt>せんこうぶんや</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。"
+  },
+  "売り場": {
+   "furi": "お<ruby>菓子<rt>かし</rt></ruby><ruby>売<rt>う</rt></ruby>り<ruby>場<rt>ば</rt></ruby>は<ruby>三<rt>さん</rt></ruby><ruby>階<rt>がい</rt></ruby>にあります。"
+  },
+  "すみません": {
+   "kata_kana": "すみません"
+  },
+  "バッグ": {
+   "furi": "バッグが<ruby>開<rt>あ</rt></ruby>いてるよ。"
+  },
+  "入院": {
+   "furi": "<ruby>父<rt>ちち</rt></ruby>は<ruby>一<rt>いっ</rt></ruby><ruby>週間<rt>しゅうかん</rt></ruby><ruby>入院<rt>にゅういん</rt></ruby>していました。"
+  },
+  "よろしく": {
+   "kata_kana": "よろしく"
+  },
+  "ね": {
+   "back": "ya; kan (partikel akhir kalimat)\n\n【Contoh Kalimat】\n連絡してね。\n(Hubungi aku ya.)",
+   "kata_kana": "ね"
+  },
+  "為る": {
+   "back": "menjadi\n\n【Contoh Kalimat】\n今日、東京はとても寒く為るでしょう。\n(Hari ini Tokyo akan sangat dingin.)",
+   "kata_kana": "なる"
+  },
+  "しまった": {
+   "back": "sial!\n\n【Contoh Kalimat】\nしまった！電車に乗り遅れた。\n(Sial! Saya ketinggalan kereta.)",
+   "furi": "しまった！<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>り<ruby>遅<rt>おく</rt></ruby>れた。",
+   "kata_kana": "しまった"
+  },
+  "生": {
+   "back": "siswa; pelajar (akhiran, mis. 大学生)\n\n【Contoh Kalimat】\n大学生です。\n(Saya mahasiswa.)"
+  },
+  "気に入る": {
+   "furi": "<ruby>彼女<rt>かのじょ</rt></ruby>、きっと<ruby>気<rt>き</rt></ruby>に<ruby>入<rt>い</rt></ruby>るよ。"
+  },
+  "関連": {
+   "furi": "<ruby>俳句<rt>はいく</rt></ruby>は<ruby>季節<rt>きせつ</rt></ruby>と<ruby>関連<rt>かんれん</rt></ruby>が<ruby>深<rt>ふか</rt></ruby>い。"
+  },
+  "季節": {
+   "furi": "<ruby>日本<rt>にほん</rt></ruby>には<ruby>四<rt>よっ</rt></ruby>つの<ruby>季節<rt>きせつ</rt></ruby>があります。"
+  },
+  "分": {
+   "kata_kana": "ぶん"
+  },
+  "とん": {
+   "back": "ton\n\n【Contoh Kalimat】\nこの車の重さは一とんです。\n(Berat mobil ini satu ton.)",
+   "furi": "この<ruby>車<rt>くるま</rt></ruby>の<ruby>重<rt>おも</rt></ruby>さは<ruby>一<rt>いっ</rt></ruby>とんです。",
+   "kata_kana": "とん"
+  },
+  "賛成": {
+   "kata_kana": "さんせい"
+  },
+  "色": {
+   "furi": "<ruby>青色<rt>あおいろ</rt></ruby>のジャケットが<ruby>気<rt>き</rt></ruby>に<ruby>入っ<rt>いっ</rt></ruby>た。"
+  },
+  "日中": {
+   "furi": "<ruby>風<rt>かぜ</rt></ruby>は<ruby>１日<rt>いちにち</rt></ruby><ruby>中<rt>ちゅう</rt></ruby><ruby>吹<rt>ふ</rt></ruby>いた。"
+  },
+  "しまう": {
+   "kata_kana": "しまう"
+  },
+  "ふと": {
+   "kata_kana": "ふと"
+  },
+  "市場": {
+   "furi": "<ruby>市場<rt>いちば</rt></ruby>に<ruby>行<rt>い</rt></ruby>く。"
+  },
+  "徒歩": {
+   "furi": "<ruby>駅<rt>えき</rt></ruby>から<ruby>徒歩<rt>とほ</rt></ruby><ruby>十<rt>じゅっ</rt></ruby><ruby>分<rt>ぷん</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby>に<ruby>住ん<rt>すん</rt></ruby>でいます。"
+  },
+  "会社": {
+   "furi": "<ruby>朝<rt>あさ</rt></ruby><ruby>九<rt>く</rt></ruby><ruby>時<rt>じ</rt></ruby>に<ruby>会社<rt>かいしゃ</rt></ruby>に<ruby>出社<rt>しゅっしゃ</rt></ruby>する。"
+  },
+  "無": {
+   "kata_kana": "む"
+  },
+  "金": {
+   "kata_kana": "きん"
+  },
+  "世の中": {
+   "furi": "<ruby>世知<rt>せち</rt></ruby><ruby>辛い<rt>がらい</rt></ruby><ruby>世の中<rt>よのなか</rt></ruby>だね。"
+  }
+ }
+}

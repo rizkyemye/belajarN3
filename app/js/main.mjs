@@ -372,6 +372,9 @@ async function mulaiApp() {
   data.level = level;
   data.muatDialog = muatDialog;
   data.muatChoukai = () => fetch('../aset/v2/choukai-harian.json').then((r) => (r.ok ? r.json() : null)).then((j) => j && { dialog: j.dialog[level], cepat: j.cepat[level] }).catch(() => null);   // gagal -> bank umum
+  // Furigana Dokkai/Choukai: pilihan disimpan per tingkat; N5 menyala sejak awal.
+  data.muatFurigana = () => fetch(`../aset/v2/furigana-${level.toLowerCase()}.json`).then((r) => (r.ok ? r.json() : [])).catch(() => []);
+  data.furigana = { nyala: () => { const v = baca(kunci('app_furigana')); return v === null ? level === 'N5' : v === '1'; }, simpan: (v) => tulis(kunci('app_furigana'), v ? '1' : '0') };
   data.lapor = (l) => laporan.tambah(l);
   data.catatStat = (tipe, betul) => { const lama = bacaJson(kunci('app_stat_v2'), {}); const baru = catatStat(lama, tipe, betul); if (baru !== lama) tulis(kunci('app_stat_v2'), JSON.stringify(baru)); };
   // Bank soal bunpou (bintang + lengkapi): tambahan, jadi gagal memuat tidak menghalangi peta.

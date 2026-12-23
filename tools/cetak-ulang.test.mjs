@@ -23,7 +23,7 @@ for (const [nama, c] of Object.entries(LV)) {
     const harapan = [
       ...lama.filter((k) => k.jenis === 'kotoba'),
       ...c.sumber.flatMap((s) => baca(`./sumber/${s}.json`)),
-    ].map(id).sort();
+    ].map((k) => ({ ...k, ...(baca('./sumber/koreksi-kotoba.json')[nama] || {})[k.front] })).map(id).sort();
     assert.deepEqual(kotoba.map(id).sort(), harapan);
     const bunpou = (a) => a.filter((k) => k.jenis === 'bunpou').map((k) => JSON.stringify(k)).sort();
     const tambahanBunpou = c.bunpou ? baca(`./sumber/${c.bunpou}.json`) : [];

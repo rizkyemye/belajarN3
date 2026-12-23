@@ -129,8 +129,8 @@
  {
   "hari": 79,
   "judul": "ふぶきの かたみち",
-  "teks": "吹雪の中、時刻表を見て、片道の渋滞に驚いた。幸い、快適なカーに乗れて、腰痛も楽になった。集まりでは、少年がスピーチをして、植物の実の事実を伝えた。大臣はルールを認めて、責任を持つと約束した。年月が経ち、夜が明けると、吹雪は通り過ぎていた。",
-  "arti": "Di tengah badai salju, saya melihat jadwal dan terkejut dengan kemacetan sekali jalan. Untungnya saya bisa naik mobil yang nyaman, dan sakit pinggang pun berkurang. Dalam pertemuan, seorang anak laki-laki berpidato dan menyampaikan fakta tentang buah tumbuhan. Menteri mengakui aturan itu dan berjanji bertanggung jawab. Bertahun-tahun berlalu, dan ketika fajar tiba, badai salju sudah lewat.",
+  "teks": "吹雪の中、時刻表を見て、片道の渋滞に驚いた。幸い、快適なレンタカーに乗れて、腰痛も楽になった。集まりでは、少年がスピーチをして、植物の実の事実を伝えた。大臣はルールを認めて、責任を持つと約束した。年月が経ち、夜が明けると、吹雪は通り過ぎていた。",
+  "arti": "Di tengah badai salju, saya melihat jadwal dan terkejut dengan kemacetan sekali jalan. Untungnya saya bisa naik mobil sewaan yang nyaman, dan sakit pinggang pun berkurang. Dalam pertemuan, seorang anak laki-laki berpidato dan menyampaikan fakta tentang buah tumbuhan. Menteri mengakui aturan itu dan berjanji bertanggung jawab. Bertahun-tahun berlalu, dan ketika fajar tiba, badai salju sudah lewat.",
   "kata": [
    "吹雪",
    "時刻表",
@@ -195,8 +195,8 @@
  {
   "hari": 80,
   "judul": "はつもうでの あさ",
-  "teks": "正月、教師の私は、後輩とわざわざ初詣に出かけた。観光地の展望台で、安全について討論した。荷造りの途中、汗をかきながら、消防に通報する違反がないか確かめた。語学の能力を溜めるには、癖を直すことが大切だ。いただきます、と言って、温かいお茶を飲んだ。",
-  "arti": "Saat Tahun Baru, saya yang seorang guru dengan repot-repot pergi berkunjung pertama ke kuil bersama junior. Di menara pandang tempat wisata, kami berdebat tentang keselamatan. Di tengah mengemas barang sambil berkeringat, saya memastikan tidak ada pelanggaran yang perlu dilaporkan ke pemadam kebakaran. Untuk menumpuk kemampuan bahasa, memperbaiki kebiasaan itu penting. Sambil berkata \"Selamat makan\", saya minum teh hangat.",
+  "teks": "正月、教師の私は、後輩とわざわざ初詣に出かけた。観光地の展望台で、安全について討論した。荷造りの途中、汗をかきながら、消防に通報する違反がないか確かめた。語学の能力を伸ばし、知識を溜めるには、癖を直すことが大切だ。いただきます、と言って、温かいお茶を飲んだ。",
+  "arti": "Saat Tahun Baru, saya yang seorang guru dengan repot-repot pergi berkunjung pertama ke kuil bersama junior. Di menara pandang tempat wisata, kami berdebat tentang keselamatan. Di tengah mengemas barang sambil berkeringat, saya memastikan tidak ada pelanggaran yang perlu dilaporkan ke pemadam kebakaran. Untuk meningkatkan kemampuan bahasa dan menumpuk pengetahuan, memperbaiki kebiasaan itu penting. Sambil berkata \"Selamat makan\", saya minum teh hangat.",
   "kata": [
    "正月",
    "教師",
@@ -242,7 +242,7 @@
     "j": "本文に「安全について討論した」とあります。"
    },
    {
-    "t": "語学の能力を溜めるには何が大切ですか。",
+    "t": "語学の能力を伸ばすには何が大切ですか。",
     "p": [
      "癖を直すこと",
      "たくさん寝ること",

@@ -27,7 +27,8 @@ export function buatLevel(level) {
   const hasil = bagiHari(kotoba, { perHari: PER_HARI, seed: SEED });
   const urut = [...hasil, ...bunpou].map((k, i) => ({ k, i }));
   urut.sort((a, b) => (a.k.day - b.k.day) || ((a.k.jenis === 'bunpou') - (b.k.jenis === 'bunpou')) || (a.i - b.i));
-  return urut.map((x) => x.k);
+  const koreksi = baca('tools/sumber/koreksi-kotoba.json')[level] || {};   // bacaan/arti/contoh yang salah di sumber lama
+  return urut.map(({ k }) => (k.jenis === 'kotoba' && koreksi[k.front] ? { ...k, ...koreksi[k.front] } : k));
 }
 
 const keJson = (kartu) => '[\n' + kartu.map((k) => JSON.stringify(k)).join(',\n') + '\n]\n';

@@ -152,7 +152,7 @@
    {
     "t": "報道によると何が減っていますか。",
     "p": [
-     "トラの生息地",
+     "虎の生息地",
      "観光客の数",
      "材料の値段",
      "町の人口"
@@ -161,7 +161,7 @@
     "j": "本文に「虎の生息地は減少して」とあります。"
    },
    {
-    "t": "住民は何を持ってきましたか。",
+    "t": "国民は何を持っていましたか。",
     "p": [
      "かさ",
      "旗",
@@ -174,8 +174,8 @@
    {
     "t": "助手は何をしましたか。",
     "p": [
-     "まじめに資料を集めた",
-     "トラをつかまえた",
+     "まじめに材料を集めた",
+     "虎をつかまえた",
      "品物を売った",
      "写真をとった"
     ],
@@ -187,8 +187,8 @@
  {
   "hari": 9,
   "judul": "よなかの スープ",
-  "teks": "一週間、会員の割引を使って、毎日味噌のスープを作りました。計算すると、不思議なほど安いです。休みの日は神社へ行って、独立の願いを書きました。夜中にスイッチを入れて、アイロンをかけながら、話題が豊富な友人と電話しました。友人は謎を深める方法を教えてくれて、遂に理由が分かりました。",
-  "arti": "Selama satu minggu, saya memakai diskon anggota dan membuat sup miso setiap hari. Jika dihitung, anehnya murah. Di hari libur saya pergi ke kuil dan menulis harapan untuk mandiri. Tengah malam saya menyalakan sakelar dan sambil menyetrika menelepon teman yang topik obrolannya melimpah. Teman itu mengajari cara memperdalam teka-teki, dan akhirnya saya paham alasannya.",
+  "teks": "一週間、会員の割引を使って、毎日味噌のスープを作りました。計算すると、不思議なほど安いです。休みの日は神社へ行って、独立の願いを書きました。夜中にスイッチを入れて、アイロンをかけながら、話題が豊富な友人と電話しました。友人は知識を深める方法を教えてくれて、遂に謎の理由が分かりました。",
+  "arti": "Selama satu minggu, saya memakai diskon anggota dan membuat sup miso setiap hari. Jika dihitung, anehnya murah. Di hari libur saya pergi ke kuil dan menulis harapan untuk mandiri. Tengah malam saya menyalakan sakelar dan sambil menyetrika menelepon teman yang topik obrolannya melimpah. Teman itu mengajari cara memperdalam pengetahuan, dan akhirnya saya paham alasan di balik misteri itu.",
   "kata": [
    "週間",
    "会員",
@@ -243,7 +243,7 @@
      "友人が帰った"
     ],
     "b": 0,
-    "j": "本文に「遂に理由が分かりました」とあります。"
+    "j": "本文に「遂に謎の理由が分かりました」とあります。"
    }
   ]
  },
