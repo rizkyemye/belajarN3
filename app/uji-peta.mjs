@@ -108,6 +108,14 @@ async function kerjakanChoukai(page) {
     const s = await page.evaluate(() => ({ b: Number(document.querySelector('.soal').dataset.benar), t: document.querySelector('.soal').dataset.tipe, putar: !!document.querySelector('#putar') }));
     if (s.t !== 'dengar' || !s.putar) cek('Choukai: soal dengar dengan tombol putar', false, JSON.stringify(s));
     await page.click(`.opsi[data-i="${s.b}"]`);
+    if (n < 2) cek(`Choukai: soal ${n + 1} menampilkan naskah dengan terjemahan tiap baris`, await page.evaluate(() => { const p = [...document.querySelectorAll('.umpan .naskah p')]; return p.length >= 2 && p.every((x) => x.querySelector('small') && x.querySelector('small').textContent.length > 1); }));
+    if (n === 0) {
+      const rt = () => page.evaluate(() => { const r = document.querySelector('.soal rt, .umpan rt'); return r ? getComputedStyle(r).display : 'tidak ada'; });
+      const awal = await rt(); await page.click('.furi-tombol'); const lain = await rt();
+      cek('Furigana: tombol menyembunyikan/menampilkan', awal !== lain && [awal, lain].includes('none') && !/tidak ada/.test(awal + lain), awal + ' -> ' + lain);
+      if (awal === 'none' && process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/furi-choukai.png` });
+      await page.click('.furi-tombol');
+    }
     if (n < 2) cek(`Choukai: soal ${n + 1} menampilkan arti kata hari ini`, / = /.test(await page.textContent('.kata-hari').catch(() => '')));
     if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/choukai-${n}.png` });
     await page.click('#lanjut-soal'); n++;

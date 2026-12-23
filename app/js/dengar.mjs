@@ -54,6 +54,6 @@ export function paketDialog(dialog, jumlah, acak = Math.random) {
   if (!Array.isArray(dialog) || jumlah <= 0) return [];
   return kocok(dialog, acak).slice(0, jumlah).map((d) => {
     const pilihan = kocok(d.pilihan, acak);
-    return { tipe: 'dengar', label: 'Dengarkan percakapan', tanya: d.tanya, suara: d.baris, suaraId: d.id, pilihan, benar: pilihan.indexOf(d.pilihan[d.benar]), kunci: '', contoh: d.baris.map((b) => `${b.p}: ${b.t}`).join(' / '), contohArti: '' };
+    return { tipe: 'dengar', label: 'Dengarkan percakapan', tanya: d.tanya, suara: d.baris, suaraId: d.id, pilihan, benar: pilihan.indexOf(d.pilihan[d.benar]), kunci: '', naskah: d.baris, contoh: d.baris.map((b) => `${b.p}: ${b.t}`).join(' / '), contohArti: '' };
   });
 }

@@ -11,6 +11,7 @@ import { kataUlang } from './ulang.mjs';
 import { wajibHari } from './layar-peta.mjs';
 import { pintuMasuk } from './progres.mjs';
 import { ucapSoal, hentikanSuara, bukaKunciSuara } from './suara-mp3.mjs';
+import { petaFurigana, htmlFurigana, htmlNaskah } from './furigana.mjs';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const TUTUP = Symbol('tutup');
@@ -32,6 +33,21 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
   const klik = (sel) => tahan(new Promise((r) => badan.querySelector(sel).addEventListener('click', r, { once: true })));
   const persen = (x) => { bar.style.width = Math.round(x * 100) + '%'; };
   const ollie = (e, u) => maskot(e, u);
+
+  // --- furigana (Dokkai dan Choukai): selalu ada di html, tampil/tidaknya lewat kelas `furi-mati`
+  let furi = null;
+  const PAKAI_FURI = new Set(['dokkai', 'dengar']);
+  const siapkanFuri = async () => { if (!furi) furi = petaFurigana(data.muatFurigana ? await tahan(data.muatFurigana()) : [], data.semua); };
+  const labelFuri = () => 'Furigana: ' + (el.classList.contains('furi-mati') ? 'mati' : 'nyala');
+  const tombolFuri = () => (furi && furi.size ? `<button class="furi-tombol" type="button">${labelFuri()}</button>` : '');
+  el.classList.toggle('furi-mati', !(data.furigana && data.furigana.nyala()));
+  el.addEventListener('click', (e) => {
+    const b = e.target.closest('.furi-tombol');
+    if (!b) return;
+    const mati = el.classList.toggle('furi-mati');
+    if (data.furigana) data.furigana.simpan(!mati);
+    b.textContent = labelFuri(); suara.bunyi('klik');
+  });
 
   const wajib = latihan ? [] : wajibHari(data, hari);
   const sudah = () => progres.selesaiLangkah(hari);
@@ -93,12 +109,13 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
   const jelas = (s) => (s.d ? jelaskanBunpou(s, (data.hari(s.d) || {}).bunpou, data.rumus) : '');
   async function jalankanSoal(paket) {
     let benar = 0;
+    if (paket.some((s) => PAKAI_FURI.has(s.tipe))) await siapkanFuri();
     for (let i = 0; i < paket.length; i++) {
-      const s = paket[i];
+      const s = paket[i], pakaiFuri = PAKAI_FURI.has(s.tipe), jp = (t) => (pakaiFuri ? htmlFurigana(t, furi) : esc(t));   // jenis lain tidak boleh membocorkan bacaan
       persen(i / paket.length);
-      badan.innerHTML = `<div class="soal" data-benar="${s.benar}" data-tipe="${s.tipe}"><div class="kecil">${esc(s.label)} · ${i + 1}/${paket.length}</div>
-          <div class="tanya">${esc(s.tanya)}</div>${s.suara ? '<button class="tombol abu putar" id="putar" type="button">🔊 Putar kalimat</button>' : ''}
-          <div class="opsi-daftar">${s.pilihan.map((p, j) => `<button class="opsi" type="button" data-i="${j}">${esc(p)}</button>`).join('')}</div></div>
+      badan.innerHTML = `<div class="soal" data-benar="${s.benar}" data-tipe="${s.tipe}"><div class="kecil">${esc(s.label)} · ${i + 1}/${paket.length}${pakaiFuri ? tombolFuri() : ''}</div>
+          <div class="tanya">${jp(s.tanya)}</div>${s.suara ? '<button class="tombol abu putar" id="putar" type="button">🔊 Putar kalimat</button>' : ''}
+          <div class="opsi-daftar">${s.pilihan.map((p, j) => `<button class="opsi" type="button" data-i="${j}">${jp(p)}</button>`).join('')}</div></div>
         <div class="umpan" id="umpan" hidden></div>`;
       if (s.suara) { badan.querySelector('#putar').addEventListener('click', () => ucapSoal(s)); ucapSoal(s); }
       const pilih = await tahan(new Promise((r) => badan.querySelectorAll('.opsi').forEach((b) => b.addEventListener('click', () => r(Number(b.dataset.i)), { once: true }))));
@@ -112,7 +129,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
       const um = badan.querySelector('#umpan'), kenapa = jelaskanSalah(s, pilih, data.bunpouPengecoh);
       um.hidden = false;
       um.className = 'umpan ' + (betul ? 'ok' : 'gagal');
-      um.innerHTML = `<div class="umpan-isi">${ollie(betul ? 'cheer' : 'oops', 56)}<div><b>${betul ? 'Benar!' : 'Jawaban: ' + esc(s.pilihan[s.benar])}</b>${s.contoh ? `<small>${esc(s.contoh)}${s.contohArti ? '<br>' + esc(s.contohArti) : ''}</small>${kenapa ? `<small class="jelas kenapa">${esc(kenapa).replace(/\n/g, '<br>')}</small>` : ''}${s.kataHari ? `<small class="jelas kata-hari">Kata hari ini: ${esc(s.kataHari)}</small>` : ''}${jelas(s) ? `<small class="jelas">${esc(jelas(s)).replace(/\n/g, '<br>')}</small>` : ''}` : ''}<div class="lapor"></div></div></div>
+      um.innerHTML = `<div class="umpan-isi">${ollie(betul ? 'cheer' : 'oops', 56)}<div><b>${betul ? 'Benar!' : 'Jawaban: ' + jp(s.pilihan[s.benar])}</b>${s.contoh ? `${s.naskah ? htmlNaskah(s.naskah, furi) : `<small>${jp(s.contoh)}${s.contohArti ? '<br>' + esc(s.contohArti) : ''}</small>`}${kenapa ? `<small class="jelas kenapa">${esc(kenapa).replace(/\n/g, '<br>')}</small>` : ''}${s.kataHari ? `<small class="jelas kata-hari">Kata hari ini: ${esc(s.kataHari)}</small>` : ''}${jelas(s) ? `<small class="jelas">${esc(jelas(s)).replace(/\n/g, '<br>')}</small>` : ''}` : ''}<div class="lapor"></div></div></div>
         <button class="tombol" id="lanjut-soal" type="button">Lanjut</button>`;
       if (data.lapor) pasangLapor(um.querySelector('.lapor'), (alasan) => data.lapor(buatLaporan({ level: data.level, hari, soal: s, pilih, alasan })));
       await klik('#lanjut-soal');
@@ -144,7 +161,8 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
       return `<span class="chip"><b>${esc(tulis)}</b>${u.kana && u.kana !== tulis ? ` <small>${esc(u.kana)}</small>` : ''} · ${esc(u.arti)}</span>`;
     }).join('');
     persen(0);
-    badan.innerHTML = `<div class="bacaan"><h1>${esc(e.judul)}</h1><div class="teks-bacaan">${esc(e.teks).replace(/\n/g, '<br>')}</div>
+    await siapkanFuri();
+    badan.innerHTML = `<div class="bacaan"><div class="bacaan-atas"><h1>${htmlFurigana(e.judul, furi)}</h1>${tombolFuri()}</div><div class="teks-bacaan" lang="ja">${htmlFurigana(e.teks, furi)}</div>
         <div class="terjemah" id="terjemah" hidden>${esc(e.arti).replace(/\n/g, '<br>')}</div>
         <button class="tombol abu" id="lihat-arti" type="button" style="height:44px">Lihat terjemahan</button>
         <div class="kata-hari"><small>Kata hari ini di bacaan</small>${chips}</div></div>

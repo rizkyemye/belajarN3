@@ -135,8 +135,8 @@
 {
 "hari": 18,
 "judul": "どようびの え",
-"teks": "今年の土曜日は曇りでした。午後、近い公園で絵の練習をしました。黄色の鉛筆で、自動車の絵をかきました。名前を書くと、誰かが来て、絵を売ってほしいと言いました。日曜日は狭い部屋で、紙を切りました。",
-"arti": "Hari Sabtu tahun ini mendung. Siang hari saya berlatih menggambar di taman dekat rumah. Dengan pensil kuning saya menggambar mobil. Ketika saya menulis nama, seseorang datang dan minta gambarnya dijual. Hari Minggu saya memotong kertas di kamar yang sempit.",
+"teks": "今年はじめての土曜日は、曇りでした。午後、近い公園で絵の練習をしました。黄色の鉛筆で、自動車の絵をかきました。名前を書くと、誰かが来て、絵を売ってほしいと言いました。日曜日は狭い部屋で、紙を切りました。",
+"arti": "Hari Sabtu pertama tahun ini mendung. Siang hari saya berlatih menggambar di taman dekat rumah. Dengan pensil kuning saya menggambar mobil. Ketika saya menulis nama, seseorang datang dan minta gambarnya dijual. Hari Minggu saya memotong kertas di kamar yang sempit.",
 "kata": [
 "今年",
 "土曜日",
@@ -165,7 +165,7 @@
 "曇り"
 ],
 "b": 3,
-"j": "本文に「土曜日は曇りでした」とあります。"
+"j": "本文に「今年はじめての土曜日は、曇りでした」とあります。"
 },
 {
 "t": "黄色の鉛筆で何をかきましたか。",

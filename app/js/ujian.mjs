@@ -60,7 +60,7 @@ export function soalIsian(b, kolam, acak = Math.random) {
 export function paketCepat(daftar, jumlah, acak = Math.random) {
   return kocok(daftar || [], acak).slice(0, jumlah).map((x) => {
     const pilihan = kocok([x.b, ...x.s], acak);
-    return { tipe: 'dengar', label: 'Tanggapan cepat', tanya: 'Dengarkan, lalu pilih balasan yang tepat', suara: [{ p: 'A', t: x.u }], suaraId: x.id, pilihan, benar: pilihan.indexOf(x.b), kunci: '', contoh: x.u, contohArti: x.b };
+    return { tipe: 'dengar', label: 'Tanggapan cepat', tanya: 'Dengarkan, lalu pilih balasan yang tepat', suara: [{ p: 'A', t: x.u }], suaraId: x.id, pilihan, benar: pilihan.indexOf(x.b), kunci: '', naskah: [{ p: 'A', t: x.u, a: x.ua }, { p: 'B', t: x.b, a: x.ba }], contoh: x.u, contohArti: x.b };
   });
 }
 

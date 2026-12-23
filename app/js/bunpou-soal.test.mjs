@@ -97,11 +97,11 @@ test('bank nyata: tiap pengecoh punya fungsi, rumus, contoh, dan arti', () => {
   assert.deepEqual(kurang, []);
 });
 
-test('bank nyata: soal bintang >= 50 per tingkat, kalimat tidak ganda, sejak Hari 5 cukup untuk 2 hari tanpa ulang', () => {
+test('bank nyata: soal lengkapi dan bintang >= 100 per tingkat, kalimat tidak ganda, sejak Hari 5 cukup untuk 2 hari tanpa ulang', () => {
   const j = baca('bunpou-soal.json');
   for (const lv of ['N5', 'N4', 'N3']) {
     const k = j[lv].bintang.map((x) => x.pre + x.c.join('') + x.post);
-    assert.ok(k.length >= 50, `${lv} ${k.length}`); assert.equal(new Set(k).size, k.length, lv);
+    assert.ok(k.length >= 100, `${lv} ${k.length}`); assert.ok(j[lv].lengkapi.length >= 100, lv); assert.equal(new Set(j[lv].lengkapi.map((x) => x.k)).size, j[lv].lengkapi.length, lv); assert.equal(new Set(k).size, k.length, lv);
     assert.ok(jumlahTersedia(j[lv], 5).bintang >= 10, lv + ' hari 5');
     for (const x of j[lv].bintang) assert.ok(x.c.every(Boolean) && Number.isInteger(x.d) && x.t, x.pre);
   }
