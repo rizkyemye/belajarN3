@@ -41,6 +41,9 @@ const teks = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '
 const efektif = () => new Date(Date.now() - 5 * 3600 * 1000);   // ganti hari jam 05:00
 
 const browser = await chromium.launch(process.env.PERAMBAN ? { channel: process.env.PERAMBAN } : {});   // PERAMBAN=chrome: pakai Chrome yang sudah terpasang
+// Tidak ada permintaan ke luar (statistik pengunjung, font, server): tes tidak bergantung jaringan dan tidak mengotori GoatCounter.
+const konteksAsli = browser.newContext.bind(browser);
+browser.newContext = async (o) => { const c = await konteksAsli(o); await c.route(/^https?:\/\/(?!localhost[:/])/, (r) => r.abort()); return c; };
 
 // Langkah wajib setelah Bunpou: soal bunpou ★ (gerbang nilai).
 let gerbangDiuji = false;
@@ -131,7 +134,7 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   await ctx.route('**/aset/suara/indeks.json', async (rt) => { const a = await (await rt.fetch()).json(); await rt.fulfill({ json: [...a, ...INDEKS_HARIAN] }); });
   await ctx.route(/\/aset\/suara\/h[dc]-.*\.mp3$/, (rt) => rt.fulfill({ contentType: 'audio/wav', body: WAV_HENING }));
   const page = await ctx.newPage();
-  page.setDefaultTimeout(2500);
+  page.setDefaultTimeout(2500); page.setDefaultNavigationTimeout(15000);   // membuka halaman boleh lambat di mesin yang sibuk
   const galat = [];
   page.on('pageerror', (e) => galat.push(e.message));
   if (akun) {
