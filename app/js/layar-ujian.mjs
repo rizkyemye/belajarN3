@@ -1,4 +1,5 @@
 // Simulasi hari ujian: layar penuh. Jawaban tidak dikoreksi di tengah jalan; waktu per bagian berjalan mundur.
+import { ungkap, ungkapBerikutnya } from './ungkap.mjs';
 import { ucapSoal, hentikanSuara } from './suara-mp3.mjs';
 import { htmlNaskah } from './furigana.mjs';
 import { buatLaporan, pasangLapor } from './lapor.mjs';
@@ -18,6 +19,7 @@ export async function mulaiUjian(root, { level, ujian, suara, pengecoh = null, l
   el.innerHTML = `<div class="alur-atas"><button class="tutup" id="alur-tutup" type="button" aria-label="Tutup">×</button>
     <div class="bar"><i id="alur-bar" style="width:0%"></i></div><b class="ujian-waktu" id="ujian-waktu" aria-live="off"></b></div><div class="alur-badan" id="alur-badan"></div>`;
   root.appendChild(el);
+  ungkap(el, { warna: '#ffc800' });
   const badan = el.querySelector('#alur-badan'), bar = el.querySelector('#alur-bar'), jam = el.querySelector('#ujian-waktu');
   let tutup; const tutupP = new Promise((r) => { tutup = r; });
   const tahan = (p) => Promise.race([p, tutupP.then(() => { throw TUTUP; })]);
@@ -33,6 +35,7 @@ export async function mulaiUjian(root, { level, ujian, suara, pengecoh = null, l
       <ul class="ujian-bagian">${bagian.map((b) => `<li><b>${esc(b.nama)}</b><small>${b.paket.length} soal · ${Math.round(b.detik / 60)} menit</small></li>`).join('')}</ul></div>
       <div class="aksi2"><button class="tombol" id="mulai-ujian" type="button">Mulai ujian</button></div>`;
     await klik('#mulai-ujian');
+    ungkapBerikutnya(badan, { warna: '#ffc800' });
     suara.bunyi('klik');
     let selesaiSoal = 0;
     for (const b of bagian) {
@@ -40,6 +43,7 @@ export async function mulaiUjian(root, { level, ujian, suara, pengecoh = null, l
         <div class="aksi2"><button class="tombol" id="mulai-bagian" type="button">Mulai</button></div>`;
       jam.textContent = '';
       await klik('#mulai-bagian');
+      ungkapBerikutnya(badan, { warna: '#ffc800' });
       const mulai = sekarang();
       let habis; const habisP = new Promise((r) => { habis = r; });
       const tik = () => {

@@ -71,7 +71,10 @@ button{font-family:inherit}
 .tombol.abu{background:#fff;color:#4b4b4b;border:2px solid var(--abu);box-shadow:0 4px 0 var(--abu)}
 /* navigasi */
 .nav{display:flex;flex:none;height:calc(64px + env(safe-area-inset-bottom)/2);border-top:2px solid var(--abu);background:#fff;padding:0 8px calc(env(safe-area-inset-bottom)/2);gap:4px;align-items:center}
-.nav a{flex:1;height:52px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700;color:var(--redup);border:2px solid transparent}
+.nav a{flex:1 1 0;min-width:0;height:48px;border-radius:99px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:var(--redup);border:2px solid transparent;transition:flex-grow .38s cubic-bezier(.3,1.3,.5,1),background-color .25s,border-color .25s,color .25s}
+/* expanding label: hanya menu aktif yang melebar dan menampilkan tulisannya; tulisan lain tetap terbaca pembaca layar */
+.nav svg{flex:none}.nav a span{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .38s cubic-bezier(.3,1,.5,1),margin .38s,opacity .25s}
+.nav a.aktif{flex-grow:2.5}.nav a.aktif span{max-width:90px;opacity:1;margin-left:7px}
 .nav a.aktif{background:#ddf4ff;border-color:#84d8ff;color:var(--biru-b);font-weight:900}
 /* lembar hari */
 .tirai{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:10}
@@ -113,7 +116,7 @@ body.diam *{animation:none!important;transition:none!important}
 @media (max-height:520px) and (orientation:landscape){
   .layar{flex-direction:row}
   .nav{order:-1;flex-direction:column;height:auto;width:86px;border-top:0;border-right:2px solid var(--abu);padding:8px 6px;justify-content:center;padding-left:max(6px,env(safe-area-inset-left))}
-  .nav a{flex:none;width:100%;height:56px}
+  .nav a,.nav a.aktif{flex:none;width:100%;height:56px;flex-direction:column;gap:2px;font-size:11px;border-radius:14px}.nav a span,.nav a.aktif span{max-width:none;opacity:1;margin:0}
   .isi{max-width:none;margin:0}
   .kepala{padding:8px 16px 0;flex-direction:row;align-items:center;gap:12px}
   .kepala .kartu{flex:1;padding:6px 12px}.kepala .kartu .bar,.kepala .kartu>.baris{display:none}.angka{font-size:24px}
@@ -126,7 +129,8 @@ body.diam *{animation:none!important;transition:none!important}
   #app{background:#fff}
   .layar{flex-direction:row}
   .nav{order:-1;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;width:220px;height:auto;border-top:0;border-right:2px solid var(--abu);padding:24px 14px}
-  .nav a{flex:none;height:52px;flex-direction:row;justify-content:flex-start;gap:14px;padding:0 16px;font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
+  .nav a span,.nav a.aktif span{max-width:none;opacity:1;margin:0}
+  .nav a,.nav a.aktif{flex:none;height:52px;border-radius:14px;justify-content:flex-start;gap:14px;padding:0 16px;font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
   .isi{flex:1;min-width:0}
   .isi.peta-layar{display:grid;grid-template-columns:minmax(380px,520px) minmax(320px,560px);justify-content:center;grid-template-rows:auto minmax(0,1fr) auto;column-gap:32px;padding:0 32px}
   .isi.peta-layar>.kepala,.isi.peta-layar>.petawrap,.isi.peta-layar>.aksi{grid-column:1}
@@ -324,3 +328,9 @@ ruby rt{font-size:.5em;font-weight:700;letter-spacing:0;color:#6b7785;user-selec
 .hapus-akun input[type=password]{font:inherit;font-size:16px;padding:12px;border:2px solid var(--abu);border-radius:14px;min-width:0}
 .hapus-akun .pesan-hapus{color:#c62828;font-weight:800;margin:0}
 .tombol.merah{background:var(--merah);box-shadow:0 4px 0 #d33}
+
+/* Circular reveal (ungkap.mjs): lapisan warna di belakang layar yang sedang terbuka */
+.ungkap-warna{position:fixed;inset:0;z-index:30;pointer-events:none}
+.alur>.ungkap-warna{position:absolute;z-index:0}
+.alur-atas{position:relative;z-index:2}
+.alur-badan{z-index:1}.alur-badan.terungkap{background:#fff}
