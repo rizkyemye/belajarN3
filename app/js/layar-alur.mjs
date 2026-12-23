@@ -236,7 +236,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
   }
   const sesiTes = () => sesiGerbang(() => paketTesKemarin({ data, hari, kolam, acak, sering: salah.sering(), tempo: salah.daftarTempo(), opsiSoal }), 'Sesi hari ini sudah terbuka.');
 
-  // --- soal bunpou ★ dan kuis kanji on・kun: langkah wajib dengan gerbang nilai yang sama (tidak bisa dilewati)
+  // --- soal bunpou ★: langkah wajib dengan gerbang nilai yang sama (tidak bisa dilewati)
   const EKSTRA = {
     'bunpou-soal': () => paketBunpou(data.bunpouSoal, hari, {}, acak, salah.daftarTempo()),
   };

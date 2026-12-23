@@ -6,7 +6,7 @@ const tautan = (href, judul, sub) => `<a class="tautan" href="${href}">${judul}<
 export function renderBelajar(el, { level, kanaSelesai = 0, kanaTotal = 10 }) {
   el.innerHTML = `<div class="kepala"><h1>Pembelajaran</h1></div><div class="daftar">
     ${level === 'N5' ? tautan('#kana', 'Kana', `Hiragana, katakana, dakuten, dan lanjutan · ${kanaSelesai}/${kanaTotal} pelajaran`) : ''}
-    ${tautan('#kanji', 'Kanji', `Kanji ${level}: urutan goresan, contoh kata, latihan tulis, dan kuis bacaan on・kun`)}
+    ${tautan('#kanji', 'Kanji', `Kanji ${level}: urutan goresan, bacaan, contoh kata, dan latihan tulis`)}
     ${tautan('#bicara', 'Bicara', 'Ucapkan kalimat contoh lewat mic')}</div>`;
 }
 
@@ -20,7 +20,7 @@ export function renderLatihan(el, { sampai, jumlahSalah, jumlahSalahSemua = juml
     ${kartu('lat-lama', 'Ulang kata lama', sampai < 8 ? 'Terbuka setelah Hari 8' : `20 kata dari Hari 1–${sampai - 7} yang mulai terlupa`, sampai < 8)}
     ${kartu('lat-dengar', 'Latihan mendengar', sampai < 1 ? 'Selesaikan sesi Hari 1 dulu' : mulaiDengar ? 'Dengarkan kalimat, pilih artinya (10 soal)' : 'Suara tidak didukung di peramban ini', sampai < 1 || !mulaiDengar)}
     ${kartu('lat-kalimat', 'Tulis kalimat', !mulaiKalimat ? 'Bank kalimat belum dimuat' : sampai < 1 ? 'Selesaikan sesi Hari 1 dulu' : 'Lihat artinya, ketik kalimat Jepangnya (8 soal)', sampai < 1 || !mulaiKalimat)}
-    ${kartu('lat-ujian', 'Simulasi ujian ' + level, sampai < 3 ? 'Terbuka setelah Hari 3' : 'Kosakata, tata bahasa, dan bacaan dengan batas waktu', sampai < 3 || !mulaiUjian)}
+    ${kartu('lat-ujian', 'Simulasi ujian ' + level, sampai < 3 ? 'Terbuka setelah Hari 3' : 'Kosakata, tata bahasa, bacaan, dan mendengar dengan batas waktu', sampai < 3 || !mulaiUjian)}
     <div class="kartu"><div class="redup">Kuis per hari</div><div class="baris" style="justify-content:flex-start;gap:8px">
       <select id="lat-hari" aria-label="Pilih hari" ${sampai < 1 ? 'disabled' : ''}>${opsiHari}</select>
       <button class="tombol" id="lat-mulai-hari" type="button" style="height:44px" ${sampai < 1 ? 'disabled' : ''}>Mulai</button></div></div></div>`;
