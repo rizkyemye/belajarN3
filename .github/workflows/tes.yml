@@ -3,6 +3,11 @@ on:
   pull_request:
   push:
     branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: tes-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   unit:
     runs-on: ubuntu-latest
@@ -15,3 +20,24 @@ jobs:
         run: node --test 'app/js/*.test.mjs' 'tools/*.test.mjs' aset/bicara.test.mjs aset/bicara-mic.test.mjs
       - name: Validasi dokkai
         run: for l in n3 n4 n5; do node tools/bangun-dokkai.mjs $l; done && git diff --exit-code aset/v2
+  layar:
+    name: Layar ${{ matrix.bagian }}/4
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        bagian: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pasang Playwright   # tanpa mengunduh peramban: Chrome sudah ada di mesin GitHub
+        run: npm install --no-save --no-package-lock playwright@1.63.0
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+      - name: Uji layar
+        run: node app/uji-bagi.mjs ${{ matrix.bagian }}/4
+        env:
+          PERAMBAN: chrome

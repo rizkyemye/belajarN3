@@ -40,7 +40,10 @@ const cek = (nama, kondisi, info = '') => { if (!kondisi) gagal.push(nama + (inf
 const teks = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const efektif = () => new Date(Date.now() - 5 * 3600 * 1000);   // ganti hari jam 05:00
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.PERAMBAN ? { channel: process.env.PERAMBAN } : {});   // PERAMBAN=chrome: pakai Chrome yang sudah terpasang
+// Tidak ada permintaan ke luar (statistik pengunjung, font, server): tes tidak bergantung jaringan dan tidak mengotori GoatCounter.
+const konteksAsli = browser.newContext.bind(browser);
+browser.newContext = async (o) => { const c = await konteksAsli(o); await c.route(/^https?:\/\/(?!localhost[:/])/, (r) => r.abort()); return c; };
 
 // Langkah wajib setelah Bunpou: soal bunpou ★ (gerbang nilai).
 let gerbangDiuji = false;
@@ -131,7 +134,7 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   await ctx.route('**/aset/suara/indeks.json', async (rt) => { const a = await (await rt.fetch()).json(); await rt.fulfill({ json: [...a, ...INDEKS_HARIAN] }); });
   await ctx.route(/\/aset\/suara\/h[dc]-.*\.mp3$/, (rt) => rt.fulfill({ contentType: 'audio/wav', body: WAV_HENING }));
   const page = await ctx.newPage();
-  page.setDefaultTimeout(2500);
+  page.setDefaultTimeout(2500); page.setDefaultNavigationTimeout(15000);   // membuka halaman boleh lambat di mesin yang sibuk
   const galat = [];
   page.on('pageerror', (e) => galat.push(e.message));
   if (akun) {
@@ -737,10 +740,19 @@ for (const tanpaAuth of [false, true]) {
   await page.waitForSelector('#bc-mic');
   cek('Bicara: kartu menampilkan terjemahan dan kata target', /Pakai kata/.test(await page.textContent('.alur-badan')));
   if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/bicara.png` });
+  // Pengenal suara tiruan supaya hasilnya sama di peramban mana pun: `galat` kosong = terus mendengarkan.
+  const micTiruan = (galat) => page.evaluate((g) => { window.SpeechRecognition = window.webkitSpeechRecognition = class { start() { if (g) setTimeout(() => { this.onerror && this.onerror({ error: g }); this.onend && this.onend(); }, 0); } stop() {} abort() {} }; }, galat);
+  await micTiruan('');
   await page.click('#bc-mic');
-  await page.click('#bc-manual');          // mic tak ada di peramban uji: pindah ke penilaian sendiri saat mendengarkan
+  cek('Bicara: selama mendengarkan, tombol mic menjadi Kirim voice', /Kirim voice/.test(await page.textContent('#bc-mic')));
+  await page.click('#bc-manual');          // bosan bicara: pindah ke penilaian sendiri saat mendengarkan
   await page.waitForSelector('#bc-belum');
-  cek('Bicara: tanpa mic jatuh ke penilaian sendiri dengan kalimat benar', !!(await page.$('.bc-benar')));
+  cek('Bicara: pindah ke penilaian sendiri dengan kalimat benar', !!(await page.$('.bc-benar')));
+  await page.click('#bc-sudah');
+  await micTiruan('not-allowed');
+  await page.waitForSelector('#bc-mic'); await page.click('#bc-mic');
+  await page.waitForSelector('#bc-belum');
+  cek('Bicara: mic ditolak -> otomatis ke penilaian sendiri', /Mic tidak bisa dipakai/.test(await page.textContent('.alur-badan')) && !!(await page.$('.bc-benar')));
   await page.click('#bc-belum');
   for (let i = 0; i < 80 && !(await page.$('#bc-beres')); i++) {
     await page.waitForSelector('#bc-manual, #bc-beres');

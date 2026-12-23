@@ -79,8 +79,10 @@ Supaya login dan sinkron jalan, siapkan Supabase:
 
 ```bash
 node --test 'app/js/*.test.mjs' 'tools/*.test.mjs' aset/bicara.test.mjs aset/bicara-mic.test.mjs   # unit
-node app/uji-peta.mjs                                                                                   # E2E layar (Playwright, ±4 menit)
+node app/uji-bagi.mjs 6                                                                                  # E2E layar (Playwright), 6 bagian sekaligus
 ```
+
+Keduanya juga jalan otomatis di GitHub Actions untuk tiap PR dan tiap perubahan di `main` (tab **Actions**).
 
 ### Data
 
