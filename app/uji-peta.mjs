@@ -737,10 +737,19 @@ for (const tanpaAuth of [false, true]) {
   await page.waitForSelector('#bc-mic');
   cek('Bicara: kartu menampilkan terjemahan dan kata target', /Pakai kata/.test(await page.textContent('.alur-badan')));
   if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/bicara.png` });
+  // Pengenal suara tiruan supaya hasilnya sama di peramban mana pun: `galat` kosong = terus mendengarkan.
+  const micTiruan = (galat) => page.evaluate((g) => { window.SpeechRecognition = window.webkitSpeechRecognition = class { start() { if (g) setTimeout(() => { this.onerror && this.onerror({ error: g }); this.onend && this.onend(); }, 0); } stop() {} abort() {} }; }, galat);
+  await micTiruan('');
   await page.click('#bc-mic');
-  await page.click('#bc-manual');          // mic tak ada di peramban uji: pindah ke penilaian sendiri saat mendengarkan
+  cek('Bicara: selama mendengarkan, tombol mic menjadi Kirim voice', /Kirim voice/.test(await page.textContent('#bc-mic')));
+  await page.click('#bc-manual');          // bosan bicara: pindah ke penilaian sendiri saat mendengarkan
   await page.waitForSelector('#bc-belum');
-  cek('Bicara: tanpa mic jatuh ke penilaian sendiri dengan kalimat benar', !!(await page.$('.bc-benar')));
+  cek('Bicara: pindah ke penilaian sendiri dengan kalimat benar', !!(await page.$('.bc-benar')));
+  await page.click('#bc-sudah');
+  await micTiruan('not-allowed');
+  await page.waitForSelector('#bc-mic'); await page.click('#bc-mic');
+  await page.waitForSelector('#bc-belum');
+  cek('Bicara: mic ditolak -> otomatis ke penilaian sendiri', /Mic tidak bisa dipakai/.test(await page.textContent('.alur-badan')) && !!(await page.$('.bc-benar')));
   await page.click('#bc-belum');
   for (let i = 0; i < 80 && !(await page.$('#bc-beres')); i++) {
     await page.waitForSelector('#bc-manual, #bc-beres');
