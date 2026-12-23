@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { soalBunpou, susunUjian, nilaiUjian, sisaDetik, BATAS_TOTAL, BATAS_BAGIAN } from './ujian.mjs';
 
 const bun = (front, arti, day = 1) => ({ front, jenis: 'bunpou', day, back: `${arti}\n\n【Contoh Kalimat】\nJP ${front}\n(ID ${arti})` });
@@ -123,4 +124,24 @@ test('susunUjian: bacaan panjang menggantikan satu bacaan biasa, jumlah soal bac
   assert.ok(dok.some((s) => s.bacaan.judul === 'Panjang'));
   assert.ok(dok.length <= 12);
   assert.equal(susunUjian(d, 'N3', 20, Math.random, {}).bagian[2].paket.some((s) => s.bacaan.judul === 'Panjang'), false);
+});
+
+test('susunUjian: bacaan panjang bergiliran menurut nomor ujian', () => {
+  const d = { semua: [], hari: () => ({ kotoba: [], bunpou: [] }), dokkai: () => null };
+  const panjang = ['a', 'b', 'c'].map((judul) => ({ judul, teks: judul, soal: [{ tanya: 'q', pilihan: ['1', '2', '3', '4'], benar: 0 }] }));
+  const judul = (ke) => susunUjian(d, 'N5', 1, Math.random, { panjang, ke }).bagian.find((b) => b.id === 'dokkai').paket[0].bacaan.judul;
+  assert.deepEqual([0, 1, 2, 3].map(judul), ['a', 'b', 'c', 'a']);
+});
+test('bank nyata: 10 bacaan panjang per tingkat, tiap kutipan penjelasan ada di teksnya, panjang naik menurut tingkat', () => {
+  const j = JSON.parse(readFileSync(new URL('../../aset/v2/bacaan-panjang.json', import.meta.url), 'utf8')), rata = {};
+  for (const lv of ['N5', 'N4', 'N3']) {
+    assert.equal(j[lv].length, 10, lv); assert.equal(new Set(j[lv].map((x) => x.judul)).size, 10);
+    rata[lv] = j[lv].reduce((n, x) => n + x.teks.length, 0) / 10;
+    for (const x of j[lv].slice(2)) for (const s of x.soal) {
+      assert.equal(new Set(s.pilihan).size, 4, x.judul);
+      const k = s.jelas.slice(1, s.jelas.lastIndexOf('」')).replace(/『/g, '「').replace(/』/g, '」');
+      assert.ok(x.teks.includes(k), `${x.judul}: ${k}`);
+    }
+  }
+  assert.ok(rata.N5 < rata.N4 && rata.N4 < rata.N3);
 });

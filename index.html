@@ -64,6 +64,12 @@ h2{margin:0 0 8px;font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.25;font-wei
 .level .lv{font-size:2.4rem;font-weight:900;line-height:1}
 .level .n5 .lv{color:#58a700}.level .n4 .lv{color:#1899d6}.level .n3 .lv{color:#e58700}
 .level .kartu .tb{margin-top:14px;padding:12px 18px;font-size:.9rem}
+.level small{display:block;margin-top:10px;font-weight:900;color:var(--teks)}
+.hape{display:grid;gap:26px 22px;grid-template-columns:repeat(3,1fr);max-width:900px;margin:0 auto}
+.hape figure{margin:0;text-align:center}
+.hape img{display:block;width:100%;max-width:260px;height:auto;margin:0 auto 14px;border:8px solid #3c3c3c;border-radius:34px;box-shadow:0 8px 0 var(--abu)}
+.hape figcaption{color:var(--redup);font-weight:700;font-size:.93rem;line-height:1.5}.hape b{display:block;color:var(--teks);font-size:1.05rem;font-weight:900}
+@media (max-width:719px){.hape{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 8px;gap:18px;-webkit-overflow-scrolling:touch}.hape figure{flex:0 0 min(72%,260px);scroll-snap-align:center}}
 .ajak{background:linear-gradient(180deg,#6bd908,#49b300);color:#fff;text-align:center}
 .ajak h2{text-shadow:0 3px 0 rgba(0,0,0,.14)}.ajak .sub{color:#fff;margin-bottom:22px}
 .dukung{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;border:2px solid var(--emas);background:#fff9e0;border-radius:20px;padding:18px 22px;box-shadow:0 4px 0 var(--emas-b)}
@@ -90,7 +96,7 @@ footer a{color:var(--biru-b);font-weight:900;text-decoration:none}
 <body>
 <header class="atas"><div class="wadah">
   <a class="logo" href="./"><img src="aset/logo.svg" alt="" width="36" height="36"> BelajarN3</a>
-  <nav><a href="#fitur">Fitur</a><a href="#tingkat">Tingkat</a><a class="masuk" id="nav-masuk" href="fitur/login.html">Masuk</a></nav>
+  <nav><a href="#intip">Isinya</a><a href="#fitur">Fitur</a><a href="#tingkat">Tingkat</a><a class="masuk" id="nav-masuk" href="fitur/login.html">Masuk</a></nav>
 </div></header>
 
 <main>
@@ -99,8 +105,8 @@ footer a{color:var(--biru-b);font-weight:900;text-decoration:none}
   <div class="wadah">
     <div class="teks">
       <h1>Belajar Jepang, satu hari satu langkah.</h1>
-      <p>Peta belajar harian untuk JLPT. Tiap hari 30 kosakata, tata bahasa, bacaan, dan kuis, lalu simulasi ujian di akhir. Ditemani Ollie, burung kecil yang cerewet.</p>
-      <div class="cta"><a class="tb putih" id="cta-utama" href="fitur/login.html">Mulai gratis</a><a class="tb garis" href="app/">Lihat-lihat dulu</a></div>
+      <p>Peta belajar harian untuk JLPT. Tiap hari 30 kosakata, tata bahasa, bacaan, latihan mendengar, dan kuis, lalu simulasi ujian. Ditemani Ollie, burung kecil yang cerewet.</p>
+      <div class="cta"><a class="tb putih" id="cta-utama" href="fitur/login.html">Mulai gratis</a><a class="tb garis" href="#intip">Intip dulu</a></div>
       <div class="chip-lv"><span>N5</span><span>N4</span><span>N3</span></div>
     </div>
     <div id="ollie" aria-hidden="true"></div>
@@ -112,9 +118,19 @@ footer a{color:var(--biru-b);font-weight:900;text-decoration:none}
   <h2>Cara kerjanya</h2>
   <p class="sub">Tidak perlu memikirkan mau belajar apa. Peta menyusun semuanya sampai hari ujian.</p>
   <div class="langkah">
-    <div class="kartu"><div class="no">1</div><h3>Ikuti peta harian</h3><p>Tiap hari satu simpul: tes kemarin, tiga sesi kosakata (pagi, siang, malam), tata bahasa dengan rumus, bacaan, dan kuis.</p></div>
+    <div class="kartu"><div class="no">1</div><h3>Ikuti peta harian</h3><p>Tiap hari satu simpul: tes kemarin, tiga sesi kosakata, tata bahasa dengan rumus, bacaan, mendengar, dan kuis. Langkah berikutnya terbuka setelah yang ini selesai.</p></div>
     <div class="kartu"><div class="no">2</div><h3>Ulang dengan cerdas</h3><p>Kata yang sering salah muncul lagi. Setelah materi habis, ada fase ulang dan checklist seminggu sebelum ujian.</p></div>
     <div class="kartu"><div class="no">3</div><h3>Uji dirimu</h3><p>Simulasi ujian berwaktu: kosakata, tata bahasa, bacaan, dan mendengar, dengan batas lulus ala JLPT.</p></div>
+  </div>
+</div></section>
+
+<section id="intip" class="intip"><div class="wadah">
+  <h2>Intip isinya</h2>
+  <p class="sub">Kosakata yang kamu hafal hari itu langsung muncul lagi di bacaan dan percakapan hari yang sama.</p>
+  <div class="hape">
+    <figure><img src="aset/layar-peta.webp" alt="Peta harian dengan Ollie di Hari 5" width="600" height="1298" loading="lazy"><figcaption><b>Peta harian</b>Selalu tahu harus lanjut dari mana.</figcaption></figure>
+    <figure><img src="aset/layar-dokkai.webp" alt="Bacaan Jepang dengan furigana dan daftar kata hari ini" width="600" height="1298" loading="lazy"><figcaption><b>Bacaan + furigana</b>Cara baca kanji bisa dinyalakan atau dimatikan.</figcaption></figure>
+    <figure><img src="aset/layar-choukai.webp" alt="Soal mendengar dengan naskah percakapan dan terjemahannya" width="600" height="1298" loading="lazy"><figcaption><b>Mendengar tiap hari</b>Percakapan bersuara, lengkap dengan naskah dan artinya.</figcaption></figure>
   </div>
 </div></section>
 
@@ -123,11 +139,13 @@ footer a{color:var(--biru-b);font-weight:900;text-decoration:none}
   <p class="sub">Satu aplikasi untuk belajar, berlatih, dan mengukur kemampuan.</p>
   <div class="grid">
     <div class="kartu"><div class="ik">語</div><h3>Kosakata 5 jenis soal</h3><p>Jepang ke Indonesia, sebaliknya, kanji ke hiragana, arti ke kanji, dan kanji ke arti.</p></div>
-    <div class="kartu"><div class="ik">文</div><h3>Tata bahasa + rumus</h3><p>Setiap pola punya rumus pembentukan, contoh kalimat, dan soal isian.</p></div>
-    <div class="kartu"><div class="ik">読</div><h3>Dokkai</h3><p>Bacaan pendek memakai kata hari itu, dengan soal pemahaman berbahasa Jepang.</p></div>
+    <div class="kartu"><div class="ik">文</div><h3>Tata bahasa + soal bintang</h3><p>Rumus tiap pola, soal lengkapi dan soal bintang ★ gaya JLPT. Kalau salah, dijelaskan kenapa.</p></div>
+    <div class="kartu"><div class="ik">読</div><h3>Dokkai + furigana</h3><p>Bacaan pendek memakai kata hari itu, dengan furigana, terjemahan, dan soal berbahasa Jepang.</p></div>
     <div class="kartu"><div class="ik">漢</div><h3>Kanji &amp; latihan tulis</h3><p>Goresan beranimasi bernomor, bacaan, contoh kata, lalu tulis dengan jari di layar.</p></div>
     <div class="kartu"><div class="ik">あ</div><h3>Kursus Kana (N5)</h3><p>Hiragana, katakana, dakuten, dan huruf gabungan, lengkap dengan kuis dan latihan tulis.</p></div>
-    <div class="kartu"><div class="ik">話</div><h3>Bicara &amp; mendengar</h3><p>Ucapkan kalimat contoh lewat mic, dan latih telinga dengan soal dengar-lalu-pilih.</p></div>
+    <div class="kartu"><div class="ik">聴</div><h3>Choukai harian</h3><p>Tiga soal dengar tiap hari: percakapan, tanggapan cepat, dan kalimat dari kosakata hari itu.</p></div>
+    <div class="kartu"><div class="ik">験</div><h3>Simulasi ujian</h3><p>Berwaktu, dengan batas lulus tiap bagian dan pembahasan. Bacaan panjangnya berganti tiap ujian.</p></div>
+    <div class="kartu"><div class="ik">話</div><h3>Latihan bicara</h3><p>Ucapkan kalimat contoh lewat mic, lalu lihat seberapa pas ucapanmu.</p></div>
     <div class="kartu"><div class="ik">🔥</div><h3>Runtun &amp; pengingat</h3><p>Pantau hari beruntun dan pasang pengingat harian di Kalender HP.</p></div>
     <div class="kartu"><div class="ik">📱</div><h3>Widget iPhone</h3><p>Lihat posisi peta dan kosakata hari ini dari layar utama lewat Scriptable.</p></div>
     <div class="kartu"><div class="ik">☁️</div><h3>Progres tersimpan</h3><p>Masuk dengan akun, lanjutkan dari HP atau laptop mana pun.</p></div>
@@ -138,15 +156,15 @@ footer a{color:var(--biru-b);font-weight:900;text-decoration:none}
   <h2>Pilih tingkatmu</h2>
   <p class="sub">Tiap tingkat punya peta, kosakata, tata bahasa, dan bacaannya sendiri.</p>
   <div class="level">
-    <div class="kartu n5"><div class="lv">N5</div><h3>Pemula</h3><p>Mulai dari kana dan kosakata dasar, lengkap dengan kursus huruf.</p><a class="tb hijau" href="fitur/login.html?level=N5">Mulai N5</a></div>
-    <div class="kartu n4"><div class="lv">N4</div><h3>Dasar</h3><p>Perluas kosakata dan pola kalimat untuk percakapan sehari-hari.</p><a class="tb hijau" href="fitur/login.html?level=N4">Mulai N4</a></div>
-    <div class="kartu n3"><div class="lv">N3</div><h3>Menengah</h3><p>Peta 80 hari menuju ujian, dengan bacaan dan soal yang lebih menantang.</p><a class="tb hijau" href="fitur/login.html?level=N3">Mulai N3</a></div>
+    <div class="kartu n5"><div class="lv">N5</div><h3>Pemula</h3><p>Mulai dari kana dan kosakata dasar, lengkap dengan kursus huruf.</p><small>34 hari · 1.020 kata</small><a class="tb hijau" href="fitur/login.html?level=N5">Mulai N5</a></div>
+    <div class="kartu n4"><div class="lv">N4</div><h3>Dasar</h3><p>Perluas kosakata dan pola kalimat untuk percakapan sehari-hari.</p><small>33 hari · 990 kata</small><a class="tb hijau" href="fitur/login.html?level=N4">Mulai N4</a></div>
+    <div class="kartu n3"><div class="lv">N3</div><h3>Menengah</h3><p>Peta terpanjang, dengan bacaan dan soal yang lebih menantang.</p><small>80 hari · 2.400 kata</small><a class="tb hijau" href="fitur/login.html?level=N3">Mulai N3</a></div>
   </div>
 </div></section>
 
 <section class="ajak"><div class="wadah">
   <h2>Siap mulai hari pertama?</h2>
-  <p class="sub">Gratis. Daftar cukup dengan username dan sandi.</p>
+  <p class="sub">Gratis. Daftar cukup dengan username dan sandi, tanpa email. Akun bisa kamu hapus sendiri kapan saja.</p>
   <a class="tb putih" id="cta-bawah" href="fitur/login.html">Mulai belajar</a>
 </div></section>
 

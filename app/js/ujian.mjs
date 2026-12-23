@@ -64,7 +64,7 @@ export function paketCepat(daftar, jumlah, acak = Math.random) {
   });
 }
 
-export function susunUjian(data, level, hariBuka, acak = Math.random, { dengar = false, dialog = [], cepat = [], bunpouSoal = null, panjang = [] } = {}) {
+export function susunUjian(data, level, hariBuka, acak = Math.random, { dengar = false, dialog = [], cepat = [], bunpouSoal = null, panjang = [], ke = null } = {}) {
   const t = TABEL[level] || TABEL.N3;
   const hari = Array.from({ length: Math.max(0, hariBuka) }, (_, i) => i + 1);
   const kotoba = hari.flatMap((n) => data.hari(n).kotoba);
@@ -72,7 +72,8 @@ export function susunUjian(data, level, hariBuka, acak = Math.random, { dengar =
   const goi = buatPaket(kotoba, t.goi, data.semua, acak);
   const bank = paketBunpou(bunpouSoal, hariBuka, { lengkapi: Math.ceil(t.bunpou / 4), bintang: Math.ceil(t.bunpou / 4) }, acak).slice(0, Math.floor(t.bunpou / 2));   // gaya JLPT asli: lengkapi + bintang
   const bp = [...bank, ...kocok(bunpou, acak).map((b, i) => (i % 2 ? soalBunpou(b, bunpou, acak) : soalIsian(b, bunpou, acak) || soalBunpou(b, bunpou, acak))).filter(Boolean)].slice(0, t.bunpou);
-  const panjangPilih = kocok(panjang || [], acak).slice(0, 1);   // satu bacaan panjang menggantikan satu bacaan biasa
+  const stok = panjang || [];   // satu bacaan panjang menggantikan satu bacaan biasa; `ke` = nomor ujian (0..), supaya bergiliran dan tidak berulang
+  const panjangPilih = Number.isInteger(ke) && stok.length ? [stok[ke % stok.length]] : kocok(stok, acak).slice(0, 1);
   const bacaan = [...kocok(hari.map((n) => data.dokkai(n)).filter(Boolean), acak).slice(0, t.bacaan - panjangPilih.length), ...panjangPilih];
   const dok = bacaan.flatMap((e) => e.soal.map((q) => {
     const urut = kocok([0, 1, 2, 3], acak);
