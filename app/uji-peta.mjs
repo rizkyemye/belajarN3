@@ -23,12 +23,12 @@ const URL_DASAR = `http://localhost:${server.address().port}`;
 const SUPABASE_PALSU = `window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:null}}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}}),signOut:async()=>({})},from:()=>({select:()=>Promise.resolve({data:[],error:null})})})};`;
 
 // Supabase palsu dengan sesi masuk dan tabel progres_v2 di memori (window.__tabel, window.__tulis).
-const supabaseAkun = ({ baris = [], gagalTulis = false }) => `
+const supabaseAkun = ({ baris = [], gagalTulis = false, tanpaHapus = false }) => `
 window.__tabel = new Map(${JSON.stringify(baris)}.map((b) => [b.kunci, b.nilai])); window.__tulis = [];
 const kosong = () => { const q = new Proxy(function () {}, { get: (t, p) => (p === 'then' ? (ok) => ok({ data: [], error: null }) : p === 'single' ? () => Promise.resolve({ data: null, error: null }) : () => q), apply: () => q }); return q; };
 window.supabase = { createClient: () => ({
-  auth: { getSession: async () => ({ data: { session: { user: { id: 'u1', user_metadata: { username: 'tes', display_name: 'Tes', level: 'N3' } } } } }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }), signOut: async () => ({}) },
-  rpc: async () => ({ data: null, error: null }),
+  auth: { getSession: async () => ({ data: { session: sessionStorage.getItem('__terhapus') ? null : { user: { id: 'u1', user_metadata: { username: 'tes', display_name: 'Tes', level: 'N3' } } } } }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }), signOut: async () => ({}) },
+  rpc: async (n, a) => n !== 'hapus_akun' ? { data: null, error: null } : ${tanpaHapus} ? { data: null, error: { message: 'Could not find the function public.hapus_akun' } } : { data: a.p_sandi === 'rahasia' ? (sessionStorage.setItem('__terhapus', '1'), { ok: true }) : { ok: false, pesan: 'Sandi salah.' }, error: null },
   from: (t) => t === 'laporan_soal' ? { insert: async (b) => { (window.__lapor ||= []).push(b); return { error: null }; } } : t !== 'progres_v2' ? kosong() : {
     select: () => { const q = { eq: () => q, then: (ok) => ok({ data: [...window.__tabel].map(([kunci, nilai]) => ({ kunci, nilai })), error: null }) }; return q; },
     upsert: async (rows) => { if (${gagalTulis}) return { error: { message: 'jaringan' } }; for (const r of rows) { window.__tabel.set(r.kunci, r.nilai); window.__tulis.push(r.kunci); } return { error: null }; },
@@ -440,6 +440,35 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   await kerjakanChoukai(page);
   cek('Choukai: kuis harian menyusul', /Kuis harian/.test(await page.textContent('.alur h1')));
   cek('Dokkai: tanpa galat JS', galat.length === 0, galat.join(' | '));
+  await ctx.close();
+}
+
+// --- Hapus akun: sandi dicek, data akun ini di perangkat hilang, data akun lain tetap
+{
+  const { page, ctx, galat } = await buka('N5', { mulaiHariLalu: 2, hash: '#profil', akun: { baris: [] } });
+  await page.waitForSelector('#hapus-akun summary', { timeout: 5000 });
+  await page.evaluate(() => { for (const k of ['app_progres_v2:tes_dua:N5', 'app_progres_v2:tes:N3', 'n3_level_tes', 'n3_level_tes_dua', 'study_time_tes_2026-01-01', 'study_time_tes_dua_2026-01-01']) localStorage.setItem(k, '1'); });
+  cek('Hapus akun: tertutup sampai dibuka', !(await page.isVisible('#hapus-ya')));
+  await page.click('#hapus-akun summary');
+  if (process.env.FOTO) { await page.locator('#hapus-akun').scrollIntoViewIfNeeded(); await page.screenshot({ path: `${process.env.FOTO}/hapus-akun.png` }); }
+  await page.fill('#sandi-hapus', 'salah1'); await page.click('#hapus-ya');
+  await page.waitForSelector('#pesan-hapus:not([hidden])');
+  cek('Hapus akun: sandi salah ditolak, akun tetap', /Sandi salah/.test(await page.textContent('#pesan-hapus')) && (await page.evaluate(() => localStorage.getItem('n3_username'))) === 'tes');
+  await page.fill('#sandi-hapus', 'rahasia'); await page.click('#hapus-ya');
+  await page.waitForURL(/login\.html\?dihapus=1/, { timeout: 5000 });
+  const sisa = (await page.evaluate(() => Object.keys(localStorage))).filter((k) => k !== 'app_mulai_v2:tes:N5');   // yang ini diisi ulang oleh skrip awal tes di tiap halaman
+  cek('Hapus akun: data akun ini bersih dari perangkat', !sisa.some((k) => k.includes(':tes:') || ['n3_level_tes', 'study_time_tes_2026-01-01'].includes(k)), sisa.join(' '));
+  cek('Hapus akun: data akun lain tetap ada', ['app_progres_v2:tes_dua:N5', 'n3_level_tes_dua', 'study_time_tes_dua_2026-01-01'].every((k) => sisa.includes(k)), sisa.join(' '));
+  cek('Hapus akun: halaman masuk memberi kabar', /sudah dihapus/.test(await page.textContent('#lencanaTingkat')));
+  cek('Hapus akun: tanpa galat JS', galat.length === 0, galat.join(' | '));
+  await ctx.close();
+}
+{
+  const { page, ctx } = await buka('N5', { mulaiHariLalu: 2, hash: '#profil', akun: { baris: [], tanpaHapus: true } });
+  await page.waitForSelector('#hapus-akun summary', { timeout: 5000 });
+  await page.click('#hapus-akun summary'); await page.fill('#sandi-hapus', 'rahasia'); await page.click('#hapus-ya');
+  await page.waitForSelector('#pesan-hapus:not([hidden])');
+  cek('Hapus akun: SQL belum dipasang -> pesan jelas, akun tetap', /belum aktif/.test(await page.textContent('#pesan-hapus')) && (await page.evaluate(() => localStorage.getItem('n3_username'))) === 'tes');
   await ctx.close();
 }
 
