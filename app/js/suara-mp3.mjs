@@ -15,33 +15,60 @@ export function urlBerkas(soal, indeks, dasar = DASAR) {
 
 let indeksP = null;
 const muatIndeks = () => (indeksP ||= fetch(DASAR + 'indeks.json').then((r) => (r.ok ? r.json() : null)).catch(() => null));
-let aktif = [];
-const hentikan = () => { for (const a of aktif) { try { a.pause(); } catch (e) { /* abaikan */ } } aktif = []; };
 
+/**
+ * Pemutar berurutan dengan satu elemen audio. iPhone hanya mengizinkan elemen yang pernah diputar lewat ketukan,
+ * jadi membuat elemen baru per baris akan diblokir mulai baris kedua. Hasil: 'selesai' | 'dihentikan' | 'diblokir' | 'gagal'.
+ */
+export function buatPemutar(buatEl) {
+  let el = null, akhiri = null;
+  const siap = () => {
+    if (!el) {
+      el = buatEl();
+      el.addEventListener('ended', () => akhiri && akhiri('ok'));
+      el.addEventListener('error', () => akhiri && akhiri('gagal'));
+    }
+    return el;
+  };
+  const henti = () => { const f = akhiri; akhiri = null; if (el) el.pause(); if (f) f('dihentikan'); };
+  const satu = (url) => new Promise((r) => {
+    const f = (h) => { if (akhiri === f) akhiri = null; r(h); };
+    akhiri = f;
+    el.src = url;
+    Promise.resolve(el.play()).catch((e) => { if (akhiri === f) f(e && e.name === 'NotAllowedError' ? 'diblokir' : 'gagal'); });
+  });
+  return {
+    henti,
+    async putar(urls) {
+      henti(); siap();
+      for (const u of urls) { const h = await satu(u); if (h !== 'ok') return h; }
+      return 'selesai';
+    },
+    /** Panggil dari ketukan pengguna: putar hening sebentar supaya elemen ini boleh dipakai otomatis sesudahnya. */
+    bukaKunci() { siap(); if (akhiri) return; el.src = HENING; Promise.resolve(el.play()).catch(() => {}); },
+  };
+}
+const HENING = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==';
+const pemutar = buatPemutar(() => new Audio());
+const adaAudio = () => typeof Audio !== 'undefined';
+export function bukaKunciSuara() { if (adaAudio()) { muatIndeks(); pemutar.bukaKunci(); } }
+
+let giliran = 0;
 /** Hentikan semua suara soal (mp3 dan suara bawaan). */
 export function hentikanSuara() {
-  hentikan();
+  giliran++;
+  pemutar.henti();
   if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel();
 }
 
-/** Putar suara soal: mp3 bila ada, kalau tidak suara bawaan. */
+/** Putar suara soal: mp3 bila ada, kalau tidak suara bawaan. Diblokir peramban = diam; tombol Putar tetap bisa ditekan. */
 export async function ucapSoal(soal) {
-  hentikan();
-  if (typeof Audio === 'undefined') return ucapJepang(soal.suara);
+  hentikanSuara();
+  const g = giliran;
+  if (!adaAudio() || !soal.suaraId) return ucapJepang(soal.suara);
   const urls = urlBerkas(soal, await muatIndeks());
+  if (g !== giliran) return false;                 // sudah pindah soal selagi indeks dimuat
   if (!urls) return ucapJepang(soal.suara);
-  try {
-    if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel();
-    const token = (aktif = []);
-    for (const u of urls) {
-      if (aktif !== token) return true;            // diputar ulang / dihentikan
-      const a = new Audio(u);
-      token.push(a);
-      await new Promise((ok, gagal) => { a.addEventListener('ended', ok, { once: true }); a.addEventListener('error', gagal, { once: true }); a.play().catch(gagal); });
-    }
-    return true;
-  } catch (e) {
-    hentikan();
-    return ucapJepang(soal.suara);
-  }
+  const h = await pemutar.putar(urls);
+  return h === 'gagal' && g === giliran ? ucapJepang(soal.suara) : h === 'selesai';
 }

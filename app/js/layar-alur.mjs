@@ -9,7 +9,7 @@ import { bagiSesi, antrianKartu, lulus, butuhBenar } from './sesi.mjs';
 import { kataUlang } from './ulang.mjs';
 import { wajibHari } from './layar-peta.mjs';
 import { pintuMasuk } from './progres.mjs';
-import { ucapSoal, hentikanSuara } from './suara-mp3.mjs';
+import { ucapSoal, hentikanSuara, bukaKunciSuara } from './suara-mp3.mjs';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const TUTUP = Symbol('tutup');
@@ -169,6 +169,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
 
   // --- layar: choukai (3 soal dengar). Tanpa suara di perangkat, teksnya ditampilkan supaya langkah tetap bisa selesai.
   async function sesiChoukai() {
+    bukaKunciSuara();                                // masih dalam ketukan tombol Mulai
     const bahan = data.muatDialog ? await tahan(data.muatDialog()) : {};
     let paket = paketChoukai({ hari, dialog: bahan[data.level], cepat: data.tanggapCepat, dokkai: data.dokkai, kotoba: kataHari, kolam }, acak);
     if (!paket.length) return { selesai: true };

@@ -2,7 +2,7 @@
    Aturan: jaringan DULU (selalu ambil yang terbaru), simpanan hanya cadangan kalau offline.
    Jadi setelah situs diperbarui, tidak ada risiko tampil versi lama.
    Hanya GET satu situs; panggilan ke Supabase / CDN tidak disentuh. */
-const VERSI = 'belajarn3-v46';
+const VERSI = 'belajarn3-v47';
 const INTI = ['./', './index.html', './app/index.html', './fitur/login.html', './aset/logo.svg', './manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
@@ -26,6 +26,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;     // Supabase, CDN, font: biarkan browser
+  if (url.pathname.endsWith('.mp3')) return;           // audio diminta per potongan (Range): langsung ke jaringan
   e.respondWith(
     fetch(req)
       .then((res) => {
