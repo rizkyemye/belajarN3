@@ -524,9 +524,11 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   await page.waitForSelector('.node');
   const bawah = (q) => page.evaluate((s) => Math.round(document.querySelector(s).getBoundingClientRect().bottom), q);
   cek('Layar penuh: menu bawah menempel di tepi layar sebenarnya', (await bawah('.nav')) === 852, String(await bawah('.nav')));
-  cek('Layar penuh: halaman tidak jadi bisa digulir', await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight));
+  // iPhone hanya menggambar sampai batas dokumen: dokumen harus setinggi layar, dan tidak ada lapisan `fixed` yang keluar darinya.
+  cek('Layar penuh: dokumen ikut setinggi layar', await page.evaluate(() => [document.documentElement, document.body, document.getElementById('app')].every((e) => Math.round(e.getBoundingClientRect().height) === 852)));
   await page.waitForFunction(() => !document.getElementById('pembuka'));
   await page.click('#lanjut'); await page.waitForSelector('.alur');
+  cek('Layar penuh: tidak ada lapisan fixed yang melewati batas gambar', await page.evaluate(() => ![...document.querySelectorAll('body *')].some((e) => getComputedStyle(e).position === 'fixed' && e.getBoundingClientRect().bottom > innerHeight)));
   cek('Layar penuh: layar belajar ikut penuh', (await bawah('.alur')) === 852, String(await bawah('.alur')));
   await page.setViewportSize({ width: 393, height: 852 }); await page.waitForTimeout(200);
   cek('Layar penuh: kembali biasa bila iOS melapor benar', (await page.evaluate(() => document.documentElement.style.getPropertyValue('--layar'))) === '' && (await bawah('.alur')) === 852);
