@@ -3,6 +3,25 @@ import { uraiKata } from './soal.mjs';
 
 const kocok = (a, acak) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(acak() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 
+/** Id rekaman dari isi kalimatnya (FNV-1a), jadi rekaman tidak pernah tertukar walau urutan data berubah. */
+export function idKalimat(teks) {
+  let h = 0x811c9dc5;
+  for (const c of teks) h = Math.imul(h ^ c.codePointAt(0), 0x01000193) >>> 0;
+  return 'kl-' + h.toString(16).padStart(8, '0');
+}
+
+export const REKAM_PER_HARI = 4;
+/** Kata yang kalimat contohnya direkam: REKAM_PER_HARI kata pertama tiap hari yang punya contoh dan artinya. */
+export function kataRekam(daftar) {
+  const n = new Map();
+  return daftar.filter((k) => {
+    const u = uraiKata(k), ada = n.get(k.day) || 0;
+    if (!u.contoh || !u.contohArti || ada >= REKAM_PER_HARI) return false;
+    n.set(k.day, ada + 1);
+    return true;
+  });
+}
+
 export function soalDengar(kata, kolam, acak = Math.random) {
   const u = uraiKata(kata);
   if (!u.contoh || !u.contohArti) return null;
@@ -16,13 +35,13 @@ export function soalDengar(kata, kolam, acak = Math.random) {
   }
   if (pengecoh.length < 3) return null;
   const pilihan = kocok([u.contohArti, ...pengecoh], acak);
-  return { tipe: 'dengar', label: 'Dengarkan, lalu pilih artinya', tanya: 'Putar dan dengarkan kalimatnya', suara: u.contoh, pilihan, benar: pilihan.indexOf(u.contohArti), kunci: u.front, contoh: u.contoh, contohArti: u.contohArti };
+  return { tipe: 'dengar', label: 'Dengarkan, lalu pilih artinya', tanya: 'Putar dan dengarkan kalimatnya', suara: [{ p: 'A', t: u.contoh }], suaraId: idKalimat(u.contoh), pilihan, benar: pilihan.indexOf(u.contohArti), kunci: u.front, contoh: u.contoh, contohArti: u.contohArti };
 }
 
-/** `jumlah` soal dengar dari `daftar` (kata tanpa contoh dilewati). */
+/** `jumlah` soal dengar dari `daftar` (kata tanpa contoh dilewati). Yang direkam didahulukan. */
 export function paketDengar(daftar, jumlah, kolam, acak = Math.random) {
-  const hasil = [];
-  for (const k of kocok(daftar, acak)) {
+  const hasil = [], rekam = new Set(kataRekam(daftar));
+  for (const k of [...kocok([...rekam], acak), ...kocok(daftar.filter((x) => !rekam.has(x)), acak)]) {
     if (hasil.length >= jumlah) break;
     const s = soalDengar(k, kolam, acak);
     if (s) hasil.push(s);
