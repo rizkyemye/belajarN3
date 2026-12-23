@@ -23,7 +23,7 @@ jobs:
   layar:
     name: Layar ${{ matrix.bagian }}/4
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 8
     strategy:
       fail-fast: false
       matrix:
@@ -33,7 +33,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Pasang peramban
-        run: npm install --no-save --no-package-lock playwright@1.63.0 && npx playwright install --with-deps chromium
+      - name: Pasang Playwright   # tanpa mengunduh peramban: Chrome sudah ada di mesin GitHub
+        run: npm install --no-save --no-package-lock playwright@1.63.0
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
       - name: Uji layar
         run: node app/uji-bagi.mjs ${{ matrix.bagian }}/4
+        env:
+          PERAMBAN: chrome

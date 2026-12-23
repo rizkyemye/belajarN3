@@ -40,7 +40,7 @@ const cek = (nama, kondisi, info = '') => { if (!kondisi) gagal.push(nama + (inf
 const teks = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const efektif = () => new Date(Date.now() - 5 * 3600 * 1000);   // ganti hari jam 05:00
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.PERAMBAN ? { channel: process.env.PERAMBAN } : {});   // PERAMBAN=chrome: pakai Chrome yang sudah terpasang
 
 // Langkah wajib setelah Bunpou: soal bunpou ★ (gerbang nilai).
 let gerbangDiuji = false;
