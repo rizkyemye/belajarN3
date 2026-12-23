@@ -10,7 +10,7 @@ const { chromium } = require('playwright');
 import { langkahWajib } from './js/progres.mjs';
 
 const akar = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/json' };
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.mp3': 'audio/mpeg', '.webmanifest': 'application/json' };
 const server = http.createServer((req, res) => {
   const p = path.join(akar, decodeURIComponent(new URL(req.url, 'http://x').pathname));
   if (!p.startsWith(akar) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end('tidak ada'); }
@@ -82,9 +82,12 @@ async function kerjakanEkstra(page) {
 
 // Choukai: 3 soal dengar, transkrip baru muncul sesudah menjawab.
 async function kerjakanChoukai(page) {
+  const mp3 = []; page.on('request', (r) => { if (r.url().endsWith('.mp3')) mp3.push(r.url().split('/').pop()); });
   cek('Choukai: langkah dimulai setelah dokkai', /Choukai/.test(await page.textContent('.alur h1')), await page.textContent('.alur h1'));
   await page.click('#mulai');
   await page.waitForSelector('.soal');       // percakapan dimuat dulu
+  await page.waitForTimeout(400);
+  cek('Choukai: percakapan memakai rekaman mp3', mp3.some((f) => /^n[345]-1-1\.mp3$/.test(f)) || mp3.some((f) => /-1\.mp3$/.test(f)), mp3.join(','));
   let n = 0;
   while (await page.$('.soal')) {
     const s = await page.evaluate(() => ({ b: Number(document.querySelector('.soal').dataset.benar), t: document.querySelector('.soal').dataset.tipe, putar: !!document.querySelector('#putar') }));

@@ -1,5 +1,5 @@
 // Simulasi hari ujian: layar penuh. Jawaban tidak dikoreksi di tengah jalan; waktu per bagian berjalan mundur.
-import { ucapSoal } from './suara-mp3.mjs';
+import { ucapSoal, hentikanSuara } from './suara-mp3.mjs';
 import { jelaskanSalah } from './bunpou-soal.mjs';
 import { nilaiUjian, sisaDetik, NAMA_BAGIAN } from './ujian.mjs';
 
@@ -20,7 +20,7 @@ export async function mulaiUjian(root, { level, ujian, suara, pengecoh = null, s
   let tutup; const tutupP = new Promise((r) => { tutup = r; });
   const tahan = (p) => Promise.race([p, tutupP.then(() => { throw TUTUP; })]);
   const klik = (sel) => tahan(new Promise((r) => badan.querySelector(sel).addEventListener('click', r, { once: true })));
-  el.querySelector('#alur-tutup').addEventListener('click', async () => { suara.bunyi('klik'); tutup(); });
+  el.querySelector('#alur-tutup').addEventListener('click', async () => { suara.bunyi('klik'); hentikanSuara(); tutup(); });
 
   const bagian = ujian.bagian.filter((b) => b.paket.length);
   const hasil = [], salahan = [];
@@ -64,6 +64,7 @@ export async function mulaiUjian(root, { level, ujian, suara, pengecoh = null, s
             opsi.forEach((x) => x.classList.toggle('dipilih', x === o)); lanjut.disabled = false;
           }));
           const hasilKlik = await tahan(Promise.race([new Promise((r) => lanjut.addEventListener('click', () => r('lanjut'), { once: true })), habisP.then(() => 'habis')]));
+          if (s.suara) hentikanSuara();
           if (pilih !== null) {
             jawab++;
             const betul = pilih === s.benar;

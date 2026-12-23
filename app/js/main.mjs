@@ -23,6 +23,7 @@ import { hariMulaiKanji } from './soal.mjs';
 import { susunUjian, DIALOG_UJIAN } from './ujian.mjs';
 import { paketDengar, paketDialog } from './dengar.mjs';
 import { bisaUcap } from './ucap.mjs';
+import { bukaKunciSuara } from './suara-mp3.mjs';
 import { renderBicara, mulaiBicara } from './layar-bicara.mjs';
 import { siapkanKartu } from './bicara-app.mjs';
 import { kanjiPerHari, rincianKanji, daftarTulis } from './kanji.mjs';
@@ -234,7 +235,7 @@ function render() {
     return renderLatihan(isi, {
       sampai: hariBuka, jumlahSalah: soalKata(salah.daftarTempo()).length, jumlahSalahSemua: soalKata(salah.sering()).length, level,
       mulaiDengar: bisaUcap() ? async () => {
-        suara.bukaKunci();
+        suara.bukaKunci(); bukaKunciSuara();
         const bahan = Array.from({ length: hariBuka }, (_, i) => data.hari(i + 1).kotoba).flat();
         const dd = await muatDialog();
         const paket = [...paketDialog(dd[level], 6), ...paketDengar(bahan, 4, data.semua)];   // 6 percakapan + 4 kalimat
@@ -249,7 +250,7 @@ function render() {
         dorongKeAkun(); render();
       } : null,
       mulaiUjian: async () => {
-        suara.bukaKunci();
+        suara.bukaKunci(); bukaKunciSuara();
         const dd = await muatDialog();
         const hasilUjian = await mulaiUjian(app, { level, ujian: susunUjian(data, level, hariBuka, Math.random, { dengar: bisaUcap(), dialog: paketDialog(dd[level], DIALOG_UJIAN[level]), cepat: data.tanggapCepat, bunpouSoal: data.bunpouSoal, panjang: data.bacaanPanjang }), suara, pengecoh: data.bunpouPengecoh, salahkan: (k) => salah.tambah(k) });
         if (hasilUjian) tulis(kunci('app_ujian_v2'), JSON.stringify([...bacaJson(kunci('app_ujian_v2'), []), { tgl: Date.now(), lulus: hasilUjian.lulus }].slice(-50)));
