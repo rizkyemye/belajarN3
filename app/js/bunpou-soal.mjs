@@ -16,12 +16,12 @@ export const jumlahTersedia = (bank, hari) => (bank ? { lengkapi: terbuka(bank.l
 
 function soalLengkapi(x, acak) {
   const pilihan = kocok(x.p, acak);
-  return { tipe: 'lengkapi', label: 'Lengkapi kalimat', tanya: `${x.k}（${x.t}）`, pilihan, benar: pilihan.indexOf(x.p[0]), kunci: kunciLengkapi(x), d: x.d, contoh: x.k.replace('＿', x.p[0]), contohArti: x.t };
+  return { tipe: 'lengkapi', label: 'Lengkapi kalimat', tanya: x.k, pilihan, benar: pilihan.indexOf(x.p[0]), kunci: kunciLengkapi(x), d: x.d, contoh: x.k.replace('＿', x.p[0]), contohArti: x.t };
 }
 
 function soalBintang(x, acak) {
   const pilihan = kocok(x.c, acak);
-  return { tipe: 'bintang', label: 'Soal bintang ★: pilih yang masuk ke ★', tanya: `${x.pre}＿ ＿ ★ ＿${x.post}（${x.t}）`, pilihan, benar: pilihan.indexOf(x.c[2]), kunci: kunciBintang(x), d: x.d, contoh: x.pre + x.c.join('') + x.post, contohArti: x.t };
+  return { tipe: 'bintang', label: 'Soal bintang ★: pilih yang masuk ke ★', tanya: `${x.pre}＿ ＿ ★ ＿${x.post}`, pilihan, benar: pilihan.indexOf(x.c[2]), urutan: x.c, kunci: kunciBintang(x), d: x.d, contoh: x.pre + x.c.join('') + x.post, contohArti: x.t };
 }
 
 /** Paket latihan: `lengkapi` soal lengkapi kalimat, lalu `bintang` soal bintang, dari soal yang sudah terbuka sampai `hari`. */
@@ -42,4 +42,17 @@ export function jelaskanBunpou(s, polaHari, rumus) {
     const r = rumus ? rumus(p.front) : '';
     return `Pola: ${p.front} — ${String(p.back).split('\n\n')[0]}${r ? `\nRumus: ${r}` : ''}`;
   }).join('\n');
+}
+
+/** Kenapa pilihan ke-`pilih` salah. Lengkapi: fungsi, rumus, dan contoh pengecohnya (`kamus['salah>benar']` menang atas `kamus.salah`). Bintang: urutan benar dan slot potongan itu. '' bila benar, kosong, atau tak ada datanya. */
+export function jelaskanSalah(s, pilih, kamus) {
+  if (pilih === null || pilih === undefined || pilih === s.benar) return '';
+  const p = s.pilihan[pilih], benar = s.pilihan[s.benar];
+  if (s.tipe === 'bintang' && s.urutan) {
+    const i = s.urutan.indexOf(p);
+    const tetangga = i > 0 ? `sesudah 「${s.urutan[i - 1]}」` : `sebelum 「${s.urutan[1]}」`;
+    return `Urutan benar: ${s.urutan.map((x, n) => (n === 2 ? '★' : '') + x).join(' → ')}\n「${p}」 masuk ke slot ${i + 1}, ${tetangga}, jadi bukan di ★.`;
+  }
+  const e = s.tipe === 'lengkapi' && kamus && (kamus[`${p}>${benar}`] || kamus[p]);
+  return e ? `Kenapa bukan 「${p}」? 「${p}」 ${e.f}.\nRumus 「${p}」: ${e.r}\nContoh: ${e.c} (${e.a})` : '';
 }

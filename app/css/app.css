@@ -299,3 +299,6 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .umpan .jelas{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed rgba(120,140,170,.4);font-weight:700}
 .isian{width:100%;box-sizing:border-box;margin-top:14px;padding:14px 16px;font:inherit;font-size:20px;border-radius:16px;border:2px solid rgba(120,140,170,.45);background:var(--kartu,#fff);color:inherit}.isian:focus{outline:none;border-color:var(--hijau,#58cc02)}
 .umpan .beda mark{background:rgba(255,120,80,.35);color:inherit;border-radius:4px;padding:0 1px}.umpan .beda{display:block;margin-top:6px;font-weight:700}
+.ujian-bahas .kenapa{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed rgba(120,140,170,.4)}
+/* penjelasan panjang: panel menempel di bawah, isinya yang digulir, tombol Lanjut selalu terlihat */
+.umpan{position:sticky;bottom:-16px;z-index:1}.umpan-isi:has(.jelas){max-height:44vh;overflow:auto;align-items:flex-start;overscroll-behavior:contain}
