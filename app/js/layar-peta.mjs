@@ -16,7 +16,7 @@ export const wajibHari = (data, hari) => {
   const bp = jumlahTersedia(data.bunpouSoal, hari);
   return langkahWajib(hari, {
     adaBunpou: d.bunpou.length > 0, adaDokkai: d.adaDokkai,
-    adaBunpouSoal: bp.lengkapi + bp.bintang > 0,
+    adaBunpouSoal: bp.lengkapi + bp.bintang > 0, adaChoukai: true,
   });
 };
 

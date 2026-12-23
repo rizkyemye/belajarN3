@@ -352,6 +352,8 @@ function migrasiWajib() {
     tulis(kunci('app_wajibbaru_v1'), String(batas));
   }
   migrasiWajibBaru(progres, { jumlahHari: data.jumlahHari, batas: Number(batas), wajibLama: lama, wajibBaru: (h) => wajibHari(data, h).filter((l) => l.endsWith('-soal')) });
+  // Choukai menyusul belakangan. Kuis terkunci sampai choukai selesai, jadi hari yang lengkap tanpa choukai pasti dari versi lama: tetap beres.
+  migrasiWajibBaru(progres, { jumlahHari: data.jumlahHari, batas: data.jumlahHari, wajibLama: (h) => wajibHari(data, h).filter((l) => l !== 'choukai'), wajibBaru: () => ['choukai'] });
 }
 
 async function mulaiApp() {
@@ -362,6 +364,7 @@ async function mulaiApp() {
     return pesanGagal();
   }
   data.level = level;
+  data.muatDialog = muatDialog;
   data.catatStat = (tipe, betul) => { const lama = bacaJson(kunci('app_stat_v2'), {}); const baru = catatStat(lama, tipe, betul); if (baru !== lama) tulis(kunci('app_stat_v2'), JSON.stringify(baru)); };
   // Bank soal bunpou (bintang + lengkapi): tambahan, jadi gagal memuat tidak menghalangi peta.
   try { const r = await fetch('../aset/v2/bunpou-soal.json'); if (r.ok) data.bunpouSoal = (await r.json())[level] || null; } catch (e) { data.bunpouSoal = null; }
