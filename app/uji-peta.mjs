@@ -474,12 +474,13 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
     const { page, ctx, galat } = await buka('N5', { mulaiHariLalu: 1, ukuran: { width, height: 844 } });
     await page.waitForSelector('.node');
     const ukur = () => page.evaluate(() => [...document.querySelectorAll('.nav a')].map((a) => { const s = a.querySelector('span'), k = a.getBoundingClientRect(), t = s.getBoundingClientRect(); return { n: s.textContent, aktif: a.classList.contains('aktif'), kini: a.getAttribute('aria-current'), l: Math.round(k.width), label: Math.round(t.width), utuh: s.scrollWidth <= s.clientWidth + 1, r: k.right }; }));
+    const diam = async () => { await page.waitForTimeout(50); await page.evaluate(() => Promise.all(document.querySelector('.nav').getAnimations({ subtree: true }).map((x) => x.finished.catch(() => {})))); };   // tunggu animasi melebar selesai
     const rapi = (u, n) => u.every((x) => (x.n === n ? x.aktif && x.kini === 'page' && x.label > 20 && x.utuh : !x.aktif && !x.kini && x.label === 0 && x.l >= 40 && x.l < u.find((y) => y.n === n).l)) && u.every((x) => x.r <= width);
-    await page.waitForTimeout(500);
+    await diam();
     cek(`Menu ${width}: hanya Peta yang melebar dengan label`, rapi(await ukur(), 'Peta'), JSON.stringify(await ukur()));
     await page.evaluate(() => { window.__nav = document.querySelector('.nav'); });
     for (const n of ['Pustaka', 'Latihan', 'Belajar', 'Profil']) {
-      await page.click(`.nav a[href="#${n.toLowerCase()}"]`); await page.waitForTimeout(500);
+      await page.click(`.nav a[href="#${n.toLowerCase()}"]`); await diam();
       cek(`Menu ${width}: ${n} melebar, yang lain menciut`, rapi(await ukur(), n), JSON.stringify(await ukur()));
       if (n === 'Latihan' && process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/nav-${width}.png` });
     }
@@ -524,9 +525,11 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   await page.waitForSelector('.node');
   const bawah = (q) => page.evaluate((s) => Math.round(document.querySelector(s).getBoundingClientRect().bottom), q);
   cek('Layar penuh: menu bawah menempel di tepi layar sebenarnya', (await bawah('.nav')) === 852, String(await bawah('.nav')));
-  cek('Layar penuh: halaman tidak jadi bisa digulir', await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight));
+  // iPhone hanya menggambar sampai batas dokumen: dokumen harus setinggi layar, dan tidak ada lapisan `fixed` yang keluar darinya.
+  cek('Layar penuh: dokumen ikut setinggi layar', await page.evaluate(() => [document.documentElement, document.body, document.getElementById('app')].every((e) => Math.round(e.getBoundingClientRect().height) === 852)));
   await page.waitForFunction(() => !document.getElementById('pembuka'));
   await page.click('#lanjut'); await page.waitForSelector('.alur');
+  cek('Layar penuh: tidak ada lapisan fixed yang melewati batas gambar', await page.evaluate(() => ![...document.querySelectorAll('body *')].some((e) => getComputedStyle(e).position === 'fixed' && e.getBoundingClientRect().bottom > innerHeight)));
   cek('Layar penuh: layar belajar ikut penuh', (await bawah('.alur')) === 852, String(await bawah('.alur')));
   await page.setViewportSize({ width: 393, height: 852 }); await page.waitForTimeout(200);
   cek('Layar penuh: kembali biasa bila iOS melapor benar', (await page.evaluate(() => document.documentElement.style.getPropertyValue('--layar'))) === '' && (await bawah('.alur')) === 852);
