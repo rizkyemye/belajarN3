@@ -7,8 +7,10 @@
 //       --batas N (maksimal N file per jalan, untuk uji coba kecil).
 // Hasil: aset/suara/<id>-<nomor baris>.mp3 + aset/suara/indeks.json. File yang sudah ada dilewati,
 // jadi aman diulang kalau terputus.
-import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, access, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { kataRekam, idKalimat } from '../app/js/dengar.mjs';
+import { uraiKata } from '../app/js/soal.mjs';
 
 const AKAR = fileURLToPath(new URL('..', import.meta.url));
 const MODEL = 'eleven_multilingual_v2';
@@ -25,6 +27,13 @@ export function susunPekerjaan(dialog, level = null, cepat = {}) {
     for (const c of cepat[lv] || []) kerja.push({ berkas: `${c.id}-1.mp3`, teks: c.u, pembicara: 'A' });   // tanggapan cepat
   }
   return kerja;
+}
+
+/** Kalimat contoh yang direkam (lihat kataRekam), suara A dan B bergantian; kalimat kembar cukup sekali. */
+export function kerjaKalimat(kotoba) {
+  const m = new Map();
+  for (const k of kataRekam(kotoba)) { const t = uraiKata(k).contoh; m.set(idKalimat(t), t); }
+  return [...m].map(([id, teks], i) => ({ berkas: `${id}-1.mp3`, teks, pembicara: i % 2 ? 'B' : 'A' }));
 }
 
 /** Bank umum + choukai harian jadi satu daftar per tingkat. */
@@ -47,7 +56,9 @@ async function utama() {
   }
   const baca = async (f) => JSON.parse(await readFile(AKAR + 'aset/v2/' + f, 'utf8'));
   const { dialog, cepat } = gabungBahan(await baca('dengar-dialog.json'), await baca('tanggap-cepat.json'), await baca('choukai-harian.json'));
-  const semuaKerja = susunPekerjaan(dialog, arg('level'), cepat), dir = AKAR + 'aset/suara/', kerja = [];
+  const semuaKerja = susunPekerjaan(dialog, arg('level'), cepat);
+  for (const lv of arg('level') ? [arg('level')] : Object.keys(dialog)) semuaKerja.push(...kerjaKalimat((await baca(`data-${lv.toLowerCase()}.json`)).filter((k) => k.jenis === 'kotoba')));
+  const dir = AKAR + 'aset/suara/', kerja = [];
   for (const k of semuaKerja) if (!(await ada(dir + k.berkas))) kerja.push(k);
   const batas = Number(arg('batas')) || Infinity;
   const karakter = kerja.reduce((n, k) => n + k.teks.length, 0);
@@ -68,7 +79,7 @@ async function utama() {
     baru++;
     console.log(`ok ${k.berkas}`);
   }
-  const semua = (await Promise.all(semuaKerja.map(async (k) => [k.berkas, await ada(dir + k.berkas)]))).filter(([, a]) => a).map(([b]) => b);
+  const semua = (await readdir(dir)).filter((f) => f.endsWith('.mp3')).sort();   // semua yang ada di folder, juga saat --level dipakai
   await writeFile(dir + 'indeks.json', JSON.stringify(semua));
   console.log(`Selesai: ${baru} baru, ${semua.length} total di aset/suara/.`);
 }
