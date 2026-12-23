@@ -999,7 +999,7 @@ for (const tanpaAuth of [false, true]) {
   await page.waitForSelector('#kotakLogin', { state: 'attached' });
   await page.waitForTimeout(600);
   cek('Login: logo + maskot Ollie tampil', (await page.locator('.cap img').count()) === 1 && (await page.locator('#ollie svg').count()) >= 1);
-  cek('Login: tautan "Lihat-lihat dulu" ke app/', (await page.getAttribute('a.tombol-samar', 'href')) === '../app/');
+  cek('Login: "Intip isinya dulu" ke landing page (app/ butuh akun)', (await page.getAttribute('a.tombol-samar', 'href')) === '../#intip');
   cek('Login: tautan Sociabuzz aman (noopener)', /sociabuzz\.com\/ruang_kiki26/.test((await page.getAttribute('a.tombol-dukung', 'href')) || '') && /noopener/.test((await page.getAttribute('a.tombol-dukung', 'rel')) || ''));
   cek('Login: tautan kredit ada', (await page.locator('a[href="./kredit.html"]').count()) === 1);
   cek('Login: tanpa sesi, kotak isian terisi (bukan kosong)', ((await page.innerHTML('#kotakLogin')) || '').length > 20);
