@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { paketBunpou, jumlahTersedia, jelaskanBunpou } from './bunpou-soal.mjs';
+import { paketBunpou, jumlahTersedia, jelaskanBunpou, jelaskanSalah } from './bunpou-soal.mjs';
 
 const benih = (s = 11) => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
 const bank = {
@@ -27,7 +27,7 @@ test('paketBunpou: hanya soal yang sudah terbuka (d <= hari), tanpa pengulangan'
   const p = paketBunpou(bank, 3, {}, benih());
   assert.equal(p.filter((s) => s.tipe === 'lengkapi').length, 3);
   assert.equal(p.filter((s) => s.tipe === 'bintang').length, 3);
-  assert.equal(new Set(p.map((s) => s.tanya)).size, p.length);
+  assert.equal(new Set(p.map((s) => s.kunci)).size, p.length);
 });
 
 test('paketBunpou: bank kosong atau hari 0 -> []; jumlahTersedia menghitung per jenis', () => {
@@ -65,4 +65,34 @@ test('jelaskanBunpou: pola hari itu yang muncul di kalimat dipilih, lengkap deng
 });
 test('paketBunpou: tiap soal membawa hari terbukanya (d) untuk penjelasan', () => {
   assert.ok(paketBunpou(bank, 7, { lengkapi: 3, bintang: 3 }, benih()).every((s) => Number.isInteger(s.d)));
+});
+
+const baca = (f) => JSON.parse(readFileSync(new URL('../../aset/v2/' + f, import.meta.url), 'utf8'));
+test('soal bunpou tidak memuat arti Indonesia; artinya hanya di contohArti (sesudah menjawab)', () => {
+  for (const s of paketBunpou(bank, 7, { lengkapi: 7, bintang: 7 }, benih())) {
+    assert.ok(s.contohArti); assert.ok(!s.tanya.includes(s.contohArti)); assert.ok(!s.tanya.includes('（'));
+  }
+});
+test('jelaskanSalah: pilihan salah dijelaskan fungsi, rumus, dan contohnya; entri khusus "salah>benar" menang', () => {
+  const kamus = { に: { f: 'menandai tujuan', r: '名詞 + に', c: '学校に行く。', a: 'Pergi ke sekolah.' }, 'に>く': { f: 'untuk kata benda', r: '名詞 + に + なる', c: '医者になる。', a: 'Menjadi dokter.' } };
+  const s = { tipe: 'lengkapi', pilihan: ['に', 'を'], benar: 1 };
+  assert.equal(jelaskanSalah(s, 0, kamus), 'Kenapa bukan 「に」? 「に」 menandai tujuan.\nRumus 「に」: 名詞 + に\nContoh: 学校に行く。 (Pergi ke sekolah.)');
+  assert.match(jelaskanSalah({ ...s, pilihan: ['に', 'く'] }, 0, kamus), /医者になる/);
+  assert.equal(jelaskanSalah(s, 1, kamus), '');             // benar
+  assert.equal(jelaskanSalah(s, null, kamus), '');          // tak dijawab
+  assert.equal(jelaskanSalah(s, 0, null), '');              // kamus gagal dimuat
+  assert.equal(jelaskanSalah({ tipe: 'arti', pilihan: ['に', 'x'], benar: 1 }, 0, kamus), '');
+});
+test('jelaskanSalah bintang: urutan benar dan tempat potongan yang dipilih', () => {
+  const s = { tipe: 'bintang', pilihan: ['C', 'A', 'D', 'B'], benar: 0, urutan: ['A', 'B', 'C', 'D'] };
+  assert.equal(jelaskanSalah(s, 2, null), 'Urutan benar: A → B → ★C → D\n「D」 masuk ke slot 4, sesudah 「C」, jadi bukan di ★.');
+  assert.match(jelaskanSalah(s, 1, null), /「A」 masuk ke slot 1, sebelum 「B」/);
+});
+test('bank nyata: tiap pengecoh punya fungsi, rumus, contoh, dan arti', () => {
+  const j = baca('bunpou-soal.json'), kamus = baca('bunpou-pengecoh.json'), kurang = [];
+  for (const lv of ['N5', 'N4', 'N3']) for (const x of j[lv].lengkapi) for (const p of x.p.slice(1)) {
+    const e = kamus[`${p}>${x.p[0]}`] || kamus[p];
+    if (!e || !e.f || !e.r || !e.c || !e.a) kurang.push(`${p}>${x.p[0]} ${x.k}`);
+  }
+  assert.deepEqual(kurang, []);
 });

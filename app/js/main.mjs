@@ -251,7 +251,7 @@ function render() {
       mulaiUjian: async () => {
         suara.bukaKunci();
         const dd = await muatDialog();
-        const hasilUjian = await mulaiUjian(app, { level, ujian: susunUjian(data, level, hariBuka, Math.random, { dengar: bisaUcap(), dialog: paketDialog(dd[level], DIALOG_UJIAN[level]), cepat: data.tanggapCepat, bunpouSoal: data.bunpouSoal, panjang: data.bacaanPanjang }), suara, salahkan: (k) => salah.tambah(k) });
+        const hasilUjian = await mulaiUjian(app, { level, ujian: susunUjian(data, level, hariBuka, Math.random, { dengar: bisaUcap(), dialog: paketDialog(dd[level], DIALOG_UJIAN[level]), cepat: data.tanggapCepat, bunpouSoal: data.bunpouSoal, panjang: data.bacaanPanjang }), suara, pengecoh: data.bunpouPengecoh, salahkan: (k) => salah.tambah(k) });
         if (hasilUjian) tulis(kunci('app_ujian_v2'), JSON.stringify([...bacaJson(kunci('app_ujian_v2'), []), { tgl: Date.now(), lulus: hasilUjian.lulus }].slice(-50)));
         dorongKeAkun(); render();
       },
@@ -365,6 +365,7 @@ async function mulaiApp() {
   data.catatStat = (tipe, betul) => { const lama = bacaJson(kunci('app_stat_v2'), {}); const baru = catatStat(lama, tipe, betul); if (baru !== lama) tulis(kunci('app_stat_v2'), JSON.stringify(baru)); };
   // Bank soal bunpou (bintang + lengkapi): tambahan, jadi gagal memuat tidak menghalangi peta.
   try { const r = await fetch('../aset/v2/bunpou-soal.json'); if (r.ok) data.bunpouSoal = (await r.json())[level] || null; } catch (e) { data.bunpouSoal = null; }
+  try { const r = await fetch('../aset/v2/bunpou-pengecoh.json'); if (r.ok) data.bunpouPengecoh = await r.json(); } catch (e) { data.bunpouPengecoh = null; }   // tanpa ini soal tetap jalan, hanya tanpa penjelasan pengecoh
   try { const r = await fetch('../aset/v2/bacaan-panjang.json'); if (r.ok) data.bacaanPanjang = (await r.json())[level] || []; } catch (e) { data.bacaanPanjang = []; }
   try { const r = await fetch('../aset/v2/tanggap-cepat.json'); if (r.ok) data.tanggapCepat = (await r.json())[level] || []; } catch (e) { data.tanggapCepat = []; }
   migrasiWajib();

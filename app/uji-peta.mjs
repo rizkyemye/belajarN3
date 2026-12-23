@@ -52,10 +52,19 @@ async function kerjakanEkstra(page) {
     await page.click('#mulai');
     if (!gerbangDiuji) {           // gerbang nilai: jawaban salah semua -> belum lulus, soal diacak ulang, lalu coba lagi
       gerbangDiuji = true;
+      const tanyaBp = [], kenapaBp = []; let muatBp = true;
       while (await page.$('.soal')) {
         const b = await page.evaluate(() => Number(document.querySelector('.soal').dataset.benar));
-        await page.click(`.opsi[data-i="${(b + 1) % 4}"]`); await page.click('#lanjut-soal');
+        tanyaBp.push(await page.textContent('.soal .tanya'));
+        await page.click(`.opsi[data-i="${(b + 1) % 4}"]`);
+        kenapaBp.push(await page.evaluate(() => (document.querySelector('.umpan .kenapa') || {}).innerText || ''));
+        const letak = await page.evaluate(() => { const r = document.querySelector('#lanjut-soal').getBoundingClientRect(); return r.bottom <= innerHeight + 1; });
+        if (!letak) muatBp = false;
+        await page.click('#lanjut-soal');
       }
+      cek('Soal bunpou: pertanyaan tanpa arti Indonesia', tanyaBp.length >= 4 && tanyaBp.every((t) => !/[a-z]{3}/i.test(t)), tanyaBp.join(' '));
+      cek('Soal bunpou salah: ada alasan, rumus, contoh (atau urutan benar untuk ★)', kenapaBp.every((t) => (/Kenapa bukan/.test(t) && /Rumus/.test(t) && /Contoh/.test(t)) || /Urutan benar:.*★/.test(t)), kenapaBp.join(' || '));
+      cek('Soal bunpou salah: tombol Lanjut tetap terlihat di layar', muatBp);
       cek('Gerbang: nilai di bawah 90% -> "Belum lulus" dan tidak bisa lanjut', /Belum lulus/.test(await page.textContent('.alur h1')) && (await page.$('#lanjut-hasil')) === null);
       await page.click('#ulang'); await page.waitForSelector('.soal');
     }
@@ -705,6 +714,7 @@ for (const tanpaAuth of [false, true]) {
   await page.waitForSelector('#lihat-salah');
   cek('Ujian: semua salah = belum lulus', /Belum lulus/.test(await page.textContent('.alur h1')));
   await page.click('#lihat-salah');
+  cek('Ujian: pembahasan bunpou yang salah memuat alasan', (await page.$$('.ujian-bahas .kenapa')).length >= 1);
   cek('Ujian: pembahasan menampilkan jawaban benar', (await page.$$('.ujian-bahas li')).length > 10 && (await page.$$('.benar-teks')).length > 10);
   await page.click('#tutup-bahas');
   cek('Ujian: kosakata yang salah masuk daftar salah', /\["/.test((await salahLokal()) || ''));
