@@ -474,12 +474,13 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
     const { page, ctx, galat } = await buka('N5', { mulaiHariLalu: 1, ukuran: { width, height: 844 } });
     await page.waitForSelector('.node');
     const ukur = () => page.evaluate(() => [...document.querySelectorAll('.nav a')].map((a) => { const s = a.querySelector('span'), k = a.getBoundingClientRect(), t = s.getBoundingClientRect(); return { n: s.textContent, aktif: a.classList.contains('aktif'), kini: a.getAttribute('aria-current'), l: Math.round(k.width), label: Math.round(t.width), utuh: s.scrollWidth <= s.clientWidth + 1, r: k.right }; }));
+    const diam = async () => { await page.waitForTimeout(50); await page.evaluate(() => Promise.all(document.querySelector('.nav').getAnimations({ subtree: true }).map((x) => x.finished.catch(() => {})))); };   // tunggu animasi melebar selesai
     const rapi = (u, n) => u.every((x) => (x.n === n ? x.aktif && x.kini === 'page' && x.label > 20 && x.utuh : !x.aktif && !x.kini && x.label === 0 && x.l >= 40 && x.l < u.find((y) => y.n === n).l)) && u.every((x) => x.r <= width);
-    await page.waitForTimeout(500);
+    await diam();
     cek(`Menu ${width}: hanya Peta yang melebar dengan label`, rapi(await ukur(), 'Peta'), JSON.stringify(await ukur()));
     await page.evaluate(() => { window.__nav = document.querySelector('.nav'); });
     for (const n of ['Pustaka', 'Latihan', 'Belajar', 'Profil']) {
-      await page.click(`.nav a[href="#${n.toLowerCase()}"]`); await page.waitForTimeout(500);
+      await page.click(`.nav a[href="#${n.toLowerCase()}"]`); await diam();
       cek(`Menu ${width}: ${n} melebar, yang lain menciut`, rapi(await ukur(), n), JSON.stringify(await ukur()));
       if (n === 'Latihan' && process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/nav-${width}.png` });
     }
