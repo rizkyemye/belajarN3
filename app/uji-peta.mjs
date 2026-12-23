@@ -80,6 +80,24 @@ async function kerjakanEkstra(page) {
   }
 }
 
+// Choukai: 3 soal dengar, transkrip baru muncul sesudah menjawab.
+async function kerjakanChoukai(page) {
+  cek('Choukai: langkah dimulai setelah dokkai', /Choukai/.test(await page.textContent('.alur h1')), await page.textContent('.alur h1'));
+  await page.click('#mulai');
+  await page.waitForSelector('.soal');       // percakapan dimuat dulu
+  let n = 0;
+  while (await page.$('.soal')) {
+    const s = await page.evaluate(() => ({ b: Number(document.querySelector('.soal').dataset.benar), t: document.querySelector('.soal').dataset.tipe, putar: !!document.querySelector('#putar') }));
+    if (s.t !== 'dengar' || !s.putar) cek('Choukai: soal dengar dengan tombol putar', false, JSON.stringify(s));
+    await page.click(`.opsi[data-i="${s.b}"]`);
+    if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/choukai-${n}.png` });
+    await page.click('#lanjut-soal'); n++;
+  }
+  cek('Choukai: 3 soal selesai', n === 3 && /Choukai selesai/.test(await page.textContent('.alur h1')), String(n));
+  await page.click('#lanjut-hasil');
+  await page.click('#lanjut-hasil').catch(() => {});
+}
+
 async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false, hash = '', tanpaAuth = false, akun = null, sekarang = null, ukuran = { width: 390, height: 844 } } = {}) {
   const ctx = await browser.newContext({ viewport: ukuran, serviceWorkers: 'block' });
   const page = await ctx.newPage();
@@ -142,7 +160,7 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   await page.click('[data-hari="13"]', { force: true });
   await page.waitForSelector('.lembar', { timeout: 3000 }).catch(() => {});
   cek('N3: ketuk node membuka lembar hari 13', /Hari 13/.test((await page.textContent('.lembar').catch(() => '')) || ''));
-  cek('N3: lembar berisi 8 langkah wajib (termasuk soal bunpou, tanpa kuis kanji)', (await page.locator('.lembar .langkah').count()) === 8, String(await page.locator('.lembar .langkah').count()));
+  cek('N3: lembar berisi 9 langkah wajib (termasuk soal bunpou dan choukai, tanpa kuis kanji)', (await page.locator('.lembar .langkah').count()) === 9, String(await page.locator('.lembar .langkah').count()));
   cek('N3: soal bunpou ada di daftar wajib, kuis kanji tidak', (await page.locator('.lembar .langkah[data-langkah="bunpou-soal"]').count()) === 1 && (await page.locator('.lembar .langkah[data-langkah="kanji-soal"]').count()) === 0);
   cek('Lembar hari baru: semua langkah terkunci kecuali yang pertama (Tes kemarin)', (await page.locator('.lembar .langkah:not(.locked)').count()) === 1 && (await page.locator('.lembar .langkah:not(.locked)').first().getAttribute('data-langkah')) === 'tes', await page.locator('.lembar .langkah.locked').count() + ' terkunci');
   cek('N3: tanpa error halaman dari app/', galat.filter((m) => !/supabase/i.test(m)).length === 0, galat.join(' | '));
@@ -222,6 +240,7 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
     await page.click('#lanjut-hasil');
     await page.click('#lanjut-hasil').catch(() => {});
   }
+  await kerjakanChoukai(page);
   cek('Alur: kuis harian dimulai', /Kuis harian/.test(await page.textContent('.alur h1')));
   await page.click('#mulai');
   for (let i = 0; i < 10; i++) await jawab(true);
@@ -260,7 +279,7 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
 // --- Sinkron akun (2B): tarik dari server, dorong perubahan, status di Profil
 {
   const hariLalu = efektif(); hariLalu.setDate(hariLalu.getDate() - 5);
-  const { page, ctx, galat } = await buka('N3', { mulaiHariLalu: 2, akun: { baris: [{ kunci: 'hari:1', nilai: ['sesi1', 'sesi2', 'sesi3', 'bunpou', 'bunpou-soal', 'dokkai'] }, { kunci: 'mulai', nilai: teks(hariLalu) }, { kunci: 'salah', nilai: ['猫'] }] } });
+  const { page, ctx, galat } = await buka('N3', { mulaiHariLalu: 2, akun: { baris: [{ kunci: 'hari:1', nilai: ['sesi1', 'sesi2', 'sesi3', 'bunpou', 'bunpou-soal', 'dokkai', 'choukai'] }, { kunci: 'mulai', nilai: teks(hariLalu) }, { kunci: 'salah', nilai: ['猫'] }] } });
   page.setDefaultTimeout(4000);
   await page.waitForSelector('.node', { timeout: 5000 }).catch(() => {});
   await page.waitForFunction(() => (localStorage.getItem('app_progres_v2:tes:N3') || '').includes('sesi2'), null, { timeout: 5000 }).catch(() => {});
@@ -379,7 +398,8 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   cek('Dokkai: hasil soal bacaan', /Dokkai selesai/.test(await page.textContent('.alur h1')));
   await page.click('#lanjut-hasil');                  // beres -> berikutnya Kuis harian
   await page.click('#lanjut-hasil').catch(() => {});
-  cek('Dokkai: kuis harian menyusul setelah dokkai', /Kuis harian/.test(await page.textContent('.alur h1')));
+  await kerjakanChoukai(page);
+  cek('Choukai: kuis harian menyusul', /Kuis harian/.test(await page.textContent('.alur h1')));
   cek('Dokkai: tanpa galat JS', galat.length === 0, galat.join(' | '));
   await ctx.close();
 }
@@ -422,7 +442,7 @@ for (const [width, height] of [[1024, 768], [1280, 800], [1440, 900], [1920, 108
   cek(`${sel}: tanpa gulir horizontal`, u.lebarDok <= u.iw);
   cek(`${sel}: menu di sisi kiri`, u.nav && u.nav.l < 40 && u.nav.w < 320 && u.nav.t < 60, JSON.stringify(u.nav));
   cek(`${sel}: panel hari ini di kanan`, u.panel && u.peta && u.panel.l >= u.peta.r - 1 && /Hari 13/.test(u.teksPanel), JSON.stringify(u.panel));
-  cek(`${sel}: panel berisi 8 langkah hari ini`, u.langkah === 8, String(u.langkah));
+  cek(`${sel}: panel berisi 9 langkah hari ini`, u.langkah === 9, String(u.langkah));
   cek(`${sel}: tanpa tirai/lembar bawah`, !u.tirai);
   await page.click('[data-hari="1"]', { force: true });
   const teks1 = (await page.textContent('#panel h1')).trim();

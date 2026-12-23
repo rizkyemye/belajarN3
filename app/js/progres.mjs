@@ -1,13 +1,14 @@
 // Progres harian per langkah. Murni; penyimpanan disuntikkan.
 
 /** Langkah wajib satu hari, berurutan. `tes` baru ada mulai hari ke-3. */
-export function langkahWajib(hari, { adaBunpou, adaDokkai, adaBunpouSoal }) {
+export function langkahWajib(hari, { adaBunpou, adaDokkai, adaBunpouSoal, adaChoukai }) {
   return [
     ...(hari >= 3 ? ['tes'] : []),
     'sesi1', 'sesi2', 'sesi3',
     ...(adaBunpou ? ['bunpou'] : []),
     ...(adaBunpouSoal ? ['bunpou-soal'] : []),   // soal bintang + lengkapi kalimat
     ...(adaDokkai ? ['dokkai'] : []),
+    ...(adaChoukai ? ['choukai'] : []),          // 3 soal dengar
     'kuis',
   ];
 }

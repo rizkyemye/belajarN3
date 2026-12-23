@@ -14,7 +14,7 @@ const AKAR = fileURLToPath(new URL('..', import.meta.url));
 const MODEL = 'eleven_multilingual_v2';
 
 /** Daftar pekerjaan: satu per baris percakapan, + satu untuk kalimat soalnya. Murni, untuk diuji. */
-export function susunPekerjaan(dialog, level = null) {
+export function susunPekerjaan(dialog, level = null, cepat = {}) {
   const kerja = [];
   for (const lv of Object.keys(dialog)) {
     if (level && lv !== level) continue;
@@ -22,6 +22,7 @@ export function susunPekerjaan(dialog, level = null) {
       d.baris.forEach((b, i) => kerja.push({ berkas: `${d.id}-${i + 1}.mp3`, teks: b.t, pembicara: b.p }));
       kerja.push({ berkas: `${d.id}-tanya.mp3`, teks: d.tanya, pembicara: 'Q' });
     }
+    for (const c of cepat[lv] || []) kerja.push({ berkas: `${c.id}-1.mp3`, teks: c.u, pembicara: 'A' });   // tanggapan cepat
   }
   return kerja;
 }
@@ -39,7 +40,7 @@ async function utama() {
     process.exit(1);
   }
   const dialog = JSON.parse(await readFile(AKAR + 'aset/v2/dengar-dialog.json', 'utf8'));
-  let kerja = susunPekerjaan(dialog, arg('level'));
+  let kerja = susunPekerjaan(dialog, arg('level'), JSON.parse(await readFile(AKAR + 'aset/v2/tanggap-cepat.json', 'utf8')));
   const batas = Number(arg('batas')) || Infinity;
   const karakter = kerja.reduce((n, k) => n + k.teks.length, 0);
   console.log(`${kerja.length} file, ${karakter} karakter (kira-kira ${karakter} kredit ElevenLabs).`);
