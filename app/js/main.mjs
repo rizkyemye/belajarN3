@@ -8,6 +8,7 @@ import { renderPeta } from './layar-peta.mjs';
 import { bukaLembar, isiPanel } from './lembar-hari.mjs';
 import { mulaiAlur } from './layar-alur.mjs';
 import { bukaSalah } from './sesi.mjs';
+import { bukaLapor } from './lapor.mjs';
 import { bukaSinkron } from './sinkron.mjs';
 import { renderBelajar, renderLatihan, renderProfil } from './layar-lain.mjs';
 import { renderPustaka } from './pustaka.mjs';
@@ -70,6 +71,9 @@ const salah = bukaSalah(simpananLokal(kunci('app_salah_v2')), { ...simpananLokal
 const progresKana = bukaProgres(simpananLokal(kunci('app_kana_v2')));   // kursus Kana (N5): pelajaran -> langkah
 let kanaData = null, kanaSvg = null;
 
+// Laporan soal: antri di perangkat, dikirim bila masuk akun.
+const laporan = bukaLapor(simpananLokal(kunci('app_lapor_v1')), () => { const N = window.N3; return N && N.pengguna && N.klien ? N.klien() : null; });
+
 // --- Sinkron ke akun (tabel progres_v2). Lokal tetap jadi sumber utama; gagal = jalan terus, coba lagi nanti.
 let sink = null, statusSinkron = 'lokal';          // lokal | ok | gagal
 const bacaJson = (k, awal) => { try { const v = JSON.parse(baca(k)); return v == null ? awal : v; } catch (e) { return awal; } };
@@ -101,6 +105,7 @@ async function sinkronAkun() {
   await N.tungguSiap(8000);
   const kl = N.klien && N.klien();
   if (!N.pengguna || !kl) return;
+  laporan.kirim();
   sink = bukaSinkron({ klien: kl, userId: N.pengguna.id, level, baca: keadaanLokal, tulis: simpanKeadaan });
   try {
     const r = await sink.tarik();
@@ -252,7 +257,7 @@ function render() {
       mulaiUjian: async () => {
         suara.bukaKunci(); bukaKunciSuara();
         const dd = await muatDialog();
-        const hasilUjian = await mulaiUjian(app, { level, ujian: susunUjian(data, level, hariBuka, Math.random, { dengar: bisaUcap(), dialog: paketDialog(dd[level], DIALOG_UJIAN[level]), cepat: data.tanggapCepat, bunpouSoal: data.bunpouSoal, panjang: data.bacaanPanjang }), suara, pengecoh: data.bunpouPengecoh, salahkan: (k) => salah.tambah(k) });
+        const hasilUjian = await mulaiUjian(app, { level, ujian: susunUjian(data, level, hariBuka, Math.random, { dengar: bisaUcap(), dialog: paketDialog(dd[level], DIALOG_UJIAN[level]), cepat: data.tanggapCepat, bunpouSoal: data.bunpouSoal, panjang: data.bacaanPanjang }), suara, pengecoh: data.bunpouPengecoh, lapor: data.lapor, salahkan: (k) => salah.tambah(k) });
         if (hasilUjian) tulis(kunci('app_ujian_v2'), JSON.stringify([...bacaJson(kunci('app_ujian_v2'), []), { tgl: Date.now(), lulus: hasilUjian.lulus }].slice(-50)));
         dorongKeAkun(); render();
       },
@@ -366,6 +371,7 @@ async function mulaiApp() {
   }
   data.level = level;
   data.muatDialog = muatDialog;
+  data.lapor = (l) => laporan.tambah(l);
   data.catatStat = (tipe, betul) => { const lama = bacaJson(kunci('app_stat_v2'), {}); const baru = catatStat(lama, tipe, betul); if (baru !== lama) tulis(kunci('app_stat_v2'), JSON.stringify(baru)); };
   // Bank soal bunpou (bintang + lengkapi): tambahan, jadi gagal memuat tidak menghalangi peta.
   try { const r = await fetch('../aset/v2/bunpou-soal.json'); if (r.ok) data.bunpouSoal = (await r.json())[level] || null; } catch (e) { data.bunpouSoal = null; }

@@ -29,7 +29,7 @@ const kosong = () => { const q = new Proxy(function () {}, { get: (t, p) => (p =
 window.supabase = { createClient: () => ({
   auth: { getSession: async () => ({ data: { session: { user: { id: 'u1', user_metadata: { username: 'tes', display_name: 'Tes', level: 'N3' } } } } }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }), signOut: async () => ({}) },
   rpc: async () => ({ data: null, error: null }),
-  from: (t) => t !== 'progres_v2' ? kosong() : {
+  from: (t) => t === 'laporan_soal' ? { insert: async (b) => { (window.__lapor ||= []).push(b); return { error: null }; } } : t !== 'progres_v2' ? kosong() : {
     select: () => { const q = { eq: () => q, then: (ok) => ok({ data: [...window.__tabel].map(([kunci, nilai]) => ({ kunci, nilai })), error: null }) }; return q; },
     upsert: async (rows) => { if (${gagalTulis}) return { error: { message: 'jaringan' } }; for (const r of rows) { window.__tabel.set(r.kunci, r.nilai); window.__tulis.push(r.kunci); } return { error: null }; },
   },
@@ -302,7 +302,16 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   for (let i = 0; i < 10; i++) {
     const b = await page.evaluate(() => { const e = document.querySelector('.soal'); return e ? Number(e.dataset.benar) : null; });
     if (b === null) break;
-    await page.click(`.opsi[data-i="${b}"]`); await page.click('#lanjut-soal');
+    await page.click(`.opsi[data-i="${b}"]`);
+    if (i === 0) {
+      await page.click('.lapor-buka');
+      if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/lapor.png` });
+      await page.click('[data-alasan="arti"]');
+      const lp = await page.evaluate(() => ({ kirim: window.__lapor || [], antri: localStorage.getItem('app_lapor_v1:tes:N3') }));
+      cek('Laporkan soal: terkirim ke akun dengan soal dan alasan', lp.kirim.length === 1 && lp.kirim[0].alasan === 'arti' && lp.kirim[0].level === 'N3' && !!lp.kirim[0].tanya && lp.antri === '[]', JSON.stringify(lp));
+      cek('Laporkan soal: ada ucapan terima kasih', /sudah dicatat/.test(await page.textContent('.lapor')));
+    }
+    await page.click('#lanjut-soal');
   }
   await page.click('#lanjut-hasil').catch(() => {});
   await page.click('#alur-tutup').catch(() => {});
@@ -737,6 +746,7 @@ for (const tanpaAuth of [false, true]) {
   await page.waitForSelector('#lihat-salah');
   cek('Ujian: semua salah = belum lulus', /Belum lulus/.test(await page.textContent('.alur h1')));
   await page.click('#lihat-salah');
+  cek('Ujian: pembahasan punya tombol laporkan', (await page.$$('.ujian-bahas .lapor-buka')).length > 10);
   cek('Ujian: pembahasan bunpou yang salah memuat alasan', (await page.$$('.ujian-bahas .kenapa')).length >= 1);
   cek('Ujian: pembahasan menampilkan jawaban benar', (await page.$$('.ujian-bahas li')).length > 10 && (await page.$$('.benar-teks')).length > 10);
   await page.click('#tutup-bahas');

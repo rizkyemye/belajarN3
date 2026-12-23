@@ -1,6 +1,7 @@
 // Alur belajar terpandu: overlay layar penuh yang menjalankan langkah-langkah satu hari berurutan.
 import { maskot } from './maskot.mjs';
 import { buatPaket, uraiKata } from './soal.mjs';
+import { buatLaporan, pasangLapor } from './lapor.mjs';
 import { paketChoukai } from './choukai.mjs';
 import { bisaUcap } from './ucap.mjs';
 import { paketBunpou, jelaskanBunpou, jelaskanSalah } from './bunpou-soal.mjs';
@@ -111,8 +112,9 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
       const um = badan.querySelector('#umpan'), kenapa = jelaskanSalah(s, pilih, data.bunpouPengecoh);
       um.hidden = false;
       um.className = 'umpan ' + (betul ? 'ok' : 'gagal');
-      um.innerHTML = `<div class="umpan-isi">${ollie(betul ? 'cheer' : 'oops', 56)}<div><b>${betul ? 'Benar!' : 'Jawaban: ' + esc(s.pilihan[s.benar])}</b>${s.contoh ? `<small>${esc(s.contoh)}${s.contohArti ? '<br>' + esc(s.contohArti) : ''}</small>${kenapa ? `<small class="jelas kenapa">${esc(kenapa).replace(/\n/g, '<br>')}</small>` : ''}${jelas(s) ? `<small class="jelas">${esc(jelas(s)).replace(/\n/g, '<br>')}</small>` : ''}` : ''}</div></div>
+      um.innerHTML = `<div class="umpan-isi">${ollie(betul ? 'cheer' : 'oops', 56)}<div><b>${betul ? 'Benar!' : 'Jawaban: ' + esc(s.pilihan[s.benar])}</b>${s.contoh ? `<small>${esc(s.contoh)}${s.contohArti ? '<br>' + esc(s.contohArti) : ''}</small>${kenapa ? `<small class="jelas kenapa">${esc(kenapa).replace(/\n/g, '<br>')}</small>` : ''}${jelas(s) ? `<small class="jelas">${esc(jelas(s)).replace(/\n/g, '<br>')}</small>` : ''}` : ''}<div class="lapor"></div></div></div>
         <button class="tombol" id="lanjut-soal" type="button">Lanjut</button>`;
+      if (data.lapor) pasangLapor(um.querySelector('.lapor'), (alasan) => data.lapor(buatLaporan({ level: data.level, hari, soal: s, pilih, alasan })));
       await klik('#lanjut-soal');
       if (s.suara) hentikanSuara();
     }

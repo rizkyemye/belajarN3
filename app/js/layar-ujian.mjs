@@ -1,5 +1,6 @@
 // Simulasi hari ujian: layar penuh. Jawaban tidak dikoreksi di tengah jalan; waktu per bagian berjalan mundur.
 import { ucapSoal, hentikanSuara } from './suara-mp3.mjs';
+import { buatLaporan, pasangLapor } from './lapor.mjs';
 import { jelaskanSalah } from './bunpou-soal.mjs';
 import { nilaiUjian, sisaDetik, NAMA_BAGIAN } from './ujian.mjs';
 
@@ -8,7 +9,7 @@ const TUTUP = Symbol('tutup');
 const menit = (d) => `${String(Math.floor(d / 60)).padStart(2, '0')}:${String(d % 60).padStart(2, '0')}`;
 
 /** `ujian` dari susunUjian. `salahkan(kunci)` dipanggil untuk kosakata yang salah. Mengembalikan hasil nilaiUjian atau null bila ditutup. */
-export async function mulaiUjian(root, { level, ujian, suara, pengecoh = null, salahkan = () => {}, sekarang = () => Date.now() }) {
+export async function mulaiUjian(root, { level, ujian, suara, pengecoh = null, lapor = null, salahkan = () => {}, sekarang = () => Date.now() }) {
   const el = document.createElement('div');
   el.className = 'alur';
   el.setAttribute('role', 'dialog');
@@ -95,8 +96,9 @@ export async function mulaiUjian(root, { level, ujian, suara, pengecoh = null, s
     if (pilih === 'salah') {
       badan.innerHTML = `<div class="hasil"><h1>Pembahasan</h1></div><ul class="ujian-bahas">${salahan.map(({ soal, pilih: p }) => `<li><small>${esc(soal.label)}</small>
         <b>${esc(soal.tanya)}</b><div>Jawabanmu: <span class="salah-teks">${p === null ? '(kosong)' : esc(soal.pilihan[p])}</span></div>
-        <div>Benar: <span class="benar-teks">${esc(soal.pilihan[soal.benar])}</span></div>${soal.contoh ? `<small>${esc(soal.contoh)}${soal.contohArti ? ' — ' + esc(soal.contohArti) : ''}</small>` : ''}${jelaskanSalah(soal, p, pengecoh) ? `<small class="kenapa">${esc(jelaskanSalah(soal, p, pengecoh)).replace(/\n/g, '<br>')}</small>` : ''}</li>`).join('')}</ul>
+        <div>Benar: <span class="benar-teks">${esc(soal.pilihan[soal.benar])}</span></div>${soal.contoh ? `<small>${esc(soal.contoh)}${soal.contohArti ? ' — ' + esc(soal.contohArti) : ''}</small>` : ''}${jelaskanSalah(soal, p, pengecoh) ? `<small class="kenapa">${esc(jelaskanSalah(soal, p, pengecoh)).replace(/\n/g, '<br>')}</small>` : ''}<div class="lapor"></div></li>`).join('')}</ul>
         <div class="aksi2"><button class="tombol" id="tutup-bahas" type="button">Selesai</button></div>`;
+      if (lapor) badan.querySelectorAll('.ujian-bahas .lapor').forEach((e, i) => pasangLapor(e, (alasan) => lapor(buatLaporan({ level, soal: salahan[i].soal, pilih: salahan[i].pilih, alasan }))));
       await klik('#tutup-bahas');
     }
     return n;
