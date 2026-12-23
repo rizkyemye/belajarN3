@@ -514,6 +514,25 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   }
 }
 
+// --- iPhone terpasang yang salah melaporkan tinggi (793 dari 852): menu, layar belajar, dan pembuka memenuhi layar
+{
+  const ctx = await browser.newContext({ viewport: { width: 393, height: 793 }, screen: { width: 393, height: 852 }, serviceWorkers: 'block' });
+  const page = await ctx.newPage(); page.setDefaultTimeout(4000);
+  await page.route('**/n3-auth.js*', (r) => r.abort());
+  await page.addInitScript(() => { Object.defineProperty(navigator, 'standalone', { value: true }); localStorage.setItem('n3_level', 'N5'); localStorage.setItem('n3_username', 'tes'); });
+  await page.goto(`${URL_DASAR}/app/index.html`);
+  await page.waitForSelector('.node');
+  const bawah = (q) => page.evaluate((s) => Math.round(document.querySelector(s).getBoundingClientRect().bottom), q);
+  cek('Layar penuh: menu bawah menempel di tepi layar sebenarnya', (await bawah('.nav')) === 852, String(await bawah('.nav')));
+  cek('Layar penuh: halaman tidak jadi bisa digulir', await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight));
+  await page.waitForFunction(() => !document.getElementById('pembuka'));
+  await page.click('#lanjut'); await page.waitForSelector('.alur');
+  cek('Layar penuh: layar belajar ikut penuh', (await bawah('.alur')) === 852, String(await bawah('.alur')));
+  await page.setViewportSize({ width: 393, height: 852 }); await page.waitForTimeout(200);
+  cek('Layar penuh: kembali biasa bila iOS melapor benar', (await page.evaluate(() => document.documentElement.style.getPropertyValue('--layar'))) === '' && (await bawah('.alur')) === 852);
+  await ctx.close();
+}
+
 // --- Hapus akun: sandi dicek, data akun ini di perangkat hilang, data akun lain tetap
 {
   const { page, ctx, galat } = await buka('N5', { mulaiHariLalu: 2, hash: '#profil', akun: { baris: [] } });
