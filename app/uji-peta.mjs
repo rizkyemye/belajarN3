@@ -84,6 +84,17 @@ const HARIAN = JSON.parse(fs.readFileSync(new URL('../aset/v2/choukai-harian.jso
 const INDEKS_HARIAN = [...Object.values(HARIAN.dialog).flat().flatMap((d) => [...d.baris.map((_, i) => `${d.id}-${i + 1}.mp3`), `${d.id}-tanya.mp3`]), ...Object.values(HARIAN.cepat).flat().map((c) => `${c.id}-1.mp3`)];
 const WAV_HENING = Buffer.from('UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==', 'base64');
 
+// Node di luar layar muncul sambil membesar (scroll reveal): tunggu animasinya selesai supaya klik tidak meleset.
+async function ketukNode(page, hari) {
+  const node = page.locator(`.node[data-hari="${hari}"]`);
+  await node.evaluate((e) => e.scrollIntoView({ block: 'center' }));   // bukan scrollIntoViewIfNeeded: node hari ini goyang terus
+  await page.waitForFunction((h) => {
+    const e = document.querySelector(`.node[data-hari="${h}"]`);
+    return e && (!e.classList.contains('rv') || (e.classList.contains('tampil') && getComputedStyle(e).scale === '1' && !e.getAnimations().some((a) => a instanceof CSSTransition)));
+  }, hari, { timeout: 5000 });
+  await node.click({ force: true });
+}
+
 // Choukai: 3 soal dengar, transkrip baru muncul sesudah menjawab.
 async function kerjakanChoukai(page) {
   const mp3 = []; page.on('request', (r) => { if (r.url().endsWith('.mp3')) mp3.push(r.url().split('/').pop()); });
@@ -168,7 +179,7 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   cek('N3: ada node ujian', (await page.locator('[data-status="ujian"]').count()) === 1);
   const kartu = (await page.textContent('#app').catch(() => '')) || '';
   cek('N3: hitung mundur dan progres tampil', /hari lagi/.test(kartu) && /Hari 13 dari 80/.test(kartu), kartu.slice(0, 120));
-  await page.click('[data-hari="13"]', { force: true });
+  await ketukNode(page, 13);
   await page.waitForSelector('.lembar', { timeout: 3000 }).catch(() => {});
   cek('N3: ketuk node membuka lembar hari 13', /Hari 13/.test((await page.textContent('.lembar').catch(() => '')) || ''));
   cek('N3: lembar berisi 9 langkah wajib (termasuk soal bunpou dan choukai, tanpa kuis kanji)', (await page.locator('.lembar .langkah').count()) === 9, String(await page.locator('.lembar .langkah').count()));
@@ -195,7 +206,7 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   page.setDefaultTimeout(4000);
   await page.waitForSelector('.node', { timeout: 5000 }).catch(() => {});
   // gerbang: ketuk sesi pagi di lembar -> yang terbuka tetap Tes kemarin
-  await page.click('[data-hari="3"]', { force: true });
+  await ketukNode(page, 3);
   cek('Alur: sesi pagi terkunci sebelum Tes kemarin lulus', (await page.getAttribute('.langkah[data-langkah="sesi1"]', 'class')).includes('locked'));
   await page.click('.langkah[data-langkah="sesi1"]', { force: true });
   cek('Alur: ketuk baris terkunci tidak membuka apa-apa', !(await page.$('.alur')));
@@ -273,7 +284,7 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   const { page, ctx } = await buka('N3', { mulaiHariLalu: 0 });
   page.setDefaultTimeout(4000);
   await page.waitForSelector('.node', { timeout: 5000 }).catch(() => {});
-  await page.click('[data-hari="1"]', { force: true });
+  await ketukNode(page, 1);
   const kelas = (l) => page.getAttribute(`.langkah[data-langkah="${l}"]`, 'class');
   cek('Sesi: pagi terbuka, siang dan malam terkunci', !(await kelas('sesi1')).includes('locked') && (await kelas('sesi2')).includes('locked') && (await kelas('sesi3')).includes('locked'));
   await page.click('.langkah[data-langkah="sesi1"]');
@@ -281,7 +292,7 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   for (let i = 0; i < 10; i++) { await page.click('#balik'); await page.click('#ingat'); }
   await page.click('#alur-tutup');                          // tutup di layar "Sesi pagi beres"
   await page.waitForSelector('.node');
-  await page.click('[data-hari="1"]', { force: true });
+  await ketukNode(page, 1);
   cek('Sesi: setelah pagi selesai, siang terbuka, malam masih terkunci', !(await kelas('sesi2')).includes('locked') && (await kelas('sesi3')).includes('locked'));
   await ctx.close();
 }
@@ -304,7 +315,7 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   await page.click('.nav a[href="#peta"]');
   await page.waitForSelector('.node');
   // kuis Hari 1 (semua langkah sebelumnya sudah dari akun, jadi kuis terbuka): selesaikan lalu pastikan terkirim ke akun
-  await page.click('[data-hari="1"]', { force: true });
+  await ketukNode(page, 1);
   await page.click('.langkah[data-langkah="kuis"]');
   await page.click('#mulai');
   for (let i = 0; i < 10; i++) {
@@ -387,7 +398,7 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   const { page, ctx, galat } = await buka('N5', { mulaiHariLalu: 0 });
   page.setDefaultTimeout(4000);
   await page.waitForSelector('.node', { timeout: 5000 }).catch(() => {});
-  await page.click('[data-hari="1"]', { force: true });
+  await ketukNode(page, 1);
   cek('Dokkai: langkah Dokkai ada di lembar Hari 1', !!(await page.$('.langkah[data-langkah="dokkai"]')));
   await page.click('#mulai-hari');
   await page.click('#mulai');
@@ -464,7 +475,7 @@ for (const [width, height] of [[1024, 768], [1280, 800], [1440, 900], [1920, 108
   cek(`${sel}: panel hari ini di kanan`, u.panel && u.peta && u.panel.l >= u.peta.r - 1 && /Hari 13/.test(u.teksPanel), JSON.stringify(u.panel));
   cek(`${sel}: panel berisi 9 langkah hari ini`, u.langkah === 9, String(u.langkah));
   cek(`${sel}: tanpa tirai/lembar bawah`, !u.tirai);
-  await page.click('[data-hari="1"]', { force: true });
+  await ketukNode(page, 1);
   const teks1 = (await page.textContent('#panel h1')).trim();
   cek(`${sel}: ketuk node mengganti panel (Hari 1)`, teks1 === 'Hari 1', teks1);
   if (width === 1280) {
