@@ -18,6 +18,12 @@ const muatIndeks = () => (indeksP ||= fetch(DASAR + 'indeks.json').then((r) => (
 let aktif = [];
 const hentikan = () => { for (const a of aktif) { try { a.pause(); } catch (e) { /* abaikan */ } } aktif = []; };
 
+/** Hentikan semua suara soal (mp3 dan suara bawaan). */
+export function hentikanSuara() {
+  hentikan();
+  if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel();
+}
+
 /** Putar suara soal: mp3 bila ada, kalau tidak suara bawaan. */
 export async function ucapSoal(soal) {
   hentikan();

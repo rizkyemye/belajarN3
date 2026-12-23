@@ -9,3 +9,7 @@ test('susunPekerjaan: satu file per baris + satu untuk pertanyaan, bisa disaring
   assert.deepEqual(semua.map((k) => k.berkas), ['n5-1-1.mp3', 'n5-1-2.mp3', 'n5-1-tanya.mp3', 'n4-1-1.mp3', 'n4-1-tanya.mp3']);
   assert.deepEqual(susunPekerjaan(dlg, 'N4').map((k) => k.pembicara), ['A', 'Q']);
 });
+
+test('susunPekerjaan: tanggapan cepat ikut, satu file per kalimat', () => {
+  assert.deepEqual(susunPekerjaan(dlg, 'N4', { N4: [{ id: 'cp-n4-1', u: 'どうぞ' }] }).map((k) => k.berkas), ['n4-1-1.mp3', 'n4-1-tanya.mp3', 'cp-n4-1-1.mp3']);
+});

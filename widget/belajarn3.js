@@ -91,7 +91,7 @@ function hariKe(mulai, kini) {
 }
 function langkahWajibTotal(hari, ring) {
   if (hari > ring.jumlahHari) return 1;                                   // fase ulang: Ulang cerdas
-  return (hari >= 3 ? 1 : 0) + 3 + (ring.bunpou.indexOf(hari) >= 0 ? 1 : 0) + (ring.dokkai.indexOf(hari) >= 0 ? 1 : 0) + 1;
+  return (hari >= 3 ? 1 : 0) + 3 + (ring.bunpou.indexOf(hari) >= 0 ? 1 : 0) + (ring.dokkai.indexOf(hari) >= 0 ? 1 : 0) + 3;   // + soal bunpou, choukai, kuis
 }
 function ringkasPeta(baris, ring, kini) {
   const kv = {};

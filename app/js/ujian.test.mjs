@@ -101,7 +101,7 @@ test('susunUjian: tanggapan cepat masuk bagian mendengar, jawaban benar sesuai b
   assert.equal(dg.length, 2);
   for (const s of dg) {
     assert.equal(s.tipe, 'dengar'); assert.equal(s.pilihan.length, 3); assert.equal(new Set(s.pilihan).size, 3);
-    assert.equal(s.pilihan[s.benar], cepat.find((c) => c.u === s.suara).b);
+    assert.equal(s.pilihan[s.benar], cepat.find((c) => c.u === s.suara[0].t).b);
   }
   assert.equal(u.bagian[3].paket.length, 12);   // jumlah soal mendengar tetap
 });
