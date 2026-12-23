@@ -209,6 +209,7 @@
         muatKata: muatKataDariServer,
         imporWaktuLama: imporWaktuLama,
         gantiSandi: gantiSandi,
+        hapusAkun: hapusAkun,
         // --- kode pemulihan / lupa sandi ---
         pasangKodeBaru: pasangKodeBaru,
         statusKode: statusKode,
@@ -576,6 +577,37 @@
         if (!baru || String(baru).length < 6) throw new Error("Sandi baru minimal 6 karakter.");
         const { error } = await sb.auth.updateUser({ password: String(baru) });
         if (error) throw new Error(error.message);
+        return true;
+    }
+
+    /* ================= hapus akun sendiri (schema-hapus-akun.sql) ================= */
+    // Data satu akun di perangkat ini. Pola dibuat pas supaya akun "a" tidak ikut menghapus milik "a_b".
+    function kunciMilik(k, u) {
+        return k.indexOf(":" + u + ":") !== -1
+            || k === "n3_level_" + u || k === "n3_tanggal_mulai_" + u || k === "n3_tanggal_tetap_" + u
+            || new RegExp("^study_time_" + u + "_\\d{4}-\\d{2}-\\d{2}$").test(k)
+            || new RegExp("^session_done_" + u + "_N[345]_day_").test(k);
+    }
+    async function hapusAkun(sandi) {
+        if (!sb || !pengguna) throw new Error("Harus masuk dulu.");
+        if (!sandi) throw new Error("Isi sandimu dulu.");
+        const u = pengguna.username;
+        let hasil;
+        try { hasil = await sb.rpc("hapus_akun", { p_sandi: String(sandi) }); }
+        catch (e) { throw new Error("Tidak tersambung ke server. Akunmu belum dihapus, coba lagi nanti."); }
+        if (hasil.error) {
+            if (/hapus_akun/i.test(hasil.error.message)) throw new Error("Hapus akun belum aktif. Hubungi pemilik situs.");
+            throw new Error("Gagal menghapus. Akunmu belum dihapus, coba lagi nanti.");
+        }
+        if (!hasil.data || hasil.data.ok !== true) throw new Error((hasil.data && hasil.data.pesan) || "Gagal menghapus. Akunmu belum dihapus.");
+        // server sudah menghapus semuanya; sisanya bersihkan perangkat ini
+        pengguna = null; N3.pengguna = null;
+        try { await sb.auth.signOut({ scope: "local" }); } catch (e) {}
+        try {
+            simpanPending(bacaPending().filter(function (x) { return x.user !== u; }));
+            Object.keys(localStorage).forEach(function (k) { if (kunciMilik(k, u)) localStorage.removeItem(k); });
+            [KUNCI_USER, KUNCI_NAMA, "jlpt_current_user", "n3_level", "n3_tulis_level"].forEach(function (k) { localStorage.removeItem(k); });
+        } catch (e) {}
         return true;
     }
 

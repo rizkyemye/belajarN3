@@ -316,3 +316,11 @@ ruby rt{font-size:.5em;font-weight:700;letter-spacing:0;color:#6b7785;user-selec
 .bacaan-atas{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .naskah{margin-top:4px}.naskah p{margin:0 0 6px;padding-left:20px;position:relative;font-size:14px;font-weight:700;line-height:1.6}
 .naskah b{position:absolute;left:0}.naskah small{display:block;font-weight:600;line-height:1.35}
+
+/* Hapus akun */
+.hapus-akun summary{cursor:pointer;font-weight:800;color:var(--merah);min-height:32px;display:flex;align-items:center}
+.hapus-akun p{font-size:14px;line-height:1.5;margin:8px 0}
+.hapus-akun form{display:flex;flex-direction:column;gap:8px}.hapus-akun label{font-size:14px;font-weight:800}
+.hapus-akun input[type=password]{font:inherit;font-size:16px;padding:12px;border:2px solid var(--abu);border-radius:14px;min-width:0}
+.hapus-akun .pesan-hapus{color:#c62828;font-weight:800;margin:0}
+.tombol.merah{background:var(--merah);box-shadow:0 4px 0 #d33}

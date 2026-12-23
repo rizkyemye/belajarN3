@@ -289,6 +289,7 @@ function render() {
       level, pengguna, suaraAktif: suaraAktif(), kurangiGerak: kurangiGerak(),
       sinkron: statusSinkron, masukHref: '../fitur/login.html?kembali=' + encodeURIComponent(location.pathname + location.search),
       keluar: () => (window.N3Keluar ? window.N3Keluar() : undefined),
+      hapusAkun: window.N3 && window.N3.hapusAkun ? async (sandi) => { await window.N3.hapusAkun(sandi); location.replace('../fitur/login.html?dihapus=1'); } : null,
       pengingat: (() => {
         const ujian = ujianBerikut(new Date());
         return {

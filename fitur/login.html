@@ -111,7 +111,7 @@ const o = document.getElementById("ollie");
 if (o) o.innerHTML = maskot("cheer", 170);
 </script>
 <script src="../aset/supabase-config.js"></script>
-<script src="../aset/n3-auth.js?v=51"></script>
+<script src="../aset/n3-auth.js?v=53"></script>
 <script>
 /* Satu halaman untuk MASUK & DAFTAR kotak isiannya dari n3-auth.js.
    · login.html?daftar=1  → kotak langsung terbuka di tab "Daftar Baru"
@@ -132,6 +132,11 @@ if (o) o.innerHTML = maskot("cheer", 170);
       return u.pathname + u.search;
     } catch (e) { return ""; }
   })();
+  if (p.get("dihapus") === "1") {
+    var kabar = document.getElementById("lencanaTingkat");
+    kabar.textContent = "Akunmu sudah dihapus. Terima kasih sudah belajar di sini.";
+    kabar.style.display = "inline-block";
+  }
   var mauDaftar = p.get("daftar") === "1" || !!lv;
 
   if (lv) {

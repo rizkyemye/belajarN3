@@ -40,7 +40,7 @@ const CATATAN_SINKRON = {
   lokal: '<b>Hanya di perangkat ini</b><small>Masuk dengan akun supaya progres ikut tersimpan di server.</small>',
 };
 
-export function renderProfil(el, { statistik = { hariBeres: 0, kata: 0, salah: 0 }, level, pengguna, sinkron = 'lokal', masukHref = '../fitur/login.html', keluar, suaraAktif, kurangiGerak, ubahSuara, ubahGerak, pengingat, pencapaian, kemampuan = { baris: [], fokus: null } }) {
+export function renderProfil(el, { statistik = { hariBeres: 0, kata: 0, salah: 0 }, level, pengguna, sinkron = 'lokal', masukHref = '../fitur/login.html', keluar, hapusAkun, suaraAktif, kurangiGerak, ubahSuara, ubahGerak, pengingat, pencapaian, kemampuan = { baris: [], fokus: null } }) {
   const chip = (lv) => `<a class="pil ${lv === level ? 'biru' : ''}" style="${lv === level ? '' : 'border:2px solid var(--abu)'}" href="?lv=${lv}#profil">${lv}</a>`;
   el.innerHTML = `<div class="kepala"><h1>Profil</h1></div><div class="daftar">
     <div class="kartu"><div class="redup">Akun</div><b>${pengguna ? pengguna : 'Belum masuk'}</b>
@@ -60,9 +60,26 @@ export function renderProfil(el, { statistik = { hariBeres: 0, kata: 0, salah: 0
       <small class="redup">Acara berulang tiap hari sampai ${pengingat.sampai}, dengan alarm. Alarm berbunyi dari aplikasi Kalender di HP, jadi tidak perlu membuka situs ini.</small></div>` : ''}
     <a class="tautan dukung" id="dukung" href="https://sociabuzz.com/ruang_kiki26" target="_blank" rel="noopener noreferrer">☕ Dukung BelajarN3<small>Suka dengan aplikasinya? Traktir lewat Sociabuzz. Gratis tetap gratis.</small></a>
     <label class="saklar"><input type="checkbox" id="saklar-suara" ${suaraAktif ? 'checked' : ''}> Suara nyala</label>
-    <label class="saklar"><input type="checkbox" id="saklar-gerak" ${kurangiGerak ? 'checked' : ''}> Kurangi gerakan</label></div>`;
+    <label class="saklar"><input type="checkbox" id="saklar-gerak" ${kurangiGerak ? 'checked' : ''}> Kurangi gerakan</label>
+    ${pengguna && hapusAkun ? `<details class="kartu hapus-akun" id="hapus-akun"><summary>Hapus akun</summary>
+      <p>Akun <b>${pengguna}</b> dan semua progresnya di N5, N4, dan N3 akan dihapus dari server dan dari perangkat ini. <b>Tidak bisa dibatalkan.</b></p>
+      <form id="form-hapus"><input type="text" autocomplete="username" value="${pengguna}" readonly hidden>
+        <label for="sandi-hapus">Ketik sandimu untuk memastikan</label><input type="password" id="sandi-hapus" autocomplete="current-password" required>
+        <p class="pesan-hapus" id="pesan-hapus" role="alert" hidden></p>
+        <button class="tombol merah" id="hapus-ya" type="submit">Hapus akun selamanya</button></form></details>` : ''}</div>`;
   const k = el.querySelector('#keluar');
   if (k && keluar) k.addEventListener('click', keluar);
+  const f = el.querySelector('#form-hapus');
+  if (f) f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const b = f.querySelector('#hapus-ya'), pesan = f.querySelector('#pesan-hapus'), sandi = f.querySelector('#sandi-hapus');
+    if (b.disabled) return;
+    b.disabled = true; b.textContent = 'Menghapus…'; pesan.hidden = true;
+    try { await hapusAkun(sandi.value); } catch (err) {
+      pesan.textContent = err.message; pesan.hidden = false; sandi.value = '';
+      b.disabled = false; b.textContent = 'Hapus akun selamanya';
+    }
+  });
   el.querySelector('#saklar-suara').addEventListener('change', (e) => ubahSuara(e.target.checked));
   el.querySelector('#saklar-gerak').addEventListener('change', (e) => ubahGerak(e.target.checked));
   if (pengingat) {

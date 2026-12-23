@@ -70,7 +70,7 @@ Supaya login dan sinkron jalan, siapkan Supabase:
    ```js
    window.N3_SUPABASE = { url: "https://<project-kamu>.supabase.co", anonKey: "sb_publishable_..." };
    ```
-3. Jalankan `schema-reset.sql` dan `schema-progres-v2.sql` di **SQL Editor**
+3. Jalankan `schema-reset.sql`, `schema-progres-v2.sql`, `schema-laporan-soal.sql`, dan `schema-hapus-akun.sql` di **SQL Editor**
 4. Authentication → Providers: nyalakan *Email*, matikan *Confirm email*, nyalakan *Allow signups*
 
 > Hanya *publishable key* yang ada di repo; proteksi data lewat Row Level Security. Kunci `service_role` tidak pernah ditaruh di sini.
