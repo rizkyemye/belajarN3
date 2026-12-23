@@ -1,4 +1,5 @@
 // Latihan menulis kalimat: layar penuh. Lihat arti, ketik kalimat Jepang, lalu bandingkan dengan jawaban contoh.
+import { ungkap } from './ungkap.mjs';
 import { nilaiKalimat, bedaKalimat } from './kalimat.mjs';
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -14,6 +15,7 @@ export async function mulaiKalimat(root, { paket, suara, salahkan = () => {}, be
   el.setAttribute('aria-label', 'Latihan menulis kalimat');
   el.innerHTML = '<div class="alur-atas"><button class="tutup" id="alur-tutup" type="button" aria-label="Tutup">×</button><div class="bar"><i id="alur-bar" style="width:0%"></i></div></div><div class="alur-badan" id="alur-badan"></div>';
   root.appendChild(el);
+  ungkap(el, { warna: '#1cb0f6' });
   const badan = el.querySelector('#alur-badan'), bar = el.querySelector('#alur-bar');
   let tutup; const tutupP = new Promise((r) => { tutup = r; });
   const tahan = (p) => Promise.race([p, tutupP.then(() => { throw TUTUP; })]);

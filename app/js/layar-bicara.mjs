@@ -1,4 +1,5 @@
 // Tab Belajar > Bicara: ucapkan kalimat contoh lewat mic (atau nilai sendiri). Kata yang gagal masuk daftar "kata salah".
+import { ungkap } from './ungkap.mjs';
 import { nilaiBicara, kartuHari, kartuSalah } from './bicara-app.mjs';
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -31,6 +32,7 @@ export async function mulaiBicara(root, { judul, daftar, suara, B, catat }) {
   el.innerHTML = `<div class="alur-atas"><button class="tutup" id="alur-tutup" type="button" aria-label="Tutup">×</button>
     <div class="bar"><i id="alur-bar" style="width:0%"></i></div></div><div class="alur-badan" id="alur-badan"></div>`;
   root.appendChild(el);
+  ungkap(el, { warna: '#1cb0f6' });
   const badan = el.querySelector('#alur-badan'), bar = el.querySelector('#alur-bar');
   let rekam = null, tutup; const tutupP = new Promise((r) => { tutup = r; });
   el.querySelector('#alur-tutup').addEventListener('click', () => { suara.bunyi('klik'); if (rekam) rekam.batal(); tutup(); });

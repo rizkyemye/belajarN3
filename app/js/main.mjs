@@ -117,15 +117,26 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 window.addEventListener('pagehide', dorongKeAkun);
 const lebarDesktop = window.matchMedia('(min-width: 900px)');
 
+const tandaiMenu = (a, ya) => { a.classList.toggle('aktif', ya); if (ya) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); };
 const NAV = [['peta', 'Peta', '<path d="M12 21s-6-5.4-6-10a6 6 0 0112 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>'],
   ['pustaka', 'Pustaka', '<path d="M12 6.5C10 5 7.5 4.6 4 4.8v13c3.5-.2 6 .2 8 1.7 2-1.5 4.5-1.9 8-1.7v-13c-3.5-.2-6 .2-8 1.7z"/><path d="M12 6.5v13"/>'],
   ['latihan', 'Latihan', '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/>'],
   ['belajar', 'Belajar', '<path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M7 10.5v5c0 1.4 2.2 2.8 5 2.8s5-1.4 5-2.8v-5"/>'],
   ['profil', 'Profil', '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.6 3.4-5.5 7-5.5s6.4 1.9 7 5.5"/>']];
 
+/** Kerangka halaman. Menu dipakai ulang saat pindah halaman supaya label yang melebar bisa beranimasi. */
 function rangka(aktif) {
+  const layar = app.querySelector(':scope > .layar'), nav = layar && layar.querySelector(':scope > .nav');
+  if (nav) {
+    for (const x of [...app.children]) if (x !== layar) x.remove();
+    const isi = document.createElement('div'); isi.className = 'isi'; isi.id = 'isi';
+    layar.querySelector(':scope > .isi').replaceWith(isi);
+    nav.querySelectorAll('a').forEach((a) => tandaiMenu(a, a.getAttribute('href') === '#' + aktif));
+    return isi;
+  }
   app.innerHTML = `<div class="layar"><div class="isi" id="isi"></div><nav class="nav" aria-label="Menu utama">${NAV.map(([h, n, p]) =>
-    `<a href="#${h}" class="${h === aktif ? 'aktif' : ''}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>${n}</a>`).join('')}</nav></div>`;
+    `<a href="#${h}" class="${h === aktif ? 'aktif' : ''}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg><span>${n}</span></a>`).join('')}</nav></div>`;
+  app.querySelectorAll('.nav a').forEach((a) => tandaiMenu(a, a.classList.contains('aktif')));
   return app.querySelector('#isi');
 }
 

@@ -1,4 +1,5 @@
 // Latihan tulis kana: lihat urutan goresan, jiplak panduan, lalu tulis sendiri; dinilai dari kemiripan dan jumlah goresan.
+import { ungkap } from './ungkap.mjs';
 import { skorTulisan } from './tulis.mjs';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -24,6 +25,7 @@ export async function mulaiTulis(root, { judul, daftar, suara, gerak }) {
   el.innerHTML = `<div class="alur-atas"><button class="tutup" id="alur-tutup" type="button" aria-label="Tutup">×</button>
     <div class="bar"><i id="alur-bar" style="width:0%"></i></div></div><div class="alur-badan" id="alur-badan"></div>`;
   root.appendChild(el);
+  ungkap(el, { warna: '#ff9600' });
   const badan = el.querySelector('#alur-badan'), bar = el.querySelector('#alur-bar');
   let tutup; const tutupP = new Promise((r) => { tutup = r; });
   el.querySelector('#alur-tutup').addEventListener('click', () => { suara.bunyi('klik'); tutup(); });

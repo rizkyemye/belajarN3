@@ -11,6 +11,7 @@ import { kataUlang } from './ulang.mjs';
 import { wajibHari } from './layar-peta.mjs';
 import { pintuMasuk } from './progres.mjs';
 import { ucapSoal, hentikanSuara, bukaKunciSuara } from './suara-mp3.mjs';
+import { ungkap, ungkapBerikutnya, WARNA } from './ungkap.mjs';
 import { petaFurigana, htmlFurigana, htmlNaskah } from './furigana.mjs';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -26,6 +27,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
   el.innerHTML = `<div class="alur-atas"><button class="tutup" id="alur-tutup" type="button" aria-label="Tutup">×</button>
     <div class="bar"><i id="alur-bar" style="width:0%"></i></div></div><div class="alur-badan" id="alur-badan"></div>`;
   root.appendChild(el);
+  if (latihan) ungkap(el);
   const badan = el.querySelector('#alur-badan'), bar = el.querySelector('#alur-bar');
   let tutup; const tutupP = new Promise((r) => { tutup = r; });
   el.querySelector('#alur-tutup').addEventListener('click', () => { suara.bunyi('klik'); hentikanSuara(); tutup(); });
@@ -173,6 +175,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
       suara.bunyi('klik');
     });
     await klik('#mulai-soal');
+    ungkapBerikutnya(badan, { warna: WARNA.dokkai });
     suara.bunyi('klik');
     const acakUrut = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(acak() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
     const paket = e.soal.map((q) => {
@@ -301,6 +304,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
         persen(0);
         await klik('#mulai');
         suara.bunyi('klik');
+        ungkapBerikutnya(badan);
         await kartuHuruf(latihan.kartu);
       }
       const paket = latihan.paket || buatPaket(latihan.bahan, latihan.jumlah || 20, kolam, acak, salah.sering());
@@ -319,15 +323,17 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
   }
   const sudahBeres = !berikut();
   try {
-    let l = dari && wajib.includes(dari) ? dari : berikut();
+    let l = dari && wajib.includes(dari) ? dari : berikut(), pertama = true;
     // Gerbang: sesi kosakata menunggu Tes kemarin, lalu berurutan pagi -> siang -> malam.
     for (;;) {
       if (!l) break;
       l = pintuMasuk(l, wajib, sudah());
       badan.innerHTML = `<div class="hasil">${ollie('cheer', 110)}<h1>${JUDUL[l]}</h1></div><div class="aksi2"><button class="tombol" id="mulai" type="button">Mulai</button></div>`;
       persen(0);
+      if (pertama) { ungkap(el, { warna: WARNA[l] }); pertama = false; } else ungkap(badan, { warna: WARNA[l] });
       await klik('#mulai');
       suara.bunyi('klik');
+      ungkapBerikutnya(badan, { warna: WARNA[l] });
       const h = await jalankan(l);
       if (!h.selesai) break;
       progres.tandai(hari, l);

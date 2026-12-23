@@ -1,3 +1,4 @@
+import { ungkap } from './ungkap.mjs';
 // Tab Belajar > Kanji: daftar kanji per hari, rincian satu kanji (goresan beranimasi, bacaan, contoh kata), dan tombol latihan tulis.
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -31,6 +32,7 @@ export function bukaRincian(root, { info, s = [], suara, gerak, tulis }) {
       ${kata ? `<ul class="kj-kata">${kata}</ul>` : ''}</div>
     <div class="aksi2">${s.length ? '<button class="tombol abu" id="kj-ulang" type="button">↻ Putar goresan</button><button class="tombol" id="kj-tulis" type="button">✎ Latihan tulis</button>' : ''}</div>`;
   root.appendChild(el);
+  ungkap(el, { warna: '#ff9600' });
   const tutup = () => { suara.bunyi('klik'); el.remove(); };
   el.querySelector('.tutup').addEventListener('click', tutup);
   if (!s.length) return;
