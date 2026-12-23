@@ -6,13 +6,14 @@
 <title>Masuk / Daftar — BelajarN3</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#58cc02">
+<script src="../app/js/tinggi.js?v=1"></script>
 <link rel="icon" type="image/svg+xml" href="../aset/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 /* Gerbang masuk bergaya sama dengan app: hijau, tombol 3D, maskot Ollie. Kotak isian datang dari ../aset/n3-auth.js; di sini hanya ditata ulang. */
 :root{--hijau:#58cc02;--hijau-b:#58a700;--biru:#1cb0f6;--biru-b:#1899d6;--abu:#e5e5e5;--teks:#3c3c3c;--redup:#6b6b6b;--emas:#ffc800;--emas-b:#e5b400}
 body.gerbang{margin:0;background:#58cc02;color:var(--teks);font-family:"Zen Maru Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
-.hp{max-width:460px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,#6bd908,#58cc02 60%,#49b300)}
+.hp{max-width:460px;margin:0 auto;min-height:100vh;min-height:var(--layar,100dvh);display:flex;flex-direction:column;background:linear-gradient(180deg,#6bd908,#58cc02 60%,#49b300)}
 .hp-atas{position:relative;overflow:hidden;flex:0 0 auto;padding:max(18px,env(safe-area-inset-top)) 20px 0;min-height:300px;color:#fff;display:flex;flex-direction:column;align-items:center}
 .cap{align-self:flex-start;display:flex;align-items:center;gap:8px;font-weight:900;font-size:1.05rem;letter-spacing:.02em;text-shadow:0 2px 0 rgba(0,0,0,.12)}
 .cap img{width:34px;height:34px;border-radius:10px;box-shadow:0 3px 0 rgba(0,0,0,.14)}

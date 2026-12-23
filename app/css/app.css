@@ -2,7 +2,8 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:#fff;color:var(--teks);font-family:'Zen Maru Gothic',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-#app{height:100%;height:100dvh;position:relative;overflow:hidden}
+/* --layar diisi tinggi.js bila iOS salah melaporkan tinggi; fixed supaya halaman tidak ikut bisa digulir */
+#app{position:fixed;top:0;left:0;right:0;height:100%;height:var(--layar,100dvh);overflow:hidden}
 .layar{display:flex;flex-direction:column;height:100%;padding-top:env(safe-area-inset-top)}
 .isi{flex:1;display:flex;flex-direction:column;min-height:0}
 .memuat{text-align:center;color:var(--redup);margin-top:40vh;font-weight:700}
@@ -144,7 +145,7 @@ body.diam *{animation:none!important;transition:none!important}
 }
 @media (max-width:359px){.gelembung{display:none}}
 /* alur belajar terpandu */
-.alur{position:fixed;inset:0;z-index:30;background:#fff;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.alur{position:fixed;top:0;left:0;right:0;height:var(--layar,100%);z-index:30;background:#fff;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .alur-atas{display:flex;align-items:center;gap:8px;padding:10px 12px;width:100%;max-width:640px;margin:0 auto}
 .alur-atas .bar{flex:1}
 .alur-badan{flex:1;min-height:0;overflow:auto;width:100%;max-width:640px;margin:0 auto;padding:8px 20px 16px;display:flex;flex-direction:column;gap:16px;position:relative}
@@ -295,7 +296,8 @@ details.baris-kata .rumus,details.baris-kata .contoh,details.baris-kata .teks-ba
   .isi.peta-layar .aksi{position:absolute;left:10px;right:10px;bottom:8px;padding:12px 14px}
 }
 /* status bar iPhone transparan (PWA): pita warna di belakang jam dan baterai */
-body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:#58cc02;z-index:60;pointer-events:none}
+/* Hanya iOS sebelum 26: teks jam selalu putih, jadi butuh alas. iOS 26+ menyesuaikan warna jam sendiri, halaman boleh penuh sampai atas. */
+@supports not (anchor-name:--a){body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:#58cc02;z-index:60;pointer-events:none}}
 @media (max-width:899px) and (min-height:521px){body:has(.isi.peta-layar)::before{background:linear-gradient(rgba(8,4,40,.5),rgba(8,4,40,0))}}
 
 .kj-tanda{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:#d7ffb8;color:#3c8a00;font-size:12px;font-weight:900;vertical-align:middle}
@@ -330,13 +332,13 @@ ruby rt{font-size:.5em;font-weight:700;letter-spacing:0;color:#6b7785;user-selec
 .tombol.merah{background:var(--merah);box-shadow:0 4px 0 #d33}
 
 /* Circular reveal (ungkap.mjs): lapisan warna di belakang layar yang sedang terbuka */
-.ungkap-warna{position:fixed;inset:0;z-index:30;pointer-events:none}
-.alur>.ungkap-warna{position:absolute;z-index:0}
+.ungkap-warna{position:fixed;top:0;left:0;right:0;height:var(--layar,100%);z-index:30;pointer-events:none}
+.alur>.ungkap-warna{position:absolute;height:100%;z-index:0}
 .alur-atas{position:relative;z-index:2}
 .alur-badan{z-index:1}.alur-badan.terungkap{background:#fff}
 
 /* Layar pembuka, tersapu ke atas begitu peta siap (sapu di ungkap.mjs) */
-.pembuka{position:fixed;inset:0;z-index:60;background:#a5ed6e}
+.pembuka{position:fixed;top:0;left:0;right:0;height:var(--layar,100%);z-index:60;background:#a5ed6e}
 .pembuka>div{position:absolute;inset:0;background:var(--hijau);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 .pembuka img{object-fit:contain;animation:goyang 1.1s ease-in-out infinite}
 .pembuka b{font-size:28px;font-weight:900}.pembuka span{font-size:15px;font-weight:700}

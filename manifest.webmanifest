@@ -6,8 +6,8 @@
   "start_url": "./app/",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#080c1c",
-  "theme_color": "#4f46e5",
+  "background_color": "#58cc02",
+  "theme_color": "#58cc02",
   "icons": [
     { "src": "aset/ikon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "aset/ikon-512.png", "sizes": "512x512", "type": "image/png" },
