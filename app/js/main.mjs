@@ -4,6 +4,7 @@ import { bukaProgres, simpananLokal, langkahWajib, migrasiWajibBaru } from './pr
 import { ujianBerikut, nomorHari, selisihHari, runtun } from './peta.mjs';
 import { buatSuara } from './suara.mjs';
 import { bolehGerak } from './gerak.mjs';
+import { sapu } from './ungkap.mjs';
 import { renderPeta } from './layar-peta.mjs';
 import { bukaLembar, isiPanel } from './lembar-hari.mjs';
 import { mulaiAlur } from './layar-alur.mjs';
@@ -390,10 +391,11 @@ async function mulaiApp() {
   data.lapor = (l) => laporan.tambah(l);
   data.catatStat = (tipe, betul) => { const lama = bacaJson(kunci('app_stat_v2'), {}); const baru = catatStat(lama, tipe, betul); if (baru !== lama) tulis(kunci('app_stat_v2'), JSON.stringify(baru)); };
   // Bank soal bunpou (bintang + lengkapi): tambahan, jadi gagal memuat tidak menghalangi peta.
-  try { const r = await fetch('../aset/v2/bunpou-soal.json'); if (r.ok) data.bunpouSoal = (await r.json())[level] || null; } catch (e) { data.bunpouSoal = null; }
-  try { const r = await fetch('../aset/v2/bunpou-pengecoh.json'); if (r.ok) data.bunpouPengecoh = await r.json(); } catch (e) { data.bunpouPengecoh = null; }   // tanpa ini soal tetap jalan, hanya tanpa penjelasan pengecoh
-  try { const r = await fetch('../aset/v2/bacaan-panjang.json'); if (r.ok) data.bacaanPanjang = (await r.json())[level] || []; } catch (e) { data.bacaanPanjang = []; }
-  try { const r = await fetch('../aset/v2/tanggap-cepat.json'); if (r.ok) data.tanggapCepat = (await r.json())[level] || []; } catch (e) { data.tanggapCepat = []; }
+  // Diambil bersamaan supaya layar pembuka cepat selesai. Tanpa pengecoh, soal tetap jalan, hanya tanpa penjelasan pengecoh.
+  const ambil = (f, awal, pilih) => fetch('../aset/v2/' + f).then((r) => (r.ok ? r.json() : null)).then((j) => (j && pilih(j)) || awal).catch(() => awal);
+  [data.bunpouSoal, data.bunpouPengecoh, data.bacaanPanjang, data.tanggapCepat] = await Promise.all([
+    ambil('bunpou-soal.json', null, (j) => j[level]), ambil('bunpou-pengecoh.json', null, (j) => j),
+    ambil('bacaan-panjang.json', [], (j) => j[level]), ambil('tanggap-cepat.json', [], (j) => j[level])]);
   migrasiWajib();
   render();
   sinkronAkun();
@@ -407,5 +409,5 @@ window.addEventListener('resize', () => {
   clearTimeout(tundaUkuran);
   tundaUkuran = setTimeout(() => { if (window.innerWidth !== lebarTerakhir) { lebarTerakhir = window.innerWidth; render(); } }, 120);
 });
-mulaiApp();
+mulaiApp().finally(() => sapu(document.getElementById('pembuka')));
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('../sw.js').catch(() => {});

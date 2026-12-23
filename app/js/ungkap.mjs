@@ -45,3 +45,15 @@ export function ungkapBerikutnya(badan, opsi) {
   const o = new MutationObserver(() => { o.disconnect(); ungkap(badan, opsi); });
   o.observe(badan, { childList: true });
 }
+
+/** Wipe reveal: layar pembuka tersapu ke atas dan halaman di baliknya terbuka. Lapisan dalam jalan dulu, lapisan luar menyusul. */
+export function sapu(el) {
+  if (!el) return;
+  if (!boleh(el)) { el.remove(); return; }
+  el.style.pointerEvents = 'none';                 // halaman di baliknya sudah bisa dipakai
+  const naik = (x, delay) => x.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 100% 0)' }], { duration: 620, delay, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'both' });
+  naik(el.firstElementChild, 0);
+  const luar = naik(el, 140);
+  luar.onfinish = luar.oncancel = () => el.remove();
+  setTimeout(() => el.remove(), 2000);
+}

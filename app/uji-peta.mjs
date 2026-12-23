@@ -469,23 +469,49 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
 }
 
 // --- Menu bawah: menu aktif melebar dan menampilkan label; elemennya dipakai ulang supaya beranimasi
-for (const width of [320, 390]) {
-  const { page, ctx, galat } = await buka('N5', { mulaiHariLalu: 1, ukuran: { width, height: 844 } });
-  await page.waitForSelector('.node');
-  const ukur = () => page.evaluate(() => [...document.querySelectorAll('.nav a')].map((a) => { const s = a.querySelector('span'), k = a.getBoundingClientRect(), t = s.getBoundingClientRect(); return { n: s.textContent, aktif: a.classList.contains('aktif'), kini: a.getAttribute('aria-current'), l: Math.round(k.width), label: Math.round(t.width), utuh: s.scrollWidth <= s.clientWidth + 1, r: k.right }; }));
-  const rapi = (u, n) => u.every((x) => (x.n === n ? x.aktif && x.kini === 'page' && x.label > 20 && x.utuh : !x.aktif && !x.kini && x.label === 0 && x.l >= 40 && x.l < u.find((y) => y.n === n).l)) && u.every((x) => x.r <= width);
-  await page.waitForTimeout(500);
-  cek(`Menu ${width}: hanya Peta yang melebar dengan label`, rapi(await ukur(), 'Peta'), JSON.stringify(await ukur()));
-  await page.evaluate(() => { window.__nav = document.querySelector('.nav'); });
-  for (const n of ['Pustaka', 'Latihan', 'Belajar', 'Profil']) {
-    await page.click(`.nav a[href="#${n.toLowerCase()}"]`); await page.waitForTimeout(500);
-    cek(`Menu ${width}: ${n} melebar, yang lain menciut`, rapi(await ukur(), n), JSON.stringify(await ukur()));
-    if (n === 'Latihan' && process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/nav-${width}.png` });
+{
+  for (const width of [320, 390]) {
+    const { page, ctx, galat } = await buka('N5', { mulaiHariLalu: 1, ukuran: { width, height: 844 } });
+    await page.waitForSelector('.node');
+    const ukur = () => page.evaluate(() => [...document.querySelectorAll('.nav a')].map((a) => { const s = a.querySelector('span'), k = a.getBoundingClientRect(), t = s.getBoundingClientRect(); return { n: s.textContent, aktif: a.classList.contains('aktif'), kini: a.getAttribute('aria-current'), l: Math.round(k.width), label: Math.round(t.width), utuh: s.scrollWidth <= s.clientWidth + 1, r: k.right }; }));
+    const rapi = (u, n) => u.every((x) => (x.n === n ? x.aktif && x.kini === 'page' && x.label > 20 && x.utuh : !x.aktif && !x.kini && x.label === 0 && x.l >= 40 && x.l < u.find((y) => y.n === n).l)) && u.every((x) => x.r <= width);
+    await page.waitForTimeout(500);
+    cek(`Menu ${width}: hanya Peta yang melebar dengan label`, rapi(await ukur(), 'Peta'), JSON.stringify(await ukur()));
+    await page.evaluate(() => { window.__nav = document.querySelector('.nav'); });
+    for (const n of ['Pustaka', 'Latihan', 'Belajar', 'Profil']) {
+      await page.click(`.nav a[href="#${n.toLowerCase()}"]`); await page.waitForTimeout(500);
+      cek(`Menu ${width}: ${n} melebar, yang lain menciut`, rapi(await ukur(), n), JSON.stringify(await ukur()));
+      if (n === 'Latihan' && process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/nav-${width}.png` });
+    }
+    cek(`Menu ${width}: elemen menu dipakai ulang`, await page.evaluate(() => window.__nav === document.querySelector('.nav')));
+    await page.click('.nav a[href="#peta"]'); await page.waitForSelector('.node');
+    cek(`Menu ${width}: kembali ke Peta tanpa galat`, galat.length === 0 && !!(await page.$('.isi.peta-layar')), galat.join(' | '));
+    await ctx.close();
   }
-  cek(`Menu ${width}: elemen menu dipakai ulang`, await page.evaluate(() => window.__nav === document.querySelector('.nav')));
-  await page.click('.nav a[href="#peta"]'); await page.waitForSelector('.node');
-  cek(`Menu ${width}: kembali ke Peta tanpa galat`, galat.length === 0 && !!(await page.$('.isi.peta-layar')), galat.join(' | '));
-  await ctx.close();
+}
+
+// --- Layar pembuka: tampil selama data dimuat, lalu tersapu ke atas; juga saat data gagal dimuat dan saat gerakan dikurangi
+{
+  for (const mode of ['biasa', 'gagal', 'diam']) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', reducedMotion: mode === 'diam' ? 'reduce' : 'no-preference' });
+    const page = await ctx.newPage(), galat = []; page.on('pageerror', (e) => galat.push(e.message));
+    let lepas; const tahan = new Promise((r) => { lepas = r; });
+    await page.route('**/aset/v2/data-n5.json*', async (r) => { await tahan; return mode === 'gagal' ? r.fulfill({ status: 500, body: 'x' }) : r.fallback(); });
+    await page.route('**/n3-auth.js*', (r) => r.abort());                    // tanpa akun, halaman akan dialihkan ke login
+    await page.addInitScript(() => { localStorage.setItem('n3_level', 'N5'); localStorage.setItem('n3_username', 'tes'); });
+    await page.goto(`${URL_DASAR}/app/index.html`);
+    await page.waitForTimeout(300);
+    cek(`Pembuka ${mode}: menutup layar selama memuat`, await page.evaluate(() => { const e = document.elementFromPoint(195, 420); return !!(e && e.closest('#pembuka')) && !document.querySelector('.node'); }));
+    if (mode === 'biasa' && process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/muat-0.png` });
+    const klip = page.evaluate(() => new Promise((r) => { const t = performance.now(); const lihat = () => { const p = document.getElementById('pembuka'), a = p && p.getAnimations()[0]; if (a || !p || performance.now() - t > 5000) r(a ? a.effect.getKeyframes().map((k) => k.clipPath) : null); else requestAnimationFrame(lihat); }; lihat(); }));
+    lepas(); const k = await klip;
+    cek(`Pembuka ${mode}: ${mode === 'diam' ? 'langsung hilang tanpa animasi' : 'tersapu ke atas'}`, mode === 'diam' ? k === null : !!k && /100%/.test(k[1]), JSON.stringify(k));
+    if (mode === 'biasa' && process.env.FOTO) { await page.waitForTimeout(330); await page.screenshot({ path: `${process.env.FOTO}/muat-1.png` }); }
+    await page.waitForFunction(() => !document.getElementById('pembuka'), null, { timeout: 5000 });
+    cek(`Pembuka ${mode}: halaman di baliknya siap`, mode === 'gagal' ? !!(await page.$('#coba')) : !!(await page.$('.node')));
+    cek(`Pembuka ${mode}: tanpa galat JS`, galat.length === 0, galat.join(' | '));
+    await ctx.close();
+  }
 }
 
 // --- Hapus akun: sandi dicek, data akun ini di perangkat hilang, data akun lain tetap
