@@ -17,14 +17,8 @@ export function urlBerkas(soal, indeks, dasar = DASAR) {
 }
 const panjang = (id) => /^hp-/.test(id);
 
-/** Percakapan harian: yang panjang dipakai begitu semua rekamannya (baris + pertanyaan) ada, selain itu yang lama. Murni. */
-export function pilihPercakapan(lama, baru, indeks) {
-  const ada = new Set(indeks || []);
-  return (lama || []).map((d, i) => {
-    const p = (baru || [])[i];
-    return p && p.baris.every((_, n) => ada.has(`${p.id}-${n + 1}.mp3`)) && ada.has(`${p.id}-tanya.mp3`) ? p : d;
-  });
-}
+/** Percakapan harian: yang panjang; yang lama hanya bila berkasnya gagal dimuat. Murni. */
+export const pilihPercakapan = (lama, baru) => (lama || []).map((d, i) => (baru || [])[i] || d);
 
 let indeksP = null;
 export const muatIndeks = () => (indeksP ||= fetch(DASAR + 'indeks.json').then((r) => (r.ok ? r.json() : null)).catch(() => null));
