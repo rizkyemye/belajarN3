@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { paketChoukai } from './choukai.mjs';
 import { langkahWajib } from './progres.mjs';
+import { soalJenis, jenisUjian } from './choukai-jenis.mjs';
+import { ulangChoukai } from './paham-ulang.mjs';
 
 const benih = (s = 5) => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
 const baca = (f) => JSON.parse(readFileSync(new URL('../../aset/v2/' + f, import.meta.url), 'utf8'));
@@ -57,4 +59,27 @@ test('bank nyata: tiap hari tiap tingkat 3 soal, percakapan dan tanggapan cepat 
       assert.equal(p.length, 3, di); assert.ok(p[0].kataHari && p[1].kataHari, di);
     }
   }
+});
+
+test('soalJenis: pilihan diacak, urutan suara mengikuti, jawaban tetap cocok', () => {
+  const j = baca('choukai-jenis.json');
+  for (const lv of ['N5', 'N4', 'N3']) for (const [h, e] of Object.entries(j[lv])) for (const b of [1, 2]) {
+    const s = soalJenis(e, benih(Number(h) * b)), n = e.j === 'g' ? 4 : 3, akhir = s.berkas.slice(-2 * n);
+    assert.equal(s.pilihan.length, n); assert.equal(new Set(s.pilihan).size, n, e.id); assert.equal(s.pilihan[s.benar], e.p[0].t);
+    s.pilihan.forEach((t, i) => { assert.equal(akhir[2 * i], `no-${i + 1}.mp3`); assert.equal(e.p[Number(/-p(\d)/.exec(akhir[2 * i + 1])[1]) - 1].t, t); });
+    assert.equal(s.suara.length + n, s.berkas.length); assert.ok(s.sembunyi && !s.pilihan.some((t) => s.tanya.includes(t)));
+  }
+});
+test('bank nyata: N5 dan N4 situasi di hari genap; N3 tiap hari (genap situasi, ganjil inti)', () => {
+  const j = baca('choukai-jenis.json'), hari = (lv, x) => Object.entries(j[lv]).filter(([, e]) => e.j === x).map(([h]) => Number(h));
+  assert.deepEqual(hari('N5', 'h'), Array.from({ length: 17 }, (_, i) => 2 * i + 2)); assert.deepEqual(hari('N4', 'h'), Array.from({ length: 16 }, (_, i) => 2 * i + 2));
+  assert.deepEqual(hari('N3', 'h'), Array.from({ length: 40 }, (_, i) => 2 * i + 2)); assert.deepEqual(hari('N3', 'g'), Array.from({ length: 40 }, (_, i) => 2 * i + 1));
+  assert.equal(hari('N5', 'g').length + hari('N4', 'g').length, 0);
+});
+test('choukai harian, ulang, dan ujian memakai jenis baru; tanpa datanya tetap ada kalimat', () => {
+  const jenis = baca('choukai-jenis.json').N3, dengan = (hari) => paketChoukai({ hari, harian: { ...harian, jenis }, dialog, cepat, kotoba: kata, kolam: kata }, benih());
+  assert.deepEqual([1, 2].map((h) => dengan(h)[2].label), ['Tangkap intinya', 'Situasi dan ucapan']); assert.equal(dengan(2)[2].kunci, 'ck:2:k'); assert.equal(dengan(2).length, 3);
+  assert.equal(susun(1)[2].label, 'Dengarkan, lalu pilih artinya');
+  assert.deepEqual(ulangChoukai({ harian: { ...harian, jenis }, tempo: ['ck:3:k', 'ck:4:k'], hari: 9 }).map((s) => [s.kunci, s.label]), [['ck:3:k', 'Ulang Hari 3 · inti'], ['ck:4:k', 'Ulang Hari 4 · situasi']]);
+  const u = jenisUjian(jenis, 6, 3, (h) => 'ck:' + h, benih()); assert.equal(u.length, 3); assert.ok(u.every((s) => Number(s.kunci.slice(3)) < 6)); assert.deepEqual(jenisUjian(null, 6, 3, String), []);
 });

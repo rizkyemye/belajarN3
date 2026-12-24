@@ -1,7 +1,8 @@
-// Ulang soal pemahaman yang salah: Dokkai (`dk:<hari>:<nomor soal>`) dan Choukai (`ck:<hari>:d|c` = percakapan | tanggapan cepat). Murni.
+// Ulang soal pemahaman yang salah: Dokkai (`dk:<hari>:<nomor soal>`) dan Choukai (`ck:<hari>:d|c|k` = percakapan | tanggapan cepat | situasi atau inti pembicaraan). Murni.
 // Jadwalnya memakai daftar salah dan srs yang sama dengan kosakata; soal ini hanya masuk jadwal kalau pernah salah.
 import { paketDialog } from './dengar.mjs';
 import { paketCepat } from './ujian.mjs';
+import { soalJenis } from './choukai-jenis.mjs';
 
 const kocok = (a, acak) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(acak() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 
@@ -34,10 +35,15 @@ export function ulangDokkai({ data, tempo, hari = null, maks = 2 }, acak = Math.
   return hasil;
 }
 
-/** Soal choukai yang jatuh tempo. `harian` = { dialog, cepat } tingkat ini. */
+/** Soal choukai yang jatuh tempo. `harian` = { dialog, cepat, jenis } tingkat ini. */
 export function ulangChoukai({ harian, tempo, hari = null, maks = 2 }, acak = Math.random) {
   const hasil = [];
   for (const { hari: h, x } of urai(tempo, 'ck:')) {
+    if (x === 'k') {
+      const e = h !== hari && harian && harian.jenis && harian.jenis[h];
+      if (hasil.length < maks && e) hasil.push(tandai({ ...soalJenis(e, acak), kunci: kunciChoukai(h, 'k') }, h, e.j === 'g' ? 'inti' : 'situasi'));
+      continue;
+    }
     const daftar = harian && { d: harian.dialog, c: harian.cepat }[x], e = h !== hari && daftar && daftar[h - 1];
     if (hasil.length < maks && e) hasil.push(tandai({ ...(x === 'd' ? paketDialog : paketCepat)([e], 1, acak)[0], kunci: kunciChoukai(h, x) }, h, x === 'd' ? 'percakapan' : 'tanggapan'));
   }

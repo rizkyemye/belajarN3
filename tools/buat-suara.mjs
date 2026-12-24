@@ -75,6 +75,18 @@ export function kerjaTeks({ data, bunpouSoal, dokkai, kana = null }) {
   return [...m.values()];
 }
 
+/** Soal situasi (hh-) dan inti pembicaraan (hg-): situasi, isi, pertanyaan, dan tiap pilihan direkam sendiri supaya urutannya bisa diacak. Plus angka 1-4. */
+export function kerjaJenis(jenis) {
+  const kerja = ['いちばん。', 'にばん。', 'さんばん。', 'よんばん。'].map((teks, i) => ({ berkas: `no-${i + 1}.mp3`, teks, pembicara: 'Q' }));
+  for (const x of Object.values(jenis)) {
+    const isi = `${x.s}:${x.id}`;
+    if (x.j === 'g') { kerja.push({ berkas: `${x.id}-awal.mp3`, teks: x.awal, pembicara: 'Q' }); x.baris.forEach((b, i) => kerja.push({ berkas: `${x.id}-${i + 1}.mp3`, teks: b.t, pembicara: isi })); }
+    kerja.push({ berkas: `${x.id}-tanya.mp3`, teks: x.j === 'g' ? x.tanya : `${x.t}何と言いますか。`, pembicara: 'Q' });
+    x.p.forEach((p, i) => kerja.push({ berkas: `${x.id}-p${i + 1}.mp3`, teks: p.t, pembicara: x.j === 'g' ? 'Q' : isi }));
+  }
+  return kerja;
+}
+
 const ada = (p) => access(p).then(() => true, () => false);
 
 async function utama() {
@@ -91,10 +103,10 @@ async function utama() {
   const baca = async (f) => JSON.parse(await readFile(AKAR + 'aset/v2/' + f, 'utf8'));
   const { dialog, cepat } = gabungBahan(await baca('dengar-dialog.json'), await baca('tanggap-cepat.json'), await baca('choukai-harian.json'), await baca('choukai-panjang.json'));
   const semuaKerja = susunPekerjaan(dialog, arg('level'), cepat);
-  const bunpouSoal = await baca('bunpou-soal.json');
+  const bunpouSoal = await baca('bunpou-soal.json'), jenis = await baca('choukai-jenis.json');
   for (const lv of arg('level') ? [arg('level')] : Object.keys(dialog)) {
     const l = lv.toLowerCase(), data = await baca(`data-${l}.json`);
-    semuaKerja.push(...kerjaKalimat(data.filter((k) => k.jenis === 'kotoba')), ...kerjaTeks({ data, bunpouSoal: bunpouSoal[lv], dokkai: await baca(`dokkai-${l}.json`), kana: lv === 'N5' ? await baca('kana-n5.json') : null }));
+    semuaKerja.push(...kerjaJenis(jenis[lv]), ...kerjaKalimat(data.filter((k) => k.jenis === 'kotoba')), ...kerjaTeks({ data, bunpouSoal: bunpouSoal[lv], dokkai: await baca(`dokkai-${l}.json`), kana: lv === 'N5' ? await baca('kana-n5.json') : null }));
   }
   const dir = AKAR + 'aset/suara/', kerja = [];
   const nama = new Set();

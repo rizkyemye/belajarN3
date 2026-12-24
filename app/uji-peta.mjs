@@ -1135,6 +1135,13 @@ for (const tanpaAuth of [false, true]) {
   if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/panjang.png` });
   await page.click('#lanjut-soal');
   cek('Choukai panjang: lanjut ke soal kedua', /2\/3/.test(await page.textContent('.soal .kecil')));
+  await page.click('.opsi[data-i="0"]'); await page.click('#lanjut-soal');
+  const opsi = () => page.$$eval('.opsi', (e) => e.map((x) => x.textContent.trim()));
+  cek('Inti pembicaraan: pilihan hanya angka, pertanyaannya tidak bocor', (await opsi()).join() === '1,2,3,4' && !/何について/.test(await page.textContent('.soal')), (await opsi()).join());
+  if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/inti-1.png` });
+  await page.click(`.opsi[data-i="${await page.evaluate(() => Number(document.querySelector('.soal').dataset.benar))}"]`);
+  cek('Inti pembicaraan: sesudah menjawab teks pilihan, isi, dan pertanyaannya muncul', (await opsi()).every((t, i) => t.startsWith(`${i + 1}. `) && t.length > 4) && /何について/.test((await page.textContent('.umpan')).replace(/なに|なん/g, '')), (await opsi()).join());
+  if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/inti-2.png` });
   cek('Tanpa galat skrip (choukai panjang)', galat.length === 0, galat.join(' | '));
   await ctx.close();
 }

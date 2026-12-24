@@ -125,12 +125,12 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
       persen(i / paket.length);
       badan.innerHTML = `${s.bacaan ? `<div class="bacaan"><h1>${jp(s.bacaan.judul)}</h1><div class="teks-bacaan" lang="ja">${jp(s.bacaan.teks)}</div></div>` : ''}<div class="soal" data-benar="${s.benar}" data-tipe="${s.tipe}"><div class="kecil">${esc(s.label)} · ${i + 1}/${paket.length}${pakaiFuri ? tombolFuri() : ''}</div>
           <div class="tanya">${jp(s.tanya)}</div>${s.suara ? '<button class="tombol abu putar" id="putar" type="button">🔊 Putar kalimat</button>' : ''}
-          <div class="opsi-daftar">${s.pilihan.map((p, j) => `<button class="opsi" type="button" data-i="${j}">${jp(p)}</button>`).join('')}</div></div>
+          <div class="opsi-daftar">${s.pilihan.map((p, j) => `<button class="opsi${s.sembunyi ? ' angka' : ''}" type="button" data-i="${j}">${s.sembunyi ? j + 1 : jp(p)}</button>`).join('')}</div></div>
         <div class="umpan" id="umpan" hidden></div>`;
       if (s.suara) { badan.querySelector('#putar').addEventListener('click', () => ucapSoal(s)); ucapSoal(s); }
       const pilih = await tahan(new Promise((r) => badan.querySelectorAll('.opsi').forEach((b) => b.addEventListener('click', () => r(Number(b.dataset.i)), { once: true }))));
       const betul = pilih === s.benar;
-      badan.querySelectorAll('.opsi').forEach((b) => { b.disabled = true; });
+      badan.querySelectorAll('.opsi').forEach((b, j) => { b.disabled = true; if (s.sembunyi) { b.classList.remove('angka'); b.innerHTML = `${j + 1}. ${jp(s.pilihan[j])}`; } });   // pilihan yang tadi hanya terdengar
       badan.querySelector(`.opsi[data-i="${s.benar}"]`).classList.add('benar');
       if (!betul) badan.querySelector(`.opsi[data-i="${pilih}"]`).classList.add('salah');
       suara.bunyi(betul ? 'benar' : 'salah');
@@ -205,7 +205,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
   }
 
   // --- layar: choukai (3 soal dengar). Tanpa suara di perangkat, teksnya ditampilkan supaya langkah tetap bisa selesai.
-  const tanpaSuara = (paket) => (bisaUcap() ? paket : paket.map((s) => (s.suara ? { ...s, tanya: `${s.contoh}\n${s.tanya}`, label: s.label + ' (perangkat ini tidak punya suara)' } : s)));
+  const tanpaSuara = (paket) => (bisaUcap() ? paket : paket.map((s) => (s.suara ? { ...s, sembunyi: false, tanya: `${s.contoh}\n${s.tanya}`, label: s.label + ' (perangkat ini tidak punya suara)' } : s)));
   async function sesiChoukai() {
     bukaKunciSuara();                                // masih dalam ketukan tombol Mulai
     const [bahan, harian] = await tahan(Promise.all([data.muatDialog ? data.muatDialog() : {}, data.muatChoukai ? data.muatChoukai() : null]));

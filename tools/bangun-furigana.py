@@ -119,6 +119,7 @@ def kumpul(l):
         for s in e['soal']:o+=[s['tanya'],*s['pilihan'],s['jelas']]
     h=J('choukai-harian.json')
     for d in h['dialog'][L]+J('choukai-panjang.json')[L]+J('dengar-dialog.json')[L]:o+=[b['t'] for b in d['baris']]+[d['tanya']]+d['pilihan']
+    for x in J('choukai-jenis.json')[L].values():o+=[b['t'] for b in x.get('baris',[])]+[x[k] for k in('t','tanya') if k in x]+[p['t'] for p in x['p']]
     for c in h['cepat'][L]+J('tanggap-cepat.json')[L]:o+=[c['u'],c['b'],*c['s']]
     return [x for x in dict.fromkeys(o) if re.search(K,x)]
 if __name__ == '__main__':

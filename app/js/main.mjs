@@ -280,7 +280,7 @@ function render() {
       mulaiUjian: async () => {
         suara.bukaKunci(); bukaKunciSuara();
         const [dd, harian] = await Promise.all([muatDialog(), data.muatChoukai()]);
-        const hasilUjian = await mulaiUjian(app, { level, ujian: susunUjian(data, level, hariBuka, Math.random, { dengar: bisaUcap(), dialog: dialogUjian({ umum: dd[level], panjang: harian && harian.dialog, hariBuka, jumlah: DIALOG_UJIAN[level] }), cepat: data.tanggapCepat, bunpouSoal: data.bunpouSoal, panjang: data.bacaanPanjang, ke: bacaJson(kunci('app_ujian_v2'), []).length }), suara, pengecoh: data.bunpouPengecoh, lapor: data.lapor, salahkan: (k) => salah.tambah(k) });
+        const hasilUjian = await mulaiUjian(app, { level, ujian: susunUjian(data, level, hariBuka, Math.random, { dengar: bisaUcap(), dialog: dialogUjian({ umum: dd[level], panjang: harian && harian.dialog, hariBuka, jumlah: DIALOG_UJIAN[level] }), jenis: harian && harian.jenis, cepat: data.tanggapCepat, bunpouSoal: data.bunpouSoal, panjang: data.bacaanPanjang, ke: bacaJson(kunci('app_ujian_v2'), []).length }), suara, pengecoh: data.bunpouPengecoh, lapor: data.lapor, salahkan: (k) => salah.tambah(k) });
         if (hasilUjian) tulis(kunci('app_ujian_v2'), JSON.stringify([...bacaJson(kunci('app_ujian_v2'), []), catatUjian(hasilUjian, Date.now())].slice(-50)));
         dorongKeAkun(); render();
       },
@@ -398,8 +398,8 @@ async function mulaiApp() {
   data.muatDialog = muatDialog;
   const muatJson = (f) => fetch('../aset/v2/' + f).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   data.suaraNyala = suaraAktif;
-  data.muatChoukai = () => Promise.all([muatJson('choukai-harian.json'), muatJson('choukai-panjang.json')])
-    .then(([j, p]) => j && { dialog: pilihPercakapan(j.dialog[level], p && p[level]), cepat: j.cepat[level] });   // gagal -> bank umum
+  data.muatChoukai = () => Promise.all([muatJson('choukai-harian.json'), muatJson('choukai-panjang.json'), muatJson('choukai-jenis.json')])
+    .then(([j, p, jn]) => j && { dialog: pilihPercakapan(j.dialog[level], p && p[level]), cepat: j.cepat[level], jenis: (jn && jn[level]) || {} });   // gagal -> bank umum
   // Furigana Dokkai/Choukai: pilihan disimpan per tingkat; N5 menyala sejak awal.
   data.muatFurigana = () => fetch(`../aset/v2/furigana-${level.toLowerCase()}.json`).then((r) => (r.ok ? r.json() : [])).catch(() => []);
   data.furigana = { nyala: () => { const v = baca(kunci('app_furigana')); return v === null ? level === 'N5' : v === '1'; }, simpan: (v) => tulis(kunci('app_furigana'), v ? '1' : '0') };

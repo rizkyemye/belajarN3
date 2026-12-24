@@ -1,5 +1,6 @@
 // Simulasi hari ujian: tiga bagian berwaktu (kosakata, tata bahasa, bacaan) dari materi yang sudah terbuka, dengan penilaian ala JLPT.
 import { soalDokkai, kunciChoukai } from './paham-ulang.mjs';
+import { jenisUjian } from './choukai-jenis.mjs';
 import { buatPaket } from './soal.mjs';
 import { paketDengar, paketDialog } from './dengar.mjs';
 import { paketBunpou } from './bunpou-soal.mjs';
@@ -75,7 +76,7 @@ export function dialogUjian({ umum, panjang, hariBuka, jumlah }, acak = Math.ran
   return [...paketDialog(umum, jumlah - p.length, acak), ...p];
 }
 
-export function susunUjian(data, level, hariBuka, acak = Math.random, { dengar = false, dialog = [], cepat = [], bunpouSoal = null, panjang = [], ke = null } = {}) {
+export function susunUjian(data, level, hariBuka, acak = Math.random, { dengar = false, dialog = [], cepat = [], bunpouSoal = null, panjang = [], ke = null, jenis = null } = {}) {
   const t = TABEL[level] || TABEL.N3;
   const hari = Array.from({ length: Math.max(0, hariBuka) }, (_, i) => i + 1);
   const kotoba = hari.flatMap((n) => data.hari(n).kotoba);
@@ -89,7 +90,11 @@ export function susunUjian(data, level, hariBuka, acak = Math.random, { dengar =
   const dok = bacaan.flatMap((e) => e.soal.map((_, i) => soalDokkai(e, i, acak, true)));
   const [m1, m2, m3] = t.menit.map((m) => m * 60);
   const bagian = [{ id: 'goi', nama: NAMA_BAGIAN.goi, detik: m1, paket: goi }, { id: 'bunpou', nama: NAMA_BAGIAN.bunpou, detik: m2, paket: bp }, { id: 'dokkai', nama: NAMA_BAGIAN.dokkai, detik: m3, paket: dok }];
-  if (dengar) bagian.push({ id: 'dengar', nama: NAMA_BAGIAN.dengar, detik: t.menitDengar * 60, paket: ((cp) => [...dialog, ...cp, ...paketDengar(kotoba, Math.max(0, t.dengar - dialog.length - cp.length), data.semua, acak)])(paketCepat(cepat, Math.floor((t.dengar - dialog.length) / 2), acak)) });
+  if (dengar) {
+    const cp = paketCepat(cepat, Math.floor((t.dengar - dialog.length) / 2), acak);
+    const lain = jenisUjian(jenis, hariBuka, t.dengar - dialog.length - cp.length, (h) => kunciChoukai(h, 'k'), acak);   // situasi dan inti pembicaraan; hari awal dilengkapi kalimat pendek
+    bagian.push({ id: 'dengar', nama: NAMA_BAGIAN.dengar, detik: t.menitDengar * 60, paket: [...dialog, ...lain, ...cp, ...paketDengar(kotoba, Math.max(0, t.dengar - dialog.length - cp.length - lain.length), data.semua, acak)] });
+  }
   return { bagian };
 }
 
