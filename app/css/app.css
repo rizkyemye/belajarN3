@@ -355,3 +355,4 @@ ruby rt{font-size:.5em;font-weight:700;letter-spacing:0;color:#6b7785;user-selec
 .ucap{appearance:none;font:inherit;font-size:18px;line-height:1;float:right;width:44px;height:44px;margin:-4px -6px 2px 8px;border-radius:12px;border:2px solid var(--abu);background:#fff;cursor:pointer}
 .ucap:active{transform:translateY(2px)}
 .baris-tombol{display:flex;gap:8px}.baris-tombol .tombol{flex:1;height:44px;min-width:0;padding:0 8px;font-size:13px}
+.opsi.angka{text-align:center;font-size:22px;font-weight:900}

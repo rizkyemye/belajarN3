@@ -28,6 +28,7 @@ test('bank nyata: semua teks dokkai dan choukai yang ber-kanji punya furigana', 
     for (const e of baca(`dokkai-${l}.json`)) { cek(e.judul); cek(e.teks); for (const s of e.soal) [s.tanya, s.jelas, ...s.pilihan].forEach(cek); }
     const h = baca('choukai-harian.json');
     for (const d of [...h.dialog[L], ...baca('choukai-panjang.json')[L], ...baca('dengar-dialog.json')[L]]) [...d.baris.map((b) => b.t), d.tanya, ...d.pilihan].forEach(cek);
+    for (const x of Object.values(baca('choukai-jenis.json')[L])) [...(x.baris || []).map((b) => b.t), x.t, x.tanya, ...x.p.map((p) => p.t)].filter(Boolean).forEach(cek);
     for (const c of [...h.cepat[L], ...baca('tanggap-cepat.json')[L]]) [c.u, c.b, ...c.s].forEach(cek);
     assert.deepEqual([...kurang], [], l + ': jalankan tools/bangun-furigana.py');
     for (const k of baca(`data-${l}.json`).filter((x) => x.jenis === 'kotoba')) assert.ok(!KANJI.test(uraiKata(k).contoh) || peta.has(uraiKata(k).contoh), k.front);

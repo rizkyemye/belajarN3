@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { kataRekam, idKalimat, pecahKalimat } from '../app/js/dengar.mjs';
 import { uraiKata } from '../app/js/soal.mjs';
-import { susunPekerjaan, gabungBahan, kerjaKalimat, kerjaTeks, pilihSuara } from './buat-suara.mjs';
-import { bangun, NAMA } from './bangun-choukai.mjs';
+import { susunPekerjaan, gabungBahan, kerjaKalimat, kerjaTeks, kerjaJenis, pilihSuara } from './buat-suara.mjs';
+import { bangun, bangunJenis, NAMA } from './bangun-choukai.mjs';
 
 const dlg = { N5: [{ id: 'n5-1', baris: [{ p: 'A', t: 'こんにちは' }, { p: 'B', t: 'はい' }], tanya: 'どうしますか。' }], N4: [{ id: 'n4-1', baris: [{ p: 'A', t: 'どうも' }], tanya: 'なに？' }] };
 
@@ -79,4 +79,10 @@ test('rekaman: semua kosakata, contoh kalimat, soal bunpou, dokkai, dan kata Kan
 
 test('pecahKalimat: dipotong di titik, tidak di dalam kutipan, tanpa huruf yang hilang', () => {
   assert.deepEqual(pecahKalimat('兄は「行く。どうぞ」と言った。はい！\n次。'), ['兄は「行く。どうぞ」と言った。', 'はい！', '次。']);
+});
+
+test('soal situasi dan inti: sesuai sumbernya dan semua rekamannya ada', () => {
+  const baca = (f) => JSON.parse(readFileSync(new URL('../aset/' + f, import.meta.url), 'utf8')), j = baca('v2/choukai-jenis.json'), { hasil, catatan } = bangunJenis(), ada = new Set(baca('suara/indeks.json'));
+  assert.deepEqual(j, hasil, 'jalankan node tools/bangun-choukai.mjs'); assert.deepEqual(catatan, []);
+  assert.deepEqual(Object.values(j).flatMap(kerjaJenis).map((k) => k.berkas).filter((f) => !ada.has(f)), []);
 });

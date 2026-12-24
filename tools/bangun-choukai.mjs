@@ -68,9 +68,40 @@ export function bangun() {
   return { hasil, catatan };
 }
 
+/** Dua jenis soal lain (hatsuwa.tsv = 発話表現, gaiyou.tsv = 概要理解) -> { N5: { hari: soal }, ... }. Jawaban benar selalu pertama. */
+export function bangunJenis() {
+  const baca = (f) => readFileSync(AKAR + 'tools/sumber/choukai/' + f, 'utf8').split('\n').filter((x) => x.trim()), belah = (t) => t.split(' = ').map((x) => x.trim());
+  const hasil = { N5: {}, N4: {}, N3: {} }, catatan = [], kata = {};
+  for (const lv in hasil) for (const k of JSON.parse(readFileSync(`${AKAR}aset/v2/data-${lv.toLowerCase()}.json`, 'utf8'))) if (k.jenis === 'kotoba') (kata[lv + '-' + k.day] ||= []).push(k.front);
+  for (const b of baca('hatsuwa.tsv')) {
+    const [id, k, situasi, ...p] = b.split('|'), [lv, hari] = id.split('-'), [t, a] = belah(situasi);
+    if (!kata[id].includes(k)) catatan.push(`${id}: ${k} bukan kosakata hari itu`);
+    if (hasil[lv][hari] || p.length !== 3) catatan.push(`${id}: ganda atau bukan 3 pilihan`);
+    hasil[lv][hari] = { id: 'hh-' + id.toLowerCase(), j: 'h', s: hari % 4 ? 'W' : 'L', t, a, p: p.map((x) => { const [pt, pa] = belah(x); return { t: pt, a: pa }; }), kata: [k] };
+  }
+  let kini = null;
+  for (const b of baca('gaiyou.tsv')) {
+    if (b[0] === '#') {
+      const [id, s, awal, tanya, p] = b.slice(1).split('|'), [lv, hari] = id.split('-');
+      if (hasil[lv][hari]) catatan.push(`${id}: ganda`);
+      kini = hasil[lv][hari] = { id: 'hg-' + id.toLowerCase(), j: 'g', s: s === '女' ? 'W' : 'L', awal, baris: [], tanya, p: p.split('/').map((t) => ({ t })), kata: [], hari: id };
+    } else { const [t, a] = belah(b); kini.baris.push({ t, a }); }
+  }
+  for (const lv in hasil) for (const x of Object.values(hasil[lv])) if (x.j === 'g') {
+    const teks = x.baris.map((b) => b.t).join('\n');
+    x.kata = kata[x.hari].filter((f) => f.length > 1 && !/^[ぁ-ん]{1,2}$/.test(f)).filter((f) => teks.includes(f) || (/[一-鿿].*[うくすつぬむるぐぶい]$/.test(f) && teks.includes(f.slice(0, -1)))).slice(0, 6);
+    if (!x.kata.length) catatan.push(`${x.hari}: kosakata hari itu cuma ${x.kata.join()}`);
+    delete x.hari;
+  }
+  return { hasil, catatan };
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { hasil, catatan } = bangun();
   writeFileSync(AKAR + 'aset/v2/choukai-panjang.json', '{\n' + Object.entries(hasil).map(([lv, d]) => `"${lv}":[\n${d.map((x) => JSON.stringify(x)).join(',\n')}\n]`).join(',\n') + '\n}\n');
   for (const [lv, d] of Object.entries(hasil)) { const h = d.map((x) => x.baris.reduce((n, b) => n + b.t.length, 0)); console.log(lv, d.length, 'percakapan, rata-rata', Math.round(h.reduce((a, b) => a + b, 0) / h.length), 'huruf,', h.reduce((a, b) => a + b, 0), 'huruf +', d.reduce((n, x) => n + x.tanya.length, 0), 'pertanyaan'); }
   console.log(catatan.join('\n') || 'Tanpa catatan');
+  const jenis = bangunJenis();
+  writeFileSync(AKAR + 'aset/v2/choukai-jenis.json', '{\n' + Object.entries(jenis.hasil).map(([lv, d]) => `"${lv}":{\n${Object.entries(d).map(([h, x]) => `"${h}":${JSON.stringify(x)}`).join(',\n')}\n}`).join(',\n') + '\n}\n');
+  console.log(Object.entries(jenis.hasil).map(([lv, d]) => `${lv} ${Object.keys(d).length} soal situasi/inti`).join(', '), jenis.catatan.join('\n') || 'Tanpa catatan');
 }

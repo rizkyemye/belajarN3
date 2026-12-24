@@ -60,7 +60,7 @@ export async function mulaiUjian(root, { level, ujian, suara, pengecoh = null, l
           bar.style.width = Math.round(((selesaiSoal + i) / totalSoal) * 100) + '%';
           badan.innerHTML = `${s.bacaan ? `<div class="bacaan"><h1>${esc(s.bacaan.judul)}</h1><div class="teks-bacaan">${esc(s.bacaan.teks).replace(/\n/g, '<br>')}</div></div>` : ''}
             <div class="soal" data-benar="${s.benar}" data-tipe="${s.tipe}"><div class="kecil">${esc(b.nama)} · ${i + 1}/${b.paket.length}</div><div class="tanya">${esc(s.tanya)}</div>${s.suara ? '<button class="tombol abu putar" id="putar" type="button">🔊 Putar kalimat</button>' : ''}
-            <div class="opsi-daftar">${s.pilihan.map((p, j) => `<button class="opsi" type="button" data-i="${j}">${esc(p)}</button>`).join('')}</div></div>
+            <div class="opsi-daftar">${s.pilihan.map((p, j) => `<button class="opsi${s.sembunyi ? ' angka' : ''}" type="button" data-i="${j}">${s.sembunyi ? j + 1 : esc(p)}</button>`).join('')}</div></div>
             <div class="aksi2"><button class="tombol" id="lanjut-ujian" type="button" disabled>${i === b.paket.length - 1 ? 'Selesai bagian' : 'Lanjut'}</button></div>`;
           let pilih = null;
           if (s.suara) { badan.querySelector('#putar').addEventListener('click', () => ucapSoal(s)); ucapSoal(s); }
