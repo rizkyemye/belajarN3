@@ -10,11 +10,22 @@ export function urlBerkas(soal, indeks, dasar = DASAR) {
   const nama = soal.suara.map((_, i) => `${soal.suaraId}-${i + 1}.mp3`);
   if (!nama.every((n) => indeks.includes(n))) return null;
   const tanya = `${soal.suaraId}-tanya.mp3`;
-  return [...nama, ...(indeks.includes(tanya) ? [tanya] : [])].map((n) => dasar + n);   // pertanyaan di akhir bila ada
+  const q = indeks.includes(tanya) ? [tanya] : [];
+  return [...(panjang(soal.suaraId) ? q : []), ...nama, ...q].map((n) => dasar + n);   // pertanyaan di akhir; percakapan panjang juga di awal, seperti JLPT
+}
+const panjang = (id) => /^hp-/.test(id);
+
+/** Percakapan harian: yang panjang dipakai begitu semua rekamannya (baris + pertanyaan) ada, selain itu yang lama. Murni. */
+export function pilihPercakapan(lama, baru, indeks) {
+  const ada = new Set(indeks || []);
+  return (lama || []).map((d, i) => {
+    const p = (baru || [])[i];
+    return p && p.baris.every((_, n) => ada.has(`${p.id}-${n + 1}.mp3`)) && ada.has(`${p.id}-tanya.mp3`) ? p : d;
+  });
 }
 
 let indeksP = null;
-const muatIndeks = () => (indeksP ||= fetch(DASAR + 'indeks.json').then((r) => (r.ok ? r.json() : null)).catch(() => null));
+export const muatIndeks = () => (indeksP ||= fetch(DASAR + 'indeks.json').then((r) => (r.ok ? r.json() : null)).catch(() => null));
 
 /**
  * Pemutar berurutan dengan satu elemen audio. iPhone hanya mengizinkan elemen yang pernah diputar lewat ketukan,

@@ -1,0 +1,216 @@
+#N3-28|男の人はこのあと、まず何をしますか。|在庫を数える/資料をコピーする/計画を説明する/洗剤を買う
+女 明日の会議の資料、もうコピーした？ = Dokumen rapat besok sudah difotokopi?
+男 はい、十人分できています。次は、計画の説明を練習しようと思います。 = Sudah, untuk sepuluh orang. Berikutnya saya mau latihan menjelaskan rencananya.
+女 その前に、一つ課題があるの。在庫の数が、去年のままなんだ。 = Sebelum itu ada satu tugas. Angka stoknya masih data tahun lalu.
+男 え、今から数えるんですか。 = Hah, dihitung sekarang?
+女 うん。数が違うと、信頼されなくなるから、先にお願い。 = Iya. Kalau angkanya salah, kita tidak dipercaya lagi, jadi tolong itu dulu.
+男 わかりました。地下の部屋ですね。 = Baik. Di ruang bawah tanah, ya.
+女 そう。洗剤で床が濡れているから、注意してね。 = Betul. Lantainya basah karena deterjen, hati-hati, ya.
+#N3-29|女の人は、どうして昨日徹夜しましたか。|研究の文を直していたから/友だちに告白されたから/オフィスの仕事があったから/酒を飲んでいたから
+男 眠そうだね。徹夜したの？オフィスの仕事？ = Kelihatan mengantuk. Begadang? Kerjaan kantor?
+女 仕事は、早く片付いたよ。 = Kerjaan sudah beres dari awal.
+男 じゃあ、友だちとお酒でも飲んでいた？ = Kalau begitu minum-minum dengan teman?
+女 ジュースしか飲んでいないよ。研究の題名が決定したんだけど、文に余分なところが多くて、朝まで直していたの。 = Cuma minum jus. Judul penelitianku sudah diputuskan, tapi tulisannya banyak yang berlebihan, jadi kuperbaiki sampai pagi.
+男 すごい意欲だね。博士になれるよ。 = Semangatmu hebat. Bisa jadi doktor, nih.
+女 まだまだ。長期の計画だから、落ち着いて進めるよ。 = Masih jauh. Ini rencana jangka panjang, jadi kujalani dengan tenang.
+男 今日は、丘の上の公園で、少し自然を見て休もう。 = Hari ini ayo istirahat sambil menikmati alam di taman atas bukit.
+#N3-30|女の人は、買い物で何を買いましたか。|掃除機/酸っぱい果物/紐/玉
+男 お帰り。買い物、大変だった？掃除機を見に行ったんだよね。 = Selamat datang. Belanjanya repot? Kamu pergi lihat penyedot debu, kan?
+女 うん。質がいいのがあって、結局それにしたの。 = Iya. Ada yang kualitasnya bagus, akhirnya kupilih itu.
+男 重かったでしょう。小包で送ればいいのに。 = Pasti berat. Padahal bisa dikirim sebagai paket.
+女 距離が近いから、紐をかけてもらって、持ってきたよ。 = Jaraknya dekat, jadi kuminta diikat tali dan kubawa sendiri.
+男 紐は、店の人がくれたんだ。果物は？ = Talinya dikasih toko, ya. Buahnya?
+女 少し食べてみたら、酸っぱいから、やめたの。 = Kucoba sedikit, asam, jadi tidak jadi.
+男 残念。じゃあ、再び行くとき、一緒に選ぼう。 = Sayang. Kalau begitu nanti pergi lagi, kita pilih bersama.
+#N3-31|男の人は試合のあと、何をしましたか。|迷子を案内した/塔から風景を見た/家事をした/コピーを頼んだ
+女 昨日の試合のあと、すぐ帰ったの？家事がたくさんあるって言っていたよね。 = Kemarin setelah pertandingan langsung pulang? Katanya banyak pekerjaan rumah.
+男 そのつもりだったんだけど、帰れなかったよ。 = Tadinya begitu, tapi tidak bisa pulang.
+女 わかった。塔に登って、風景を見たんでしょう。 = Aku tahu. Kamu naik menara melihat pemandangan, kan?
+男 そんな時間はなかったよ。偶然、泣いている迷子に会ってね。事務の人のところまで案内して、親が来るまで一緒にいたんだ。 = Tidak ada waktu untuk itu. Kebetulan aku bertemu anak tersesat yang menangis. Kuantar ke petugas dan kutemani sampai orang tuanya datang.
+女 優しいね。どのぐらい掛かったの？ = Baik sekali. Butuh berapa lama?
+男 一時間ぐらい。家事は、弟に任せたよ。 = Sekitar satu jam. Pekerjaan rumah kuserahkan ke adik.
+女 そうか。じゃあ、写真のコピーは、今日渡すね。 = Oh begitu. Kalau begitu salinan fotonya kuserahkan hari ini.
+#N3-32|社員の人は、どんな気分ですか。|懐かしくて、うれしい/飽きて、つまらない/反対されて、怒っている/疲れて、悲しい|社員/お客さん
+男 お店、三十年続いているそうですね。飽きませんか。 = Katanya toko ini sudah tiga puluh tahun. Tidak bosan?
+女 飽きる暇がありませんよ。合計五十の座席がいつも埋まりますから。 = Tidak sempat bosan. Total lima puluh kursinya selalu penuh.
+男 じゃあ、疲れるでしょう。 = Kalau begitu capek, ya.
+女 少しは。でも、子どものときに来たお客さんが、今、自分の子どもの手を引いて、笑顔で来てくれるんです。昔を思い出して、いい気分ですよ。 = Sedikit. Tapi pelanggan yang dulu datang waktu kecil, sekarang datang menggandeng anaknya sendiri dengan senyum. Jadi teringat masa lalu, rasanya senang.
+男 それは懐かしいですね。夢のような仕事だ。 = Wah, nostalgia, ya. Pekerjaan impian.
+女 はい。社員みんなで、お客さんのお世話をするのが好きなんです。 = Ya. Kami semua karyawan senang melayani pelanggan.
+男 霧で道が見えないのに、来てよかったです。 = Jalannya tertutup kabut, tapi saya senang sudah datang.
+#N3-33|男の人は、卒業式の前に何をしますか。|正直に気持ちを話す/部屋を探す/節約してお金をためる/旅行に行く
+女 もうすぐ卒業式だね。新しい部屋を探すの？ = Sebentar lagi upacara kelulusan. Kamu mau cari kamar baru?
+男 部屋は、前もって決めてあるよ。 = Kamar sudah kutentukan dari sebelumnya.
+女 じゃあ、旅行のために節約しているとか。 = Kalau begitu sedang berhemat untuk wisata?
+男 旅行は、式のあとだよ。実は、好きな人がいるんだけど、曖昧なまま別れるのは嫌だから、その前に正直に話そうと思って。 = Wisatanya setelah upacara. Sebenarnya ada orang yang kusukai, dan aku tidak mau berpisah tanpa kejelasan, jadi sebelum itu mau kukatakan sejujurnya.
+女 すごい。もし失恋しても、後で反省しなくていいね。 = Hebat. Kalaupun patah hati, nanti tidak menyesal.
+男 馬鹿みたいだと思う？ = Menurutmu konyol?
+女 ううん、完全に応援するよ。 = Tidak, kudukung sepenuhnya.
+#N3-34|二人は映画をどうしましたか。|キャンセルした/家で見ることにした/二回見た/友だちに切符をあげた
+女 将来の仕事について考える映画、今日だったね。 = Film tentang memikirkan pekerjaan masa depan itu hari ini, ya.
+男 うん。でも、{女}、苦しそうだよ。大丈夫？ = Iya. Tapi {女}, kamu kelihatan sesak. Tidak apa-apa?
+女 体力がなくて、二時間座るのは無理かも。切符、友だちにあげようか。 = Staminaku habis, mungkin tidak kuat duduk dua jam. Tiketnya kuberikan ke teman saja, ya?
+男 急だから、だれも来られないよ。それより、キャンセルしよう。手数料は少しだけだから。 = Mendadak begini tidak ada yang bisa datang. Lebih baik kita batalkan. Biaya administrasinya cuma sedikit.
+女 ごめんね。じゃあ、お願い。 = Maaf, ya. Kalau begitu tolong.
+男 はい、できた。来月、家でも見られるって。 = Oke, sudah. Katanya bulan depan bisa ditonton di rumah juga.
+女 ありがとう。今日はトランプでもして、笑って過ごそう。 = Terima kasih. Hari ini main kartu saja sambil tertawa.
+#N3-35|女の人はどうして海岸へ行きませんか。|温度が低いから/遠いから/通訳の仕事だから/本人が嫌いだから
+男 行き先は海岸でいい？事前に予約すると、お得だよ。 = Tujuannya pantai, ya? Kalau pesan sebelumnya lebih hemat.
+女 海岸は、今回はやめようよ。 = Pantainya kali ini jangan, deh.
+男 遠いのは厄介だけど、電車なら寝られるよ。 = Jauhnya memang merepotkan, tapi di kereta bisa tidur.
+女 距離はいいの。朝、霜ができるほど温度が低いでしょう。風邪の症状が出たら困るもの。 = Jaraknya tidak masalah. Paginya suhu sangat rendah sampai ada embun beku, kan. Repot kalau muncul gejala flu.
+男 そうか。通訳の仕事も溜まっているしね。 = Benar juga. Kerjaan penerjemahmu juga menumpuk.
+女 それは昨日終わったよ。だから、暖かい所で疲れを取りたいんだ。 = Itu sudah selesai kemarin. Makanya aku ingin menghilangkan lelah di tempat hangat.
+男 じゃあ、泉のある公園にしよう。 = Kalau begitu ke taman yang ada mata airnya saja.
+#N3-36|男の人は、これから何を勉強しますか。|作曲/国際関係/病気の予防/筆で書く字
+女 進路は決めた？国際的な仕事がいいって言っていたよね。 = Jalur studimu sudah ditentukan? Dulu katanya ingin kerja internasional.
+男 それは以前の話だよ。 = Itu cerita dulu.
+女 じゃあ、病気に関連する仕事？お父さんがお医者さんだし。 = Kalau begitu yang berhubungan dengan penyakit? Ayahmu kan dokter.
+男 父もそう思っていたから、誤解をとくのが大変だったよ。今は、作曲に夢中なんだ。学校で学ぶつもりだよ。 = Ayah juga mengira begitu, susah meluruskan salah pahamnya. Sekarang aku tergila-gila mengarang lagu. Aku berniat mempelajarinya di sekolah.
+女 いいね。強い意志があれば、できるよ。 = Bagus. Asal ada kemauan kuat, pasti bisa.
+男 ありがとう。今は、休憩のたびにメモをとっている。 = Terima kasih. Sekarang tiap istirahat aku membuat catatan.
+女 筆で書いたみたいに濃い字だね。 = Tulisannya pekat seperti ditulis dengan kuas, ya.
+#N3-37|女の人は、証明書をどうやってもらいますか。|直接、市の中央の窓口でもらう/郵便でもらう/ネットで検索してもらう/担当の人が家に来る
+男 証明書、もうもらった？ = Surat keterangannya sudah dapat?
+女 まだ。郵便だと、二週間もかかるんだって。 = Belum. Katanya lewat pos makan dua minggu.
+男 じゃあ、ネットは？検索すれば、すぐ出るよ。 = Kalau internet? Tinggal cari, langsung ketemu.
+女 以前はできたけど、現在は一時止まっているみたい。だから、市の中央の建物へ直接行くことにした。 = Dulu bisa, tapi sekarang sepertinya dihentikan sementara. Jadi kuputuskan datang langsung ke gedung pusat kota.
+男 担当の人はいるの？ = Petugasnya ada?
+女 五時までなら大丈夫だって。生まれた年も聞かれるらしいよ。 = Katanya ada sampai jam lima. Tahun lahir juga ditanya.
+男 我が家からは近いから、自信を持って行って。 = Dari rumah kita dekat, jadi pergilah dengan yakin.
+#N3-38|男の人はどうして講義を休みますか。|頭痛がするから/列車が止まったから/料金を払っていないから/講演を聞きに行くから
+女 今日、講義に出ないの？雪が積もって、列車が止まったから？ = Hari ini tidak ikut kuliah? Karena salju menumpuk dan kereta berhenti?
+男 列車は、さっき動き始めたよ。 = Keretanya sudah mulai jalan tadi.
+女 じゃあ、作家の講演に行くんだ。 = Kalau begitu mau ke ceramah penulis itu, ya.
+男 行きたいけど、それも無理なんだ。朝から頭痛がして、むかむかするから。 = Ingin sih, tapi itu juga tidak bisa. Dari pagi kepalaku sakit dan mual.
+女 少々待って。薬を持ってくる。 = Tunggu sebentar. Kuambilkan obat.
+男 助かるよ。書類にサインだけして、先生に渡してくれる？ = Terima kasih. Dokumennya sudah kutandatangani, bisa serahkan ke dosen?
+女 わかった。講義の料金の支払も、先に済ませておくね。 = Oke. Pembayaran biaya kuliahnya juga kuurus dulu, ya.
+#N3-39|女の人は何が心配だと言っていますか。|子どもの睡眠不足/子どもの成績/大雨/仕事の失敗
+男 心配そうですね。仕事のことですか。 = Kelihatan khawatir. Soal pekerjaan?
+女 仕事は、今は余裕があるんです。 = Pekerjaan sekarang agak longgar.
+男 じゃあ、息子さんの学校の成績ですか。 = Kalau begitu nilai sekolah putranya?
+女 成績はいいんですよ。俳句で賞ももらいましたし。でも、毎晩遅くまで本を読んで、睡眠不足なんです。 = Nilainya bagus. Dia bahkan dapat penghargaan haiku. Tapi tiap malam membaca sampai larut, jadi kurang tidur.
+男 まるで昔のぼくですね。 = Persis saya dulu.
+女 謝るんですが、また同じことをするんです。 = Dia minta maaf, tapi mengulanginya lagi.
+男 季節の変わり目で、気温も下がりますから、体に気をつけないと。大雨も続いていますし。 = Pergantian musim, suhu juga turun, jadi harus jaga badan. Hujan deras juga terus-menerus.
+#N3-40|台風のあと、男の人は何をしましたか。|収穫を手伝った/地方の墓に行った/記事を編集した/ずっと寝ていた
+女 台風のとき、安心できる所にいた？ = Waktu topan, kamu di tempat aman?
+男 うん、家にいたよ。ずっと寝ていたいくらいだったけどね。 = Iya, di rumah. Rasanya ingin tidur terus.
+女 じゃあ、終わってからも、休んでいたの？ = Kalau begitu setelah selesai juga istirahat?
+男 いや、地方に住む友だちの畑がひどくて。次の日から、収穫を手伝いに行ったんだ。 = Tidak, kebun temanku di daerah rusak parah. Besoknya aku pergi membantu panen.
+女 そうなんだ。お墓も行くって言っていなかった？ = Oh begitu. Bukannya katanya mau ziarah juga?
+男 そっちは、道が通れなくて。続きの記事を編集する仕事もあったし、忙しかったよ。 = Yang itu jalannya tidak bisa dilewati. Ada kerjaan menyunting artikel lanjutan juga nanti, jadi sibuk.
+女 温暖化で、台風も増えているね。 = Karena pemanasan global, topan makin banyak, ya.
+#N3-41|女の人は、祭りの何が一番好きですか。|笛の演奏/食べ物/花火の煙/人が集まる感じ
+男 昨日の祭り、行った？食べ物がおいしかったでしょう。 = Kemarin ke festival? Makanannya pasti enak.
+女 高価な店ばかりで、何も食べなかったよ。 = Tokonya mahal semua, aku tidak makan apa-apa.
+男 じゃあ、人が集まる感じが魅力的なのかな。 = Kalau begitu yang menarik suasana ramainya?
+女 人が多いのは、実は苦手で、隠れたくなるの。それでも行くのは、笛の演奏があるから。あの鋭い音が好きなんだ。 = Keramaian sebenarnya aku tidak suka, rasanya ingin sembunyi. Tetap saja aku pergi karena ada pertunjukan seruling. Aku suka suaranya yang tajam itu.
+男 へえ。晴天でよかったね。 = Oh ya? Untung cuacanya cerah.
+女 うん。でも、花火の煙で目がかゆくて、帰りに転ぶところだった。 = Iya. Tapi mataku gatal karena asap kembang api, pulangnya hampir jatuh.
+男 来年は、ぼくも付き合うよ。 = Tahun depan aku temani.
+#N3-42|男の人は、財布をどうしましたか。|親戚の家に忘れた/寺で落とした/泥棒にとられた/会社に置いてきた
+女 財布がないって？寺で落としたの？ = Dompetmu tidak ada? Jatuh di kuil?
+男 寺では、出来るだけ気をつけていたよ。 = Di kuil aku sudah sebisa mungkin hati-hati.
+女 じゃあ、とられた？社会が悪くなったね。 = Kalau begitu dicuri? Masyarakat makin buruk, ya.
+男 違うよ。さっき伝言があってね。親戚の家で運動をしたとき、置いてきたんだ。確実に、ぼくの物だって。 = Bukan. Tadi ada pesan. Ketinggalan di rumah kerabat waktu aku olahraga. Katanya sudah pasti punyaku.
+女 よかった。信用できる人でよかったね。 = Syukurlah. Untung orangnya bisa dipercaya.
+男 うん。会社に行く前に、先ず取りに行くよ。 = Iya. Sebelum ke kantor, kuambil dulu.
+女 次は絶対に忘れないで。 = Lain kali jangan sampai lupa.
+#N3-43|女の人はこのあと、まず何をしますか。|窓口に並ぶ/詩を読む/上司に電話する/飲み物を冷やす
+男 博物館、すごい列だね。どうする？ = Antrean museumnya panjang sekali. Bagaimana?
+女 ここの詩の部屋を見たいから、待つ。 = Aku ingin lihat ruang puisinya, jadi tunggu saja.
+男 じゃあ、待つ間に、飲み物でも冷やしておこうか。 = Kalau begitu sambil menunggu, minumannya kudinginkan, ya.
+女 ありがとう。あ、意外と窓口は二つあるのね。私、あっちに並ぶから、荷物を預かってくれる？ = Terima kasih. Ah, ternyata loketnya ada dua. Aku antre di sana, jadi bisa titip barangku?
+男 いいよ。上司からの電話は？さっき鳴っていたよ。 = Boleh. Telepon dari atasanmu? Tadi berbunyi, lho.
+女 すぐに終わる話だから、中に入ってからする。 = Itu urusan sebentar, nanti saja setelah masuk.
+男 わかった。じゃあ、ここにいるね。 = Oke. Aku di sini, ya.
+#N3-44|男の人は、どうして中古の車を買いましたか。|新しい車はすぐ来ないから/相場が安いから/故障しないから/友だちに頼まれたから
+女 中古の車を買ったんだって？相場が安いの？ = Katanya beli mobil bekas? Harga pasarannya murah?
+男 それがね、今は新しい品と、ほとんど変わらないんだよ。 = Itu dia, sekarang hampir sama dengan yang baru.
+女 じゃあ、どうして？故障もあるかもしれないのに。 = Lalu kenapa? Padahal bisa saja rusak.
+男 約束の仕事が来月開始なんだけど、新しい車は、半年以上待つって言われて。 = Pekerjaan yang dijanjikan mulai bulan depan, tapi kalau mobil baru katanya harus menunggu lebih dari setengah tahun.
+女 そうか。それなら、適切な考えだね。 = Oh begitu. Kalau begitu, pilihan yang tepat.
+男 修正が必要なところは、もう直してもらったよ。 = Bagian yang perlu diperbaiki sudah dibetulkan.
+女 噂だと、友だちに頼まれたって聞いたけど、違ったのね。 = Gosipnya kamu diminta teman, ternyata bukan, ya.
+#N3-45|女の人は、試験についてどう言っていますか。|難しかったが、楽観的だ/簡単だった/時間が足りなかった/もう受けたくない
+男 試験、終わったね。答案、全部書けた？ = Ujiannya selesai. Lembar jawabannya terisi semua?
+女 時間はかなりあったから、書けたよ。 = Waktunya cukup banyak, jadi terisi.
+男 じゃあ、簡単だったんだ。 = Berarti mudah, ya.
+女 まさか。幼い弟に説明できないくらい、難しかったよ。でも、同じ問題を何度も繰り返して練習したから、きっと大丈夫。 = Mana mungkin. Sulitnya sampai tidak bisa kujelaskan ke adik kecilku. Tapi aku berlatih soal yang sama berulang kali, jadi pasti tidak apa-apa.
+男 楽観的だなあ。ぼくは恥ずかしい点だと思う。 = Optimis, ya. Nilaiku pasti memalukan.
+女 怠けていたからでしょう。次の時期まで、一緒にやろうよ。 = Karena kamu malas, kan. Sampai periode berikutnya, ayo belajar bersama.
+男 うん。先に屋台で、何か食べよう。 = Iya. Makan sesuatu dulu yuk di kedai.
+#N3-46|男の人は、このあとまず何をしますか。|装置の修理を頼む/借金を返す/音楽をかける/文字を飾る
+女 締切は五時だよ。店を飾る文字、できた？ = Batas waktunya jam lima. Huruf untuk hiasan tokonya sudah jadi?
+男 はい、お洒落にできました。次は、音楽をかけてみます。 = Sudah, hasilnya modis. Berikutnya saya coba putar musik.
+女 あ、その装置、調子が悪いの。さっきから自動で止まるんだ。 = Ah, alatnya sedang bermasalah. Dari tadi mati sendiri.
+男 じゃあ、修理の人に電話しましょうか。 = Kalau begitu, saya telepon tukang servis?
+女 お願い。急激に込む前に、直してもらおう。 = Tolong. Kita minta diperbaiki sebelum mendadak ramai.
+男 わかりました。お釣りは、もう用意してありますか。 = Baik. Uang kembaliannya sudah disiapkan?
+女 うん。振込も済んだから、心配しないで。 = Sudah. Transfernya juga beres, tenang saja.
+#N3-47|記者の人は、どうして困っていますか。|監督に会えないから/会議に遅れたから/代金が高いから/郵便が届かないから|妻/記者
+男 ただいま。今日は面倒なことになったよ。 = Aku pulang. Hari ini jadi merepotkan.
+女 お帰り。会議に遅れたの？ = Selamat datang. Terlambat rapat?
+男 会議は、すぐ終わったよ。取材のことでね。 = Rapatnya cepat selesai. Soal peliputan.
+女 わかった。郵便で頼んだ写真が、まだ来ないんでしょう。 = Aku tahu. Foto yang diminta lewat pos belum datang, kan.
+男 写真は来た。でも、監督が急に、会わないと言い出して。どんな状況なのか、見当がつかないんだ。 = Fotonya sudah datang. Tapi pelatihnya mendadak bilang tidak mau bertemu. Aku tidak bisa mengira-ngira keadaannya.
+女 記者も大変ね。キャプテンに聞いてみたら？ = Wartawan juga berat, ya. Coba tanya kaptennya?
+男 それがいいね。まず、ソファーで少し休むよ。 = Ide bagus. Pertama aku istirahat sebentar di sofa.
+#N3-48|女の人は、留学で何を勉強しますか。|絵画/経済/昆虫/料理
+男 留学、おめでとう。経済の学部だっけ。 = Selamat atas studi luar negerinya. Fakultas ekonomi, ya?
+女 それは、親が推薦していたところ。 = Itu yang direkomendasikan orang tuaku.
+男 じゃあ、昆虫？小さいときから好きだったよね。 = Kalau begitu serangga? Dari kecil kamu suka, kan.
+女 今も好きだけど、趣味かな。嬉しいことに、絵画の学校に入れたの。長い議論の後で、親もわかってくれたんだ。 = Sekarang juga suka, tapi cuma hobi. Senangnya, aku diterima di sekolah lukis. Setelah diskusi panjang, orang tuaku akhirnya mengerti.
+男 感心するよ。資格も取れるの？ = Aku kagum. Bisa dapat kualifikasi juga?
+女 うん。同時に、言葉も勉強するよ。 = Bisa. Bersamaan dengan itu belajar bahasa juga.
+男 台所の料理も覚えないと、不自由するよ。 = Kamu juga harus belajar masak, nanti repot.
+#N3-49|二人はピクニックをどうしますか。|小雨でも行く/中止する/旅館で食べる/来週にする
+女 明日のピクニック、小雨みたい。中止にする？ = Piknik besok sepertinya gerimis. Dibatalkan?
+男 桜が咲くのは、今週だけだよ。 = Sakura mekar cuma minggu ini, lho.
+女 じゃあ、旅館を予約して、中で食べる？ = Kalau begitu pesan penginapan dan makan di dalam?
+男 費用がかかりすぎるよ。気圧の図を見ると、日中は雨が弱くなるって。道路の端に屋根もあるから、行こうよ。 = Biayanya terlalu besar. Kalau lihat peta tekanan udara, siang hujannya mereda. Di ujung jalan juga ada atapnya, ayo pergi.
+女 そうだね。体温が下がらないように、暖かい物を煮て持って行こう。 = Benar juga. Supaya badan tidak kedinginan, aku rebus sesuatu yang hangat untuk dibawa.
+男 いいね。来週は、新しい店を発見しに行こう。 = Bagus. Minggu depan ayo pergi menemukan toko baru.
+女 うん。全体の計画は、まかせてね。 = Iya. Rencana keseluruhannya serahkan padaku.
+#N3-50|男の人は、新しい同僚の長所は何だと言っていますか。|温和なところ/話がおもしろいところ/仕事が早いところ/衣服のセンスがいいところ
+女 月曜から来た新しい人、印象はどう？ = Orang baru yang masuk sejak Senin, kesannya bagaimana?
+男 相変わらず、だれも話しかけないけど、いい人だよ。 = Seperti biasa tidak ada yang mengajak bicara, tapi orangnya baik.
+女 仕事が早いの？ = Kerjanya cepat?
+男 まだ正式な仕事はしていないからね。長所は、温和なところかな。だれかが叫ぶほど怒っても、にっこり聞いている。 = Dia belum mengerjakan tugas resmi, sih. Kelebihannya mungkin sifatnya yang lembut. Walau ada yang marah sampai berteriak, dia tetap mendengarkan sambil tersenyum.
+女 へえ。私は、衣服が新鮮だと思った。 = Oh ya? Menurutku pakaiannya yang segar.
+男 主に黒だけど、似合うね。話は、あまりおもしろくないけど。 = Kebanyakan hitam, tapi cocok. Obrolannya sih kurang menarik.
+女 はは。やがて慣れたら、変わるかも。 = Haha. Nanti kalau sudah terbiasa mungkin berubah.
+#N3-51|女の人は、都会の生活の何がいいと言っていますか。|好きな菓子が買えること/人口が多いこと/移動が楽なこと/冷房があること
+男 都会の生活は、どう？移動が楽でしょう。 = Kehidupan di kota besar bagaimana? Bepergian enak, kan.
+女 電車はぎっしりで、大変だよ。 = Keretanya penuh sesak, berat.
+男 人口が多いからね。でも、夏は冷房があって助かるよ。 = Penduduknya banyak, sih. Tapi musim panas tertolong karena ada pendingin ruangan.
+女 寒すぎて、あんまり好きじゃないの。ただね、小さい時から好きだった菓子が、いつでも買えるの。あれを味わうと、疲れが取れるんだ。 = Terlalu dingin, aku tidak begitu suka. Hanya saja, kue yang kusuka dari kecil bisa dibeli kapan saja. Kalau menikmatinya, capek hilang.
+男 それは幸福だね。 = Itu kebahagiaan, ya.
+女 うん。城の近くにも店があるから、今度何か送るよ。 = Iya. Di dekat kastel juga ada tokonya, nanti kukirimi sesuatu.
+男 ありがとう。お年寄りの母も喜ぶよ。 = Terima kasih. Ibuku yang sudah tua juga pasti senang.
+#N3-52|男の人は、バイオリンをどうして習い始めましたか。|おばに憧れていたから/授業があるから/女子に人気だから/海外で必要だから
+女 バイオリン、得意なんだね。学校の授業で習ったの？ = Jago main biola, ya. Belajar dari pelajaran di sekolah?
+男 学校にはなかったよ。 = Di sekolah tidak ada.
+女 じゃあ、女子に人気があるから？ = Kalau begitu karena disukai cewek?
+男 おしゃべりな姉に、笑われただけだったよ。おばが海外で弾いていてね、その姿に憧れていたんだ。 = Malah cuma ditertawakan kakakku yang cerewet. Bibiku bermain di luar negeri, dan aku mengagumi sosoknya.
+女 へえ、すてき。失敗もした？ = Wah, bagus. Pernah gagal juga?
+男 もちろん。まぶしい舞台で、ふと音を忘れたよ。 = Tentu. Di panggung yang silau, tiba-tiba aku lupa nadanya.
+女 でも、知識も深まるし、ずっと続けてね。 = Tapi pengetahuanmu makin dalam, teruskan, ya.
+#N3-53|二人は花火をどこで見ますか。|小屋の辺り/川の近く/駅の上/双子の家
+女 花火、川の近くで見る？ = Kembang apinya nonton di dekat sungai?
+男 年中込んでいるけど、花火の日は、特に入れないよ。 = Sepanjang tahun ramai, tapi hari kembang api khususnya tidak bisa masuk.
+女 じゃあ、双子のうちの上は？ = Kalau di atas rumah si kembar?
+男 いいけど、許可がいるらしい。それより、山の小屋の辺りはどう？当時、父と見た場所なんだ。 = Boleh, tapi katanya perlu izin. Daripada itu, bagaimana kalau di sekitar gubuk di gunung? Itu tempat aku menonton bersama ayah dulu.
+女 羨ましい。小さな冒険みたいだね。 = Bikin iri. Seperti petualangan kecil.
+男 虫に刺されるから、皮膚を出さない服で来て。 = Nanti digigit serangga, jadi pakai baju yang menutup kulit.
+女 わかった。定期券があるから、駅までは行けるよ。 = Oke. Aku punya tiket langganan, jadi bisa sampai stasiun.
+#N3-54|女の人は、土曜日の芝居をどう思いましたか。|景色が豪華だった/話が長すぎた/全然わからなかった/知り合いが上手だった
+男 土曜の芝居、どうだった？知り合いが出たんだよね。 = Drama hari Sabtu bagaimana? Kenalanmu main, kan?
+女 それが、風邪で、近所の人に代わっていたの。 = Ternyata dia flu dan digantikan tetangganya.
+男 残念。話は？難しくて、全然わからないという人もいたよ。 = Sayang. Ceritanya? Ada yang bilang sulit, sama sekali tidak paham.
+女 簡単だったよ。それより、舞台の景色が、本物の山みたいに豪華で、びっくりした。 = Mudah, kok. Yang bikin kaget, latar panggungnya mewah seperti gunung sungguhan.
+男 へえ。三時間は、負担じゃなかった？ = Oh ya? Tiga jam tidak berat?
+女 むしろ、短く感じたよ。左右の席の人も、同じことを言っていた。 = Justru terasa singkat. Orang di kiri kananku juga bilang begitu.
+男 可能性があれば、次はぼくも行くよ。 = Kalau memungkinkan, lain kali aku juga ikut.

@@ -1,0 +1,209 @@
+#N5-1|二人はどこで会いますか。|水族館の前/駅の前/喫茶店/女の人のうち
+女 明日の約束、どこで会いますか。駅の前ですか。 = Janji besok, ketemu di mana? Di depan stasiun?
+男 駅は人が多いですね。水族館の前はどうですか。 = Stasiun ramai, ya. Bagaimana kalau di depan akuarium?
+女 いいですね。隣の喫茶店は？ = Boleh. Kalau kafe di sebelahnya?
+男 喫茶店は、朝は休みですよ。 = Kafenya pagi tutup, lho.
+女 そうですか。じゃあ、そこで十時に。遅れないでくださいね。 = Oh begitu. Kalau begitu di sana jam sepuluh. Jangan terlambat, ya.
+#N5-2|男の人はどうして疲れていますか。|隣の部屋が煩かったから/たくさん走ったから/坂が多かったから/仕事が忙しかったから
+女 けさは元気がありませんね。昨夜、走りましたか。 = Pagi ini kurang semangat, ya. Tadi malam lari?
+男 いいえ、昨夜は走りませんでした。 = Tidak, tadi malam saya tidak lari.
+女 じゃあ、仕事ですか。 = Kalau begitu, pekerjaan?
+男 仕事は早く終わりましたが、隣の部屋が煩くて、寝られませんでした。 = Kerjaan selesai cepat, tapi kamar sebelah berisik, saya tidak bisa tidur.
+女 大変でしたね。今日は早く帰ってくださいね。 = Berat, ya. Hari ini pulang cepat, ya.
+#N5-3|男の人は何を買いますか。|ズボン/背広/飴/お酒
+女 買い物ですか。スーパーで飴を買ってください。 = Mau belanja? Tolong belikan permen di supermarket.
+男 今日はスーパーに行きません。背広の店に行きます。 = Hari ini saya tidak ke supermarket. Saya ke toko jas.
+女 背広を買いますか。 = Mau beli jas?
+男 いいえ、アルバイトで使うズボンを買います。長いのが欲しいです。 = Tidak, saya mau beli celana untuk kerja sambilan. Saya mau yang panjang.
+女 そうですか。背広は高いですからね。 = Oh begitu. Jas memang mahal, ya.
+#N5-4|かばんの中に何がありますか。|辞書と洋服/辞書と魚/洋服と灰皿/魚と灰皿
+女 その荷物、重いですか。魚ですか。 = Barang bawaan itu berat? Isinya ikan?
+男 いいえ、魚は買いませんでした。 = Bukan, saya tidak beli ikan.
+女 じゃあ、何が入っていますか。 = Kalau begitu, isinya apa?
+男 厚い辞書と、軽い洋服です。 = Kamus tebal dan baju yang ringan.
+女 灰皿もありますか。 = Asbaknya juga ada?
+男 灰皿は、うちにあります。 = Asbaknya ada di rumah.
+#N5-5|女の人は一昨日、何をしましたか。|サッカーを見た/レストランで食べた/車で出かけた/お皿を買った
+男 一昨日、車で出かけましたか。 = Kemarin lusa pergi naik mobil?
+女 いいえ、出かけませんでした。レストランも休みでしたから。 = Tidak, saya tidak pergi. Restorannya juga tutup.
+男 じゃあ、うちで何をしましたか。 = Jadi, di rumah ngapain?
+女 弟とテレビでサッカーを見ました。それから早く寝ました。 = Menonton sepak bola di TV bersama adik. Lalu tidur cepat.
+男 いいですね。私はお皿を買いに行きましたよ。 = Enak, ya. Saya pergi membeli piring.
+#N5-6|女の人は夏休みに何をしますか。|おじいさんに会う/山に登る/ピアノを弾く/手紙を書く
+男 もうすぐ夏休みですね。山に登りますか。 = Sebentar lagi libur musim panas, ya. Mau naik gunung?
+女 山は先月登りました。 = Gunung sudah saya daki bulan lalu.
+男 じゃあ、うちでピアノを弾きますか。 = Kalau begitu, main piano di rumah?
+女 いいえ、今年はおじいさんのうちへ行きます。去年は手紙だけでしたから。 = Tidak, tahun ini saya ke rumah kakek. Tahun lalu cuma lewat surat.
+男 いいですね。おじいさんも喜びますよ。 = Bagus, ya. Kakek pasti senang.
+#N5-7|男の人は次に何を買いますか。|とり肉/豚肉/靴/花
+女 かいものは終わりましたか。 = Belanjanya sudah selesai?
+男 靴は買いました。次は豚肉ですね。 = Sepatu sudah dibeli. Berikutnya daging babi, ya.
+女 あ、豚肉はうちにたくさんあります。とり肉をお願いします。 = Ah, daging babi di rumah masih banyak. Tolong daging ayam saja.
+男 わかりました。花屋にも行きますか。 = Baik. Ke toko bunga juga?
+女 花は、私が晩に買います。 = Bunganya nanti malam saya yang beli.
+#N5-8|お見舞いに何を持って行きますか。|絵/紙/牛乳/花
+女 午前中、お見舞いに行きましょう。花がいいですか。 = Pagi ini ayo menjenguk. Bagusnya bawa bunga?
+男 あの病院は、花はだめですよ。 = Di rumah sakit itu tidak boleh bawa bunga.
+女 じゃあ、牛乳は？ = Kalau susu?
+男 牛乳は店が遠いですね。私の絵はどうですか。去年かきました。 = Tokonya jauh. Bagaimana kalau lukisan saya? Saya buat tahun lalu.
+女 すてきですね。それにしましょう。きれいな紙もありますよ。 = Bagus. Itu saja. Saya juga punya kertas yang cantik.
+#N5-9|男の人は誰にカメラを渡しますか。|姉/おばあさん/お父さん/おまわりさん
+女 そのカメラ、お父さんのですか。 = Kamera itu punya ayahmu?
+男 いいえ、父のは小さなカメラです。これはおばあさんのです。 = Bukan, punya ayah yang kecil. Ini punya nenek.
+女 じゃあ、おばあさんに渡しますか。 = Jadi, mau diberikan ke nenek?
+男 いいえ、姉に渡します。姉が月曜日に使いますから。 = Tidak, saya berikan ke kakak perempuan. Dia pakai hari Senin.
+女 そうですか。切手も渡してくださいね。 = Oh begitu. Prangkonya juga tolong berikan, ya.
+#N5-10|二人は金曜日、どこへ行きますか。|本屋/コンビニ/東の公園/学校
+女 金曜日、東の公園を散歩しませんか。 = Hari Jumat, mau jalan-jalan di taman timur?
+男 今朝のニュースで、雨が降ると言いましたよ。 = Tadi pagi di berita katanya akan hujan.
+女 そうですか。じゃあ、コンビニは？ = Oh begitu. Kalau minimarket?
+男 コンビニはいつも行きますね。駅の本屋はどうですか。 = Minimarket sih selalu ke sana. Bagaimana kalau toko buku di stasiun?
+女 いいですね。花が咲いてから、公園へ行きましょう。 = Boleh. Ke tamannya nanti saja setelah bunga mekar.
+#N5-11|女の人はこのあと、まず何をしますか。|お風呂に入る/朝ご飯を作る/掃除をする/ベッドで寝る
+男 おかえりなさい。つかれましたか。ベッドで休みますか。 = Selamat datang. Capek? Mau istirahat di tempat tidur?
+女 まだ寝ません。掃除をします。 = Belum tidur. Saya mau bersih-bersih.
+男 掃除は、もう私がしましたよ。 = Bersih-bersih sudah saya kerjakan, lho.
+女 ありがとう。じゃあ、先にお風呂に入ります。 = Terima kasih. Kalau begitu, saya mandi dulu.
+男 はい。両親の朝ご飯は、明日いっしょに作りましょう。 = Ya. Sarapan untuk orang tua kita buat bersama besok.
+#N5-12|女の人は何を無くしましたか。|ボールペン/犬の写真/財布/コート
+男 元気がありませんね。何か無くしましたか。財布ですか。 = Kelihatan lesu. Kehilangan sesuatu? Dompet?
+女 財布はここにあります。兄のボールペンを無くしました。 = Dompet ada di sini. Saya menghilangkan bolpoin kakak.
+男 近くで落としましたか。 = Jatuhnya di dekat sini?
+女 はい。朝、犬と歩いたときです。 = Iya. Pagi tadi waktu jalan dengan anjing.
+男 じゃあ、暖かいコートを着て、またさがしましょう。 = Kalau begitu, pakai mantel hangat, ayo kita cari lagi.
+#N5-13|二人は今晩、何をしますか。|うちで映画を見る/映画館へ行く/カラオケでうたう/ホテルで食べる
+女 今晩、映画館へ行きませんか。 = Malam ini mau ke bioskop?
+男 すみません、風邪で疲れました。小さいテレビですが、うちで見ませんか。 = Maaf, saya capek karena masuk angin. TV-nya kecil, tapi mau nonton di rumah saja?
+女 いいですね。ホテルのパンを買って行きます。 = Boleh. Saya bawa roti dari hotel.
+男 ありがとう。来週、元気になったら、うたいに行きましょう。 = Terima kasih. Minggu depan kalau sudah sehat, ayo pergi menyanyi.
+女 はい。今週はゆっくり休んでください。 = Ya. Minggu ini istirahat yang cukup, ya.
+#N5-14|誕生日のプレゼントは何ですか。|ワイシャツ/料理の本/大きい箱/封筒
+女 六日は、こうはいの誕生日ですね。料理の本はどうですか。 = Tanggal enam ulang tahun junior kita. Bagaimana kalau buku masak?
+男 彼は料理をしませんよ。 = Dia tidak masak, lho.
+女 じゃあ、何がいいですか。 = Jadi, apa yang bagus?
+男 黒いワイシャツを欲しいと言っていました。 = Dia bilang ingin kemeja hitam.
+女 じゃあ、それを買って、大きい箱に入れましょう。 = Kalau begitu beli itu, lalu masukkan ke kotak besar.
+男 はい。封筒に手紙も入れますね。 = Ya. Saya masukkan juga surat di amplop.
+#N5-15|女の人は何を飲みますか。|ジュース/コーヒー/お茶/水
+男 のどがかわきましたね。コーヒーを飲みますか。 = Haus, ya. Mau minum kopi?
+女 今はちょっと…。時々、コーヒーで寝られません。 = Sekarang agak... Kadang kopi membuat saya tidak bisa tidur.
+男 じゃあ、お茶は？ = Kalau teh?
+女 お茶は朝飲みました。大きなジュースをお願いします。 = Teh sudah saya minum tadi pagi. Tolong jus yang besar.
+男 はい。私は水とパンにします。 = Baik. Saya air putih dan roti saja.
+#N5-16|女の人は今月、何をしますか。|話の授業を始める/寒い国へ行く/電気の仕事をする/夏の服を買う
+男 今月は何をしますか。寒いですから、夏の国へ行きますか。 = Bulan ini mau ngapain? Dingin nih, mau pergi ke negara yang sedang musim panas?
+女 行きたいですが、お金がありません。 = Ingin, tapi tidak ada uang.
+男 仕事は？ = Kalau pekerjaan?
+女 仕事は次の月からです。今月は、日本語で話す授業を始めます。 = Kerja mulai bulan berikutnya. Bulan ini saya mulai pelajaran berbicara bahasa Jepang.
+男 きれいな言葉ができますね。 = Nanti bisa berbahasa dengan indah, ya.
+#N5-17|男の人は今日、何をしますか。|弟と勉強する/母に電話する/ひっこす/靴下を買う
+女 今日、ひっこしですか。 = Hari ini pindahan?
+男 ひっこすのは来月です。今日は弟と漢字の勉強をします。 = Pindahnya bulan depan. Hari ini saya belajar kanji bersama adik.
+女 宿題ですか。 = PR?
+男 はい。五つ覚えます。母には昨日電話しました。 = Iya. Menghafal lima. Ibu sudah saya telepon kemarin.
+女 じゃあ、タオルと靴下は、私が選びますね。 = Kalau begitu, handuk dan kaus kaki saya yang pilih.
+#N5-18|練習はいつですか。|日曜日の午後/土曜日の午後/日曜日の朝/今日の午後
+女 練習は土曜日の午後ですね。 = Latihannya Sabtu siang, ya.
+男 土曜日は、誰も来ることができません。 = Hari Sabtu tidak ada yang bisa datang.
+女 じゃあ、日曜日の朝は？ = Kalau Minggu pagi?
+男 朝は部屋が狭いですから、午後の広い部屋がいいです。 = Pagi ruangannya sempit, jadi lebih baik siang di ruangan yang luas.
+女 わかりました。今日の午後、名前を書いておきますね。 = Baik. Siang ini saya tuliskan namanya, ya.
+#N5-19|女の人は昨日、どうして学校を休みましたか。|歯が痛かったから/病気だったから/洗濯をしたから/天気が悪かったから
+男 昨日は休みでしたね。病気ですか。 = Kemarin tidak masuk, ya. Sakit?
+女 いいえ、熱はありませんでした。 = Tidak, tidak ada demam.
+男 晴れでしたから、洗濯ですか。 = Kemarin cerah, jadi mencuci baju?
+女 ちがいます。歯がとても痛くて、病院で待っていました。 = Bukan. Gigi saya sakit sekali, saya menunggu di rumah sakit.
+男 そうですか。先週、せんぱいも同じでしたよ。 = Oh begitu. Minggu lalu senior juga sama.
+#N5-20|女の人は冬休みに何が欲しいですか。|眼鏡/財布/町の地図/神社の写真
+男 冬休みにお母さんと町へ行きますね。財布を買いますか。 = Libur musim dingin kamu ke kota dengan ibu, ya. Mau beli dompet?
+女 財布は丈夫ですから、まだ使います。 = Dompet saya masih awet, jadi masih dipakai.
+男 じゃあ、何が欲しいですか。 = Jadi, ingin apa?
+女 眼鏡です。二十日に忘れて、無くしました。 = Kacamata. Tanggal dua puluh ketinggalan dan hilang.
+男 大変ですね。神社の近くにいい店がありますよ。 = Repot, ya. Di dekat kuil ada toko bagus.
+#N5-21|二人は夕方、まず何をしますか。|写真をとる/御飯を食べる/運動をする/セーターを買う
+女 夕方、外で運動しませんか。 = Sore nanti mau olahraga di luar?
+男 運動は、御飯のあとは嫌ですね。 = Olahraga setelah makan saya tidak suka.
+女 じゃあ、御飯は七時からにします。運動の前に、花の写真をとりましょう。 = Kalau begitu makannya mulai jam tujuh. Sebelum olahraga, ayo memotret bunga.
+男 いいですね。白い花が咲いていますよ。 = Bagus. Bunga putih sedang mekar, lho.
+女 寒いですから、セーターを着てくださいね。 = Dingin, jadi pakai sweter, ya.
+#N5-22|女の人はどうして海へ行きませんか。|明日は忙しいから/泳ぐことができないから/雨が降るから/かばんがないから
+男 明日、海で泳ぎませんか。 = Besok mau berenang di laut?
+女 泳ぐのは好きですが、明日はちょっと…。 = Saya suka berenang, tapi besok agak...
+男 雨ですか。 = Karena hujan?
+女 いいえ、天気はいいです。でも、友だちと会って、それから雑誌の仕事をしますから、忙しいです。 = Bukan, cuacanya bagus. Tapi saya bertemu teman, lalu mengerjakan pekerjaan majalah, jadi sibuk.
+男 じゃあ、来月行きましょう。新しいかばんも使いたいです。 = Kalau begitu bulan depan saja. Saya juga ingin memakai tas baru.
+#N5-23|お弁当はどこにありますか。|机の上/階段の下/駅/ストーブの前
+女 私のお弁当、ストーブの前にありますか。 = Bekal saya ada di depan pemanas?
+男 ここにはありませんよ。階段の下は？ = Di sini tidak ada. Di bawah tangga?
+女 もう見ました。駅で忘れましたか…。 = Sudah saya lihat. Apa ketinggalan di stasiun...
+男 あ、机の上にありますよ。本の後ろです。 = Ah, ada di atas meja. Di belakang buku.
+女 よかった。友達とさくらを見ながら食べます。 = Syukurlah. Mau saya makan sambil melihat sakura bersama teman.
+#N5-24|男の人は来週、どうしますか。|島へ行く/結婚する/うちで休む/英語を話す仕事をする
+女 来週の予定は？英語の仕事ですか。 = Rencana minggu depan? Kerja bahasa Inggris?
+男 仕事は、今週終わります。 = Pekerjaannya selesai minggu ini.
+女 じゃあ、うちで休みますか。 = Kalau begitu istirahat di rumah?
+男 いいえ、一人で島へ行きます。にぎやかな村があって、大好きです。 = Tidak, saya pergi ke pulau sendirian. Ada desa yang ramai, saya suka sekali.
+女 いいですね。ニュースで、結婚式も多いと言っていましたよ。 = Asyik, ya. Di berita katanya banyak pesta nikah juga di sana.
+#N5-25|二人は何で海へ行きますか。|バス/電車/自転車/タクシー
+女 木曜日、海へ行きますね。電車が便利ですか。 = Kamis kita ke laut, ya. Lebih praktis naik kereta?
+男 電車の駅は、海から遠いですよ。 = Stasiun keretanya jauh dari laut.
+女 自転車は？ = Kalau sepeda?
+男 自転車は一日かかります。森の前からバスに乗りましょう。 = Sepeda makan waktu seharian. Ayo naik bus dari depan hutan.
+女 はい。お金がありませんから、タクシーは嫌ですね。 = Baik. Tidak ada uang, jadi saya tidak mau naik taksi.
+#N5-26|二人は美術館で何時に会いますか。|十時/九時/五時/六時
+男 美術館は九時に開きますね。入口で会いましょう。 = Museum seni buka jam sembilan, ya. Ketemu di pintu masuk.
+女 九時は少し早いですね。家族の朝ご飯を作りますから。 = Jam sembilan agak pagi. Saya membuat sarapan untuk keluarga.
+男 じゃあ、一時間あとで、ちょうど十時は？ = Kalau satu jam setelahnya, tepat jam sepuluh?
+女 それがいいです。五時まで見ることができますね。 = Itu bagus. Bisa melihat sampai jam lima, ya.
+男 はい。六時からギターの練習がありますから、ちょうどいいです。 = Ya. Jam enam saya ada latihan gitar, jadi pas.
+#N5-27|パーティーに何を持って行きますか。|お茶/ネクタイ/新聞/フォーク
+女 お姉さんのパーティーですね。フォークを持って行きますか。 = Pestanya kakakmu, ya. Bawa garpu?
+男 フォークは、あちらにあります。飲み物が少ないと言っていました。 = Garpu ada di sana. Katanya minumannya sedikit.
+女 じゃあ、お茶を持って行きましょう。 = Kalau begitu ayo bawa teh.
+男 いいですね。このネクタイはどうですか。 = Bagus. Dasi ini bagaimana?
+女 ちょっと古いですね。それは、うちに置いて行ってください。 = Agak kuno. Itu tinggalkan saja di rumah.
+#N5-28|男の人は何を借りますか。|カレンダー/はし/マッチ/木のいす
+女 お祝いの会ですね。はしを借りますか。 = Acara perayaan, ya. Mau pinjam sumpit?
+男 はしは、皆さんが持って来ます。 = Sumpit dibawa masing-masing.
+女 じゃあ、マッチは？ = Kalau korek api?
+男 マッチも要りません。あさっての予定を書きますから、大きいカレンダーを借りたいです。 = Korek juga tidak perlu. Saya mau menulis jadwal lusa, jadi ingin pinjam kalender besar.
+女 はい、どうぞ。緑のドアの部屋にあります。 = Ini, silakan. Ada di ruangan berpintu hijau.
+#N5-29|男の人はどうやって学校へ行きますか。|歩いて行く/タクシーで行く/バスで行く/先生の車で行く
+女 雨ですね。タクシーで学校へ行きますか。 = Hujan, ya. Ke sekolah naik taksi?
+男 タクシーは高くて、たいへんです。 = Taksi mahal, repot.
+女 バスは？ = Kalau bus?
+男 火曜日はバスが少ないです。大丈夫、傘がありますから、歩きます。 = Hari Selasa busnya sedikit. Tidak apa-apa, saya punya payung, jadi jalan kaki.
+女 あそこに先生の車がありますよ。 = Di sana ada mobil guru, lho.
+男 先生は、西の町へ行きますから、だめです。 = Guru pergi ke kota sebelah barat, jadi tidak bisa.
+#N5-30|昼ご飯は何にしますか。|卵の料理/カレー/お菓子/魚
+女 昼ご飯、カレーはどうですか。 = Makan siang, bagaimana kalau kari?
+男 毎週食べていますね。 = Tiap minggu kita makan itu.
+女 じゃあ、魚は？ = Kalau ikan?
+男 子供が嫌いですから…。卵がありますから、卵の料理を作りましょう。 = Anak-anak tidak suka... Ada telur, jadi ayo masak telur.
+女 いいですね。お菓子は、静かに食べてから出しましょう。 = Bagus. Kuenya kita keluarkan setelah makan dengan tenang.
+#N5-31|女の人はどうして薬屋へ行きますか。|兄弟が風邪だから/自分が風邪だから/サラダを買うから/試験があるから
+男 薬屋へ行きますか。風邪を引きましたか。 = Mau ke apotek? Masuk angin?
+女 私は元気です。 = Saya sehat.
+男 じゃあ、試験で疲れましたか。 = Kalau begitu, capek karena ujian?
+女 試験は先月でした。兄弟が二人、熱があるんです。 = Ujiannya bulan lalu. Dua saudara saya demam.
+男 それは大変ですね。自転車を使ってください。 = Repot, ya. Pakai saja sepedanya.
+女 ありがとう。サラダも買って来ます。 = Terima kasih. Saya sekalian beli salad.
+#N5-32|女の人はどこに忘れ物をしましたか。|郵便局/大学/伯母さんのうち/旅行の建物
+男 急にどうしましたか。わすれものですか。 = Tiba-tiba kenapa? Ada yang ketinggalan?
+女 はい、手紙のお金がありません。大学ですね。 = Iya, uang untuk surat tidak ada. Di kampus, ya.
+男 大学では持っていましたよ。 = Di kampus tadi kamu masih bawa.
+女 あ、郵便局です。横のいすに置きました。 = Ah, di kantor pos. Saya taruh di kursi di samping.
+男 もう閉まりますよ。遠いですから、急ぎましょう。 = Sebentar lagi tutup. Jauh, jadi ayo cepat.
+女 はい。伯母さんのうちは、そのあとで行きます。 = Ya. Ke rumah bibi setelah itu saja.
+#N5-33|引っ越しはいつですか。|五日/週末/明日/来月
+女 引っ越しは週末ですか。 = Pindahannya akhir pekan?
+男 週末は、台所のお金を銀行に払いに行きます。 = Akhir pekan saya ke bank membayar biaya dapur.
+女 じゃあ、いつ住みますか。来月ですか。 = Jadi kapan mulai tinggal? Bulan depan?
+男 来月は遅いですね。五日にします。 = Bulan depan terlalu lama. Tanggal lima saja.
+女 わかりました。明日、病院が終わってから、上着を洗っておきますね。 = Baik. Besok setelah dari rumah sakit, saya cucikan jaketnya.
+#N5-34|妹は今、どこにいますか。|図書館/医者のところ/部屋/駅
+女 妹は部屋で休んでいますか。 = Adik sedang istirahat di kamar?
+男 いいえ、さっき出ましたよ。 = Tidak, tadi dia keluar.
+女 指が痛いと言っていましたから、医者ですか。 = Katanya jarinya sakit, jadi ke dokter?
+男 医者は午後です。今は図書館で、難しい本を読んでいます。 = Dokternya siang. Sekarang dia di perpustakaan membaca buku yang sulit.
+女 そうですか。じゃあ、切符を買いに、私は駅へ行きます。 = Oh begitu. Kalau begitu saya ke stasiun membeli tiket.

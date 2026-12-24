@@ -17,4 +17,4 @@ export function petaFurigana(daftar, kartu = []) {
 export const htmlFurigana = (teks, peta) => String(teks).split('\n').map((t) => (peta && peta.get(t)) || esc(t)).join('<br>');
 
 /** Naskah percakapan [{p, t, a}] jadi baris Jepang + terjemahan. */
-export const htmlNaskah = (naskah, peta) => `<div class="naskah">${naskah.map((b) => `<p><b>${esc(b.p)}</b><span lang="ja">${htmlFurigana(b.t, peta)}</span>${b.a ? `<small>${esc(b.a)}</small>` : ''}</p>`).join('')}</div>`;
+export const htmlNaskah = (naskah, peta) => `<div class="naskah${naskah.some((b) => b.p.length > 1) ? ' bernama' : ''}">${naskah.map((b) => `<p><b>${esc(b.p)}</b><span lang="ja">${htmlFurigana(b.t, peta)}</span>${b.a ? `<small>${esc(b.a)}</small>` : ''}</p>`).join('')}</div>`;

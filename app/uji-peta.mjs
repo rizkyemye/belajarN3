@@ -1111,6 +1111,32 @@ for (const tanpaAuth of [false, true]) {
   await ctx.close();
 }
 
+// --- Choukai panjang: dipakai begitu rekamannya ada; pertanyaan diputar dulu, naskah memakai nama
+{
+  const d = JSON.parse(fs.readFileSync(new URL('../aset/v2/choukai-panjang.json', import.meta.url), 'utf8')).N3[0];
+  const { page, ctx, galat } = await buka('N3', { mulaiHariLalu: 0, progres: { 1: ['sesi1', 'sesi2', 'sesi3', 'bunpou', 'bunpou-soal', 'dokkai'] } });
+  const mp3 = []; page.on('request', (r) => { if (r.url().endsWith('.mp3')) mp3.push(r.url().split('/').pop()); });
+  await ctx.route('**/aset/suara/indeks.json', (rt) => rt.fulfill({ json: [...INDEKS_HARIAN, ...d.baris.map((_, i) => `${d.id}-${i + 1}.mp3`), `${d.id}-tanya.mp3`] }));
+  await ctx.route(/\/aset\/suara\/hp-.*\.mp3$/, (rt) => rt.fulfill({ contentType: 'audio/wav', body: WAV_HENING }));
+  await page.waitForSelector('.node');
+  await ketukNode(page, 1); await page.click('#mulai-hari'); await page.click('#mulai');
+  await page.waitForSelector('.soal');
+  await page.waitForFunction(() => performance.getEntriesByType('resource').some((r) => /hp-n3-1-2\.mp3/.test(r.name)), null, { timeout: 4000 }).catch(() => {});
+  cek('Choukai panjang: pertanyaan dibacakan dulu, lalu percakapannya', mp3.slice(0, 3).join() === `${d.id}-tanya.mp3,${d.id}-1.mp3,${d.id}-2.mp3`, mp3.join(','));
+  cek('Choukai panjang: pertanyaan menyebut nama', (await page.textContent('.soal .tanya')).replace(/\s/g, '').includes('さん'), await page.textContent('.soal .tanya'));
+  const b = await page.evaluate(() => Number(document.querySelector('.soal').dataset.benar));
+  await page.click(`.opsi[data-i="${b}"]`);
+  const nama = await page.$$eval('.umpan .naskah b', (e) => e.map((x) => x.textContent));
+  cek('Choukai panjang: naskah lengkap dengan nama pembicara', nama.join() === d.baris.map((x) => x.p).join(), nama.join());
+  const letak = await page.evaluate(() => { const t = document.querySelector('#lanjut-soal'); t.scrollIntoView({ block: 'end' }); const r = t.getBoundingClientRect(); return { bawah: r.bottom, tinggi: innerHeight, lebar: document.documentElement.scrollWidth <= innerWidth }; });
+  cek('Choukai panjang: tombol Lanjut terjangkau dan halaman tidak melebar', letak.bawah <= letak.tinggi + 1 && letak.lebar, JSON.stringify(letak));
+  if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/panjang.png` });
+  await page.click('#lanjut-soal');
+  cek('Choukai panjang: lanjut ke soal kedua', /2\/3/.test(await page.textContent('.soal .kecil')));
+  cek('Tanpa galat skrip (choukai panjang)', galat.length === 0, galat.join(' | '));
+  await ctx.close();
+}
+
 // --- Data gagal dimuat -> pesan ramah
 {
   const { page, ctx } = await buka('N3', { gagalData: true });

@@ -322,7 +322,7 @@ ruby rt{font-size:.5em;font-weight:700;letter-spacing:0;color:#6b7785;user-selec
 .soal .kecil .furi-tombol{margin-left:10px}
 .bacaan-atas{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .naskah{margin-top:4px}.naskah p{margin:0 0 6px;padding-left:20px;position:relative;font-size:14px;font-weight:700;line-height:1.6}
-.naskah b{position:absolute;left:0}.naskah small{display:block;font-weight:600;line-height:1.35}
+.naskah b{position:absolute;left:0}.naskah.bernama p{padding-left:0}.naskah.bernama b{position:static;margin-right:8px;color:var(--redup);font-size:12px}.naskah small{display:block;font-weight:600;line-height:1.35}
 
 /* Hapus akun */
 .hapus-akun summary{cursor:pointer;font-weight:800;color:var(--merah);min-height:32px;display:flex;align-items:center}
