@@ -41,6 +41,7 @@ Tiga tingkat (N5, N4, N3) dipilih saat daftar atau di Profil. Kursus Kana hanya 
 ```
 index.html             landing page (PWA terpasang langsung ke app/)
 app/                   aplikasi: index.html, css/app.css, js/*.mjs (+ *.test.mjs), uji-peta.mjs (E2E)
+tes/                   tes level publik tanpa akun (tautan untuk promosi)
 fitur/login.html       halaman masuk/daftar · fitur/kredit.html cara pakai, sumber data, privasi
 aset/v2/               data v2: data-n3/n4/n5, rumus, dokkai-n3/n4/n5, kana-n5, dengar-dialog, ringkas
 aset/                  n3-auth.js (login + sinkron), supabase-config.js, bicara*.mjs, kanji*.json, kana-svg.json, analitik.js, ikon & logo

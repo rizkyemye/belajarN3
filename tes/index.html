@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Cek level JLPT-mu: N5, N4, atau N3? · BelajarN3</title>
+<meta name="description" content="Tes level bahasa Jepang gratis, maksimal 16 soal, tanpa daftar. Langsung tahu cocok mulai di N5, N4, atau N3.">
+<link rel="canonical" href="https://rizkyemye.github.io/belajarN3/tes/">
+<meta property="og:title" content="Cek level JLPT-mu: N5, N4, atau N3?">
+<meta property="og:description" content="Maksimal 16 soal, gratis, tanpa daftar.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rizkyemye.github.io/belajarN3/tes/">
+<meta property="og:image" content="https://rizkyemye.github.io/belajarN3/aset/og-image.png">
+<link rel="icon" type="image/svg+xml" href="../aset/logo.svg">
+<link rel="apple-touch-icon" href="../aset/ikon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="../app/js/tinggi.js?v=2"></script>
+<link rel="stylesheet" href="../app/css/app.css?v=53">
+<script src="../aset/analitik.js" defer></script>
+<style id="animasi-pindah">@view-transition{navigation:auto}</style>
+</head>
+<body>
+<div id="app" role="main"><noscript><p style="padding:40px 20px">Nyalakan JavaScript untuk mengerjakan tesnya.</p></noscript></div>
+<script type="module">
+import { mulaiPenempatan, muatBahan } from '../app/js/penempatan.mjs';
+import { buatSuara } from '../app/js/suara.mjs';
+
+let akun = false; try { akun = !!localStorage.getItem('n3_username'); } catch (e) { /* mode privat */ }
+const suara = buatSuara({ aktif: () => true, buatKonteks: () => { const A = window.AudioContext || window.webkitAudioContext; return A ? new A() : null; } });
+document.addEventListener('pointerdown', () => suara.bukaKunci(), { once: true });
+/** Hitungan tanpa data pribadi di GoatCounter: berapa yang selesai dan berapa yang lanjut daftar. */
+const catat = (nama) => { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: nama, title: nama, event: true }); } catch (e) { /* abaikan */ } };
+const bagikan = (lv) => async (tombol) => {
+  const alamat = 'https://rizkyemye.github.io/belajarN3/tes/', teks = `Level Jepangku cocok mulai di ${lv}! Cek levelmu, maksimal 16 soal:`;
+  catat('tes-dibagikan');
+  try {
+    if (navigator.share) return await navigator.share({ text: teks, url: alamat });
+    await navigator.clipboard.writeText(`${teks} ${alamat}`); tombol.textContent = 'Tersalin ✓';
+  } catch (e) { if (e.name !== 'AbortError') tombol.textContent = 'Belum bisa dibagikan'; }
+};
+const lv = await mulaiPenempatan(document.getElementById('app'), {
+  suara, muat: () => muatBahan('../'), judul: 'Kamu cocok di level berapa?', selesaiTes: (l) => catat('tes-selesai-' + l),
+  tombol: (l) => [akun ? `Lanjut di ${l}` : `Daftar gratis, mulai ${l}`, 'Bagikan hasilku', bagikan(l)],
+});
+if (lv && !akun) catat('tes-daftar');
+if (lv && akun) document.getElementById('animasi-pindah').remove();      // app/ tidak memakai animasi pindah halaman
+location.href = !lv ? '../' : akun ? '../app/?lv=' + lv : '../fitur/login.html?level=' + lv;
+</script>
+</body>
+</html>

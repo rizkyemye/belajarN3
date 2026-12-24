@@ -12,7 +12,7 @@ import { langkahWajib } from './js/progres.mjs';
 const akar = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.mp3': 'audio/mpeg', '.webmanifest': 'application/json' };
 const server = http.createServer((req, res) => {
-  const p = path.join(akar, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+  const alamat = decodeURIComponent(new URL(req.url, 'http://x').pathname), p = path.join(akar, alamat.endsWith('/') ? alamat + 'index.html' : alamat);   // folder -> index.html, seperti GitHub Pages
   if (!p.startsWith(akar) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end('tidak ada'); }
   res.writeHead(200, { 'content-type': MIME[path.extname(p)] || 'application/octet-stream' });
   fs.createReadStream(p).pipe(res);
@@ -1036,9 +1036,34 @@ for (const tanpaAuth of [false, true]) {
     cek('Coba soal: hasil 4 dari 5, ' + (akun ? 'lanjut belajar' : 'ajakan daftar'), /4 dari 5/.test(await page.textContent('.cb-hasil')) && (await page.getAttribute('#cb-daftar', 'href')) === (akun ? 'app/' : 'fitur/login.html?daftar=1'));
     if (process.env.FOTO && !akun) await page.locator('#coba').screenshot({ path: `${process.env.FOTO}/coba-3.png` });
     cek('Coba soal: rekaman diputar, tidak menyimpan apa pun, tidak melebar, tanpa galat', mp3.includes('kl-3b02bbc3-1.mp3') && (await page.evaluate(() => Object.keys(localStorage).filter((k) => k !== 'n3_username').length)) === 0 && await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth) && galat.length === 0, galat.join(' | ') + mp3);
-    await page.click('.cb-ulang'); cek('Coba soal: bisa diulang', /1\/5/.test(await page.textContent('.cb-atas')));
+    await page.click('button.cb-ulang'); cek('Coba soal: bisa diulang', /1\/5/.test(await page.textContent('.cb-atas')));
     await ctx.close();
   }
+}
+
+// --- Tes level publik (tes/): tanpa akun -> daftar dengan tingkat terpilih; bisa dibagikan
+{
+  for (const akun of [false, true]) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+    const page = await ctx.newPage(), galat = [], unduh = []; page.setDefaultTimeout(4000);
+    page.on('pageerror', (e) => galat.push(e.message)); page.on('request', (r) => { if (/aset\/v2\//.test(r.url())) unduh.push(r.url().split('/').pop()); });
+    await page.addInitScript((a) => { window.__hitung = []; window.goatcounter = { count: (x) => window.__hitung.push(x.path) }; Object.defineProperty(navigator, 'share', { value: async (x) => { window.__bagi = x; } }); if (a) localStorage.setItem('n3_username', 'tes'); }, akun);
+    await page.goto(`${URL_DASAR}/index.html`); await page.click('#cta-tes'); await page.waitForURL(/\/tes\/$/); await page.waitForSelector('#pn-mulai');
+    if (process.env.FOTO && !akun) await page.screenshot({ path: `${process.env.FOTO}/tespublik-1.png` });
+    await page.click('#pn-mulai'); await page.waitForSelector('#penempatan .soal'); let n = 0;
+    while (await page.$('#penempatan .soal')) { const b = await page.evaluate(() => Number(document.querySelector('#penempatan .soal').dataset.benar)); await page.click(n++ < 6 ? `#penempatan .opsi[data-i="${b}"]` : '#pn-tidak'); }
+    if (process.env.FOTO && !akun) await page.screenshot({ path: `${process.env.FOTO}/tespublik-2.png` });
+    await page.click('#pn-sendiri'); const s = await page.evaluate(() => ({ b: window.__bagi, h: window.__hitung, w: document.documentElement.scrollWidth <= innerWidth }));
+    cek(`Tes level publik (${akun ? 'punya akun' : 'tamu'}): hasil N4, bisa dibagikan, dihitung tanpa data pribadi`, /N4/.test(await page.textContent('#penempatan h1')) && /N4/.test(s.b.text) && /\/tes\/$/.test(s.b.url) && s.h.join() === 'tes-selesai-N4,tes-dibagikan' && s.w, JSON.stringify(s));
+    cek('Tes level publik: hanya mengunduh bahan tes yang kecil', unduh.join() === 'penempatan.json', unduh.join());
+    await Promise.all([page.waitForURL(akun ? /app\/\?lv=N4/ : /login\.html\?level=N4/), page.click('#pn-pakai')]);
+    cek('Tes level publik: lanjut dengan tingkat terpilih, tanpa galat', galat.length === 0, galat.join(' | '));
+    await ctx.close();
+  }
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' }), page = await ctx.newPage(); page.setDefaultTimeout(4000);
+  await page.goto(`${URL_DASAR}/tes/`); await page.waitForSelector('#pn-tutup'); await Promise.all([page.waitForURL((u) => !/tes/.test(u.pathname)), page.click('#pn-tutup')]);
+  cek('Tes level publik: ditutup -> halaman depan', !!(await page.$('#cta-coba')));
+  await ctx.close();
 }
 
 // --- Halaman masuk (fitur/login.html): tampilan, tautan, tanpa galat
