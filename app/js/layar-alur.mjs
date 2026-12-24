@@ -206,7 +206,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
   async function sesiUlang() {
     bukaKunciSuara();
     const tempo = salah.daftarTempo(), { bahan } = kataUlang(data, hari, tempo);
-    const harian = data.muatChoukai ? await tahan(data.muatChoukai()) : null;
+    const harian = data.muatChoukai && tempo.some((k) => k.startsWith('ck:')) ? await tahan(data.muatChoukai()) : null;   // hanya diunduh bila ada yang perlu diulang
     const paket = [...buatPaket(bahan, 20, kolam, acak, salah.sering(), opsiSoal), ...ulangDokkai({ data, tempo }, acak), ...tanpaSuara(ulangChoukai({ harian, tempo }, acak))];
     if (!paket.length) return { selesai: true };
     const h = await jalankanSoal(paket);
