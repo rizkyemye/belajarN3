@@ -5,7 +5,7 @@ import { KATA_INTI, paketPenempatan, jalannyaTes, LULUS } from './penempatan.mjs
 import { uraiKata } from './soal.mjs';
 
 const baca = (f) => JSON.parse(readFileSync(new URL('../../aset/v2/' + f, import.meta.url), 'utf8'));
-const kartu = { N5: baca('data-n5.json'), N4: baca('data-n4.json') }, bank = baca('bunpou-soal.json');
+const bank = baca('penempatan.json'), kartu = { N5: bank.N5.kartu, N4: bank.N4.kartu };          // berkas yang benar-benar dipakai
 const jalan = (jawaban) => { const t = jalannyaTes({ N5: Array(8).fill('n5'), N4: Array(8).fill('n4') }); let i = 0; while (t.kini()) t.jawab(jawaban(i++, t.kini())); return t.hasil(); };
 
 test('kata inti: semuanya ada di data, punya kanji dan kana, dan artinya berbeda', () => {

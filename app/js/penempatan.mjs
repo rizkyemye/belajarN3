@@ -48,8 +48,13 @@ const ALASAN = {
   N3: 'Dasar N5 dan N4-mu sudah kuat. Kamu siap mulai N3.',
 };
 
-/** Tampilkan tes di atas `root`. Hasil: tingkat yang diterima ('N5'|'N4'|'N3') atau null bila ditutup / memilih sendiri. `muat()` memberi { N5, N4 }. */
-export function mulaiPenempatan(root, { suara, muat }) {
+/** Bahan tes dari aset/v2/penempatan.json (dibuat tools/bangun-ringkas.mjs): kecil, supaya cepat terbuka di halaman depan. */
+export const muatBahan = (dasar) => fetch(dasar + 'aset/v2/penempatan.json').then((r) => { if (!r.ok) throw new Error('gagal'); return r.json(); })
+  .then((j) => ({ N5: paketPenempatan('N5', j.N5.kartu, j.N5), N4: paketPenempatan('N4', j.N4.kartu, j.N4) }));
+
+/** Tampilkan tes di atas `root`. Hasil: tingkat yang diterima ('N5'|'N4'|'N3') atau null bila ditutup / memilih sendiri. `muat()` memberi { N5, N4 }.
+ * `judul`, `selesaiTes(level)`, dan `tombol(level)` ([teks utama, teks kedua, aksi tombol kedua]) dipakai halaman tes publik (tes/). */
+export function mulaiPenempatan(root, { suara, muat, judul = 'Tes penempatan', selesaiTes = null, tombol = null }) {
   return new Promise((selesai) => {
     const el = document.createElement('div');
     el.className = 'alur'; el.id = 'penempatan'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Tes penempatan');
@@ -75,9 +80,11 @@ export function mulaiPenempatan(root, { suara, muat }) {
       badan.querySelector('#pn-tidak').addEventListener('click', () => jawab(false), { once: true });
     };
     const akhir = (h) => {
+      const khusus = tombol && tombol(h.level);
       bar.style.width = '100%'; suara.bunyi('langkah');
-      const [ya, tidak] = layar('party', `Kamu cocok mulai di ${h.level}`, ALASAN[h.level], [['pn-pakai', `Mulai di ${h.level}`], ['pn-sendiri', 'Pilih tingkat sendiri', 'abu']]);
-      ya.addEventListener('click', () => tutup(h.level)); tidak.addEventListener('click', () => tutup(null));
+      const [ya, tidak] = layar('party', `Kamu cocok mulai di ${h.level}`, ALASAN[h.level], [['pn-pakai', khusus ? khusus[0] : `Mulai di ${h.level}`], ['pn-sendiri', khusus ? khusus[1] : 'Pilih tingkat sendiri', 'abu']]);
+      if (selesaiTes) selesaiTes(h.level);
+      ya.addEventListener('click', () => tutup(h.level)); tidak.addEventListener('click', () => (khusus ? khusus[2](tidak) : tutup(null)));
     };
     const mulai = async () => {
       badan.innerHTML = '<p class="memuat">Menyiapkan soal…</p>';
@@ -90,7 +97,7 @@ export function mulaiPenempatan(root, { suara, muat }) {
       }
       soal(jalannyaTes(bahan));
     };
-    const [awal] = layar('cheer', 'Tes penempatan', 'Maksimal 16 soal, tanpa nilai. Kalau tidak tahu, pilih <b>Tidak tahu</b> saja supaya sarannya pas.', [['pn-mulai', 'Mulai']]);
+    const [awal] = layar('cheer', judul, 'Maksimal 16 soal, tanpa nilai. Kalau tidak tahu, pilih <b>Tidak tahu</b> saja supaya sarannya pas.', [['pn-mulai', 'Mulai']]);
     awal.addEventListener('click', () => { suara.bunyi('klik'); mulai(); });
   });
 }

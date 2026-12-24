@@ -27,7 +27,7 @@ import { uraiKata } from './soal.mjs';
 import { kataDipelajari } from './sesi.mjs';
 import { simpanKata, hapusKata, tersimpan, catatLatihan, daftarKamus, tempoKamus, kartuKamus, gabungKamus } from './kamus.mjs';
 import { renderStrategi } from './strategi.mjs';
-import { mulaiPenempatan, paketPenempatan } from './penempatan.mjs';
+import { mulaiPenempatan, muatBahan } from './penempatan.mjs';
 import { perluKenalan, adaLangkah, mulaiKenalan } from './kenalan.mjs';
 import { catatUjian, ringkasRiwayat } from './riwayat.mjs';
 import { bolehSibuk, kataSibuk, sibukHariIni, sisaSibuk, SOAL_SIBUK } from './sibuk.mjs';
@@ -422,13 +422,9 @@ async function mulaiHari(h, dari) {
   render();
 }
 
-/** Tes penempatan: hanya mengunduh data N5 dan N4 saat dibuka. Hasil: tingkat yang diterima atau null. */
+/** Tes penempatan: bahannya baru diunduh saat dibuka. Hasil: tingkat yang diterima atau null. */
 function tesPenempatan() {
-  const json = (f) => fetch('../aset/v2/' + f).then((r) => { if (!r.ok) throw new Error('gagal'); return r.json(); });
-  return mulaiPenempatan(app, { suara, muat: async () => {
-    const [n5, n4, bank] = await Promise.all([json('data-n5.json'), json('data-n4.json'), json('bunpou-soal.json')]);
-    return { N5: paketPenempatan('N5', n5, bank.N5), N4: paketPenempatan('N4', n4, bank.N4) };
-  } });
+  return mulaiPenempatan(app, { suara, muat: () => muatBahan('../') });
 }
 
 /** Akun baru (belum ada progres): perkenalan singkat, lalu Hari 1 dimulai hari ini walau akunnya sudah lama dibuat. */

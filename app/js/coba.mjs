@@ -43,9 +43,9 @@ export function pasangCoba(el, { punyaAkun = false, dasar = 'aset/suara/' } = {}
   const hasil = () => {
     const [judul, teks] = ucapanHasil(benar);
     el.innerHTML = `<div class="cb-hasil"><div aria-hidden="true">${maskot(benar >= 3 ? 'party' : 'cheer', 130)}</div><h3 tabindex="-1">${judul} ${benar} dari 5 benar</h3><p>${teks}</p>
-      <a class="tb hijau" id="cb-daftar" href="${punyaAkun ? 'app/' : 'fitur/login.html?daftar=1'}">${punyaAkun ? 'Lanjut belajar' : 'Daftar gratis'}</a><button class="cb-ulang" type="button">Ulangi 5 soal</button></div>`;
+      <a class="tb hijau" id="cb-daftar" href="${punyaAkun ? 'app/' : 'fitur/login.html?daftar=1'}">${punyaAkun ? 'Lanjut belajar' : 'Daftar gratis'}</a><a class="cb-ulang" id="cb-tes" href="tes/">Cek levelku (maksimal 16 soal)</a><button class="cb-ulang" type="button">Ulangi 5 soal</button></div>`;
     efek.bunyi('langkah'); fokus('h3');
-    el.querySelector('.cb-ulang').addEventListener('click', () => { no = 0; benar = 0; soal(); });
+    el.querySelector('button.cb-ulang').addEventListener('click', () => { no = 0; benar = 0; soal(); });
   };
   soal();
 }
