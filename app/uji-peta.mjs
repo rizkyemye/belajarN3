@@ -522,8 +522,15 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   const page = await ctx.newPage(); page.setDefaultTimeout(4000);
   await page.route('**/n3-auth.js*', (r) => r.abort());
   await page.addInitScript(() => { Object.defineProperty(navigator, 'standalone', { value: true }); localStorage.setItem('n3_level', 'N5'); localStorage.setItem('n3_username', 'tes'); localStorage.setItem('app_kenalan_v1:tes:semua', '1'); });
-  await page.goto(`${URL_DASAR}/app/index.html`);
+  let lepas; const tahan = new Promise((r) => { lepas = r; });
+  await page.route('**/data-n5.json', async (r) => { await tahan; await r.continue(); });
+  await page.goto(`${URL_DASAR}/app/index.html`, { waitUntil: 'commit' }); await page.waitForSelector('#pembuka'); await page.waitForLoadState('domcontentloaded');
+  const muat = await page.evaluate(() => { const r = (q) => document.querySelector(q).getBoundingClientRect(), w = (e) => getComputedStyle(e).backgroundColor; return { atas: r('#pembuka').top, bawah: Math.round(r('#pembuka').bottom), lebar: r('#pembuka').width, html: w(document.documentElement), body: w(document.body), teks: w(document.querySelector('#app>.memuat')), t: Math.round(r('#app>.memuat').height) }; });
+  cek('Memuat peta: layar hijau penuh sampai tepi, latar dokumen dan layar di baliknya ikut hijau', muat.atas === 0 && muat.bawah >= 852 && muat.lebar === 393 && [muat.html, muat.body, muat.teks].every((x) => x === 'rgb(88, 204, 2)') && muat.t === 852, JSON.stringify(muat));
+  lepas();
   await page.waitForSelector('.node');
+  await page.waitForFunction(() => !document.getElementById('pembuka'));
+  cek('Memuat peta: setelah selesai latar kembali putih', (await page.evaluate(() => getComputedStyle(document.body).backgroundColor)) === 'rgb(255, 255, 255)');
   const bawah = (q) => page.evaluate((s) => Math.round(document.querySelector(s).getBoundingClientRect().bottom), q);
   cek('Layar penuh: menu bawah menempel di tepi layar sebenarnya', (await bawah('.nav')) === 852, String(await bawah('.nav')));
   // iPhone hanya menggambar sampai batas dokumen: dokumen harus setinggi layar, dan tidak ada lapisan `fixed` yang keluar darinya.
@@ -1328,6 +1335,20 @@ for (const tanpaAuth of [false, true]) {
   if (process.env.FOTO) { await page.waitForTimeout(900); await page.screenshot({ path: `${process.env.FOTO}/sibuk-3.png` }); }
   cek('Tanpa galat skrip (mode sibuk)', galat.length === 0, galat.join(' | '));
   await ctx.close();
+}
+
+// --- Strategi ujian: dari tab Latihan, muat di layar sempit
+{
+  for (const [lv, width] of [['N3', 390], ['N5', 320]]) {
+    const { page, ctx, galat } = await buka(lv, { hash: '#latihan', ukuran: { width, height: 844 } });
+    await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({ mendengar: { b: 5, t: 20 }, kosakata: { b: 19, t: 20 } })), 'app_stat_v2:tes:' + lv);
+    await page.click('#lat-strategi'); await page.waitForSelector('#st-nilai');
+    cek(`Strategi ${lv}: nilai, waktu, dan bagian terlemah`, (lv === 'N3' ? /Lulus 95, incar 110/ : /Lulus 80, incar 95/).test(await page.textContent('#st-nilai')) && (lv === 'N3' ? /140 menit/ : /90 menit/).test(await page.textContent('#st-waktu')) && /mendengar/.test(await page.textContent('#st-fokus')));
+    cek(`Strategi ${lv}: tidak melebar, tab Latihan aktif, tanpa galat`, await page.evaluate(() => { const i = document.querySelector('#isi'); return i.scrollWidth <= i.clientWidth && document.documentElement.scrollWidth <= innerWidth; }) && (await page.$('.nav a.aktif[href="#latihan"]')) !== null && galat.length === 0, galat.join(' | '));
+    await page.waitForSelector('#pembuka', { state: 'detached' });
+    if (process.env.FOTO) for (const [i, k] of ['st-nilai', 'st-waktu', 'st-urutan'].entries()) { await page.locator('#' + k).scrollIntoViewIfNeeded(); await page.locator('#' + k).screenshot({ path: `${process.env.FOTO}/strategi-${lv}-${i}.png` }); }
+    await ctx.close();
+  }
 }
 
 // --- Data gagal dimuat -> pesan ramah
