@@ -1,6 +1,6 @@
 // Latihan bunpou gaya JLPT: lengkapi kalimat (＿) dan soal bintang (★ = satu dari empat potongan, biasanya yang ketiga). Murni.
 // `bank` = { lengkapi: [{d, k, p:[benar, salah, salah, salah], t}], bintang: [{d, pre, c:[4 potongan berurutan benar], post, t}] }.
-// `d` = hari soal itu terbuka (pola tata bahasanya sudah dipelajari).
+// `d` = hari soal itu terbuka (pola tata bahasanya sudah dipelajari). `pola` (opsional) = pola dari hari lain yang diuji, untuk penjelasan.
 
 import { INTERVAL } from './srs.mjs';
 
@@ -39,13 +39,13 @@ export const jumlahTersedia = (bank, hari) => (bank ? { lengkapi: terbuka(bank.l
 
 function soalLengkapi(x, acak) {
   const pilihan = kocok(x.p, acak);
-  return { tipe: 'lengkapi', label: 'Lengkapi kalimat', tanya: x.k, pilihan, benar: pilihan.indexOf(x.p[0]), kunci: kunciLengkapi(x), d: x.d, contoh: x.k.replace('＿', x.p[0]), contohArti: x.t };
+  return { tipe: 'lengkapi', label: 'Lengkapi kalimat', tanya: x.k, pilihan, benar: pilihan.indexOf(x.p[0]), kunci: kunciLengkapi(x), d: x.d, contoh: x.k.replace('＿', x.p[0]), contohArti: x.t, pola: x.pola };
 }
 
 /** `slot` = tempat ★ (0..3). Bawaannya slot ketiga; soal yang muncul lagi memakai slot lain supaya jawabannya tidak bisa dihafal. */
 function soalBintang(x, acak, slot = 2) {
   const pilihan = kocok(x.c, acak);
-  return { tipe: 'bintang', label: 'Soal bintang ★: pilih yang masuk ke ★', tanya: `${x.pre}${[0, 1, 2, 3].map((i) => (i === slot ? '★' : '＿')).join(' ')}${x.post}`, pilihan, benar: pilihan.indexOf(x.c[slot]), urutan: x.c, slot, kunci: kunciBintang(x), d: x.d, contoh: x.pre + x.c.join('') + x.post, contohArti: x.t };
+  return { tipe: 'bintang', label: 'Soal bintang ★: pilih yang masuk ke ★', tanya: `${x.pre}${[0, 1, 2, 3].map((i) => (i === slot ? '★' : '＿')).join(' ')}${x.post}`, pilihan, benar: pilihan.indexOf(x.c[slot]), urutan: x.c, slot, kunci: kunciBintang(x), d: x.d, contoh: x.pre + x.c.join('') + x.post, contohArti: x.t, pola: x.pola };
 }
 
 /** Paket latihan: `lengkapi` soal lengkapi kalimat, lalu `bintang` soal bintang, dari soal yang sudah terbuka sampai `hari`. `sejarah`: lihat pilihSoal. */
@@ -62,8 +62,9 @@ export function paketBunpou(bank, hari, { lengkapi = 5, bintang = 5, maksUlang =
 /** Penjelasan jawaban: pola hari `s.d` yang muncul di kalimat benar (atau semua pola hari itu), dengan arti dan rumusnya. `polaHari` = [{front, back}]. */
 export function jelaskanBunpou(s, polaHari, rumus) {
   if (!polaHari || !polaHari.length) return '';
+  const tepat = s.pola && polaHari.filter((p) => p.front === s.pola);   // soal menyebut polanya sendiri
   const batang = (f) => String(f).replace(/[〜～]/g, '').split(/[／/・]/).map((x) => x.trim()).filter(Boolean);
-  const cocok = polaHari.filter((p) => batang(p.front).some((b) => String(s.contoh || '').includes(b)));
+  const cocok = tepat && tepat.length ? tepat : polaHari.filter((p) => batang(p.front).some((b) => String(s.contoh || '').includes(b)));
   return (cocok.length ? cocok : polaHari).map((p) => {
     const r = rumus ? rumus(p.front) : '';
     return `Pola: ${p.front} — ${String(p.back).split('\n\n')[0]}${r ? `\nRumus: ${r}` : ''}`;
