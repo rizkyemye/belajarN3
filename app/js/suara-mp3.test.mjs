@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { urlBerkas, buatPemutar } from './suara-mp3.mjs';
+import { urlBerkas, buatPemutar, pilihPercakapan } from './suara-mp3.mjs';
 import { paketDialog } from './dengar.mjs';
 
 const dialog = [{ id: 'n5-1', baris: [{ p: 'A', t: 'a' }, { p: 'B', t: 'b' }], tanya: 'q', pilihan: ['1', '2', '3', '4'], benar: 0 }];
@@ -55,4 +55,17 @@ test('berkas suara nyata: tiap percakapan punya semua mp3-nya', () => {
   const indeks = baca('suara/indeks.json'), d = baca('v2/dengar-dialog.json');
   for (const n of indeks) assert.ok(existsSync(new URL('../../aset/suara/' + n, import.meta.url)), n);
   for (const lv of ['N5', 'N4', 'N3']) for (const s of paketDialog(d[lv], 99)) assert.equal((urlBerkas(s, indeks, '') || []).length, s.suara.length + 1, s.suaraId);
+});
+
+test('percakapan panjang: pertanyaan dibacakan sebelum dan sesudah percakapan', () => {
+  const s = paketDialog([{ ...dialog[0], id: 'hp-n5-1' }], 1)[0];
+  assert.deepEqual(urlBerkas(s, ['hp-n5-1-1.mp3', 'hp-n5-1-2.mp3', 'hp-n5-1-tanya.mp3'], '/'), ['/hp-n5-1-tanya.mp3', '/hp-n5-1-1.mp3', '/hp-n5-1-2.mp3', '/hp-n5-1-tanya.mp3']);
+});
+test('pilihPercakapan: yang panjang dipakai hanya bila semua rekamannya sudah ada', () => {
+  const lama = [{ id: 'hd-1' }, { id: 'hd-2' }], baru = [1, 2].map((n) => ({ id: 'hp-' + n, baris: [{}, {}] }));
+  const pilih = (i) => pilihPercakapan(lama, baru, i).map((d) => d.id);
+  assert.deepEqual(pilih(['hp-1-1.mp3', 'hp-1-2.mp3', 'hp-1-tanya.mp3', 'hp-2-1.mp3', 'hp-2-tanya.mp3']), ['hp-1', 'hd-2']);
+  assert.deepEqual(pilih(['hp-1-1.mp3', 'hp-1-2.mp3']), ['hd-1', 'hd-2']);
+  assert.deepEqual(pilih(null), ['hd-1', 'hd-2']);
+  assert.deepEqual(pilihPercakapan(lama, null, ['x']).map((d) => d.id), ['hd-1', 'hd-2']);
 });

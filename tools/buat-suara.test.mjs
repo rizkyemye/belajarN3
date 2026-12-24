@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { kataRekam, idKalimat } from '../app/js/dengar.mjs';
 import { uraiKata } from '../app/js/soal.mjs';
-import { susunPekerjaan, gabungBahan, kerjaKalimat } from './buat-suara.mjs';
+import { susunPekerjaan, gabungBahan, kerjaKalimat, pilihSuara } from './buat-suara.mjs';
+import { bangun, NAMA } from './bangun-choukai.mjs';
 
 const dlg = { N5: [{ id: 'n5-1', baris: [{ p: 'A', t: 'こんにちは' }, { p: 'B', t: 'はい' }], tanya: 'どうしますか。' }], N4: [{ id: 'n4-1', baris: [{ p: 'A', t: 'どうも' }], tanya: 'なに？' }] };
 
@@ -30,4 +31,30 @@ test('kerjaKalimat: data nyata, cukup untuk tiap hari, id tidak bentrok antar ka
     for (const day of new Set(kotoba.map((k) => k.day))) assert.equal(kataRekam(kotoba.filter((k) => k.day === day)).filter((k) => berkas.has(idKalimat(uraiKata(k).contoh) + '-1.mp3')).length, 4, `${lv} hari ${day}`);
     for (const k of kerja) { assert.ok(!per.has(k.berkas) || per.get(k.berkas) === k.teks, k.berkas); per.set(k.berkas, k.teks); }
   }
+});
+
+test('pilihSuara: suara menurut jenis dan nama; nama sama = suara sama; tanpa ID -> null', () => {
+  const s = { W: ['w1', 'w2', 'w3'], L: ['l1', 'l2'], A: 'a', B: 'b', Q: 'q' };
+  assert.deepEqual(['A', 'B', 'Q'].map((p) => pilihSuara(p, s)), ['a', 'b', 'q']);
+  assert.equal(pilihSuara('W:佐藤', s), pilihSuara('W:佐藤', s));
+  assert.equal(new Set(NAMA.W.map((n) => pilihSuara('W:' + n, s))).size, 3);
+  assert.equal(new Set(NAMA.L.map((n) => pilihSuara('L:' + n, s))).size, 2);
+  assert.ok(s.W.includes(pilihSuara('W:お客さん', s)));
+  assert.equal(pilihSuara('L:店員', { W: ['w1'], L: [] }), null);
+});
+
+test('percakapan panjang: sesuai sumbernya, satu per hari, 4 pilihan, kosakata hari itu, nama yang ditanyakan terdengar', () => {
+  const baca = (f) => JSON.parse(readFileSync(new URL('../aset/v2/' + f, import.meta.url), 'utf8')), j = baca('choukai-panjang.json'), { hasil, catatan } = bangun();
+  assert.deepEqual(j, hasil, 'jalankan node tools/bangun-choukai.mjs'); assert.deepEqual(catatan, []);
+  for (const lv of ['N5', 'N4', 'N3']) {
+    const kotoba = baca(`data-${lv.toLowerCase()}.json`).filter((k) => k.jenis === 'kotoba');
+    assert.deepEqual(j[lv].map((d) => d.id), Array.from({ length: Math.max(...kotoba.map((k) => k.day)) }, (_, i) => `hp-${lv.toLowerCase()}-${i + 1}`));
+    j[lv].forEach((d, i) => {
+      assert.ok(d.baris.length >= 5, d.id); assert.equal(new Set(d.pilihan).size, 4, d.id); assert.equal(new Set(d.baris.map((b) => b.p)).size, 2, d.id);
+      assert.ok(d.baris.every((b) => 'WL'.includes(b.s) && b.a && !/[{}]/.test(b.t + b.a)), d.id);
+      assert.ok(d.kata.length >= 2 && d.kata.every((k) => kotoba.some((x) => x.day === i + 1 && x.front === k)), d.id);
+    });
+  }
+  const kerja = susunPekerjaan(gabungBahan(baca('dengar-dialog.json'), baca('tanggap-cepat.json'), baca('choukai-harian.json'), j).dialog);
+  assert.equal(new Set(kerja.map((k) => k.berkas)).size, kerja.length);
 });

@@ -2,7 +2,7 @@
    Aturan: jaringan DULU (selalu ambil yang terbaru), simpanan hanya cadangan kalau offline.
    Jadi setelah situs diperbarui, tidak ada risiko tampil versi lama.
    Hanya GET satu situs; panggilan ke Supabase / CDN tidak disentuh. */
-const VERSI = 'belajarn3-v61';
+const VERSI = 'belajarn3-v62';
 const INTI = ['./', './index.html', './app/index.html', './fitur/login.html', './aset/logo.svg', './manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
