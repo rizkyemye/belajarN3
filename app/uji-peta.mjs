@@ -1208,6 +1208,20 @@ for (const tanpaAuth of [false, true]) {
   cek('Kuis N3: penjelasan arti pilihan dan kata yang seharusnya', / = /.test(alasan[0]) && /seharusnya/.test(alasan[1]), alasan.join(' || '));
   const salah = await page.evaluate(() => JSON.parse(localStorage.getItem('app_salah_v2:tes:N3') || '[]'));
   cek('Kuis N3: kata yang salah masuk jadwal ulang', salah.length === 2, JSON.stringify(salah));
+  await page.click('#lanjut-hasil'); await page.waitForSelector('#ke-peta, #lanjut-hasil');
+  if (!(await page.$('#ke-peta'))) await page.click('#lanjut-hasil');
+  await page.click('#ke-peta'); await page.waitForSelector('.node');
+  await page.evaluate(() => { location.hash = '#profil'; }); await page.waitForSelector('#rekap .rk-hari');
+  const rk = async () => (await page.textContent('#rekap')).replace(/\s+/g, ' ');
+  const r0 = await rk();
+  cek('Rekap: minggu ini terisi dari kuis (1 hari belajar, 1 hari beres, 10 soal, 80%, 2 kata salah)', (await page.$$('.rk-hari .ya')).length === 1 && /1hari beres/.test(r0) && /10soal/.test(r0) && /80%/.test(r0) && (await page.$$('.rk-kata li')).length === 2, r0);
+  cek('Rekap: bagian terlemah dan sarannya', /Paling lemah: Kosakata/.test(r0) && (await page.$('.rk-saran a')) !== null, r0);
+  cek('Rekap: tidak membuat halaman melebar', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  if (process.env.FOTO) await page.locator('#rekap').screenshot({ path: `${process.env.FOTO}/rekap.png` });
+  await page.click('#rk-lalu');
+  cek('Rekap: tombol minggu sebelumnya', /Rekap minggu lalu/.test(await rk()) && /Tidak ada catatan/.test(await rk()));
+  await page.click('#rk-maju'); await page.click('#rk-latih'); await page.waitForSelector('.soal');
+  cek('Rekap: Latih kata ini membuka latihan', /1\/4/.test(await page.textContent('.soal .kecil')), await page.textContent('.soal .kecil'));
   cek('Tanpa galat skrip (kuis N3)', galat.length === 0, galat.join(' | '));
   await ctx.close();
 }

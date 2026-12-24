@@ -3,6 +3,7 @@
 
 import { gabungStat } from './statistik.mjs';
 import { rapikanUjian } from './riwayat.mjs';
+import { gabungRekap } from './rekap.mjs';
 const gabungDaftar = (a, b) => [...new Set([...(a || []), ...(b || [])])];
 
 const gabungUjian = (a, b) => {
@@ -46,6 +47,8 @@ export function gabung(lokal, jauh) {
   if (kanjiTulis.length) hasil.kanjiTulis = kanjiTulis;
   const stat = gabungStat(lokal.stat, jauh.stat);      // akurasi per kemampuan; hanya ada bila terisi
   if (Object.keys(stat).length) hasil.stat = stat;
+  const rekap = gabungRekap(lokal.rekap, jauh.rekap);  // rekap mingguan; hanya ada bila terisi
+  if (Object.keys(rekap).length) hasil.rekap = rekap;
   const libur = Math.max(Number.isInteger(lokal.libur) ? lokal.libur : 0, Number.isInteger(jauh.libur) ? jauh.libur : 0);   // hari yang digeser (istirahat); angka terbesar menang
   if (libur > 0) hasil.libur = libur;
   const beda = (a, b) => JSON.stringify(norm(a)) !== JSON.stringify(norm(b));
@@ -62,6 +65,7 @@ const norm = (s) => ({
   srs: gabungSrs(s.srs, {}),
   kanjiTulis: [...new Set(s.kanjiTulis || [])].sort((x, y) => x - y),
   stat: gabungStat(s.stat, {}),
+  rekap: gabungRekap(s.rekap, {}),
   libur: Number.isInteger(s.libur) && s.libur > 0 ? s.libur : 0,
 });
 
@@ -78,6 +82,7 @@ export function keBaris(s) {
   if ((s.kanjiTulis || []).length) baris.push({ kunci: 'kanji', nilai: s.kanjiTulis });
   if (Number.isInteger(s.libur) && s.libur > 0) baris.push({ kunci: 'libur', nilai: s.libur });
   if (Object.keys(gabungStat(s.stat, {})).length) baris.push({ kunci: 'stat', nilai: gabungStat(s.stat, {}) });
+  if (Object.keys(gabungRekap(s.rekap, {})).length) baris.push({ kunci: 'rekap', nilai: gabungRekap(s.rekap, {}) });
   return baris;
 }
 
@@ -91,6 +96,7 @@ export function dariBaris(baris) {
     else if (kunci === 'kanji' && Array.isArray(nilai)) s.kanjiTulis = nilai;
     else if (kunci === 'libur' && Number.isInteger(nilai)) s.libur = nilai;
     else if (kunci === 'stat' && nilai && typeof nilai === 'object' && !Array.isArray(nilai)) s.stat = nilai;
+    else if (kunci === 'rekap' && nilai && typeof nilai === 'object' && !Array.isArray(nilai)) s.rekap = nilai;
     else if (kunci === 'srs' && nilai && typeof nilai === 'object' && !Array.isArray(nilai)) s.srs = nilai;
     else if (/^hari:\d+$/.test(kunci) && Array.isArray(nilai)) s.hari[kunci.slice(5)] = nilai;
     else if (/^kana:\d+$/.test(kunci) && Array.isArray(nilai)) (s.kana ||= {})[kunci.slice(5)] = nilai;
