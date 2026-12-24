@@ -97,7 +97,7 @@ Keduanya juga jalan otomatis di GitHub Actions untuk tiap PR dan tiap perubahan 
 
 ## 📱 Widget iPhone (Scriptable)
 
-- `widget/belajarn3.js`: lima gaya yang berganti tiap jam (peta, kartu kosakata, tiket kereta, pohon sakura, kartu cap), langitnya mengikuti jam. **Parameter**: level dan/atau gaya, misalnya `N3 tiket`; kosong = N3, campur. Ada juga untuk layar kunci. Login lewat menu "Atur akun" (sandi di Keychain), pembaruan lewat menu "Perbarui skrip".
+- `widget/belajarn3.js`: bawaannya tiket kereta menuju hari ujian; gaya lain: peta, kartu kosakata, pohon sakura, kartu cap, atau campur (berganti tiap jam). **Parameter**: level dan/atau gaya, misalnya `N4 pohon`; kosong = N3, tiket. Ada juga untuk layar kunci. Login lewat menu "Atur akun" (sandi di Keychain), pembaruan lewat menu "Perbarui skrip".
 - `widget/kosakata.js`: kata acak dari daftar v2. Parameter: `N4`, `N5 1-10`, dst.
 - Uji di komputer: `node --test tools/widget.test.mjs` memakai Scriptable tiruan (`tools/scriptable-tiruan.mjs`), dan `node tools/uji-widget.mjs <folder>` membuat gambar pratinjau semua gaya.
 

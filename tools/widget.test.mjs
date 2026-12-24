@@ -85,7 +85,7 @@ const teksGambar = (w) => w.backgroundImage.op.filter((o) => o[0] === 'drawTextI
 const { bacaParameter, pilihGaya, runtunDari, waktuHari, kawasan, kataSekarang } = new Function(`${['bacaParameter', 'pilihGaya', 'runtunDari', 'waktuHari', 'kataSekarang'].map(ambil).join('')}${/function kawasan.*\n/.exec(src)[0]}return { bacaParameter, pilihGaya, runtunDari, waktuHari, kawasan, kataSekarang };`.replace(ambil('waktuHari'), /function waktuHari.*\n/.exec(src)[0]))();
 
 test('parameter: level dan gaya bebas urutan, yang tidak dikenal diabaikan', () => {
-  const b = (s) => Object.values(bacaParameter(s, GAYA)).join(); assert.deepEqual(['', 'N5 tiket', 'pohon n4', 'xx', null, 'Cap,N3'].map(b), ['N3,campur', 'N5,tiket', 'N4,pohon', 'N3,campur', 'N3,campur', 'N3,cap']);
+  const b = (s) => Object.values(bacaParameter(s, GAYA)).join(); assert.deepEqual(['', 'N5', 'pohon n4', 'xx', null, 'Cap,N3', 'campur N4'].map(b), ['N3,tiket', 'N5,tiket', 'N4,pohon', 'N3,tiket', 'N3,tiket', 'N3,cap', 'N4,campur']);
 });
 test('campur: lima jam berturut-turut = lima gaya; gaya terkunci tidak berubah', () => {
   assert.equal(new Set([8, 9, 10, 11, 12].map((h) => pilihGaya('campur', jam(h), GAYA))).size, 5); assert.equal(pilihGaya('cap', jam(3), GAYA), 'cap');
