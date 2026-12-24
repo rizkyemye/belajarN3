@@ -6,7 +6,7 @@ Progres semua pengguna disimpan di Supabase. Skrip ini menyalinnya ke satu berka
 
 ## Yang perlu dijaga
 
-- **Secret key** (`sb_secret_...`) bisa membaca dan mengubah semua data. Jangan dikirim di chat, jangan ditulis di berkas, jangan di-commit.
+- **Secret key** (`sb_secret_...`) bisa membaca dan mengubah semua data. Jangan dikirim di chat, jangan ditulis di berkas, jangan di-commit. Kalau terlanjur terlihat orang atau ikut di screenshot, langsung buat yang baru di Supabase dan hapus yang lama; situsnya tidak memakai key ini.
 - **Berkas cadangan** berisi data pengguna. Skrip menyimpannya di folder `CadanganBelajarN3` di folder pengguna Windows, di luar repo. Jangan dibagikan.
 
 ## Menyimpan cadangan (PowerShell)
@@ -18,11 +18,12 @@ Progres semua pengguna disimpan di Supabase. Skrip ini menyalinnya ke satu berka
 cd "E:\github saya\belajarN3"
 git switch main
 git pull
-$env:SUPABASE_SECRET_KEY = Read-Host "Tempel secret key"
 node tools/cadangan.mjs simpan
 ```
 
-Bila berhasil, muncul `Tersimpan: ...` dan jumlah baris tiap tabel. Pastikan `profiles` dan `progres_v2` tidak nol. Tutup jendela PowerShell setelah selesai supaya kuncinya hilang.
+3. Skrip meminta secret key. Tempel (klik kanan), lalu Enter. **Layarnya memang tidak menampilkan apa pun**, supaya key tidak ikut terfoto.
+
+Bila berhasil, muncul `Tersimpan: ...` dan jumlah baris tiap tabel. Pastikan `profiles` dan `progres_v2` tidak nol.
 
 Melihat cadangan terakhir (tidak butuh kunci): `node tools/cadangan.mjs lihat`
 

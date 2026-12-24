@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { buatKlien, ambilCadangan, rencanaPulih, TABEL } from './cadangan.mjs';
+import { EventEmitter } from 'node:events';
+import { buatKlien, ambilCadangan, rencanaPulih, periksaKunci, tanyaRahasia, TABEL } from './cadangan.mjs';
 
 // Server REST tiruan: membaca per halaman, menulis dengan ignore/merge, menolak kunci salah.
 async function server(isi) {
@@ -43,4 +44,17 @@ test('pulihkan: akun yang sudah dihapus dilewati, dan bisa dipindah ke akun baru
   assert.deepEqual(rencanaPulih(c, kini), { tabel: {}, tanpaAkun: ['budi'] });
   assert.deepEqual(rencanaPulih(c, kini, { dari: 'budi', ke: 'budi2' }).tabel, { progres_v2: [baris('z', 'mulai', '2026-12-01')] });
   assert.throws(() => rencanaPulih(c, kini, { dari: 'budi' }), /bersama/); assert.throws(() => rencanaPulih(c, kini, { user: 'x' }), /tidak ada/); assert.throws(() => rencanaPulih({ a: 1 }, kini), /bukan cadangan/);
+});
+
+test('secret key: jenis yang salah ditolak tanpa menampilkan isinya', () => {
+  assert.equal(periksaKunci('sb_secret_' + 'x'.repeat(30)), null); assert.equal(periksaKunci('eyJ' + 'x'.repeat(40)), null);
+  for (const k of ['', 'simpan', 'sb_publishable_abc', 'sb_secret_ x']) { const p = periksaKunci(k); assert.ok(p); if (k) assert.ok(!p.includes(k)); }
+});
+test('tanyaRahasia: yang ditempel tidak pernah tampil; Ctrl+C membatalkan; bukan terminal ditolak', async () => {
+  const masuk = () => Object.assign(new EventEmitter(), { isTTY: true, mentah: [], setRawMode(x) { this.mentah.push(x); }, setEncoding() {}, resume() {}, pause() {} });
+  let layar = ''; const keluar = { write: (t) => { layar += t; } }, a = masuk(), p = tanyaRahasia('Key: ', a, keluar);
+  a.emit('data', '\x1b[200~sb_secret_RAHASIAx\x1b[201~'); a.emit('data', '\x7f'); a.emit('data', '\r\n');
+  assert.equal(await p, 'sb_secret_RAHASIA'); assert.equal(layar, 'Key: \n'); assert.deepEqual(a.mentah, [true, false]);
+  const b = masuk(), q = tanyaRahasia('', b, keluar); b.emit('data', '\x03'); await assert.rejects(q, /Dibatalkan/);
+  await assert.rejects(tanyaRahasia('', { isTTY: false }, keluar), /PowerShell/);
 });
