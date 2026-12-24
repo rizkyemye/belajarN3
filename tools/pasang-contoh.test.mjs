@@ -12,7 +12,7 @@ test('contoh ulang: terpasang di data, katanya ditandai sendiri dengan bacaan ya
     const k = data[x.level].get(x.kata), u = uraiKata(k);
     assert.deepEqual([u.contoh, u.contohArti, u.arti, k.furi], [x.contoh, x.terjemah, x.arti, x.furi], x.kata);
     const baca1 = new RegExp(`(?<![\\u3400-\\u9fff])${x.kata}\\[([^\\]]+)\\]`).exec(x.tanda); assert.ok(baca1, `${x.kata}: harus berdiri sendiri di contohnya`);
-    if (x.kata !== '軒') assert.equal(baca1[1], u.kana, x.kata);          // 三軒 = さんげん
+    if (!['軒', '或'].includes(x.kata)) assert.equal(baca1[1], u.kana, x.kata);          // 三軒 = さんげん, 或る = あ.る
     assert.ok(!/[\u3400-\u9fff]/.test(x.bacaan), x.contoh);
   }
 });
