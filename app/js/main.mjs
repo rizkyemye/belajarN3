@@ -408,9 +408,10 @@ async function mulaiApp() {
   // Bank soal bunpou (bintang + lengkapi): tambahan, jadi gagal memuat tidak menghalangi peta.
   // Diambil bersamaan supaya layar pembuka cepat selesai. Tanpa pengecoh, soal tetap jalan, hanya tanpa penjelasan pengecoh.
   const ambil = (f, awal, pilih) => fetch('../aset/v2/' + f).then((r) => (r.ok ? r.json() : null)).then((j) => (j && pilih(j)) || awal).catch(() => awal);
-  [data.bunpouSoal, data.bunpouPengecoh, data.bacaanPanjang, data.tanggapCepat] = await Promise.all([
+  [data.bunpouSoal, data.bunpouPengecoh, data.bacaanPanjang, data.tanggapCepat, data.kosakataSoal] = await Promise.all([
     ambil('bunpou-soal.json', null, (j) => j[level]), ambil('bunpou-pengecoh.json', null, (j) => j),
-    ambil('bacaan-panjang.json', [], (j) => j[level]), ambil('tanggap-cepat.json', [], (j) => j[level])]);
+    ambil('bacaan-panjang.json', [], (j) => j[level]), ambil('tanggap-cepat.json', [], (j) => j[level]),
+    ambil('kosakata-soal.json', null, (j) => j[level])]);
   migrasiWajib();
   render();
   sinkronAkun();

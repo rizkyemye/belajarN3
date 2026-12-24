@@ -73,6 +73,7 @@ export function jelaskanBunpou(s, polaHari, rumus) {
 
 /** Kenapa pilihan ke-`pilih` salah. Lengkapi: fungsi, rumus, dan contoh pengecohnya (`kamus['salah>benar']` menang atas `kamus.salah`). Bintang: urutan benar dan slot potongan itu. '' bila benar, kosong, atau tak ada datanya. */
 export function jelaskanSalah(s, pilih, kamus) {
+  if (s.alasan) return s.alasan;   // soal kosakata membawa penjelasannya sendiri, ditampilkan juga saat benar
   if (pilih === null || pilih === undefined || pilih === s.benar) return '';
   const p = s.pilihan[pilih], benar = s.pilihan[s.benar];
   if (s.tipe === 'bintang' && s.urutan) {

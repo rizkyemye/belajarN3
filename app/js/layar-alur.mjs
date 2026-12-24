@@ -13,6 +13,7 @@ import { wajibHari } from './layar-peta.mjs';
 import { pintuMasuk } from './progres.mjs';
 import { ucapSoal, ucapKata, ucapKalimat, hentikanSuara, bukaKunciSuara } from './suara-mp3.mjs';
 import { pecahKalimat } from './dengar.mjs';
+import { soalKosakata } from './kosakata-soal.mjs';
 import { ungkap, ungkapBerikutnya, WARNA } from './ungkap.mjs';
 import { petaFurigana, htmlFurigana, htmlNaskah } from './furigana.mjs';
 
@@ -139,7 +140,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
       const um = badan.querySelector('#umpan'), kenapa = jelaskanSalah(s, pilih, data.bunpouPengecoh);
       um.hidden = false;
       um.className = 'umpan ' + (betul ? 'ok' : 'gagal');
-      um.innerHTML = `<div class="umpan-isi">${ollie(betul ? 'cheer' : 'oops', 56)}<div><b>${betul ? 'Benar!' : 'Jawaban: ' + jp(s.pilihan[s.benar])}</b>${s.contoh ? `${s.naskah ? htmlNaskah(s.naskah, furi) : `<small>${s.tipe !== 'dokkai' && !s.suara ? tombolUcap(s.contoh) : ''}${jp(s.contoh)}${s.contohArti ? '<br>' + esc(s.contohArti) : ''}</small>`}${kenapa ? `<small class="jelas kenapa">${esc(kenapa).replace(/\n/g, '<br>')}</small>` : ''}${s.kataHari ? `<small class="jelas kata-hari">Kata hari ini: ${esc(s.kataHari)}</small>` : ''}${jelas(s) ? `<small class="jelas">${esc(jelas(s)).replace(/\n/g, '<br>')}</small>` : ''}` : ''}<div class="lapor"></div></div></div>
+      um.innerHTML = `<div class="umpan-isi">${ollie(betul ? 'cheer' : 'oops', 56)}<div><b>${betul ? 'Benar!' : 'Jawaban: ' + jp(s.pilihan[s.benar])}</b>${s.contoh ? `${s.naskah ? htmlNaskah(s.naskah, furi) : `<small>${s.tipe !== 'dokkai' && !s.suara && !s.tanpaUcap ? tombolUcap(s.contoh) : ''}${jp(s.contoh)}${s.contohArti ? '<br>' + esc(s.contohArti) : ''}</small>`}${kenapa ? `<small class="jelas kenapa">${esc(kenapa).replace(/\n/g, '<br>')}</small>` : ''}${s.kataHari ? `<small class="jelas kata-hari">Kata hari ini: ${esc(s.kataHari)}</small>` : ''}${jelas(s) ? `<small class="jelas">${esc(jelas(s)).replace(/\n/g, '<br>')}</small>` : ''}` : ''}<div class="lapor"></div></div></div>
         <button class="tombol" id="lanjut-soal" type="button">Lanjut</button>`;
       if (data.lapor) pasangLapor(um.querySelector('.lapor'), (alasan) => data.lapor(buatLaporan({ level: data.level, hari: s.hari ?? hari, soal: s, pilih, alasan })));
       await klik('#lanjut-soal');
@@ -150,7 +151,8 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
   }
 
   async function sesiKuis() {
-    const paket = buatPaket(kataHari, 10, kolam, acak, salah.sering(), opsiSoal);
+    const jlpt = soalKosakata(data.kosakataSoal, hari, acak);
+    const paket = [...buatPaket(kataHari, 10 - jlpt.length, kolam, acak, salah.sering(), opsiSoal), ...jlpt];
     if (!paket.length) return { selesai: true };
     const h = await jalankanSoal(paket);
     badan.innerHTML = `<div class="hasil">${ollie(h.benar / h.total >= 0.7 ? 'party' : 'happy', 120)}<h1>Kuis selesai</h1><p class="skor">${h.benar} dari ${h.total} benar</p></div>

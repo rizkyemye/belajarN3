@@ -1,5 +1,6 @@
 // Simulasi hari ujian: tiga bagian berwaktu (kosakata, tata bahasa, bacaan) dari materi yang sudah terbuka, dengan penilaian ala JLPT.
 import { soalDokkai, kunciChoukai } from './paham-ulang.mjs';
+import { kosakataUjian } from './kosakata-soal.mjs';
 import { jenisUjian } from './choukai-jenis.mjs';
 import { buatPaket } from './soal.mjs';
 import { paketDengar, paketDialog } from './dengar.mjs';
@@ -81,7 +82,8 @@ export function susunUjian(data, level, hariBuka, acak = Math.random, { dengar =
   const hari = Array.from({ length: Math.max(0, hariBuka) }, (_, i) => i + 1);
   const kotoba = hari.flatMap((n) => data.hari(n).kotoba);
   const bunpou = hari.flatMap((n) => data.hari(n).bunpou);
-  const goi = buatPaket(kotoba, t.goi, data.semua, acak);
+  const jlpt = kosakataUjian(data.kosakataSoal, hariBuka, 5, acak);   // N3: 5 kata mirip + 5 pemakaian kata, seperti JLPT
+  const goi = [...buatPaket(kotoba, t.goi - jlpt.length, data.semua, acak), ...jlpt];
   const bank = paketBunpou(bunpouSoal, hariBuka, { lengkapi: Math.ceil(t.bunpou / 4), bintang: Math.ceil(t.bunpou / 4) }, acak).slice(0, Math.floor(t.bunpou / 2));   // gaya JLPT asli: lengkapi + bintang
   const bp = [...bank, ...kocok(bunpou, acak).map((b, i) => (i % 2 ? soalBunpou(b, bunpou, acak) : soalIsian(b, bunpou, acak) || soalBunpou(b, bunpou, acak))).filter(Boolean)].slice(0, t.bunpou);
   const stok = panjang || [];   // satu bacaan panjang menggantikan satu bacaan biasa; `ke` = nomor ujian (0..), supaya bergiliran dan tidak berulang

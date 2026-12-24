@@ -1189,6 +1189,29 @@ for (const tanpaAuth of [false, true]) {
   }
 }
 
+// --- Kuis harian N3: dua soal terakhir gaya JLPT (kata mirip dan pemakaian kata) dengan penjelasan
+{
+  const { page, ctx, galat } = await buka('N3', { mulaiHariLalu: 0, progres: { 1: ['sesi1', 'sesi2', 'sesi3', 'bunpou', 'bunpou-soal', 'dokkai', 'choukai'] } });
+  await page.waitForSelector('.node');
+  await ketukNode(page, 1); await page.click('#mulai-hari'); await page.click('#mulai'); await page.waitForSelector('.soal');
+  const tipe = [], alasan = [];
+  while (await page.$('.soal')) {
+    const { t, b } = await page.evaluate(() => ({ t: document.querySelector('.soal').dataset.tipe, b: Number(document.querySelector('.soal').dataset.benar) }));
+    tipe.push(t);
+    const jlpt = t === 'mirip' || t === 'pakai';
+    if (jlpt && process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/kosakata-${t}.png` });
+    await page.click(`.opsi[data-i="${jlpt ? (b + 1) % 4 : b}"]`);
+    if (jlpt) { alasan.push(await page.textContent('.umpan .kenapa')); if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/kosakata-${t}-umpan.png` }); }
+    await page.click('#lanjut-soal');
+  }
+  cek('Kuis N3: tetap 10 soal, diakhiri kata mirip dan pemakaian kata', tipe.length === 10 && tipe.slice(8).join() === 'mirip,pakai', tipe.join());
+  cek('Kuis N3: penjelasan arti pilihan dan kata yang seharusnya', / = /.test(alasan[0]) && /seharusnya/.test(alasan[1]), alasan.join(' || '));
+  const salah = await page.evaluate(() => JSON.parse(localStorage.getItem('app_salah_v2:tes:N3') || '[]'));
+  cek('Kuis N3: kata yang salah masuk jadwal ulang', salah.length === 2, JSON.stringify(salah));
+  cek('Tanpa galat skrip (kuis N3)', galat.length === 0, galat.join(' | '));
+  await ctx.close();
+}
+
 // --- Data gagal dimuat -> pesan ramah
 {
   const { page, ctx } = await buka('N3', { gagalData: true });
