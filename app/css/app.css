@@ -356,3 +356,4 @@ ruby rt{font-size:.5em;font-weight:700;letter-spacing:0;color:#6b7785;user-selec
 .ucap:active{transform:translateY(2px)}
 .baris-tombol{display:flex;gap:8px}.baris-tombol .tombol{flex:1;height:44px;min-width:0;padding:0 8px;font-size:13px}
 .opsi.angka{text-align:center;font-size:22px;font-weight:900}
+.soal[data-tipe=pakai] .opsi{font-size:15px;line-height:1.5}
