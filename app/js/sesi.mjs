@@ -60,6 +60,8 @@ export function bukaSalah(simpan, srs) {
     },
     tambah(kunci) { const a = muat(); if (!a.includes(kunci)) simpan.tulis(JSON.stringify([...a, kunci])); if (srs) simpanSrs(catatSalah(muatSrs(), kunci, srs.hariIni())); },
     hapus,
+    /** Untuk memilih soal: semua yang pernah dijawab (srs) dan yang pernah salah serta sudah jatuh tempo (salah). */
+    sejarah: () => { const st = muatSrs(); return { srs: st, salah: srs ? jatuhTempo(st, muat(), srs.hariIni()) : muat() }; },
     /** Dijawab benar: dengan srs naik kotak dan baru keluar dari daftar setelah lulus; tanpa srs langsung dihapus. */
     benar(kunci) {
       if (!srs) return hapus(kunci);

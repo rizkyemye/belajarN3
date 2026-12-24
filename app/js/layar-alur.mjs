@@ -234,11 +234,11 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
       if (ok) return { selesai: true };
     }
   }
-  const sesiTes = () => sesiGerbang(() => paketTesKemarin({ data, hari, kolam, acak, sering: salah.sering(), tempo: salah.daftarTempo(), opsiSoal }), 'Sesi hari ini sudah terbuka.');
+  const sesiTes = () => sesiGerbang(() => paketTesKemarin({ data, hari, kolam, acak, sering: salah.sering(), sejarah: salah.sejarah ? salah.sejarah() : null, opsiSoal }), 'Sesi hari ini sudah terbuka.');
 
   // --- soal bunpou ★: langkah wajib dengan gerbang nilai yang sama (tidak bisa dilewati)
   const EKSTRA = {
-    'bunpou-soal': () => paketBunpou(data.bunpouSoal, hari, {}, acak, salah.daftarTempo()),
+    'bunpou-soal': () => paketBunpou(data.bunpouSoal, hari, { sisihkan: true }, acak, salah.sejarah ? salah.sejarah() : null),
   };
   async function sesiEkstra(id) {
     const r = await sesiGerbang(EKSTRA[id], 'Langkah berikutnya sudah terbuka.');
