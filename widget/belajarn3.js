@@ -4,10 +4,10 @@
 /* ============================================================================
    BelajarN3 — widget Scriptable untuk layar utama / layar kunci iPhone
 
-   Lima gaya, berganti sendiri tiap jam:
+   Bawaannya tiket kereta. Ada lima gaya (pilih lewat Parameter):
      peta   jalur hari dengan Ollie; pemandangannya naik dari bukit, gunung, sampai luar angkasa
      kartu  satu kosakata hari ini: kanji besar, bacaan, arti
-     tiket  tiket kereta menuju hari ujian
+     tiket  tiket kereta menuju hari ujian (bawaan)
      pohon  pohon sakura: tiap hari yang beres = satu bunga mekar
      cap    kartu cap: tiap hari yang beres dapat cap merah
    Langitnya mengikuti jam: pagi, siang, sore, malam. Ketuk widget = buka Peta.
@@ -21,8 +21,8 @@
    4. Layar utama → tahan → + → Scriptable → pilih ukuran → Edit Widget → Script: BelajarN3.
 
    PARAMETER (Edit Widget → Parameter; boleh kosong, urutan bebas)
-      level : N3 (bawaan), N4, N5            gaya : peta, kartu, tiket, pohon, cap, campur (bawaan)
-      contoh: "N3 tiket"   "N5"   "pohon"
+      level : N3 (bawaan), N4, N5            gaya : tiket (bawaan), peta, kartu, pohon, cap, campur (berganti tiap jam)
+      contoh: "N5"   "pohon"   "N4 campur"
    Bisa pasang beberapa widget dengan gaya berbeda, atau ditumpuk.
 
    MEMPERBARUI: jalankan di Scriptable → menu → "Perbarui skrip".
@@ -40,8 +40,8 @@ const JUMLAH_HARI = { N3: 80, N4: 33, N5: 34 };   // cadangan bila ringkasan bel
 /** "N5 tiket" -> { level: "N5", gaya: "tiket" }; yang tidak dikenal diabaikan. */
 function bacaParameter(isi, gayaAda) {
   const kata = String(isi || "").toLowerCase().split(/[^a-z0-9]+/);
-  const lv = kata.filter((k) => /^n[345]$/.test(k))[0], gaya = kata.filter((k) => gayaAda.indexOf(k) >= 0)[0];
-  return { level: lv ? lv.toUpperCase() : "N3", gaya: gaya || "campur" };
+  const lv = kata.filter((k) => /^n[345]$/.test(k))[0], gaya = kata.filter((k) => k === "campur" || gayaAda.indexOf(k) >= 0)[0];
+  return { level: lv ? lv.toUpperCase() : "N3", gaya: gaya || "tiket" };
 }
 /** Gaya "campur" berganti tiap jam. */
 function pilihGaya(gaya, kini, gayaAda) {
