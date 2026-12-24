@@ -41,3 +41,8 @@ test('bedaKalimat: tandai huruf yang berbeda di jawaban dan di contoh (LCS), kal
   assert.ok(bedaKalimat('私は学生です。', '私は学生です。').jawab.every((s) => !s.x));
   assert.deepEqual(bedaKalimat('', 'あい').contoh.filter((s) => s.x).map((s) => s.t), ['あい']);
 });
+
+test('paketKalimat: kalimat yang ada di soal lengkapi dan bintang hanya muncul sekali', () => {
+  const bank = { lengkapi: [{ d: 1, k: '駅＿行く。', p: ['まで', 'を', 'が', 'は'], t: 'x' }], bintang: [{ d: 1, pre: '駅', c: ['ま', 'で', '行', 'く'], post: '。', t: 'x' }] };
+  assert.equal(paketKalimat(bank, 1, 8).length, 1);
+});

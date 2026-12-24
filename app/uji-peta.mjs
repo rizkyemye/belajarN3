@@ -1137,6 +1137,49 @@ for (const tanpaAuth of [false, true]) {
   await ctx.close();
 }
 
+// --- Suara di mana-mana: kata saat kartu dibalik, tombol contoh kalimat, dan Dengarkan di dokkai
+{
+  const { idKata, idKalimat, bacaanKata, pecahKalimat } = await import('./js/dengar.mjs');
+  const { uraiKata } = await import('./js/soal.mjs');
+  const baca = (f) => JSON.parse(fs.readFileSync(new URL('../aset/v2/' + f, import.meta.url), 'utf8'));
+  const hari1 = baca('data-n5.json').filter((k) => k.day === 1).map(uraiKata), bacaan = pecahKalimat(baca('dokkai-n5.json')[0].teks);
+  const semua = [...hari1.flatMap((u) => [idKata(bacaanKata(u.kana || u.front)), idKalimat(u.contoh)]), ...bacaan.map(idKalimat)].map((x) => `${x}-1.mp3`);
+  const siapkan = async (o) => {
+    const h = await buka('N5', { mulaiHariLalu: 0, ...o }), mp3 = [];
+    h.page.on('request', (r) => { if (r.url().endsWith('.mp3')) mp3.push(r.url().split('/').pop()); });
+    await h.ctx.route('**/aset/suara/indeks.json', (rt) => rt.fulfill({ json: semua }));
+    await h.ctx.route(/\/aset\/suara\/k[tl]-.*\.mp3$/, (rt) => rt.fulfill({ contentType: 'audio/wav', body: WAV_HENING }));
+    await h.page.waitForSelector('.node');
+    await ketukNode(h.page, 1); await h.page.click('#mulai-hari'); await h.page.click('#mulai');
+    const tunggu = async (n) => { for (let i = 0; i < 40 && mp3.length < n; i++) await h.page.waitForTimeout(50); };
+    return { ...h, mp3, tunggu };
+  };
+  {
+    const { page, ctx, galat, mp3, tunggu } = await siapkan({});
+    await page.click('#balik'); await tunggu(1);
+    const kata = await page.evaluate(() => document.querySelector('.kartu-kata .besar').textContent), u = hari1.find((x) => [x.kanji, x.kana, x.front].includes(kata));
+    cek('Suara kartu: katanya berbunyi saat dibalik', mp3[0] === `${idKata(bacaanKata(u.kana || u.front))}-1.mp3`, `${kata} ${mp3}`);
+    await page.click('.kartu-kata .ucap'); await tunggu(2);
+    cek('Suara kartu: tombol memutar contoh kalimatnya', mp3[1] === `${idKalimat(u.contoh)}-1.mp3`, String(mp3));
+    if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/suara-kartu.png` });
+    await page.evaluate(() => localStorage.setItem('app_suara:tes:N5', '0'));
+    const n = mp3.length; await page.click('#ingat'); await page.click('#balik'); await page.waitForTimeout(400);
+    cek('Suara kartu: "Suara nyala" dimatikan -> kata tidak berbunyi sendiri', mp3.length === n && (await page.$('#ingat:not([disabled])')) !== null, String(mp3));
+    cek('Tanpa galat skrip (suara kartu)', galat.length === 0, galat.join(' | '));
+    await ctx.close();
+  }
+  {
+    const { page, ctx, galat, mp3, tunggu } = await siapkan({ progres: { 1: ['sesi1', 'sesi2', 'sesi3', 'bunpou', 'bunpou-soal'] } });
+    await page.click('#dengar-bacaan'); await tunggu(bacaan.length);
+    cek('Dokkai: Dengarkan memutar semua kalimat berurutan', mp3.join() === bacaan.map((t) => `${idKalimat(t)}-1.mp3`).join(), String(mp3));
+    await page.waitForFunction(() => /Dengarkan/.test(document.querySelector('#dengar-bacaan').textContent), null, { timeout: 3000 }).catch(() => {});
+    cek('Dokkai: tombolnya kembali setelah selesai', /Dengarkan/.test(await page.textContent('#dengar-bacaan')));
+    if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/suara-dokkai.png` });
+    cek('Tanpa galat skrip (suara dokkai)', galat.length === 0, galat.join(' | '));
+    await ctx.close();
+  }
+}
+
 // --- Data gagal dimuat -> pesan ramah
 {
   const { page, ctx } = await buka('N3', { gagalData: true });

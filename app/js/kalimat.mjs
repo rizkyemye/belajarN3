@@ -9,7 +9,8 @@ export function paketKalimat(bank, hari, jumlah, acak = Math.random, sering = []
     ...(bank.lengkapi || []).filter((x) => x.d <= hari).map((x) => ({ kalimat: x.k.replace('＿', x.p[0]), arti: x.t })),
     ...(bank.bintang || []).filter((x) => x.d <= hari).map((x) => ({ kalimat: x.pre + x.c.join('') + x.post, arti: x.t })),
   ].map((x) => ({ ...x, kunci: 'kl:' + x.kalimat }));
-  const ada = new Set(sering), a = kocok(semua, acak);
+  const unik = [...new Map(semua.map((x) => [x.kunci, x])).values()];   // sebagian kalimat ada di kedua jenis soal
+  const ada = new Set(sering), a = kocok(unik, acak);
   return [...a.filter((x) => ada.has(x.kunci)), ...a.filter((x) => !ada.has(x.kunci))].slice(0, jumlah);
 }
 

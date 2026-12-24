@@ -11,7 +11,8 @@ import { bagiSesi, antrianKartu, lulus, butuhBenar } from './sesi.mjs';
 import { kataUlang } from './ulang.mjs';
 import { wajibHari } from './layar-peta.mjs';
 import { pintuMasuk } from './progres.mjs';
-import { ucapSoal, hentikanSuara, bukaKunciSuara } from './suara-mp3.mjs';
+import { ucapSoal, ucapKata, ucapKalimat, hentikanSuara, bukaKunciSuara } from './suara-mp3.mjs';
+import { pecahKalimat } from './dengar.mjs';
 import { ungkap, ungkapBerikutnya, WARNA } from './ungkap.mjs';
 import { petaFurigana, htmlFurigana, htmlNaskah } from './furigana.mjs';
 
@@ -28,6 +29,10 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
   el.innerHTML = `<div class="alur-atas"><button class="tutup" id="alur-tutup" type="button" aria-label="Tutup">×</button>
     <div class="bar"><i id="alur-bar" style="width:0%"></i></div></div><div class="alur-badan" id="alur-badan"></div>`;
   root.appendChild(el);
+  bukaKunciSuara();                                  // masih dalam ketukan: supaya kata boleh berbunyi otomatis di iPhone
+  const tombolUcap = (teks) => (teks ? `<button class="ucap" type="button" data-ucap="${esc(teks)}" aria-label="Putar suara">🔊</button>` : '');
+  el.addEventListener('click', (e) => { const b = e.target.closest('.ucap'); if (b) { e.stopPropagation(); ucapKalimat(b.dataset.ucap); } });
+  const otomatis = () => !data.suaraNyala || data.suaraNyala();   // ikut sakelar "Suara nyala" di Profil
   if (latihan) ungkap(el);
   const badan = el.querySelector('#alur-badan'), bar = el.querySelector('#alur-bar');
   let tutup; const tutupP = new Promise((r) => { tutup = r; });
@@ -71,18 +76,19 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
           <div class="kecil">${a.sisa()} kartu lagi</div>
           <div class="besar">${esc(u.kanji || u.kana || u.front)}</div>
           <div class="isi-balik" hidden><div class="kana">${esc(u.kana && u.kana !== (u.kanji || '') ? u.kana : '')}</div><div class="arti">${esc(u.arti)}</div>
-            ${u.contoh ? `<div class="contoh">${esc(u.contoh)}<small>${esc(u.contohArti)}</small></div>` : ''}</div>
+            ${u.contoh ? `<div class="contoh">${tombolUcap(u.contoh)}${esc(u.contoh)}<small>${esc(u.contohArti)}</small></div>` : ''}</div>
           <div class="petunjuk">Ketuk untuk lihat arti</div></div>
         <div class="aksi2"><button class="tombol abu" id="lupa" type="button" disabled>Lupa</button><button class="tombol" id="ingat" type="button" disabled>Ingat</button></div>`;
       const kartu = badan.querySelector('#balik');
       const buka = () => { suara.bunyi('pop'); kartu.querySelector('.isi-balik').hidden = false; kartu.querySelector('.petunjuk').hidden = true; badan.querySelectorAll('.aksi2 .tombol').forEach((b) => { b.disabled = false; }); };
       await tahan(new Promise((r) => { kartu.addEventListener('click', r, { once: true }); }));
       buka();
+      if (otomatis()) ucapKata(u.kana || u.front);
       const ingat = await tahan(new Promise((r) => {
         badan.querySelector('#ingat').addEventListener('click', () => r(true), { once: true });
         badan.querySelector('#lupa').addEventListener('click', () => r(false), { once: true });
       }));
-      suara.bunyi('klik');
+      suara.bunyi('klik'); hentikanSuara();
       a.jawab(ingat);
     }
     persen(1);
@@ -99,10 +105,10 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
       badan.innerHTML = `<div class="kartu-kata"><div class="kecil">Pola ${i + 1} dari ${daftar.length}</div>
           <div class="besar">${esc(b.front)}</div><div class="arti">${esc(arti)}</div>
           ${data.rumus(b.front) ? `<div class="rumus"><small>Rumus</small>${esc(data.rumus(b.front))}</div>` : ''}
-          <div class="contoh">${esc(sisa.join('\n').replace('【Contoh Kalimat】', '').trim()).replace(/\n/g, '<br>')}</div></div>
+          <div class="contoh">${tombolUcap(uraiKata(b).contoh)}${esc(sisa.join('\n').replace('【Contoh Kalimat】', '').trim()).replace(/\n/g, '<br>')}</div></div>
         <div class="aksi2"><button class="tombol" id="paham" type="button">Paham</button></div>`;
       await klik('#paham');
-      suara.bunyi('klik');
+      suara.bunyi('klik'); hentikanSuara();
     }
     persen(1);
     return { selesai: true };
@@ -133,11 +139,11 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
       const um = badan.querySelector('#umpan'), kenapa = jelaskanSalah(s, pilih, data.bunpouPengecoh);
       um.hidden = false;
       um.className = 'umpan ' + (betul ? 'ok' : 'gagal');
-      um.innerHTML = `<div class="umpan-isi">${ollie(betul ? 'cheer' : 'oops', 56)}<div><b>${betul ? 'Benar!' : 'Jawaban: ' + jp(s.pilihan[s.benar])}</b>${s.contoh ? `${s.naskah ? htmlNaskah(s.naskah, furi) : `<small>${jp(s.contoh)}${s.contohArti ? '<br>' + esc(s.contohArti) : ''}</small>`}${kenapa ? `<small class="jelas kenapa">${esc(kenapa).replace(/\n/g, '<br>')}</small>` : ''}${s.kataHari ? `<small class="jelas kata-hari">Kata hari ini: ${esc(s.kataHari)}</small>` : ''}${jelas(s) ? `<small class="jelas">${esc(jelas(s)).replace(/\n/g, '<br>')}</small>` : ''}` : ''}<div class="lapor"></div></div></div>
+      um.innerHTML = `<div class="umpan-isi">${ollie(betul ? 'cheer' : 'oops', 56)}<div><b>${betul ? 'Benar!' : 'Jawaban: ' + jp(s.pilihan[s.benar])}</b>${s.contoh ? `${s.naskah ? htmlNaskah(s.naskah, furi) : `<small>${s.tipe !== 'dokkai' && !s.suara ? tombolUcap(s.contoh) : ''}${jp(s.contoh)}${s.contohArti ? '<br>' + esc(s.contohArti) : ''}</small>`}${kenapa ? `<small class="jelas kenapa">${esc(kenapa).replace(/\n/g, '<br>')}</small>` : ''}${s.kataHari ? `<small class="jelas kata-hari">Kata hari ini: ${esc(s.kataHari)}</small>` : ''}${jelas(s) ? `<small class="jelas">${esc(jelas(s)).replace(/\n/g, '<br>')}</small>` : ''}` : ''}<div class="lapor"></div></div></div>
         <button class="tombol" id="lanjut-soal" type="button">Lanjut</button>`;
       if (data.lapor) pasangLapor(um.querySelector('.lapor'), (alasan) => data.lapor(buatLaporan({ level: data.level, hari: s.hari ?? hari, soal: s, pilih, alasan })));
       await klik('#lanjut-soal');
-      if (s.suara) hentikanSuara();
+      hentikanSuara();
     }
     persen(1);
     return { benar, total: paket.length };
@@ -168,15 +174,25 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
     await siapkanFuri();
     badan.innerHTML = `<div class="bacaan"><div class="bacaan-atas"><h1>${htmlFurigana(e.judul, furi)}</h1>${tombolFuri()}</div><div class="teks-bacaan" lang="ja">${htmlFurigana(e.teks, furi)}</div>
         <div class="terjemah" id="terjemah" hidden>${esc(e.arti).replace(/\n/g, '<br>')}</div>
-        <button class="tombol abu" id="lihat-arti" type="button" style="height:44px">Lihat terjemahan</button>
+        <div class="baris-tombol"><button class="tombol abu" id="dengar-bacaan" type="button">🔊 Dengarkan</button><button class="tombol abu" id="lihat-arti" type="button">Lihat terjemahan</button></div>
         <div class="kata-hari"><small>Kata hari ini di bacaan</small>${chips}</div></div>
       <div class="aksi2"><button class="tombol" id="mulai-soal" type="button">Jawab soal</button></div>`;
+    const dengar = badan.querySelector('#dengar-bacaan'); let putaran = 0;
+    const siap = () => { dengar.textContent = '🔊 Dengarkan'; dengar.classList.remove('main'); };
+    dengar.addEventListener('click', async () => {
+      const g = ++putaran;
+      if (dengar.classList.contains('main')) { hentikanSuara(); siap(); return; }
+      dengar.textContent = '⏹ Berhenti'; dengar.classList.add('main');
+      await ucapKalimat(pecahKalimat(e.teks));
+      if (g === putaran) siap();
+    });
     badan.querySelector('#lihat-arti').addEventListener('click', (ev) => {
       const t = badan.querySelector('#terjemah'); t.hidden = !t.hidden;
       ev.currentTarget.textContent = t.hidden ? 'Lihat terjemahan' : 'Sembunyikan terjemahan';
       suara.bunyi('klik');
     });
     await klik('#mulai-soal');
+    putaran++; hentikanSuara();
     ungkapBerikutnya(badan, { warna: WARNA.dokkai });
     suara.bunyi('klik');
     const paket = [...e.soal.map((_, i) => soalDokkai(e, i, acak)), ...ulangDokkai({ data, tempo: salah.daftarTempo(), hari }, acak)];
@@ -284,6 +300,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
       await tahan(new Promise((r) => { kartu.addEventListener('click', r, { once: true }); }));
       suara.bunyi('pop');
       kartu.querySelector('.isi-balik').hidden = false; kartu.querySelector('.petunjuk').hidden = true;
+      if (it.w && otomatis()) ucapKata(it.w);
       badan.querySelectorAll('.aksi2 .tombol').forEach((b) => { b.disabled = false; });
       const ingat = await tahan(new Promise((r) => {
         badan.querySelector('#ingat').addEventListener('click', () => r(true), { once: true });

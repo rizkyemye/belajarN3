@@ -1,11 +1,13 @@
 // Pemutar suara percakapan dari mp3 (ElevenLabs, dibuat dengan tools/buat-suara.mjs). Bila mp3 belum ada atau gagal diputar,
 // jatuh ke suara bawaan peramban (ucap.mjs), jadi aman dipakai sebelum berkasnya dibuat.
 import { ucapJepang } from './ucap.mjs';
+import { idKalimat, idKata, bacaanKata } from './dengar.mjs';
 
 const DASAR = new URL('../../aset/suara/', import.meta.url).href;
 
 /** Daftar url mp3 untuk soal dialog bila SEMUA barisnya ada di indeks; selain itu null. Murni. */
 export function urlBerkas(soal, indeks, dasar = DASAR) {
+  if (soal && soal.berkas) return Array.isArray(indeks) && soal.berkas.every((n) => indeks.includes(n)) ? soal.berkas.map((n) => dasar + n) : null;
   if (!soal || !soal.suaraId || !Array.isArray(soal.suara) || !Array.isArray(indeks)) return null;
   const nama = soal.suara.map((_, i) => `${soal.suaraId}-${i + 1}.mp3`);
   if (!nama.every((n) => indeks.includes(n))) return null;
@@ -71,6 +73,12 @@ export function hentikanSuara() {
   pemutar.henti();
   if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel();
 }
+
+/** Bahan putar untuk kalimat (satu teks atau daftar) dan kata; rekamannya dicari dari isi teksnya. */
+export const bahanKalimat = (teks) => { const d = [].concat(teks); return { suaraId: 'teks', suara: d.map((t) => ({ p: 'A', t })), berkas: d.map((t) => `${idKalimat(t)}-1.mp3`) }; };
+export const bahanKata = (kana) => { const b = bacaanKata(kana); return { suaraId: 'teks', suara: [{ p: 'A', t: b }], berkas: [`${idKata(b)}-1.mp3`] }; };
+export const ucapKalimat = (teks) => ucapSoal(bahanKalimat(teks));
+export const ucapKata = (kana) => (bacaanKata(kana) ? ucapSoal(bahanKata(kana)) : false);
 
 /** Putar suara soal: mp3 bila ada, kalau tidak suara bawaan. Diblokir peramban = diam; tombol Putar tetap bisa ditekan. */
 export async function ucapSoal(soal) {

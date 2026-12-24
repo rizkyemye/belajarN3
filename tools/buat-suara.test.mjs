@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { kataRekam, idKalimat } from '../app/js/dengar.mjs';
+import { kataRekam, idKalimat, pecahKalimat } from '../app/js/dengar.mjs';
 import { uraiKata } from '../app/js/soal.mjs';
-import { susunPekerjaan, gabungBahan, kerjaKalimat, pilihSuara } from './buat-suara.mjs';
+import { susunPekerjaan, gabungBahan, kerjaKalimat, kerjaTeks, pilihSuara } from './buat-suara.mjs';
 import { bangun, NAMA } from './bangun-choukai.mjs';
 
 const dlg = { N5: [{ id: 'n5-1', baris: [{ p: 'A', t: 'こんにちは' }, { p: 'B', t: 'はい' }], tanya: 'どうしますか。' }], N4: [{ id: 'n4-1', baris: [{ p: 'A', t: 'どうも' }], tanya: 'なに？' }] };
@@ -62,4 +62,21 @@ test('percakapan panjang: sesuai sumbernya, satu per hari, 4 pilihan, kosakata h
 test('rekaman: semua baris dan pertanyaan percakapan panjang sudah ada di indeks', () => {
   const baca = (f) => JSON.parse(readFileSync(new URL('../aset/' + f, import.meta.url), 'utf8')), ada = new Set(baca('suara/indeks.json'));
   assert.deepEqual(susunPekerjaan(baca('v2/choukai-panjang.json')).map((k) => k.berkas).filter((f) => !ada.has(f)), []);
+});
+
+test('rekaman: semua kosakata, contoh kalimat, soal bunpou, dokkai, dan kata Kana sudah ada; id tidak bentrok', () => {
+  const baca = (f) => JSON.parse(readFileSync(new URL('../aset/' + f, import.meta.url), 'utf8')), ada = new Set(baca('suara/indeks.json')), isi = new Map(), soal = baca('v2/bunpou-soal.json'), kurang = [];
+  for (const lv of ['N5', 'N4', 'N3']) {
+    const l = lv.toLowerCase();
+    for (const k of kerjaTeks({ data: baca(`v2/data-${l}.json`), bunpouSoal: soal[lv], dokkai: baca(`v2/dokkai-${l}.json`), kana: lv === 'N5' ? baca('v2/kana-n5.json') : null })) {
+      assert.ok(!isi.has(k.berkas) || isi.get(k.berkas) === k.teks, k.teks); isi.set(k.berkas, k.teks);
+      if (k.berkas.startsWith('kt-')) assert.match(k.teks, /^[ぁ-んァ-ヶー]+$/);
+      if (!ada.has(k.berkas)) kurang.push(k.teks);
+    }
+  }
+  assert.ok(isi.size > 9000); assert.deepEqual(kurang, []);
+});
+
+test('pecahKalimat: dipotong di titik, tidak di dalam kutipan, tanpa huruf yang hilang', () => {
+  assert.deepEqual(pecahKalimat('兄は「行く。どうぞ」と言った。はい！\n次。'), ['兄は「行く。どうぞ」と言った。', 'はい！', '次。']);
 });

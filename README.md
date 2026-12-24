@@ -14,7 +14,7 @@ Peta belajar harian untuk JLPT, ditemani maskot Ollie (シマエナガ). Web sta
 | 📚 **Alur harian** | Tes kemarin (gerbang), 3 sesi kosakata (30 kata/hari: pagi, siang, malam), bunpou + rumus, dokkai, kuis harian, ulang cerdas |
 | ❓ **Soal** | 5 jenis kosakata (Jepang↔Indonesia, kanji→hiragana, arti→kanji, kanji→arti), soal bacaan berbahasa Jepang, soal isian tata bahasa |
 | 🎓 **Belajar** | Kanji per hari (goresan beranimasi, bacaan, contoh kata), latihan tulis kanji dan kana, Kursus Kana N5 (10 pelajaran), Bicara lewat mic |
-| 🎧 **Mendengar** | Kalimat contoh dan 15 dialog pendek (suara Web Speech API), pilih arti |
+| 🎧 **Mendengar** | Percakapan, kalimat contoh, kosakata, dan bacaan dengan rekaman suara AI (ElevenLabs); suara bawaan peramban hanya cadangan |
 | 📝 **Simulasi ujian** | Kosakata, tata bahasa, bacaan, mendengar; batas waktu per bagian; lulus bila total ≥ 60% dan tiap bagian ≥ 19/60; ada pembahasan |
 | 🏅 **Pencapaian** | XP, level (250 XP/level), 12 lencana di tab Profil |
 | ⏰ **Pengingat** | Unduh acara Kalender (.ics) berulang harian dengan alarm, sampai tanggal ujian |
