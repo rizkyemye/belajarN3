@@ -44,12 +44,13 @@ const CATATAN_SINKRON = {
   lokal: '<b>Hanya di perangkat ini</b><small>Masuk dengan akun supaya progres ikut tersimpan di server.</small>',
 };
 
-export function renderProfil(el, { statistik = { hariBeres: 0, kata: 0, salah: 0 }, level, pengguna, sinkron = 'lokal', masukHref = '../fitur/login.html', keluar, hapusAkun, suaraAktif, kurangiGerak, ubahSuara, ubahGerak, pengingat, pencapaian, kemampuan = { baris: [], fokus: null }, riwayat = null }) {
+export function renderProfil(el, { statistik = { hariBeres: 0, kata: 0, salah: 0 }, level, pengguna, sinkron = 'lokal', masukHref = '../fitur/login.html', keluar, hapusAkun, suaraAktif, kurangiGerak, ubahSuara, ubahGerak, pengingat, pencapaian, kemampuan = { baris: [], fokus: null }, riwayat = null, rekap = null }) {
   const chip = (lv) => `<a class="pil ${lv === level ? 'biru' : ''}" style="${lv === level ? '' : 'border:2px solid var(--abu)'}" href="?lv=${lv}#profil">${lv}</a>`;
   el.innerHTML = `<div class="kepala"><h1>Profil</h1></div><div class="daftar">
     <div class="kartu"><div class="redup">Akun</div><b>${pengguna ? pengguna : 'Belum masuk'}</b>
       ${pengguna ? '<button class="tombol abu" id="keluar" type="button" style="height:44px;margin-top:6px">Keluar</button>' : `<a class="tautan" href="${masukHref}">Masuk atau daftar</a>`}</div>
     <div class="kartu" id="catatan-sinkron">${CATATAN_SINKRON[pengguna ? sinkron : 'lokal'] || CATATAN_SINKRON.lokal}</div>
+    ${rekap ? '<div class="kartu" id="rekap"></div>' : ''}
     <div class="kartu" id="statistik"><div class="redup">Perjalananmu di ${level}</div>
       <div class="statistik"><div><b>${statistik.hariBeres}</b><small>hari beres</small></div><div><b>${statistik.kata}</b><small>kata dipelajari</small></div><div><b>${statistik.salah}</b><small>kata perlu diulang</small></div></div></div>
     <div class="kartu" id="kemampuan"><div class="redup">Akurasi per kemampuan</div>${kemampuan.baris.length ? kemampuan.baris.map((b) => `<div class="kmp"><span>${b.nama}</span><div class="kmp-bar"><i style="width:${b.persen}%"></i></div><b>${b.persen}%</b><small>${b.total} soal</small></div>`).join('') + (kemampuan.fokus ? `<p class="kmp-fokus">Fokus berikutnya: <b>${kemampuan.fokus.nama}</b> (${kemampuan.fokus.persen}%).</p>` : '<p class="redup">Fokus disarankan muncul setelah 10 soal per kemampuan.</p>') : '<p class="redup">Kerjakan beberapa soal dulu; hasilnya muncul di sini.</p>'}</div>
@@ -72,6 +73,18 @@ export function renderProfil(el, { statistik = { hariBeres: 0, kata: 0, salah: 0
         <label for="sandi-hapus">Ketik sandimu untuk memastikan</label><input type="password" id="sandi-hapus" autocomplete="current-password" required>
         <p class="pesan-hapus" id="pesan-hapus" role="alert" hidden></p>
         <button class="tombol merah" id="hapus-ya" type="submit">Hapus akun selamanya</button></form></details>` : ''}</div>`;
+  if (rekap) {
+    const wadah = el.querySelector('#rekap');
+    const gambar = (g) => {
+      wadah.innerHTML = rekap.html(g);
+      wadah.querySelector('#rk-lalu').disabled = g >= 7;
+      wadah.querySelector('#rk-lalu').addEventListener('click', () => gambar(g + 1));
+      wadah.querySelector('#rk-maju').addEventListener('click', () => gambar(g - 1));
+      const latih = wadah.querySelector('#rk-latih');
+      if (latih) latih.addEventListener('click', () => rekap.latih(g));
+    };
+    gambar(rekap.awal);
+  }
   const k = el.querySelector('#keluar');
   if (k && keluar) k.addEventListener('click', keluar);
   const f = el.querySelector('#form-hapus');
