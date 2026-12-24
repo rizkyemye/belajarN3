@@ -50,7 +50,7 @@ test('paketBunpou: tiap soal punya kunci bp:..., dan soal yang jatuh tempo (seri
   assert.ok(semua.every((s) => /^bp:/.test(s.kunci)));
   assert.equal(new Set(semua.map((s) => s.kunci)).size, 14);
   const target = semua.filter((s) => s.tipe === 'lengkapi')[3].kunci, tb = semua.filter((s) => s.tipe === 'bintang')[5].kunci;
-  const paket = paketBunpou(bank, 7, { lengkapi: 1, bintang: 1 }, benih(3), [target, tb]);
+  const paket = paketBunpou(bank, 7, { lengkapi: 1, bintang: 1 }, benih(3), { srs: {}, salah: [target, tb] });
   assert.deepEqual(paket.map((s) => s.kunci), [target, tb]);
 });
 
@@ -104,5 +104,48 @@ test('bank nyata: soal lengkapi dan bintang >= 100 per tingkat, kalimat tidak ga
     assert.ok(k.length >= 100, `${lv} ${k.length}`); assert.ok(j[lv].lengkapi.length >= 100, lv); assert.equal(new Set(j[lv].lengkapi.map((x) => x.k)).size, j[lv].lengkapi.length, lv); assert.equal(new Set(k).size, k.length, lv);
     assert.ok(jumlahTersedia(j[lv], 5).bintang >= 10, lv + ' hari 5');
     for (const x of j[lv].bintang) assert.ok(x.c.every(Boolean) && Number.isInteger(x.d) && x.t, x.pre);
+  }
+});
+
+test('paketBunpou: soal yang belum pernah muncul didahulukan, lalu yang paling lama tidak muncul', () => {
+  const semua = paketBunpou(bank, 7, { lengkapi: 7, bintang: 0 }, benih());
+  const k = (d) => semua.find((s) => s.d === d).kunci;
+  // hari ini = 8: d1 dijawab kemarin, d2 lusa kemarin, d3 lima hari lalu; sisanya belum pernah
+  const srs = { [k(1)]: { kotak: 0, jatuh: 8 }, [k(2)]: { kotak: 0, jatuh: 7 }, [k(3)]: { kotak: 0, jatuh: 4 } };
+  const p = paketBunpou(bank, 7, { lengkapi: 6, bintang: 0 }, benih(5), { srs, salah: [] }).map((s) => s.d);
+  assert.deepEqual(p, [7, 6, 5, 4, 3, 2], 'baru dulu, lalu terlama; soal kemarin (d1) tidak terpilih');
+});
+
+test('paketBunpou: soal yang pernah salah dibatasi maksUlang', () => {
+  const kunci = paketBunpou(bank, 7, { lengkapi: 7, bintang: 0 }, benih()).filter((s) => s.d <= 4).map((s) => s.kunci);
+  const p = paketBunpou(bank, 7, { lengkapi: 3, bintang: 0, maksUlang: [1, 0] }, benih(2), { srs: {}, salah: kunci });
+  assert.equal(p.filter((s) => kunci.includes(s.kunci)).length, 1);
+});
+
+test('paketBunpou: soal bintang yang muncul lagi boleh memakai tempat ★ lain, kunci jawabannya tetap cocok', () => {
+  const kunci = paketBunpou(bank, 1, { lengkapi: 0, bintang: 1 }, benih())[0].kunci, slot = new Set(), acak = benih(4);
+  for (let i = 0; i < 60; i++) {
+    const s = paketBunpou(bank, 1, { lengkapi: 0, bintang: 1 }, acak, { srs: { [kunci]: { kotak: 0, jatuh: 2 } }, salah: [] })[0];
+    slot.add(s.slot);
+    assert.equal(s.pilihan[s.benar], s.urutan[s.slot]);
+    assert.equal(s.tanya.replace(/^前|後。$/g, '').split(' ').indexOf('★'), s.slot);
+    assert.ok(jelaskanSalah(s, (s.benar + 1) % 4, null).includes('★' + s.urutan[s.slot]));
+  }
+  assert.equal(slot.size, 4);
+});
+
+test('bank nyata: Tes kemarin hampir selalu berisi soal yang belum pernah muncul, dan latihan tetap memuat pola hari ini', () => {
+  const j = JSON.parse(readFileSync(new URL('../../aset/v2/bunpou-soal.json', import.meta.url), 'utf8'));
+  for (const [lv, akhir] of [['N5', 34], ['N4', 33], ['N3', 80]]) {
+    const acak = benih(9), srs = {}; let ulang = 0, total = 0;
+    const jawab = (p, h) => p.forEach((s) => { srs[s.kunci] = { kotak: 0, jatuh: h + 1 }; });
+    for (let h = 1; h <= akhir; h++) {
+      if (h >= 3) { const p = paketBunpou(j[lv], h - 1, { lengkapi: 2, bintang: 2, maksUlang: [1, 0] }, acak, { srs, salah: [] }); total += p.length; ulang += p.filter((s) => srs[s.kunci]).length; jawab(p, h); }
+      const l = paketBunpou(j[lv], h, { sisihkan: true }, acak, { srs, salah: [] });
+      const ada = [...j[lv].lengkapi, ...j[lv].bintang].some((x) => x.d === h);
+      assert.ok(!ada || l.some((s) => s.d === h), `${lv} hari ${h}: pola hari ini ada`);
+      jawab(l, h);
+    }
+    if (lv !== 'N3') assert.ok(ulang / total <= 0.3, `${lv}: ${ulang}/${total} soal tes berulang`);   // N3: pola baru habis sesudah hari 35
   }
 });
