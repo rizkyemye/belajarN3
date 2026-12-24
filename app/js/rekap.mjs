@@ -1,4 +1,4 @@
-// Rekap mingguan: { '<tanggal Senin>': { a: [tanggal belajar], b: [hari materi yang beres], s: { kemampuan: {b, t} }, w: { kata: berapa kali salah } } }. Murni.
+// Rekap mingguan: { '<tanggal Senin>': { a: [tanggal belajar], b: [hari materi yang beres], p: [tanggal mode sibuk, bila ada], s: { kemampuan: {b, t} }, w: { kata: berapa kali salah } } }. Murni.
 import { kelompokSoal, NAMA, gabungStat } from './statistik.mjs';
 
 const MAKS_MINGGU = 8, MAKS_KATA = 40, TGL = /^\d{4}-\d{2}-\d{2}$/;
@@ -11,6 +11,7 @@ const rapikan = (state) => Object.fromEntries(Object.keys(state).filter((k) => T
 const ubah = (state, tgl, f) => { const k = senin(tgl), m = state[k] || kosong(); return rapikan({ ...state, [k]: { ...m, a: m.a.includes(tgl) ? m.a : [...m.a, tgl].sort(), ...f(m) } }); };
 
 export const catatAktif = (state, tgl) => ubah(state, tgl, () => ({}));
+export const catatSibuk = (state, tgl) => ubah(state, tgl, (m) => ({ p: [...new Set([...(m.p || []), tgl])].sort() }));
 export function catatJawab(state, tgl, tipe, betul) {
   const k = kelompokSoal(tipe);
   return k ? ubah(state, tgl, (m) => { const e = m.s[k] || { b: 0, t: 0 }; return { s: { ...m.s, [k]: { b: e.b + (betul ? 1 : 0), t: e.t + 1 } } }; }) : state;
@@ -26,10 +27,11 @@ export function gabungRekap(a, b) {
     if (!TGL.test(k) || !m || typeof m !== 'object') continue;
     const l = hasil[k] || kosong(), w = { ...l.w };
     for (const [x, n] of Object.entries(m.w || {})) if (Number.isInteger(n) && n > 0) w[x] = Math.max(w[x] || 0, n);
+    const p = [...new Set([...(l.p || []), ...(Array.isArray(m.p) ? m.p : []).filter((x) => TGL.test(x))])].sort();
     hasil[k] = {
       a: [...new Set([...l.a, ...(Array.isArray(m.a) ? m.a : []).filter((x) => TGL.test(x))])].sort(),
       b: [...new Set([...l.b, ...(Array.isArray(m.b) ? m.b : []).filter(Number.isInteger)])].sort((x, y) => x - y),
-      s: gabungStat(l.s, m.s), w: potongKata(w),
+      s: gabungStat(l.s, m.s), w: potongKata(w), ...(p.length ? { p } : {}),
     };
   }
   return rapikan(hasil);

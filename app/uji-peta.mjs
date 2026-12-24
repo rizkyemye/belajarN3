@@ -1287,6 +1287,26 @@ for (const tanpaAuth of [false, true]) {
   await ctx.close();
 }
 
+// --- Mode sibuk: 10 soal ulang -> runtun aman, materi hari ini pindah ke besok
+{
+  const penuh = ['tes', 'sesi1', 'sesi2', 'sesi3', 'bunpou', 'bunpou-soal', 'dokkai', 'choukai', 'kuis'];
+  const { page, ctx, galat } = await buka('N3', { mulaiHariLalu: 4, progres: { 1: penuh, 2: penuh, 3: penuh, 4: penuh } });
+  page.setDefaultTimeout(4000);
+  await page.waitForSelector('#sibuk'); const tanya = []; page.on('dialog', (d) => { tanya.push(d.message()); d.accept(); });
+  if (process.env.FOTO) { await page.waitForTimeout(900); await page.screenshot({ path: `${process.env.FOTO}/sibuk-1.png` }); }
+  await page.click('#sibuk'); await page.waitForSelector('.soal'); await page.click('#alur-tutup'); await page.waitForSelector('.node');
+  cek('Sibuk: ditutup di tengah -> jadwal tidak berubah', (await page.getAttribute('[data-hari="5"]', 'data-status')) === 'hari-ini' && !!(await page.$('#sibuk')));
+  await page.click('#sibuk'); await page.waitForSelector('.soal'); let n = 0;
+  while (await page.$('.soal')) { const b = await page.evaluate(() => Number(document.querySelector('.soal').dataset.benar)); await page.click(`.opsi[data-i="${b}"]`); await page.click('#lanjut-soal'); n++; }
+  cek('Sibuk: penjelasan dulu, 10 soal, lalu pesan runtun aman', n === 10 && /Hari 5 pindah ke besok/.test(tanya[0]) && /Besok lanjut Hari 5/.test(await page.textContent('.alur .hasil')), `${n} ${tanya[0]}`);
+  if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/sibuk-2.png` });
+  await page.click('#selesai-latihan'); await page.waitForSelector('.node');
+  cek('Sibuk: runtun tetap 4, Hari 5 menunggu besok, tombol hilang hari ini', /4 hari/.test(await page.textContent('#runtun')) && (await page.getAttribute('[data-hari="5"]', 'data-status')) === 'terkunci' && /Besok Hari 5/.test(await page.textContent('.aksi')) && !(await page.$('#sibuk')), await page.textContent('.aksi'));
+  if (process.env.FOTO) { await page.waitForTimeout(900); await page.screenshot({ path: `${process.env.FOTO}/sibuk-3.png` }); }
+  cek('Tanpa galat skrip (mode sibuk)', galat.length === 0, galat.join(' | '));
+  await ctx.close();
+}
+
 // --- Data gagal dimuat -> pesan ramah
 {
   const { page, ctx } = await buka('N3', { gagalData: true });

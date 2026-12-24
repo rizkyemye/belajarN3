@@ -335,7 +335,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
         const ok = lulus(h.benar, h.total);
         hasil = { benar: h.benar, total: h.total, lulus: ok };
         badan.innerHTML = `<div class="hasil">${ollie(ok ? 'party' : 'oops', 120)}<h1>${latihan.kartu ? (ok ? 'Lulus!' : 'Belum lulus') : esc(latihan.judul) + ' selesai'}</h1><p class="skor">${h.benar} dari ${h.total} benar</p>
-          ${latihan.kartu ? `<p class="redup">${ok ? 'Pelajaran berikutnya sudah terbuka.' : 'Butuh minimal ' + butuhBenar(h.total) + ' benar. Coba lagi ya!'}</p>` : ''}</div>
+          ${latihan.kartu ? `<p class="redup">${ok ? 'Pelajaran berikutnya sudah terbuka.' : 'Butuh minimal ' + butuhBenar(h.total) + ' benar. Coba lagi ya!'}</p>` : latihan.pesan ? `<p class="redup">${esc(latihan.pesan)}</p>` : ''}</div>
           <div class="aksi2"><button class="tombol" id="selesai-latihan" type="button">Selesai</button></div>`;
         suara.bunyi(ok || !latihan.kartu ? 'langkah' : 'salah');
         await klik('#selesai-latihan');

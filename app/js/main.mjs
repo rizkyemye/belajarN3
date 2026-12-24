@@ -21,14 +21,15 @@ import { tinjau } from './pencapaian.mjs';
 import { selesaiPelajaran } from './kana.mjs';
 import { buatIcs, parseJam } from './pengingat.mjs';
 import { mulaiUjian } from './layar-ujian.mjs';
-import { hariMulaiKanji } from './soal.mjs';
+import { hariMulaiKanji, buatPaket } from './soal.mjs';
 import { susunUjian, dialogUjian, DIALOG_UJIAN } from './ujian.mjs';
 import { uraiKata } from './soal.mjs';
 import { kataDipelajari } from './sesi.mjs';
 import { mulaiPenempatan, paketPenempatan } from './penempatan.mjs';
 import { perluKenalan, adaLangkah, mulaiKenalan } from './kenalan.mjs';
 import { catatUjian, ringkasRiwayat } from './riwayat.mjs';
-import { catatAktif, catatJawab, catatKataSalah, catatBeres, gabungRekap, ringkasRekap, htmlRekap } from './rekap.mjs';
+import { bolehSibuk, kataSibuk, sibukHariIni, sisaSibuk, SOAL_SIBUK } from './sibuk.mjs';
+import { catatSibuk, catatAktif, catatJawab, catatKataSalah, catatBeres, gabungRekap, ringkasRekap, htmlRekap } from './rekap.mjs';
 import { kunciKata, soalPaham, ulangDokkai, ulangChoukai } from './paham-ulang.mjs';
 import { paketDengar, paketDialog } from './dengar.mjs';
 import { bisaUcap } from './ucap.mjs';
@@ -369,6 +370,11 @@ function render() {
     level, data, progres, hariIni, ujian, suara, gerak: bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() }),
     hariUjianKe: hariIni + selisihHari(sekarang, ujian),
     mulai: mulaiHari,
+    sibuk: (() => {
+      const rekap = bacaJson(kunci('app_rekap_v1'), {}), beres = hariIni <= data.jumlahHari && progres.hariBeres(hariIni, wajibHari(data, hariIni));
+      const kata = kataSibuk(data, hariIni, progres, soalKata(salah.daftarTempo()));
+      return { hariIni: sibukHariIni(rekap, efektif), sisa: sisaSibuk(rekap, efektif), boleh: bolehSibuk({ rekap, tgl: efektif, hari: hariIni, jumlahHari: data.jumlahHari, beres, adaKata: kata.length >= 4 }), mulai: () => mulaiSibuk(hariIni, kata) };
+    })(),
     bukaLembar: (hari) => {
       hariDipilih = hari;
       const opsi = {
@@ -388,6 +394,17 @@ function render() {
   };
   renderPeta(isi, ctx);
   if (lebarDesktop.matches) ctx.bukaLembar(hariDipilih && hariDipilih <= hariIni ? hariDipilih : hariIni);
+}
+
+/** Mode sibuk: selesai 10 soal -> jadwal mundur satu hari (materi hari ini jadi materi besok). Ditutup di tengah = tidak terjadi apa-apa. */
+async function mulaiSibuk(h, kata) {
+  suara.bukaKunci();
+  const paket = buatPaket(kata, SOAL_SIBUK, data.semua, Math.random, [], { tanpaKanji: h < hariMulaiKanji(level) });
+  if (!paket.length) return;
+  const hasil = await mulaiAlur(app, { latihan: { judul: 'Mode sibuk', paket, pesan: `Runtunmu aman. Besok lanjut Hari ${h}.` }, data, progres, jumlahHari: data.jumlahHari, suara, gerak: bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() }), salah });
+  if (hasil) { ubahRekap(catatSibuk); tulis(kunci('app_libur_v2'), String(liburHari() + 1)); }
+  dorongKeAkun();
+  render();
 }
 
 async function mulaiHari(h, dari) {
