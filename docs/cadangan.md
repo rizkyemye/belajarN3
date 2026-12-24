@@ -45,3 +45,7 @@ Tanpa `--timpa`, baris yang masih ada di server tidak pernah disentuh.
 - **Akun dan sandi.** Supabase tidak memberikan sandi lewat jalur ini. Kalau akun terhapus, orangnya harus daftar lagi, lalu progresnya dipindahkan.
 - Laporan soal dan tabel lama ikut dicadangkan, tetapi tidak dikembalikan otomatis.
 - Orang yang menghapus akunnya sendiri memang minta datanya dihapus. Jangan dikembalikan tanpa diminta, dan hapus cadangan lama secara berkala.
+
+## Laporan: orang berhenti di mana
+
+`node tools/laporan.mjs` mencetak jumlah akun yang membuka aplikasi, mulai belajar, serta beres 1, 3, dan 7 hari, dan di langkah apa mereka berhenti. Hanya membaca, tanpa nama. Tambahkan `--dari 2026-12-24` untuk akun yang dibuat sejak tanggal itu.
