@@ -88,6 +88,7 @@ Keduanya juga jalan otomatis di GitHub Actions untuk tiap PR dan tiap perubahan 
 
 - `node tools/bangun-dokkai.mjs n3|n4|n5` memvalidasi dan membangun `aset/v2/dokkai-*.json` dari `tools/sumber/dokkai/`
 - `python3 tools/bangun-furigana.py` membangun `aset/v2/furigana-*.json` (jalankan setiap teks dokkai/choukai berubah; koreksi bacaan di `tools/sumber/furigana-koreksi.txt`)
+- Contoh kalimat yang salah kata ditulis ulang di `tools/sumber/contoh-ulang.tsv`, lalu `node tools/pasang-contoh.mjs`
 - Kesalahan bacaan/arti kosakata dibetulkan di `tools/sumber/koreksi-kotoba.json`, lalu `node tools/cetak-ulang.mjs`
 - `node tools/bangun-kana.mjs` membangun `aset/v2/kana-n5.json`
 - `node tools/bangun-ringkas.mjs` membangun `aset/v2/ringkas.json` dan `widget-kata-*.json` untuk widget (ada tes yang menjaga sinkron)

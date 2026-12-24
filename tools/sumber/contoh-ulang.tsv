@@ -1,0 +1,194 @@
+# level	kata	arti	contoh (kanji[bacaan])	terjemahan	"kana" bila kata itu harus dikirim ke mesin suara sebagai kana (gampang salah baca). Dipasang ke koreksi-kotoba.json dengan: node tools/pasang-contoh.mjs
+N5	晩	malam	晩[ばん]はうちで勉強[べんきょう]します。	Malam hari saya belajar di rumah.
+N5	所	tempat	ここは静[しず]かな所[ところ]です。	Ini tempat yang tenang.
+N5	赤	merah	わたしは赤[あか]が好[す]きです。	Saya suka warna merah.
+N5	右	kanan	次[つぎ]の角[かど]を右[みぎ]に曲[ま]がります。	Belok kanan di tikungan berikutnya.
+N5	左	kiri	銀行[ぎんこう]は駅[えき]の左[ひだり]にあります。	Bank ada di sebelah kiri stasiun.
+N5	万	sepuluh ribu	このかばんは三[さん]万[まん]円[えん]です。	Tas ini harganya tiga puluh ribu yen.
+N5	半	setengah	今[いま]、七[しち]時[じ]半[はん]です。	Sekarang jam setengah delapan.
+N5	国	negara	あなたの国[くに]はどこですか。	Negara asalmu di mana?
+N5	耳	telinga	うさぎの耳[みみ]は長[なが]いです。	Telinga kelinci panjang.
+N4	砂	pasir	くつに砂[すな]が入[はい]りました。	Sepatu saya kemasukan pasir.
+N4	別	lain; berbeda	別[べつ]の店[みせ]に行[い]きましょう。	Ayo pergi ke toko lain.
+N4	答	jawaban	答[こたえ]が分[わ]かった人[ひと]は手[て]を上[あ]げてください。	Yang tahu jawabannya, silakan angkat tangan.
+N4	水道	air ledeng; saluran air	水道[すいどう]の水[みず]が止[と]まりました。	Air ledengnya mati.
+N4	坂	tanjakan; lereng	この坂[さか]を上[のぼ]ると、学校[がっこう]があります。	Kalau naik tanjakan ini, ada sekolah.
+N4	隅	sudut; pojok	部屋[へや]の隅[すみ]にいすを置[お]きました。	Saya menaruh kursi di sudut ruangan.
+N4	気	perasaan; niat	今日[きょう]は出[で]かける気[き]になりません。	Hari ini saya tidak berminat keluar.
+N4	島	pulau	船[ふね]で小[ちい]さい島[しま]に行[い]きました。	Saya pergi ke pulau kecil naik kapal.
+N4	億	seratus juta	この家[いえ]は二[に]億[おく]円[えん]だそうです。	Katanya rumah ini dua ratus juta yen.
+N4	味	rasa	このスープは味[あじ]が薄[うす]いです。	Sup ini rasanya hambar.
+N4	髪	rambut	昨日[きのう]、髪[かみ]を切[き]りました。	Kemarin saya potong rambut.
+N3	位	peringkat; pangkat	彼[かれ]は会社[かいしゃ]で高[たか]い位[くらい]に就[つ]いた。	Dia menduduki pangkat tinggi di perusahaan.	kana
+N3	束	ikat; bundel	古[ふる]い新聞[しんぶん]を束[たば]にして捨[す]てた。	Aku mengikat koran lama jadi satu bundel lalu membuangnya.
+N3	軒	satuan untuk menghitung rumah atau toko	この通[とお]りには本屋[ほんや]が三[さん]軒[げん]ある。	Di jalan ini ada tiga toko buku.
+N3	面	sisi; permukaan	物事[ものごと]の悪[わる]い面[めん]ばかり見[み]てはいけない。	Jangan hanya melihat sisi buruk dari segala hal.
+N3	党	partai	新[あたら]しい党[とう]を作[つく]った。	Mereka membentuk partai baru.	kana
+N3	帯	obi; sabuk kimono	着物[きもの]の帯[おび]を結[むす]んでもらった。	Aku minta diikatkan obi kimonoku.	kana
+N3	内	dalam; di antara	三[みっ]つの内[うち]から一[ひと]つ選[えら]んでください。	Pilih satu di antara tiga ini.	kana
+N3	球	bola; bulatan	この立体[りったい]は球[きゅう]の形[かたち]をしている。	Bangun ruang ini berbentuk bola.	kana
+N3	腹	perut	腹[はら]が減[へ]って動[うご]けない。	Perutku lapar sampai tidak bisa bergerak.	kana
+N3	説	teori; pendapat	この病気[びょうき]の原因[げんいん]には二[ふた]つの説[せつ]がある。	Ada dua teori tentang penyebab penyakit ini.
+N3	章	bab	この本[ほん]の三[みっ]つ目[め]の章[しょう]が面白[おもしろ]い。	Bab ketiga buku ini menarik.
+N3	傷	luka	転[ころ]んで足[あし]に傷[きず]ができた。	Aku jatuh dan kakiku luka.	kana
+N3	泡	busa; gelembung	この石[せっ]けんは泡[あわ]がよく立[た]つ。	Sabun ini busanya banyak.	kana
+N3	際	saat; ketika	お帰[かえ]りの際[さい]は、足元[あしもと]にご注意[ちゅうい]ください。	Saat pulang, harap perhatikan langkah Anda.	kana
+N3	無駄	sia-sia; percuma	今[いま]さら謝[あやま]っても無駄[むだ]だ。	Sekarang minta maaf pun percuma.
+N3	素	asal; bahan dasar	このスープの素[もと]は魚[さかな]だ。	Bahan dasar sup ini adalah ikan.	kana
+N3	唯	hanya; cuma	唯[ただ]一[ひと]つだけお願[ねが]いがある。	Aku cuma punya satu permintaan.	kana
+N3	筋	urat; alur cerita	この映画[えいが]は筋[すじ]が複雑[ふくざつ]だ。	Film ini alur ceritanya rumit.	kana
+N3	差	selisih; perbedaan	二[ふた]つの店[みせ]の値段[ねだん]の差[さ]は大[おお]きい。	Selisih harga kedua toko itu besar.
+N3	茶	teh	熱[あつ]い茶[ちゃ]を一杯[いっぱい]飲[の]んだ。	Aku minum secangkir teh panas.
+N3	飯	makan; nasi (kasar, laki-laki)	そろそろ飯[めし]にしよう。	Ayo kita makan sekarang.	kana
+N3	弾	peluru	銃[じゅう]に弾[たま]を入[い]れた。	Dia memasukkan peluru ke senapan.	kana
+N3	幅	lebar	この道[みち]は幅[はば]が狭[せま]い。	Jalan ini lebarnya sempit.
+N3	愛	cinta; kasih sayang	親[おや]の愛[あい]は深[ふか]い。	Kasih sayang orang tua itu dalam.
+N3	銀	perak	この指輪[ゆびわ]は銀[ぎん]でできている。	Cincin ini terbuat dari perak.
+N3	豆	kacang; biji	コーヒーの豆[まめ]を買[か]ってきた。	Aku membeli biji kopi.
+N3	語	kata; bahasa	この語[ご]の意味[いみ]を辞書[じしょ]で調[しら]べた。	Aku mencari arti kata ini di kamus.	kana
+N3	順	urutan; giliran	背[せ]の高[たか]い順[じゅん]に並[なら]んでください。	Berbarislah urut dari yang paling tinggi.	kana
+N3	沖	lepas pantai; laut lepas	船[ふね]が沖[おき]に出[で]ていった。	Kapal itu pergi ke laut lepas.	kana
+N3	灯	cahaya lampu	遠[とお]くに町[まち]の灯[ひ]が見[み]える。	Cahaya lampu kota terlihat di kejauhan.	kana
+N3	粗	kekurangan; cela	人[ひと]の粗[あら]ばかり探[さが]すな。	Jangan cuma mencari-cari kekurangan orang.	kana
+N3	管	pipa; tabung	細[ほそ]い管[くだ]の中[なか]を水[みず]が流[なが]れる。	Air mengalir di dalam pipa kecil.	kana
+N3	劇	drama; sandiwara	学校[がっこう]で劇[げき]をやることになった。	Kami jadi mengadakan drama di sekolah.	kana
+N3	時	waktu; saat	時[とき]が過[す]ぎるのは早[はや]い。	Waktu berlalu dengan cepat.
+N3	可	boleh; diizinkan	この部屋[へや]はペットも可[か]だ。	Di kamar ini hewan peliharaan pun boleh.
+N3	案	usul; rencana	もっといい案[あん]はありませんか。	Apa tidak ada usul yang lebih bagus?	kana
+N3	鉄	besi	この橋[はし]は鉄[てつ]でできている。	Jembatan ini terbuat dari besi.
+N3	罪	kejahatan; dosa	彼[かれ]は自分[じぶん]の罪[つみ]を認[みと]めた。	Dia mengakui kejahatannya.
+N3	数	jumlah; angka	参加[さんか]する人[ひと]の数[かず]を数[かぞ]えた。	Aku menghitung jumlah orang yang ikut.
+N3	妙	aneh	さっきから妙[みょう]な音[おと]がする。	Dari tadi ada bunyi aneh.	kana
+N3	元	asal; semula	使[つか]ったら元[もと]の場所[ばしょ]に戻[もど]してください。	Setelah dipakai, kembalikan ke tempat semula.	kana
+N3	革	kulit (bahan)	革[かわ]の財布[さいふ]をもらった。	Aku mendapat dompet kulit.
+N3	等	dan lain-lain; dan sebagainya	机[つくえ]やいす等[など]を運[はこ]んだ。	Kami mengangkut meja, kursi, dan lain-lain.	kana
+N3	量	jumlah; takaran	塩[しお]の量[りょう]を減[へ]らしたほうがいい。	Sebaiknya takaran garamnya dikurangi.
+N3	牛	sapi	牧場[ぼくじょう]で牛[うし]が草[くさ]を食[た]べている。	Sapi sedang makan rumput di peternakan.
+N3	棒	tongkat; batang	長[なが]い棒[ぼう]で木[き]の実[み]を落[お]とした。	Aku menjatuhkan buah dari pohon dengan tongkat panjang.
+N3	昨	... lalu; kemarin (awalan)	昨[さく]シーズンは一度[いちど]も負[ま]けなかった。	Musim lalu kami tidak kalah sekali pun.	kana
+N3	粉	bubuk; tepung	この薬[くすり]は粉[こな]なので飲[の]みにくい。	Obat ini bubuk, jadi susah diminum.
+N3	跡	bekas; jejak	雪[ゆき]の上[うえ]に車[くるま]の跡[あと]が残[のこ]っている。	Ada bekas mobil di atas salju.	kana
+N3	身	badan; diri	危険[きけん]から身[み]を守[まも]る。	Melindungi diri dari bahaya.	kana
+N3	額	jumlah uang; bingkai	寄付[きふ]の額[がく]は自由[じゆう]に決[き]められる。	Jumlah sumbangannya boleh ditentukan sendiri.	kana
+N3	泥	lumpur	靴[くつ]が泥[どろ]だらけになった。	Sepatuku jadi penuh lumpur.	kana
+N3	或	suatu; seorang	或[あ]る日[ひ]、知[し]らない人[ひと]から手紙[てがみ]が来[き]た。	Suatu hari datang surat dari orang yang tidak kukenal.	kana
+N3	境	batas; perbatasan	この川[かわ]が二[ふた]つの町[まち]の境[さかい]だ。	Sungai ini batas antara dua kota.	kana
+N3	影	bayangan	夕方[ゆうがた]になると影[かげ]が長[なが]くなる。	Menjelang sore bayangan jadi panjang.
+N3	株	saham	父[ちち]は株[かぶ]で損[そん]をした。	Ayah rugi karena saham.
+N3	係	petugas; penanggung jawab	分[わ]からないことは係[かかり]の者[もの]に聞[き]いてください。	Kalau ada yang tidak jelas, tanyakan pada petugas.	kana
+N3	埃	debu	本棚[ほんだな]に埃[ほこり]がたまっている。	Rak bukunya berdebu.	kana
+N3	否	tidak; bukan	否[いや]、それは違[ちが]うと思[おも]う。	Tidak, menurutku itu salah.	kana
+N3	仲	hubungan (antarorang)	あの二人[ふたり]は仲[なか]がいい。	Mereka berdua akrab.	kana
+N3	敵	musuh	昨日[きのう]の敵[てき]は今日[きょう]の友[とも]だ。	Musuh kemarin adalah teman hari ini.
+N3	動詞	kata kerja	この動詞[どうし]の使[つか]い方[かた]を教[おし]えてください。	Tolong ajari cara memakai kata kerja ini.
+N3	二十	dua puluh tahun (umur)	兄[あに]は来月[らいげつ]二十[はたち]になる。	Kakakku berumur dua puluh tahun bulan depan.	kana
+N3	酒	minuman beralkohol; sake	父[ちち]は毎晩[まいばん]酒[さけ]を飲[の]む。	Ayah minum sake setiap malam.
+N3	名	nama	その名[な]は世界中[せかいじゅう]に知[し]られている。	Nama itu dikenal di seluruh dunia.	kana
+N3	質	kualitas	この店[みせ]の肉[にく]は質[しつ]がいい。	Daging di toko ini kualitasnya bagus.	kana
+N3	玉	bola; butiran	子供[こども]がガラスの玉[たま]で遊[あそ]んでいる。	Anak-anak bermain dengan bola kaca.	kana
+N3	一家	sekeluarga	隣[となり]の一家[いっか]は旅行[りょこう]に出[で]かけた。	Keluarga sebelah pergi berlibur.
+N3	学科	jurusan	どの学科[がっか]に入[はい]るか迷[まよ]っている。	Aku bingung mau masuk jurusan apa.
+N3	田	sawah	秋[あき]になると田[た]が金色[きんいろ]になる。	Saat musim gugur sawah menjadi keemasan.	kana
+N3	訓	bacaan kun kanji	この漢字[かんじ]の訓[くん]を書[か]きなさい。	Tulislah bacaan kun kanji ini.	kana
+N3	対	lawan; versus	試合[しあい]は三[さん]対[たい]一[いち]で勝[か]った。	Kami menang tiga lawan satu.	kana
+N3	正	benar; positif	正[せい]の数[すう]と負[ふ]の数[すう]を習[なら]った。	Kami belajar bilangan positif dan negatif.	kana
+N3	率	tingkat; persentase	この手術[しゅじゅつ]は成功[せいこう]する率[りつ]が高[たか]い。	Tingkat keberhasilan operasi ini tinggi.	kana
+N3	害	bahaya; kerugian	たばこは体[からだ]に害[がい]がある。	Rokok berbahaya bagi tubuh.
+N3	程	batas; tingkat	冗談[じょうだん]にも程[ほど]がある。	Bercanda pun ada batasnya.	kana
+N3	肌	kulit (badan)	赤[あか]ちゃんの肌[はだ]は柔[やわ]らかい。	Kulit bayi itu lembut.
+N3	本人	orangnya sendiri	本人[ほんにん]に直接[ちょくせつ]聞[き]いてください。	Tanyakan langsung pada orangnya.
+N3	泉	mata air	森[もり]の中[なか]にきれいな泉[いずみ]がある。	Ada mata air jernih di dalam hutan.	kana
+N3	柄	gagang	ほうきの柄[え]が折[お]れてしまった。	Gagang sapunya patah.	kana
+N3	湾	teluk	この湾[わん]は波[なみ]が静[しず]かだ。	Ombak di teluk ini tenang.	kana
+N3	筆	kuas tulis	筆[ふで]で名前[なまえ]を書[か]いた。	Aku menulis nama dengan kuas.
+N3	友	teman; sahabat	彼[かれ]は私[わたし]の一番[いちばん]の友[とも]だ。	Dia sahabat terbaikku.
+N3	脇	samping; sisi	ドアの脇[わき]に傘[かさ]を置[お]いた。	Aku menaruh payung di samping pintu.	kana
+N3	注	catatan (keterangan)	下[した]の注[ちゅう]を読[よ]んでください。	Baca catatan di bawah.	kana
+N3	岸	tepi (sungai, laut)	船[ふね]が岸[きし]に着[つ]いた。	Kapalnya tiba di tepi.	kana
+N3	原	padang; dataran	昔[むかし]、この辺[あた]りは広[ひろ]い原[はら]だった。	Dulu daerah ini padang yang luas.	kana
+N3	者	orang (sopan, merendah)	私[わたし]は山田[やまだ]という者[もの]です。	Nama saya Yamada.	kana
+N3	台	alas; penyangga	テレビを低[ひく]い台[だい]の上[うえ]に置[お]いた。	Aku menaruh TV di atas alas yang rendah.
+N3	布	kain	柔[やわ]らかい布[ぬの]で眼鏡[めがね]をふく。	Aku mengelap kacamata dengan kain lembut.
+N3	支払	pembayaran	支払[しはらい]は来月[らいげつ]でもかまいません。	Pembayarannya bulan depan juga tidak apa-apa.	kana
+N3	分	bagian; jatah	これは弟[おとうと]の分[ぶん]だから食[た]べないで。	Ini jatah adikku, jangan dimakan.	kana
+N3	便	penerbangan; layanan angkutan	次[つぎ]の便[びん]で大阪[おおさか]へ向[む]かう。	Aku ke Osaka dengan penerbangan berikutnya.	kana
+N3	列	barisan; antrean	店[みせ]の前[まえ]に長[なが]い列[れつ]ができている。	Ada antrean panjang di depan toko.
+N3	偶	jarang; sesekali	偶[たま]には外[そと]で食[た]べよう。	Sesekali ayo makan di luar.	kana
+N3	詩	puisi	彼女[かのじょ]は毎日[まいにち]詩[し]を書[か]いている。	Dia menulis puisi setiap hari.
+N3	直	sebentar lagi; segera	直[じき]に雨[あめ]がやむだろう。	Sebentar lagi hujannya pasti berhenti.	kana
+N3	品	barang	店[みせ]に新[あたら]しい品[しな]が並[なら]んだ。	Barang baru dipajang di toko.	kana
+N3	舌	lidah	熱[あつ]いお茶[ちゃ]で舌[した]をやけどした。	Lidahku melepuh karena teh panas.	kana
+N3	曜日	hari (dalam seminggu)	会議[かいぎ]の曜日[ようび]を変[か]えてもらった。	Aku minta hari rapatnya diganti.
+N3	見当	perkiraan; dugaan	犯人[はんにん]が誰[だれ]か見当[けんとう]がつかない。	Aku tidak bisa menduga siapa pelakunya.
+N3	土	tanah	庭[にわ]の土[つち]を掘[ほ]って花[はな]を植[う]えた。	Aku menggali tanah kebun dan menanam bunga.
+N3	学部	fakultas	姉[あね]と同[おな]じ学部[がくぶ]に入[はい]りたい。	Aku ingin masuk fakultas yang sama dengan kakakku.
+N3	地	tanah; bumi	久[ひさ]しぶりに故郷[こきょう]の地[ち]を踏[ふ]んだ。	Setelah lama aku menginjak tanah kampung halaman lagi.	kana
+N3	句	frasa; ungkapan	この句[く]の意味[いみ]が分[わ]からない。	Aku tidak mengerti arti frasa ini.	kana
+N3	端	ujung; tepi	道[みち]の端[はし]を歩[ある]いてください。	Berjalanlah di tepi jalan.	kana
+N3	題	judul; tema	作文[さくぶん]の題[だい]を決[き]めた。	Aku sudah menentukan judul karangan.
+N3	日中	siang hari	日中[にっちゅう]は暑[あつ]いが、夜[よる]は涼[すず]しい。	Siang hari panas, tapi malamnya sejuk.
+N3	稲	tanaman padi	田[た]んぼに稲[いね]を植[う]えた。	Kami menanam padi di sawah.	kana
+N3	礼	ucapan terima kasih	手伝[てつだ]ってくれた人[ひと]に礼[れい]を言[い]った。	Aku berterima kasih pada orang yang membantuku.
+N3	曇	berawan; mendung	明日[あした]の天気[てんき]は曇[くもり]だそうだ。	Katanya cuaca besok berawan.	kana
+N3	年寄	orang lanjut usia	バスで年寄[としより]に席[せき]を譲[ゆず]った。	Aku memberikan tempat duduk pada orang tua di bus.	kana
+N3	会	perkumpulan; acara	来週[らいしゅう]、留学生[りゅうがくせい]の会[かい]がある。	Minggu depan ada acara mahasiswa asing.
+N3	職	pekerjaan	東京[とうきょう]で新[あたら]しい職[しょく]を探[さが]している。	Aku mencari pekerjaan baru di Tokyo.	kana
+N3	節	ruas; buku (pada kayu, bambu)	竹[たけ]には節[ふし]がある。	Bambu punya ruas.	kana
+N3	軍	tentara; pasukan	軍[ぐん]が町[まち]の人々[ひとびと]を助[たす]けた。	Tentara menolong warga kota.
+N3	不正	kecurangan	試験[しけん]で不正[ふせい]をしてはいけない。	Tidak boleh berbuat curang saat ujian.
+N3	不可	tidak boleh; tidak diizinkan	ここでの撮影[さつえい]は不可[ふか]です。	Memotret di sini tidak diizinkan.
+N3	課	bagian (kantor); pelajaran (buku)	彼[かれ]とは同[おな]じ課[か]で働[はたら]いている。	Aku bekerja di bagian yang sama dengannya.
+N3	計	total; rencana	男女[だんじょ]合[あ]わせて計[けい]十[じゅう]名[めい]が参加[さんか]した。	Total sepuluh orang, laki-laki dan perempuan, ikut serta.	kana
+N3	王	raja	その国[くに]の王[おう]はまだ若[わか]い。	Raja negara itu masih muda.
+N3	月	bulan	今夜[こんや]は月[つき]がとてもきれいだ。	Malam ini bulannya indah sekali.
+N3	学者	ilmuwan; cendekiawan	彼女[かのじょ]は有名[ゆうめい]な学者[がくしゃ]だ。	Dia ilmuwan terkenal.
+N3	勘	firasat; intuisi	母[はは]の勘[かん]はよく当[あ]たる。	Firasat ibu sering tepat.	kana
+N3	極	sangat; amat	それは極[ごく]普通[ふつう]のことだ。	Itu hal yang sangat biasa.	kana
+N3	性	sifat; jenis kelamin	応募[おうぼ]に年齢[ねんれい]や性[せい]は関係[かんけい]ない。	Usia dan jenis kelamin tidak berpengaruh untuk melamar.	kana
+N3	回	kali; ronde	次[つぎ]の回[かい]も見[み]に来[き]てください。	Datanglah menonton di kesempatan berikutnya juga.
+N3	学	ilmu; pengetahuan	祖父[そふ]は学[がく]のある人[ひと]だった。	Kakek orang yang berilmu.	kana
+N3	無	ketiadaan; nol	長年[ながねん]の努力[どりょく]が無[む]になった。	Usaha bertahun-tahun jadi sia-sia.	kana
+N3	値	harga; nilai	野菜[やさい]の値[ね]が上[あ]がった。	Harga sayur naik.	kana
+N3	役	peran; tugas	劇[げき]で医者[いしゃ]の役[やく]をもらった。	Aku mendapat peran dokter di drama.	kana
+N3	州	negara bagian; provinsi	アメリカには五十[ごじゅう]の州[しゅう]がある。	Amerika punya lima puluh negara bagian.	kana
+N3	氏	Tuan; Nyonya (sebutan resmi)	会長[かいちょう]には田中[たなか]氏[し]が選[えら]ばれた。	Tuan Tanaka terpilih sebagai ketua.	kana
+N3	板	papan	薄[うす]い板[いた]で箱[はこ]を作[つく]った。	Aku membuat kotak dari papan tipis.
+N3	全	seluruh; semua (awalan)	この百科[ひゃっか]事典[じてん]は全[ぜん]十[じゅっ]巻[かん]だ。	Ensiklopedia ini seluruhnya sepuluh jilid.
+N3	非常	darurat; luar biasa	非常[ひじょう]の場合[ばあい]はこのボタンを押[お]してください。	Dalam keadaan darurat, tekan tombol ini.
+N3	札	label; uang kertas	財布[さいふ]に札[さつ]が一枚[いちまい]もない。	Tidak ada selembar pun uang kertas di dompet.	kana
+N3	学生	mahasiswa; pelajar	この店[みせ]は学生[がくせい]に人気[にんき]がある。	Toko ini populer di kalangan mahasiswa.
+N3	損	kerugian; rugi	安[やす]い物[もの]を買[か]って、かえって損[そん]をした。	Beli barang murah malah jadi rugi.
+N3	鎖	rantai	犬[いぬ]を鎖[くさり]でつないだ。	Aku mengikat anjing dengan rantai.	kana
+N3	組	kelas; kelompok	妹[いもうと]は私[わたし]と違[ちが]う組[くみ]だ。	Adikku beda kelas denganku.
+N3	約	sekitar; kira-kira	駅[えき]まで約[やく]十[じゅっ]分[ぷん]かかる。	Ke stasiun makan waktu sekitar sepuluh menit.
+N3	法	hukum; undang-undang	法[ほう]の下[もと]ではみんな平等[びょうどう]だ。	Di bawah hukum semua orang setara.
+N3	国語	bahasa nasional (pelajaran bahasa Jepang)	弟[おとうと]は国語[こくご]の授業[じゅぎょう]が好[す]きだ。	Adikku suka pelajaran bahasa Jepang.
+N3	炎	nyala api	ろうそくの炎[ほのお]が揺[ゆ]れている。	Nyala lilinnya bergoyang.	kana
+N3	局	biro; kantor; stasiun siaran	放送[ほうそう]する局[きょく]によって番組[ばんぐみ]が違[ちが]う。	Acaranya berbeda tergantung stasiun yang menyiarkan.	kana
+N3	野	padang; ladang	春[はる]の野[の]に花[はな]が咲[さ]いた。	Bunga mekar di padang musim semi.	kana
+N3	胸	dada	うれしくて胸[むね]がいっぱいになった。	Dadaku penuh rasa bahagia.	kana
+N3	大家	pemilik kontrakan	大家[おおや]に家賃[やちん]を払[はら]った。	Aku membayar sewa ke pemilik kontrakan.	kana
+N3	週	minggu	次[つぎ]の週[しゅう]は予定[よてい]がない。	Minggu berikutnya aku tidak ada rencana.
+N3	図	gambar; diagram	下[した]の図[ず]を見[み]て答[こた]えなさい。	Lihat gambar di bawah dan jawablah.
+N3	金	emas	彼[かれ]は大会[たいかい]で金[きん]のメダルを取[と]った。	Dia meraih medali emas di kejuaraan.	kana
+N3	宿	penginapan	今夜[こんや]の宿[やど]はもう決[き]まった。	Penginapan untuk malam ini sudah ditentukan.	kana
+N3	容易	mudah	この問題[もんだい]を解[と]くのは容易[ようい]ではない。	Memecahkan masalah ini tidak mudah.
+N3	陰	tempat teduh; balik	木[き]の陰[かげ]で少[すこ]し休[やす]もう。	Ayo istirahat sebentar di tempat teduh bawah pohon.	kana
+N3	逆	terbalik; kebalikan	駅[えき]と逆[ぎゃく]の方向[ほうこう]に歩[ある]いてしまった。	Aku malah berjalan ke arah yang berlawanan dari stasiun.	kana
+N3	丸	lingkaran	正[ただ]しい答[こた]えに丸[まる]をつけてください。	Beri lingkaran pada jawaban yang benar.	kana
+N3	例	contoh	先生[せんせい]は分[わ]かりやすい例[れい]を挙[あ]げた。	Guru memberi contoh yang mudah dimengerti.
+N3	梅	plum Jepang (ume)	庭[にわ]の梅[うめ]が咲[さ]き始[はじ]めた。	Bunga ume di kebun mulai mekar.
+N3	宅	rumah; kediaman	先生[せんせい]のお宅[たく]に伺[うかが]った。	Aku berkunjung ke rumah guru.	kana
+N3	輪	lingkaran; gelang	みんなで手[て]をつないで輪[わ]になった。	Kami bergandengan tangan membentuk lingkaran.	kana
+N3	馬	kuda	初[はじ]めて馬[うま]に乗[の]った。	Aku naik kuda untuk pertama kali.
+N3	段	anak tangga; tingkat	上[うえ]の段[だん]の箱[はこ]を取[と]ってください。	Tolong ambilkan kotak di tingkat atas.	kana
+N3	基	dasar	この映画[えいが]は実話[じつわ]を基[もと]に作[つく]られた。	Film ini dibuat berdasarkan kisah nyata.	kana
+N3	末	akhir	今月[こんげつ]の末[すえ]に引[ひ]っ越[こ]す。	Aku pindah akhir bulan ini.	kana
+N3	毒	racun	このきのこには毒[どく]がある。	Jamur ini beracun.
+N3	河	sungai (besar)	大[おお]きな河[かわ]が国[くに]の真[ま]ん中[なか]を流[なが]れている。	Sungai besar mengalir di tengah negara itu.	kana
+N3	級	tingkat; kelas	日本語[にほんご]の試験[しけん]で一[ひと]つ上[うえ]の級[きゅう]を受[う]ける。	Aku akan mengambil ujian bahasa Jepang satu tingkat di atasnya.
+N3	鼠	tikus	台所[だいどころ]に鼠[ねずみ]が出[で]た。	Ada tikus di dapur.
+N3	実	buah; hasil	庭[にわ]の木[き]に赤[あか]い実[み]がなった。	Pohon di kebun berbuah merah.	kana
+N3	能	kemampuan	彼[かれ]は文句[もんく]を言[い]うほかに能[のう]がない。	Dia tidak punya kemampuan selain mengeluh.	kana
+N3	汗	keringat	走[はし]ったら汗[あせ]が出[で]た。	Aku berkeringat setelah berlari.
+N3	終	akhir	物語[ものがたり]の終[おわり]はとても悲[かな]しかった。	Akhir ceritanya sangat sedih.	kana

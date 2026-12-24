@@ -16,6 +16,10 @@ import { fileURLToPath } from 'node:url';
 import { kataRekam, idKalimat, idKata, bacaanKata, pecahKalimat } from '../app/js/dengar.mjs';
 import { uraiKata } from '../app/js/soal.mjs';
 import { NAMA } from './bangun-choukai.mjs';
+import { bacaContoh } from './pasang-contoh.mjs';
+
+/** Kalimat yang dikirim dengan satu kata ditulis kana, supaya mesin suara tidak salah baca (金メダル = きん, bukan かね). */
+export const UCAP = new Map(bacaContoh().filter((c) => c.ucap).map((c) => [c.contoh, c.ucap]));
 
 const AKAR = fileURLToPath(new URL('..', import.meta.url));
 const MODEL = 'eleven_multilingual_v2';
@@ -130,7 +134,7 @@ async function utama() {
       const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${pilihSuara(k.pembicara, suara)}?output_format=mp3_44100_64`, {
         method: 'POST',
         headers: { 'xi-api-key': kunci, 'content-type': 'application/json' },
-        body: JSON.stringify({ text: k.teks, model_id: MODEL, language_code: 'ja', ...(k.berkas.startsWith('kl-') ? { apply_language_text_normalization: true } : {}) }),
+        body: JSON.stringify({ text: UCAP.get(k.teks) || k.teks, model_id: MODEL, language_code: 'ja', ...(k.berkas.startsWith('kl-') ? { apply_language_text_normalization: true } : {}) }),
       }).catch((e) => ({ ok: false, status: 0, text: async () => String(e) }));
       if (r.ok) { await writeFile(dir + k.berkas, Buffer.from(await r.arrayBuffer())); baru++; console.log(`ok ${k.berkas}`); return; }
       if (coba < 12 && (r.status === 0 || r.status === 429 || r.status >= 500)) { if (coba > 3) console.error(`ulang ${coba} ${k.berkas}: ${r.status}`); await jeda(Math.min(15000, 1500 * coba) * (0.5 + Math.random())); continue; }   // penuh atau jaringan putus: tunggu, ulangi
