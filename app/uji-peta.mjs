@@ -1374,6 +1374,9 @@ for (const tanpaAuth of [false, true]) {
 {
   const { page, ctx, galat } = await buka('N3', { mulaiHariLalu: 19, hash: '#pustaka' });
   await page.waitForSelector('#pembuka', { state: 'detached' });
+  const utuh = () => page.evaluate(() => [...document.querySelectorAll('.kepala, .tab-pustaka, .tab-pustaka .pil, .cari, #urut:not([hidden])')].every((e) => e.scrollHeight <= e.clientHeight + 1 && e.getBoundingClientRect().height >= 26 && e.getBoundingClientRect().bottom <= (e.closest('.tab-pustaka') || e).getBoundingClientRect().bottom + 1));
+  for (const height of [844, 560]) for (const t of ['kata', 'bunpou', 'dokkai', 'kamus']) { await page.setViewportSize({ width: 390, height }); await page.evaluate((x) => document.querySelector(`[data-tab="${x}"]`).click(), t); cek(`Pustaka ${t} (tinggi ${height}): tab dan kotak cari tidak kegencet daftar panjang`, await utuh()); }
+  await page.setViewportSize({ width: 390, height: 844 }); await page.click('[data-tab="kata"]'); if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/tab.png` });
   cek('Pustaka: pilihan urutan hanya di tab Bunpou', !(await page.isVisible('#urut')));
   await page.click('[data-tab="bunpou"]'); const jumlahHari = await page.locator('#isi-pustaka [data-cari]').count();
   await page.click('[data-urut="fungsi"]'); await page.waitForSelector('.fungsi');
