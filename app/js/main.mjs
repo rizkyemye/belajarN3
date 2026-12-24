@@ -25,6 +25,7 @@ import { hariMulaiKanji, buatPaket } from './soal.mjs';
 import { susunUjian, dialogUjian, DIALOG_UJIAN } from './ujian.mjs';
 import { uraiKata } from './soal.mjs';
 import { kataDipelajari } from './sesi.mjs';
+import { renderStrategi } from './strategi.mjs';
 import { mulaiPenempatan, paketPenempatan } from './penempatan.mjs';
 import { perluKenalan, adaLangkah, mulaiKenalan } from './kenalan.mjs';
 import { catatUjian, ringkasRiwayat } from './riwayat.mjs';
@@ -248,7 +249,8 @@ function tampilBicara(isi, hariBuka) {
 function render() {
   if (!data) return;
   const layar = (location.hash || '#peta').slice(1);
-  const isi = rangka(layar === 'kana' || layar === 'kanji' || layar === 'bicara' ? 'belajar' : NAV.some(([h]) => h === layar) ? layar : 'peta');
+  const isi = rangka(layar === 'kana' || layar === 'kanji' || layar === 'bicara' ? 'belajar' : layar === 'strategi' ? 'latihan' : NAV.some(([h]) => h === layar) ? layar : 'peta');
+  if (layar === 'strategi') { const s = ringkasStat(bacaJson(kunci('app_stat_v2'), {})); return renderStrategi(isi, { level, lemah: s.fokus ? s.fokus.kunci : null }); }
   if (layar === 'kana') return tampilKana(isi);
   if (layar === 'kanji') return tampilKanji(isi);
   const hariBuka = Math.max(0, Math.min(data.jumlahHari, Math.max(1, nomorHari(mulai, hariEfektifTeks()) - liburHari())));

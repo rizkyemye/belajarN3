@@ -39,7 +39,7 @@ function isiHari({ hari, data, progres, jumlahHari, hariUjian, cek = [] }, denga
   const adaSisa = semuaLangkah(data, hari).some((l) => !sudah.includes(l));
   const beres = wajibHari(data, hari).every((l) => sudah.includes(l));
   const h7 = hariUjian && dalamH7(hari, hariUjian)
-    ? `<div class="cek" id="cek-h7"><b>Checklist H-7</b><small>Siapkan hari ujianmu</small>${DAFTAR_H7.map((x) => `<label class="saklar"><input type="checkbox" data-cek="${x.id}" ${cek.includes(x.id) ? 'checked' : ''}> ${x.teks}</label>`).join('')}</div>` : '';
+    ? `<div class="cek" id="cek-h7"><b>Checklist H-7</b><small>Siapkan hari ujianmu · <a href="#strategi">Baca strategi ujian</a></small>${DAFTAR_H7.map((x) => `<label class="saklar"><input type="checkbox" data-cek="${x.id}" ${cek.includes(x.id) ? 'checked' : ''}> ${x.teks}</label>`).join('')}</div>` : '';
   return `${denganTutup ? '<div class="pegang"></div>' : ''}
       <div class="judul"><div>${maskot(beres ? 'party' : 'happy', 52)}</div>
         <div><h1>Hari ${hari}</h1><div class="redup">${beres ? (adaSisa ? 'Hari ini beres! Sisanya tambahan.' : 'Semua langkah beres!') : `${sudah.filter((l) => semuaLangkah(data, hari).includes(l)).length} langkah beres`}</div></div>
