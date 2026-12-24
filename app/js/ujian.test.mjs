@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { soalBunpou, susunUjian, nilaiUjian, sisaDetik, BATAS_TOTAL, BATAS_BAGIAN } from './ujian.mjs';
+import { soalBunpou, susunUjian, nilaiUjian, sisaDetik, BATAS_TOTAL, BATAS_BAGIAN, dialogUjian } from './ujian.mjs';
 
 const bun = (front, arti, day = 1) => ({ front, jenis: 'bunpou', day, back: `${arti}\n\n【Contoh Kalimat】\nJP ${front}\n(ID ${arti})` });
 const kolamB = [bun('〜について', 'Tentang'), bun('〜べきだ', 'Seharusnya'), bun('〜ように', 'Supaya'), bun('〜ながら', 'Sambil'), bun('〜ので', 'Karena')];
@@ -144,4 +144,15 @@ test('bank nyata: 10 bacaan panjang per tingkat, tiap kutipan penjelasan ada di 
     }
   }
   assert.ok(rata.N5 < rata.N4 && rata.N4 < rata.N3);
+});
+
+test('dialogUjian: separuh percakapan panjang dari hari yang sudah lewat, di akhir, dan yang salah bisa diulang', () => {
+  const baca = (f) => JSON.parse(readFileSync(new URL('../../aset/v2/' + f, import.meta.url), 'utf8')), umum = baca('dengar-dialog.json').N3, panjang = baca('choukai-panjang.json').N3;
+  const p = dialogUjian({ umum, panjang, hariBuka: 20, jumlah: 6 });
+  assert.equal(p.length, 6); assert.equal(new Set(p.map((s) => s.suaraId)).size, 6);
+  assert.deepEqual(p.map((s) => /^hp-/.test(s.suaraId)), [false, false, false, true, true, true]);
+  for (const s of p.slice(3)) { const h = Number(s.suaraId.split('-')[2]); assert.ok(h < 20); assert.equal(s.kunci, `ck:${h}:d`); assert.equal(s.pilihan[s.benar], panjang[h - 1].pilihan[0]); }
+  const awal = dialogUjian({ umum, panjang, hariBuka: 3, jumlah: 6 });
+  assert.equal(awal.length, 6); assert.deepEqual(awal.filter((s) => s.kunci).map((s) => s.kunci).sort(), ['ck:1:d', 'ck:2:d']);
+  assert.equal(dialogUjian({ umum, panjang: null, hariBuka: 20, jumlah: 6 }).length, 6);
 });

@@ -1,7 +1,7 @@
 // Simulasi hari ujian: tiga bagian berwaktu (kosakata, tata bahasa, bacaan) dari materi yang sudah terbuka, dengan penilaian ala JLPT.
-import { soalDokkai } from './paham-ulang.mjs';
+import { soalDokkai, kunciChoukai } from './paham-ulang.mjs';
 import { buatPaket } from './soal.mjs';
-import { paketDengar } from './dengar.mjs';
+import { paketDengar, paketDialog } from './dengar.mjs';
 import { paketBunpou } from './bunpou-soal.mjs';
 
 export const BATAS_TOTAL = 0.6;         // lulus total >= 60%
@@ -63,6 +63,16 @@ export function paketCepat(daftar, jumlah, acak = Math.random) {
     const pilihan = kocok([x.b, ...x.s], acak);
     return { tipe: 'dengar', label: 'Tanggapan cepat', tanya: 'Dengarkan, lalu pilih balasan yang tepat', suara: [{ p: 'A', t: x.u }], suaraId: x.id, pilihan, benar: pilihan.indexOf(x.b), kunci: '', naskah: [{ p: 'Dia', t: x.u, a: x.ua }, { p: 'Kamu', t: x.b, a: x.ba }], contoh: x.u, contohArti: x.b };
   });
+}
+
+/**
+ * Percakapan bagian mendengar: separuhnya percakapan panjang (`panjang` = satu per hari, seperti choukai harian) dari hari yang sudah lewat,
+ * sisanya percakapan pendek umum. Hari ini tidak diambil supaya choukai harian tidak bocor. Yang panjang di akhir, seperti JLPT.
+ */
+export function dialogUjian({ umum, panjang, hariBuka, jumlah }, acak = Math.random) {
+  const lewat = (panjang || []).slice(0, Math.max(0, hariBuka - 1)).map((d, i) => ({ d, hari: i + 1 }));
+  const p = kocok(lewat, acak).slice(0, Math.ceil(jumlah / 2)).map(({ d, hari }) => ({ ...paketDialog([d], 1, acak)[0], kunci: kunciChoukai(hari, 'd') }));
+  return [...paketDialog(umum, jumlah - p.length, acak), ...p];
 }
 
 export function susunUjian(data, level, hariBuka, acak = Math.random, { dengar = false, dialog = [], cepat = [], bunpouSoal = null, panjang = [], ke = null } = {}) {

@@ -870,6 +870,7 @@ for (const tanpaAuth of [false, true]) {
   await page.waitForSelector('#lat-ujian');
   cek('Ujian: terbuka setelah Hari 3', !(await page.isDisabled('#lat-ujian')));
   const salahLokal = () => page.evaluate(() => localStorage.getItem('app_salah_v2:tes:N5'));
+  const mp3Ujian = new Set(); page.on('request', (r) => { const m = /suara\/((?:hp|nd)-n5-\d+)-/.exec(r.url()); if (m) mp3Ujian.add(m[1]); });
   const jalankan = async (jawab) => {          // jawab(benar) -> indeks yang diklik
     await page.click('#lat-ujian');
     await page.waitForSelector('#mulai-ujian');
@@ -894,6 +895,7 @@ for (const tanpaAuth of [false, true]) {
   await jalankan((b) => b);
   await page.waitForSelector('#selesai-ujian');
   cek('Ujian: semua benar = lulus simulasi', /Lulus simulasi/.test(await page.textContent('.alur h1')));
+  { const p = [...mp3Ujian].filter((x) => x.startsWith('hp-')), u = [...mp3Ujian].filter((x) => x.startsWith('nd-')); cek('Ujian: mendengar mencampur percakapan panjang (hari yang sudah lewat) dan pendek', p.length === 2 && u.length === 2 && p.every((x) => Number(x.split('-')[2]) < 5), [...mp3Ujian].join()); }
   cek('Ujian: ringkasan per bagian', (await page.$$('.ujian-bagian li')).length >= 3);
   if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/ujian-hasil.png` });
   await page.click('#selesai-ujian');
