@@ -19,7 +19,7 @@ Peta belajar harian untuk JLPT, ditemani maskot Ollie (シマエナガ). Web sta
 | 🏅 **Pencapaian** | XP, level (250 XP/level), 12 lencana di tab Profil |
 | ⏰ **Pengingat** | Unduh acara Kalender (.ics) berulang harian dengan alarm, sampai tanggal ujian |
 | ☁️ **Akun** | Login username + sandi (Supabase); progres disinkron antar perangkat, lokal tetap jadi sumber utama |
-| 📱 **Widget iPhone** | Scriptable: posisi peta dan kosakata hari ini |
+| 📱 **Widget iPhone** | Scriptable: lima gaya (peta, kartu kosakata, tiket, pohon sakura, kartu cap) dan layar kunci |
 
 Tiga tingkat (N5, N4, N3) dipilih saat daftar atau di Profil. Kursus Kana hanya untuk N5. Kata kerja (konjugasi) tidak termasuk.
 
@@ -90,15 +90,15 @@ Keduanya juga jalan otomatis di GitHub Actions untuk tiap PR dan tiap perubahan 
 - `python3 tools/bangun-furigana.py` membangun `aset/v2/furigana-*.json` (jalankan setiap teks dokkai/choukai berubah; koreksi bacaan di `tools/sumber/furigana-koreksi.txt`)
 - Kesalahan bacaan/arti kosakata dibetulkan di `tools/sumber/koreksi-kotoba.json`, lalu `node tools/cetak-ulang.mjs`
 - `node tools/bangun-kana.mjs` membangun `aset/v2/kana-n5.json`
-- `node tools/bangun-ringkas.mjs` membangun `aset/v2/ringkas.json` untuk widget (ada tes yang menjaga sinkron)
+- `node tools/bangun-ringkas.mjs` membangun `aset/v2/ringkas.json` dan `widget-kata-*.json` untuk widget (ada tes yang menjaga sinkron)
 
 ---
 
 ## 📱 Widget iPhone (Scriptable)
 
-- `widget/belajarn3.js`: widget Peta bergambar (jalur hari, node berwarna, Ollie di hari ini, runtun, hitung mundur JLPT). Gambar Ollie dari `aset/ollie-*.png` (`node tools/bangun-ollie-png.mjs`). Isi **Parameter** widget dengan `N5`/`N4`/`N3`. Login lewat menu "Atur akun" (sandi di Keychain).
+- `widget/belajarn3.js`: lima gaya yang berganti tiap jam (peta, kartu kosakata, tiket kereta, pohon sakura, kartu cap), langitnya mengikuti jam. **Parameter**: level dan/atau gaya, misalnya `N3 tiket`; kosong = N3, campur. Ada juga untuk layar kunci. Login lewat menu "Atur akun" (sandi di Keychain), pembaruan lewat menu "Perbarui skrip".
 - `widget/kosakata.js`: kata acak dari daftar v2. Parameter: `N4`, `N5 1-10`, dst.
-- Salin ulang isi file ke Scriptable setiap widget diperbarui.
+- Uji di komputer: `node --test tools/widget.test.mjs` memakai Scriptable tiruan (`tools/scriptable-tiruan.mjs`), dan `node tools/uji-widget.mjs <folder>` membuat gambar pratinjau semua gaya.
 
 ---
 
