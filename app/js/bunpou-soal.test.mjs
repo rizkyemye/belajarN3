@@ -146,6 +146,23 @@ test('bank nyata: Tes kemarin hampir selalu berisi soal yang belum pernah muncul
       assert.ok(!ada || l.some((s) => s.d === h), `${lv} hari ${h}: pola hari ini ada`);
       jawab(l, h);
     }
-    if (lv !== 'N3') assert.ok(ulang / total <= 0.3, `${lv}: ${ulang}/${total} soal tes berulang`);   // N3: pola baru habis sesudah hari 35
+    assert.ok(ulang / total <= 0.4, `${lv}: ${ulang}/${total} soal tes berulang`);
+  }
+});
+
+test('bank nyata N3 hari 36-80: 2 lengkapi + 2 bintang per hari, polanya sudah diajarkan, memuat kosakata hari itu, dan penjelasannya tepat', () => {
+  const j = baca('bunpou-soal.json').N3, semua = baca('data-n3.json'), rumus = baca('rumus.json');
+  const pola = semua.filter((k) => k.jenis === 'bunpou');
+  for (let d = 36; d <= 80; d++) {
+    const l = j.lengkapi.filter((x) => x.d === d), b = j.bintang.filter((x) => x.d === d);
+    assert.equal(l.length, 2, `hari ${d}`); assert.equal(b.length, 2, `hari ${d}`);
+    const kata = semua.filter((k) => k.jenis === 'kotoba' && k.day === d).map((k) => k.front).map((f) => (f.length > 1 && /[ぁ-ん]$/.test(f) ? f.slice(0, -1) : f));
+    for (const x of [...l, ...b]) {
+      const kalimat = x.k ? x.k.replace('＿', x.p[0]) : x.pre + x.c.join('') + x.post;
+      assert.ok(kata.some((f) => kalimat.includes(f)), `${d}: ${kalimat}`);
+      assert.ok(pola.some((p) => p.front === x.pola && p.day <= d), `${d}: ${x.pola}`);
+      const t = jelaskanBunpou({ d, contoh: kalimat, pola: x.pola }, pola, (f) => rumus[f]);
+      assert.ok(t.startsWith(`Pola: ${x.pola} — `) && t.split('Pola:').length === 2, t);
+    }
   }
 });

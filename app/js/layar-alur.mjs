@@ -109,7 +109,8 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
   }
 
   // --- layar: kuis / tes (pilihan ganda, 5 jenis)
-  const jelas = (s) => (s.d ? jelaskanBunpou(s, (data.hari(s.d) || {}).bunpou, data.rumus) : '');
+  const polaSampai = (h) => Array.from({ length: h }, (_, i) => data.hari(i + 1).bunpou).flat();
+  const jelas = (s) => (s.d ? jelaskanBunpou(s, s.pola ? polaSampai(s.d) : (data.hari(s.d) || {}).bunpou, data.rumus) : '');
   async function jalankanSoal(paket) {
     let benar = 0;
     if (paket.some((s) => PAKAI_FURI.has(s.tipe))) await siapkanFuri();

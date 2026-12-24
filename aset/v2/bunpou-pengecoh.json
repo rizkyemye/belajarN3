@@ -269,5 +269,14 @@
 "たがり>させられ":{"f":"berarti \"(orang lain) ingin …\", bukan \"dipaksa\"","r":"動詞ます形 + たがる","c":"弟は肉を食べたがります。","a":"Adik ingin makan daging."},
 "はずに>ように":{"f":"はず menyatakan keyakinan, bukan perintah","r":"普通形 + はずだ","c":"彼は来るはずだ。","a":"Dia seharusnya datang."},
 "すぎ>がり":{"f":"menempel pada kata sifat, tetapi tidak memakai を","r":"い形容詞 (い を取る) + すぎる","c":"この映画はこわすぎます。","a":"Film ini terlalu seram."},
-"ばかり>しか":{"f":"berarti \"melulu\", tidak dipakai untuk jumlah yang tersisa","r":"名詞 + ばかり","c":"肉ばかり食べています。","a":"Makan daging melulu."}
+"ばかり>しか":{"f":"berarti \"melulu\", tidak dipakai untuk jumlah yang tersisa","r":"名詞 + ばかり","c":"肉ばかり食べています。","a":"Makan daging melulu."},
+"ないまでも":{"f":"berarti \"meski tidak sampai …, setidaknya\"","r":"動詞ない形 + ないまでも","c":"毎日とは言わないまでも、週に一度は運動したい。","a":"Meski tidak sampai tiap hari, setidaknya seminggu sekali saya ingin olahraga."},
+"ないくせに":{"f":"berarti \"padahal tidak …\" dengan nada mencela","r":"動詞ない形 + くせに","c":"知らないくせに、知っていると言う。","a":"Padahal tidak tahu, dia bilang tahu."},
+"ないかのように":{"f":"berarti \"seolah-olah tidak …\"","r":"動詞ない形 + かのように","c":"何も知らないかのように、だまっていた。","a":"Dia diam seolah tidak tahu apa-apa."},
+"に限って":{"f":"berarti \"justru pada saat …\"","r":"名詞 + に限って","c":"急いでいる日に限って、バスが来ない。","a":"Justru di hari terburu-buru, busnya tidak datang."},
+"によると":{"f":"menunjukkan sumber informasi (\"menurut …\")","r":"名詞 + によると + 〜そうだ","c":"天気予報によると、明日は雨だそうだ。","a":"Menurut prakiraan cuaca, besok hujan."},
+"まるで":{"f":"berarti \"persis seperti\", dipakai untuk perumpamaan","r":"まるで + 名詞 + のようだ","c":"まるで夢のようだ。","a":"Rasanya persis seperti mimpi."},
+"必ずしも":{"f":"berarti \"tidak selalu\", diikuti bentuk negatif","r":"必ずしも + 〜ない","c":"高い物が必ずしもいいとは限らない。","a":"Barang mahal tidak selalu bagus."},
+"せっかく":{"f":"berarti \"sudah susah-susah\"","r":"せっかく + 普通形 + のに／から","c":"せっかく作ったのに、だれも食べなかった。","a":"Sudah susah-susah dibuat, tidak ada yang makan."},
+"ことだ":{"f":"memberi nasihat (\"sebaiknya …\")","r":"動詞辞書形・ない形 + ことだ","c":"上手になりたければ、毎日練習することだ。","a":"Kalau ingin mahir, sebaiknya latihan tiap hari."}
 }
