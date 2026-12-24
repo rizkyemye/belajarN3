@@ -90,6 +90,7 @@ function hariKe(mulai, kini) {
   return Math.max(1, Math.round((b - a) / 86400000) + 1);
 }
 function langkahWajibTotal(hari, ring) {
+  if (hari === 1) return 2;                                               // hari pertama ringan: sesi pagi + kuis
   if (hari > ring.jumlahHari) return 1;                                   // fase ulang: Ulang cerdas
   return (hari >= 3 ? 1 : 0) + 3 + (ring.bunpou.indexOf(hari) >= 0 ? 1 : 0) + (ring.dokkai.indexOf(hari) >= 0 ? 1 : 0) + 3;   // + soal bunpou, choukai, kuis
 }
@@ -98,7 +99,10 @@ function ringkasPeta(baris, ring, kini) {
   baris.forEach((b) => { kv[b.kunci] = b.nilai; });
   if (typeof kv.mulai !== "string") return null;                          // belum pernah memulai Peta
   const hari = hariKe(kv.mulai, kini);
-  const selesaiHari = (n) => (Array.isArray(kv["hari:" + n]) ? kv["hari:" + n].length : 0);
+  const selesaiHari = (n) => {
+    const a = Array.isArray(kv["hari:" + n]) ? kv["hari:" + n] : [];
+    return n === 1 ? a.filter((l) => l === "sesi1" || l === "kuis").length : a.length;
+  };
   const beresHari = [];
   for (let n = 1; n <= Math.max(ring.jumlahHari, hari - 1); n++) if (selesaiHari(n) >= langkahWajibTotal(n, ring)) beresHari.push(n);
   return {

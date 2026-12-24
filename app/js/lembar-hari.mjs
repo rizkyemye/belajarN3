@@ -1,6 +1,6 @@
 // Lembar tugas satu hari: daftar langkah dan statusnya (alur terpandu menyusul di Tahap 2).
 import { maskot } from './maskot.mjs';
-import { wajibHari } from './layar-peta.mjs';
+import { wajibHari, semuaLangkah } from './layar-peta.mjs';
 import { langkahTerkunci } from './progres.mjs';
 import { DAFTAR_H7, dalamH7 } from './ulang.mjs';
 
@@ -15,7 +15,7 @@ const ISI = (hari, d) => ({
   'bunpou-soal': ['Soal bunpou ★', '5 lengkapi kalimat + 5 soal bintang'],
   dokkai: ['Dokkai', 'Bacaan pendek dari kata hari ini + soal'],
   choukai: ['Choukai', '3 soal dengar: percakapan, tanggapan cepat, kalimat'],
-  kuis: ['Kuis harian', 'Soal dari kata hari ini'],
+  kuis: ['Kuis harian', hari === 1 ? 'Soal dari kata yang sudah kamu buka' : 'Soal dari kata hari ini'],
   ulang: ['Ulang cerdas', '20 soal: kata yang sering salah + materi lama'],
 });
 
@@ -25,25 +25,27 @@ function isiHari({ hari, data, progres, jumlahHari, hariUjian, cek = [] }, denga
   const d = data.hari(hari);
   let isi;
   {
-    const wajib = wajibHari(data, hari);
+    const wajib = wajibHari(data, hari), semua = semuaLangkah(data, hari);
     const info = ISI(hari, d);
-    const berikut = wajib.find((l) => !sudah.includes(l));
-    isi = wajib.map((l, i) => {
-      const kunciL = langkahTerkunci(l, wajib, sudah);
+    const berikut = semua.find((l) => !sudah.includes(l));
+    isi = semua.map((l, i) => {
+      const kunciL = langkahTerkunci(l, semua, sudah);
       const kelas = sudah.includes(l) ? 'done' : kunciL ? 'locked' : l === berikut ? 'next' : '';
       const nomor = kelas === 'done' ? '✓' : kelas === 'locked' ? '🔒' : i + 1;
-      return `<div class="langkah ${kelas}" data-langkah="${l}"><span class="no">${nomor}</span><div><b>${info[l][0]}</b><small>${info[l][1]}</small></div></div>`;
+      const pemisah = i === wajib.length ? '<div class="redup tambahan">Tambahan, boleh dikerjakan kapan saja</div>' : '';
+      return `${pemisah}<div class="langkah ${kelas}" data-langkah="${l}"><span class="no">${nomor}</span><div><b>${info[l][0]}</b><small>${info[l][1]}</small></div></div>`;
     }).join('');
   }
+  const adaSisa = semuaLangkah(data, hari).some((l) => !sudah.includes(l));
   const beres = wajibHari(data, hari).every((l) => sudah.includes(l));
   const h7 = hariUjian && dalamH7(hari, hariUjian)
     ? `<div class="cek" id="cek-h7"><b>Checklist H-7</b><small>Siapkan hari ujianmu</small>${DAFTAR_H7.map((x) => `<label class="saklar"><input type="checkbox" data-cek="${x.id}" ${cek.includes(x.id) ? 'checked' : ''}> ${x.teks}</label>`).join('')}</div>` : '';
   return `${denganTutup ? '<div class="pegang"></div>' : ''}
       <div class="judul"><div>${maskot(beres ? 'party' : 'happy', 52)}</div>
-        <div><h1>Hari ${hari}</h1><div class="redup">${beres ? 'Semua langkah beres!' : `${sudah.filter((l) => wajibHari(data, hari).includes(l)).length} langkah beres`}</div></div>
+        <div><h1>Hari ${hari}</h1><div class="redup">${beres ? (adaSisa ? 'Hari ini beres! Sisanya tambahan.' : 'Semua langkah beres!') : `${sudah.filter((l) => semuaLangkah(data, hari).includes(l)).length} langkah beres`}</div></div>
         ${denganTutup ? '<button class="tutup" type="button" aria-label="Tutup" data-tutup>×</button>' : ''}</div>
       <div style="display:flex;flex-direction:column;gap:8px">${isi}</div>
-      <button class="tombol" id="mulai-hari" type="button">${beres ? 'Ulangi' : sudah.length ? 'Lanjut' : 'Mulai'}</button>${h7}`;
+      <button class="tombol" id="mulai-hari" type="button">${beres ? (adaSisa ? 'Lanjut materi tambahan' : 'Ulangi') : sudah.length ? 'Lanjut' : 'Mulai'}</button>${h7}`;
 }
 
 /** Desktop: isi panel kanan dengan tugas `hari` (tanpa tirai). */

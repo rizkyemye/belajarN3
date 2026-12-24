@@ -5,11 +5,11 @@ import { buatPaket, uraiKata } from './soal.mjs';
 import { buatLaporan, pasangLapor } from './lapor.mjs';
 import { paketChoukai } from './choukai.mjs';
 import { bisaUcap } from './ucap.mjs';
-import { paketBunpou, jelaskanBunpou, jelaskanSalah } from './bunpou-soal.mjs';
+import { paketBunpou, bankDipelajari, jelaskanBunpou, jelaskanSalah } from './bunpou-soal.mjs';
 import { paketTesKemarin } from './tes-kemarin.mjs';
-import { bagiSesi, antrianKartu, lulus, butuhBenar } from './sesi.mjs';
+import { bagiSesi, kataDipelajari, antrianKartu, lulus, butuhBenar } from './sesi.mjs';
 import { kataUlang } from './ulang.mjs';
-import { wajibHari } from './layar-peta.mjs';
+import { wajibHari, semuaLangkah } from './layar-peta.mjs';
 import { pintuMasuk } from './progres.mjs';
 import { ucapSoal, ucapKata, ucapKalimat, hentikanSuara, bukaKunciSuara } from './suara-mp3.mjs';
 import { pecahKalimat } from './dengar.mjs';
@@ -58,10 +58,11 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
     b.textContent = labelFuri(); suara.bunyi('klik');
   });
 
-  const wajib = latihan ? [] : wajibHari(data, hari);
+  const wajib = latihan ? [] : wajibHari(data, hari), semua = latihan ? [] : semuaLangkah(data, hari);   // beda hanya di Hari 1: sisanya tambahan
   const sudah = () => progres.selesaiLangkah(hari);
   const opsiSoal = { tanpaKanji: !latihan && hari < hariKanji };   // N5: soal kanji menunggu kana selesai
   const berikut = () => wajib.find((l) => !sudah().includes(l));
+  const berikutTambahan = () => semua.find((l) => !sudah().includes(l));
   const kolam = data.semua;
   const kataHari = latihan ? [] : data.hari(hari).kotoba;
 
@@ -151,8 +152,9 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
   }
 
   async function sesiKuis() {
-    const jlpt = soalKosakata(data.kosakataSoal, hari, acak);
-    const paket = [...buatPaket(kataHari, 10 - jlpt.length, kolam, acak, salah.sering(), opsiSoal), ...jlpt];
+    const dibuka = kataDipelajari(data, hari, progres), penuh = dibuka.length === kataHari.length;   // Hari 1 ringan: hanya kata yang sudah dibuka
+    const jlpt = penuh ? soalKosakata(data.kosakataSoal, hari, acak) : [];
+    const paket = [...buatPaket(dibuka, (dibuka.length <= 10 && !penuh ? 5 : 10) - jlpt.length, kolam, acak, salah.sering(), opsiSoal), ...jlpt];
     if (!paket.length) return { selesai: true };
     const h = await jalankanSoal(paket);
     badan.innerHTML = `<div class="hasil">${ollie(h.benar / h.total >= 0.7 ? 'party' : 'happy', 120)}<h1>Kuis selesai</h1><p class="skor">${h.benar} dari ${h.total} benar</p></div>
@@ -253,11 +255,11 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
       if (ok) return { selesai: true };
     }
   }
-  const sesiTes = () => sesiGerbang(() => paketTesKemarin({ data, hari, kolam, acak, sering: salah.sering(), sejarah: salah.sejarah ? salah.sejarah() : null, opsiSoal }), 'Sesi hari ini sudah terbuka.');
+  const sesiTes = () => sesiGerbang(() => paketTesKemarin({ data, hari, progres, kolam, acak, sering: salah.sering(), sejarah: salah.sejarah ? salah.sejarah() : null, opsiSoal }), 'Sesi hari ini sudah terbuka.');
 
   // --- soal bunpou ★: langkah wajib dengan gerbang nilai yang sama (tidak bisa dilewati)
   const EKSTRA = {
-    'bunpou-soal': () => paketBunpou(data.bunpouSoal, hari, { sisihkan: true }, acak, salah.sejarah ? salah.sejarah() : null),
+    'bunpou-soal': () => paketBunpou(bankDipelajari(data.bunpouSoal, progres), hari, { sisihkan: true }, acak, salah.sejarah ? salah.sejarah() : null),
   };
   async function sesiEkstra(id) {
     const r = await sesiGerbang(EKSTRA[id], 'Langkah berikutnya sudah terbuka.');
@@ -341,13 +343,13 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
     } catch (e) { if (e !== TUTUP) throw e; } finally { el.remove(); }
     return hasil;
   }
-  const sudahBeres = !berikut();
+  const sudahBeres = !berikut(), adaTambahan = !!berikutTambahan();
   try {
-    let l = dari && wajib.includes(dari) ? dari : berikut(), pertama = true;
+    let l = dari && semua.includes(dari) ? dari : berikut() || berikutTambahan() || wajib[wajib.length - 1], pertama = true;   // semua beres: ulangi kuisnya
     // Gerbang: sesi kosakata menunggu Tes kemarin, lalu berurutan pagi -> siang -> malam.
     for (;;) {
       if (!l) break;
-      l = pintuMasuk(l, wajib, sudah());
+      l = pintuMasuk(l, semua, sudah());
       badan.innerHTML = `<div class="hasil">${ollie('cheer', 110)}<h1>${JUDUL[l]}</h1></div><div class="aksi2"><button class="tombol" id="mulai" type="button">Mulai</button></div>`;
       persen(0);
       if (pertama) { ungkap(el, { warna: WARNA[l] }); pertama = false; } else ungkap(badan, { warna: WARNA[l] });
@@ -356,15 +358,30 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
       ungkapBerikutnya(badan, { warna: WARNA[l] });
       const h = await jalankan(l);
       if (!h.selesai) break;
+      const mengulang = sudah().includes(l), barusan = l;
       progres.tandai(hari, l);
       l = berikut();
+      if (!l && !(sudahBeres && mengulang) && berikutTambahan()) {      // Hari 1: yang wajib beres, sisanya pilihan
+        const awal = barusan === 'kuis';
+        l = berikutTambahan();
+        if (awal) suara.bunyi('hari'); else suara.bunyi('langkah');
+        badan.innerHTML = `${awal ? sakura() : ''}<div class="hasil beres">${ollie(awal ? 'party' : 'happy', awal ? 140 : 120)}<h1>${awal ? 'Hari pertama beres!' : JUDUL[barusan] + ' beres!'}</h1>
+            <p class="redup">${awal ? 'Kata-kata pertamamu sudah masuk. Besok lanjut ke Hari 2 dengan materi lengkap. Masih semangat? Ada materi tambahan.' : 'Berikutnya: ' + JUDUL[l]}</p></div>
+          <div class="aksi2 kn-tumpuk">${awal ? '<button class="tombol" id="ke-peta" type="button">Ke peta</button><button class="tombol abu" id="lanjut-tambahan" type="button">Lanjut materi tambahan</button>'
+            : '<button class="tombol" id="lanjut-hasil" type="button">Lanjut</button><button class="tombol abu" id="ke-peta" type="button">Ke peta</button>'}</div>`;
+        persen(1);
+        const terus = await tahan(new Promise((r) => { badan.querySelector('#ke-peta').addEventListener('click', () => r(false), { once: true }); badan.querySelector('#lanjut-tambahan, #lanjut-hasil').addEventListener('click', () => r(true), { once: true }); }));
+        suara.bunyi('klik');
+        if (!terus) return;
+        continue;
+      }
       if (!l) break;
       badan.innerHTML = `<div class="hasil">${ollie('happy', 120)}<h1>${JUDUL[wajib[wajib.indexOf(l) - 1]] || 'Langkah'} beres!</h1><p class="redup">Berikutnya: ${JUDUL[l]}</p></div>
         <div class="aksi2"><button class="tombol" id="lanjut-hasil" type="button">Lanjut</button></div>`;
       suara.bunyi('langkah');
       await klik('#lanjut-hasil');
     }
-    if (sudahBeres) return;
+    if (sudahBeres && !(adaTambahan && !berikutTambahan())) return;
     // hari beres
     suara.bunyi('hari');
     badan.innerHTML = `${sakura()}<div class="hasil beres">${ollie('party', 140)}<h1>Hari ${hari} beres!</h1><p class="redup">${hari > jumlahHari ? 'Ulangan hari ini selesai. Jaga ingatanmu sampai hari ujian!' : 'Semua langkah hari ini selesai. Sampai besok!'}</p></div>

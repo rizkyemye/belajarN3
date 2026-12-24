@@ -16,7 +16,8 @@ test('hariKe: tanggal mulai = hari 1, hari baru mulai pukul 05.00', () => {
   assert.equal(hariKe('2026-12-20', new Date(2026, 11, 1, 12, 0)), 1);      // sebelum mulai: minimal 1
 });
 test('langkahWajibTotal: tes mulai hari 3, bunpou dan dokkai bila ada, fase ulang = 1', () => {
-  assert.equal(langkahWajibTotal(1, ring), 8);        // 3 sesi + bunpou + soal bunpou + dokkai + choukai + kuis
+  assert.equal(langkahWajibTotal(1, ring), 2);        // hari pertama ringan: sesi pagi + kuis
+  assert.equal(langkahWajibTotal(2, ring), 8);        // 3 sesi + bunpou + soal bunpou + dokkai + choukai + kuis
   assert.equal(langkahWajibTotal(3, ring), 9);        // + tes
   assert.equal(langkahWajibTotal(10, ring), 7);       // tanpa dokkai dan bunpou: tes + 3 sesi + soal bunpou + choukai + kuis
   assert.equal(langkahWajibTotal(81, ring), 1);
@@ -30,6 +31,10 @@ test('ringkasPeta: hari ini, langkah selesai, hari beres, kata salah', () => {
   ];
   const p = ringkasPeta(baris, ring, new Date(2026, 11, 21, 12, 0));
   assert.deepEqual(p, { hari: 2, jumlahHari: 80, selesai: 2, total: 8, beres: 1, beresHari: [1], salah: 2 });
+});
+test('ringkasPeta: Hari 1 beres dengan sesi pagi + kuis; tambahan saja tidak dihitung', () => {
+  const p = (l) => ringkasPeta([{ kunci: 'mulai', nilai: '2026-12-20' }, { kunci: 'hari:1', nilai: l }], ring, new Date(2026, 11, 20, 12, 0));
+  assert.equal(p(['sesi1', 'kuis']).beres, 1); assert.equal(p(['sesi1', 'sesi2', 'sesi3']).beres, 0); assert.equal(p(['sesi1', 'sesi2']).selesai, 1);
 });
 test('ringkasPeta: belum mulai Peta = null', () => {
   assert.equal(ringkasPeta([], ring, new Date()), null);

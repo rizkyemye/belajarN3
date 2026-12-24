@@ -35,6 +35,13 @@ const tanpaSimpanan = (daftar, hari, jumlah) => {
 const kunciLengkapi = (x) => `bp:${x.k}`;
 const kunciBintang = (x) => `bp:${x.pre}${x.c.join('')}${x.post}`;
 
+/** Bank tanpa soal Hari 1 selama bunpou Hari 1 (tambahan, tidak wajib) belum dibaca: yang belum dipelajari tidak diujikan di gerbang nilai. */
+export function bankDipelajari(bank, progres) {
+  if (!bank || !progres || progres.selesaiLangkah(1).includes('bunpou')) return bank;
+  const buang = (daftar) => daftar.filter((x) => x.d !== 1);
+  return { ...bank, lengkapi: buang(bank.lengkapi), bintang: buang(bank.bintang) };
+}
+
 export const jumlahTersedia = (bank, hari) => (bank ? { lengkapi: terbuka(bank.lengkapi, hari).length, bintang: terbuka(bank.bintang, hari).length } : { lengkapi: 0, bintang: 0 });
 
 function soalLengkapi(x, acak) {
