@@ -991,6 +991,29 @@ for (const tanpaAuth of [false, true]) {
   await ctx.close();
 }
 
+// --- Halaman depan: coba 5 soal tanpa akun
+{
+  for (const akun of [false, true]) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+    const page = await ctx.newPage(), galat = [], mp3 = []; page.setDefaultTimeout(4000);
+    page.on('pageerror', (e) => galat.push(e.message)); page.on('request', (r) => { if (r.url().endsWith('.mp3')) mp3.push(r.url().split('/').pop()); });
+    if (akun) await page.addInitScript(() => localStorage.setItem('n3_username', 'tes'));
+    await page.goto(`${URL_DASAR}/index.html`); await page.click('#cta-coba'); await page.waitForSelector('.cb-opsi');
+    for (let i = 0; i < 5; i++) {
+      if (await page.$('.cb-putar')) await page.click('.cb-putar');
+      await page.click(i === 1 ? '.cb-opsi button[data-b="0"]' : '.cb-opsi button[data-b="1"]');
+      if (i === 1) { cek('Coba soal: salah -> jawaban dan penjelasannya', /Jawaban: から/.test(await page.textContent('.cb-umpan')) && /dari … sampai/.test(await page.textContent('.cb-umpan'))); if (process.env.FOTO && !akun) await page.screenshot({ path: `${process.env.FOTO}/coba-1.png` }); }
+      await page.click('#cb-lanjut');
+      if (i === 2 && process.env.FOTO && !akun) await page.locator('#coba').screenshot({ path: `${process.env.FOTO}/coba-2.png` });
+    }
+    cek('Coba soal: hasil 4 dari 5, ' + (akun ? 'lanjut belajar' : 'ajakan daftar'), /4 dari 5/.test(await page.textContent('.cb-hasil')) && (await page.getAttribute('#cb-daftar', 'href')) === (akun ? 'app/' : 'fitur/login.html?daftar=1'));
+    if (process.env.FOTO && !akun) await page.locator('#coba').screenshot({ path: `${process.env.FOTO}/coba-3.png` });
+    cek('Coba soal: rekaman diputar, tidak menyimpan apa pun, tidak melebar, tanpa galat', mp3.includes('kl-3b02bbc3-1.mp3') && (await page.evaluate(() => Object.keys(localStorage).filter((k) => k !== 'n3_username').length)) === 0 && await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth) && galat.length === 0, galat.join(' | ') + mp3);
+    await page.click('.cb-ulang'); cek('Coba soal: bisa diulang', /1\/5/.test(await page.textContent('.cb-atas')));
+    await ctx.close();
+  }
+}
+
 // --- Halaman masuk (fitur/login.html): tampilan, tautan, tanpa galat
 {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
