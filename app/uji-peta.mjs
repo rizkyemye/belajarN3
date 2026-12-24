@@ -105,7 +105,7 @@ async function kerjakanChoukai(page) {
   await page.click('#mulai');
   await page.waitForSelector('.soal');       // percakapan dimuat dulu
   await page.waitForTimeout(400);
-  cek('Choukai: percakapan hari itu memakai rekaman mp3', mp3.some((f) => /^hd-n[345]-\d+-1\.mp3$/.test(f)), mp3.join(','));
+  cek('Choukai: percakapan hari itu memakai rekaman mp3', mp3.some((f) => /^hp-n[345]-\d+-(1|tanya)\.mp3$/.test(f)), mp3.join(','));
   let n = 0;
   while (await page.$('.soal')) {
     const s = await page.evaluate(() => ({ b: Number(document.querySelector('.soal').dataset.benar), t: document.querySelector('.soal').dataset.tipe, putar: !!document.querySelector('#putar') }));
@@ -132,7 +132,7 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   const ctx = await browser.newContext({ viewport: ukuran, serviceWorkers: 'block' });
   // Rekaman choukai harian dianggap sudah ada (berkasnya dibuat terpisah di PC pemilik).
   await ctx.route('**/aset/suara/indeks.json', async (rt) => { const a = await (await rt.fetch()).json(); await rt.fulfill({ json: [...a, ...INDEKS_HARIAN] }); });
-  await ctx.route(/\/aset\/suara\/h[dc]-.*\.mp3$/, (rt) => rt.fulfill({ contentType: 'audio/wav', body: WAV_HENING }));
+  await ctx.route(/\/aset\/suara\/h[dcp]-.*\.mp3$/, (rt) => rt.fulfill({ contentType: 'audio/wav', body: WAV_HENING }));
   const page = await ctx.newPage();
   page.setDefaultTimeout(2500); page.setDefaultNavigationTimeout(15000);   // membuka halaman boleh lambat di mesin yang sibuk
   const galat = [];
