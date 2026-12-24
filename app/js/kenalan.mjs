@@ -17,9 +17,9 @@ export function perluKenalan({ nilai, adaProgres, gagalSinkron = false }) {
 export const adaLangkah = (...simpanan) => simpanan.some((s) => Object.values(s || {}).some((a) => Array.isArray(a) && a.length > 0));
 
 /**
- * Tampilkan perkenalan di atas `root`. Hasil: { aksi: 'mulai' | 'kana' | 'tutup' } atau { aksi: 'ganti', level } bila memilih tingkat lain.
+ * Tampilkan perkenalan di atas `root`. `tes()` = tes penempatan: memberi tingkat yang diterima atau null. Hasil: { aksi: 'mulai' | 'kana' | 'tutup' } atau { aksi: 'ganti', level } bila memilih tingkat lain.
  */
-export function mulaiKenalan(root, { level, awal = 1, suara }) {
+export function mulaiKenalan(root, { level, awal = 1, suara, tes = null }) {
   return new Promise((selesai) => {
     const el = document.createElement('div');
     el.className = 'alur kenalan'; el.id = 'kenalan';
@@ -30,7 +30,7 @@ export function mulaiKenalan(root, { level, awal = 1, suara }) {
     const layar = (n) => {
       const isi = n === 1 ? `<div class="kn-atas">${maskot('happy', 96)}<h1>Halo, aku Ollie!</h1><p>Aku temani kamu belajar sampai JLPT. Kamu mulai dari mana?</p></div>
           <div class="opsi-daftar" role="radiogroup" aria-label="Tingkat">${TINGKAT.map(([lv, j, s]) => `<button class="opsi kn-level" type="button" role="radio" data-lv="${lv}"><b>${lv}</b><span>${j}<small>${s}</small></span></button>`).join('')}</div>
-          <div class="aksi2"><button class="tombol" id="kn-lanjut" type="button">Lanjut</button></div>`
+          <div class="aksi2 kn-tumpuk"><button class="tombol" id="kn-lanjut" type="button">Lanjut</button>${tes ? '<button class="tombol abu" id="kn-tes" type="button">Belum yakin? Coba tes singkat</button>' : ''}</div>`
         : n === 2 ? `<div class="kn-atas">${maskot('cheer', 96)}<h1>Satu lingkaran, satu hari</h1></div>
           <ul class="kn-daftar"><li><i>🗺️</i><span><b>Ikuti petanya</b>Tiap hari satu lingkaran terbuka, sampai hari ujian.</span></li>
             <li><i>🔓</i><span><b>Selangkah demi selangkah</b>Kosakata, bunpou, bacaan, dan mendengar. Langkah berikutnya terbuka setelah yang sebelumnya selesai.</span></li>
@@ -48,7 +48,10 @@ export function mulaiKenalan(root, { level, awal = 1, suara }) {
         tandai();
       }
       const lanjut = el.querySelector('#kn-lanjut'), mulai = el.querySelector('#kn-mulai'), kana = el.querySelector('#kn-kana');
-      if (lanjut) lanjut.addEventListener('click', () => { if (n === 1 && pilih !== level) return tutup({ aksi: 'ganti', level: pilih }); suara.bunyi('klik'); layar(n + 1); });
+      const terus = () => { if (n === 1 && pilih !== level) return tutup({ aksi: 'ganti', level: pilih }); suara.bunyi('klik'); layar(n + 1); };
+      if (lanjut) lanjut.addEventListener('click', terus);
+      const tombolTes = el.querySelector('#kn-tes');
+      if (tombolTes) tombolTes.addEventListener('click', async () => { suara.bunyi('klik'); const lv = await tes(); if (lv) { pilih = lv; terus(); } });
       if (mulai) mulai.addEventListener('click', () => tutup({ aksi: 'mulai' }));
       if (kana) kana.addEventListener('click', () => tutup({ aksi: 'kana' }));
     };

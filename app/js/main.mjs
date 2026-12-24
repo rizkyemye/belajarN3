@@ -25,6 +25,7 @@ import { hariMulaiKanji } from './soal.mjs';
 import { susunUjian, dialogUjian, DIALOG_UJIAN } from './ujian.mjs';
 import { uraiKata } from './soal.mjs';
 import { kataDipelajari } from './sesi.mjs';
+import { mulaiPenempatan, paketPenempatan } from './penempatan.mjs';
 import { perluKenalan, adaLangkah, mulaiKenalan } from './kenalan.mjs';
 import { catatUjian, ringkasRiwayat } from './riwayat.mjs';
 import { catatAktif, catatJawab, catatKataSalah, catatBeres, gabungRekap, ringkasRekap, htmlRekap } from './rekap.mjs';
@@ -315,6 +316,7 @@ function render() {
     return renderProfil(isi, {
       statistik: { hariBeres, kata, salah: soalKata(salah.sering()).length },
       riwayat: ringkasRiwayat(riwayatUjian),
+      tesPenempatan: async () => { const lv = await tesPenempatan(); if (lv && lv !== level) location.href = '?lv=' + lv; else if (lv) location.hash = '#peta'; },
       rekap: (() => {
         const isiRekap = (g) => ringkasRekap(bacaJson(kunci('app_rekap_v1'), {}), hariEfektifTeks(), g), kataDari = new Map(data.semua.map((k) => [k.front, k]));
         return {
@@ -398,12 +400,21 @@ async function mulaiHari(h, dari) {
   render();
 }
 
+/** Tes penempatan: hanya mengunduh data N5 dan N4 saat dibuka. Hasil: tingkat yang diterima atau null. */
+function tesPenempatan() {
+  const json = (f) => fetch('../aset/v2/' + f).then((r) => { if (!r.ok) throw new Error('gagal'); return r.json(); });
+  return mulaiPenempatan(app, { suara, muat: async () => {
+    const [n5, n4, bank] = await Promise.all([json('data-n5.json'), json('data-n4.json'), json('bunpou-soal.json')]);
+    return { N5: paketPenempatan('N5', n5, bank.N5), N4: paketPenempatan('N4', n4, bank.N4) };
+  } });
+}
+
 /** Akun baru (belum ada progres): perkenalan singkat, lalu Hari 1 dimulai hari ini walau akunnya sudah lama dibuat. */
 async function kenalkan() {
   const K = 'app_kenalan_v1:' + (pengguna || '-') + ':semua', simpanan = () => ['N5', 'N4', 'N3'].flatMap((lv) => ['app_progres_v2', 'app_kana_v2'].map((n) => bacaJson(`${n}:${pengguna || '-'}:${lv}`, {})));
   const awal = perluKenalan({ nilai: baca(K), adaProgres: adaLangkah(...simpanan()), gagalSinkron: statusSinkron === 'gagal' });
   if (!awal || app.querySelector('.alur') || !['', '#peta'].includes(location.hash)) return;
-  const h = await mulaiKenalan(app, { level, awal, suara });
+  const h = await mulaiKenalan(app, { level, awal, suara, tes: tesPenempatan });
   if (h.aksi === 'ganti') { tulis(K, '2'); location.href = '?lv=' + h.level; return; }
   tulis(K, '1');
   const telat = nomorHari(mulai, hariEfektifTeks()) - 1;

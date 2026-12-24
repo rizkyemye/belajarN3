@@ -1234,6 +1234,13 @@ for (const tanpaAuth of [false, true]) {
   const foto = async (n) => { if (process.env.FOTO) { await page.waitForTimeout(500); await page.screenshot({ path: `${process.env.FOTO}/${n}.png` }); } };
   await page.waitForSelector('#kenalan', { timeout: 12000 });
   cek('Kenalan: tingkat akun sudah terpilih', (await page.getAttribute('.kn-level[data-lv="N3"]', 'aria-checked')) === 'true');
+  const jawabTes = async (betul) => { await page.click('#pn-mulai'); await page.waitForSelector('#penempatan .soal'); let n = 0; while (await page.$('#penempatan .soal')) { const b = await page.evaluate(() => Number(document.querySelector('#penempatan .soal').dataset.benar)); await page.click(betul(n++) ? `#penempatan .opsi[data-i="${b}"]` : '#pn-tidak'); } return n; };
+  await page.click('#kn-tes'); await foto('tes-awal');
+  const nTes = await jawabTes((i) => i < 6);
+  cek('Penempatan: lulus N5, N4 belum -> disarankan N4 setelah 9 soal', nTes === 9 && /N4/.test(await page.textContent('#penempatan h1')), String(nTes)); await foto('tes-hasil');
+  await page.click('#pn-sendiri');
+  cek('Penempatan: pilih sendiri kembali ke perkenalan', !(await page.$('#penempatan')) && !!(await page.$('.kn-level')));
+  await page.click('#kn-tes'); await page.click('#pn-mulai'); await page.waitForSelector('#penempatan .soal'); await foto('tes-soal'); await page.click('#pn-tutup');
   await page.click('.kn-level[data-lv="N5"]'); await foto('kenalan-1');
   await Promise.all([page.waitForURL(/lv=N5/), page.click('#kn-lanjut')]);
   await page.waitForSelector('#kenalan', { timeout: 12000 });
@@ -1255,6 +1262,11 @@ for (const tanpaAuth of [false, true]) {
   cek('Hari 1: lembar memisahkan tambahan, Sesi siang terbuka', /Tambahan/.test(await page.textContent('.tambahan')) && !(await page.getAttribute('.langkah[data-langkah="sesi2"]', 'class')).includes('locked'));
   await page.click('.lembar [data-tutup]'); await page.click('.nav a[href="#profil"]');
   cek('Profil: 1 hari beres, 10 kata', /^\s*1\s*hari beres\s*10\s*kata/.test(await page.textContent('#statistik .statistik')), await page.textContent('#statistik .statistik'));
+  const progresSebelum = await page.evaluate(() => JSON.stringify([localStorage.getItem('app_stat_v2:tes:N5'), localStorage.getItem('app_salah_v2:tes:N5')]));
+  await page.click('#tes-penempatan'); await jawabTes(() => true);
+  cek('Penempatan dari Profil: semua benar -> N3, statistik tidak berubah', /N3/.test(await page.textContent('#penempatan h1')) && progresSebelum === await page.evaluate(() => JSON.stringify([localStorage.getItem('app_stat_v2:tes:N5'), localStorage.getItem('app_salah_v2:tes:N5')])));
+  await Promise.all([page.waitForURL(/lv=N3/), page.click('#pn-pakai')]); await page.waitForSelector('.node');
+  cek('Penempatan dari Profil: Mulai di N3 mengganti tingkat', /N3/.test(await page.textContent('.kepala')));
   await page.goto(`${URL_DASAR}/app/index.html`); await page.waitForSelector('.node'); await page.waitForTimeout(1200);
   cek('Kenalan: tidak muncul lagi', !(await page.$('#kenalan')));
   cek('Tanpa galat skrip (akun baru)', galat.length === 0, galat.join(' | '));
