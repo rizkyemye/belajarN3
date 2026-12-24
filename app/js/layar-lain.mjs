@@ -44,7 +44,7 @@ const CATATAN_SINKRON = {
   lokal: '<b>Hanya di perangkat ini</b><small>Masuk dengan akun supaya progres ikut tersimpan di server.</small>',
 };
 
-export function renderProfil(el, { statistik = { hariBeres: 0, kata: 0, salah: 0 }, level, pengguna, sinkron = 'lokal', masukHref = '../fitur/login.html', keluar, hapusAkun, suaraAktif, kurangiGerak, ubahSuara, ubahGerak, pengingat, pencapaian, kemampuan = { baris: [], fokus: null }, riwayat = null, rekap = null }) {
+export function renderProfil(el, { statistik = { hariBeres: 0, kata: 0, salah: 0 }, level, pengguna, sinkron = 'lokal', masukHref = '../fitur/login.html', keluar, hapusAkun, suaraAktif, kurangiGerak, ubahSuara, ubahGerak, pengingat, pencapaian, kemampuan = { baris: [], fokus: null }, riwayat = null, rekap = null, tesPenempatan = null }) {
   const chip = (lv) => `<a class="pil ${lv === level ? 'biru' : ''}" style="${lv === level ? '' : 'border:2px solid var(--abu)'}" href="?lv=${lv}#profil">${lv}</a>`;
   el.innerHTML = `<div class="kepala"><h1>Profil</h1></div><div class="daftar">
     <div class="kartu"><div class="redup">Akun</div><b>${pengguna ? pengguna : 'Belum masuk'}</b>
@@ -60,7 +60,7 @@ export function renderProfil(el, { statistik = { hariBeres: 0, kata: 0, salah: 0
       <div class="redup">${pencapaian.level.perlu - pencapaian.level.xpDiLevel} XP lagi ke level ${pencapaian.level.no + 1}</div>
       <div class="lencana-grid">${pencapaian.lencana.map((l) => `<div class="lencana-i ${l.didapat ? 'didapat' : ''}" title="${l.ket}"><span>${l.ikon}</span><small>${l.nama}</small></div>`).join('')}</div>
       <div class="redup">${pencapaian.lencana.filter((l) => l.didapat).length} dari ${pencapaian.lencana.length} lencana</div></div>` : ''}
-    <div class="kartu"><div class="redup">Tingkat</div><div class="baris" style="justify-content:flex-start;gap:8px">${['N5', 'N4', 'N3'].map(chip).join('')}</div></div>
+    <div class="kartu"><div class="redup">Tingkat</div><div class="baris" style="justify-content:flex-start;gap:8px">${['N5', 'N4', 'N3'].map(chip).join('')}</div>${tesPenempatan ? '<button class="tombol abu" id="tes-penempatan" type="button" style="height:44px;margin-top:8px">Tes penempatan</button>' : ''}</div>
     ${pengingat ? `<div class="kartu" id="kartu-pengingat"><div class="redup">Pengingat harian</div>
       <div class="baris" style="justify-content:flex-start;gap:8px"><input type="time" id="jam-pengingat" value="${pengingat.jam}" aria-label="Jam pengingat"><button class="tombol" id="tambah-pengingat" type="button" style="height:44px">Tambah ke Kalender</button></div>
       <small class="redup">Acara berulang tiap hari sampai ${pengingat.sampai}, dengan alarm. Alarm berbunyi dari aplikasi Kalender di HP, jadi tidak perlu membuka situs ini.</small></div>` : ''}
@@ -85,6 +85,8 @@ export function renderProfil(el, { statistik = { hariBeres: 0, kata: 0, salah: 0
     };
     gambar(rekap.awal);
   }
+  const tp = el.querySelector('#tes-penempatan');
+  if (tp) tp.addEventListener('click', tesPenempatan);
   const k = el.querySelector('#keluar');
   if (k && keluar) k.addEventListener('click', keluar);
   const f = el.querySelector('#form-hapus');
