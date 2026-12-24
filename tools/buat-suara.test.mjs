@@ -58,3 +58,8 @@ test('percakapan panjang: sesuai sumbernya, satu per hari, 4 pilihan, kosakata h
   const kerja = susunPekerjaan(gabungBahan(baca('dengar-dialog.json'), baca('tanggap-cepat.json'), baca('choukai-harian.json'), j).dialog);
   assert.equal(new Set(kerja.map((k) => k.berkas)).size, kerja.length);
 });
+
+test('rekaman: semua baris dan pertanyaan percakapan panjang sudah ada di indeks', () => {
+  const baca = (f) => JSON.parse(readFileSync(new URL('../aset/' + f, import.meta.url), 'utf8')), ada = new Set(baca('suara/indeks.json'));
+  assert.deepEqual(susunPekerjaan(baca('v2/choukai-panjang.json')).map((k) => k.berkas).filter((f) => !ada.has(f)), []);
+});
