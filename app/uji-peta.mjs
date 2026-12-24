@@ -539,8 +539,28 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   await page.click('#lanjut'); await page.waitForSelector('.alur');
   cek('Layar penuh: tidak ada lapisan fixed yang melewati batas gambar', await page.evaluate(() => ![...document.querySelectorAll('body *')].some((e) => getComputedStyle(e).position === 'fixed' && e.getBoundingClientRect().bottom > innerHeight)));
   cek('Layar penuh: layar belajar ikut penuh', (await bawah('.alur')) === 852, String(await bawah('.alur')));
+  // Halaman kegeser setinggi bilah jam (misalnya setelah papan ketik ditutup): harus kembali sendiri.
+  await page.evaluate(() => scrollTo(0, 59)); await page.waitForTimeout(400);
+  cek('Layar penuh: halaman yang kegeser kembali ke tempatnya', (await page.evaluate(() => scrollY)) === 0 && (await bawah('.alur')) === 852, String(await bawah('.alur')));
+  await page.click('#alur-tutup'); await page.click('.nav a[href="#pustaka"]'); await page.click('#cari');
+  await page.evaluate(() => scrollTo(0, 59)); await page.waitForTimeout(400);
+  cek('Layar penuh: selama mengetik halaman boleh bergeser', (await page.evaluate(() => scrollY)) === 59);
+  await page.evaluate(() => document.activeElement.blur()); await page.waitForTimeout(500);
+  cek('Layar penuh: selesai mengetik, menu kembali ke tepi bawah', (await page.evaluate(() => scrollY)) === 0 && (await bawah('.nav')) === 852, String(await bawah('.nav')));
   await page.setViewportSize({ width: 393, height: 852 }); await page.waitForTimeout(200);
-  cek('Layar penuh: kembali biasa bila iOS melapor benar', (await page.evaluate(() => document.documentElement.style.getPropertyValue('--layar'))) === '' && (await bawah('.alur')) === 852);
+  cek('Layar penuh: tetap pas bila iOS melapor benar', (await bawah('.nav')) === 852);
+  await ctx.close();
+}
+
+// --- iPhone terpasang: innerHeight sudah benar (852) tetapi satuan dvh masih kurang (793)
+{
+  const ctx = await browser.newContext({ viewport: { width: 393, height: 793 }, screen: { width: 393, height: 852 }, serviceWorkers: 'block' });
+  const page = await ctx.newPage(); page.setDefaultTimeout(4000);
+  await page.route('**/n3-auth.js*', (r) => r.abort());
+  await page.addInitScript(() => { Object.defineProperty(navigator, 'standalone', { value: true }); Object.defineProperty(window, 'innerHeight', { get: () => 852 }); localStorage.setItem('n3_level', 'N5'); localStorage.setItem('n3_username', 'tes'); localStorage.setItem('app_kenalan_v1:tes:semua', '1'); });
+  await page.goto(`${URL_DASAR}/app/index.html`); await page.waitForSelector('.node');
+  const b = await page.evaluate(() => Math.round(document.querySelector('.nav').getBoundingClientRect().bottom));
+  cek('Layar penuh: menu tetap di tepi walau hanya dvh yang salah', b === 852, String(b));
   await ctx.close();
 }
 
