@@ -1337,6 +1337,39 @@ for (const tanpaAuth of [false, true]) {
   await ctx.close();
 }
 
+// --- Kamusku: ketuk kata di Dokkai -> simpan -> Pustaka -> latihan -> ikut ke akun
+{
+  const { page, ctx, galat } = await buka('N5', { mulaiHariLalu: 1, akun: { baris: [] }, progres: { 1: ['sesi1', 'kuis', 'sesi2', 'sesi3', 'bunpou', 'bunpou-soal'] } });
+  page.setDefaultTimeout(4000); await page.waitForSelector('#pembuka', { state: 'detached' });
+  await ketukNode(page, 1); await page.click('.langkah[data-langkah="dokkai"]'); await page.click('#mulai'); await page.waitForSelector('.ketuk');
+  await page.waitForFunction(() => !document.querySelector('.ungkap-warna'));
+  cek('Kamus: kata di bacaan bisa diketuk', (await page.locator('.ketuk').count()) > 8);
+  await page.locator('.ketuk', { hasText: '水族館' }).first().click().catch(async () => { await page.locator('.ketuk').first().click(); });
+  const tulis = await page.textContent('.kata-lembar b'); await page.click('#simpan-kata');
+  cek('Kamus: arti tampil dan tersimpan', (await page.textContent('.kata-lembar p')).length > 2 && /Tersimpan/.test(await page.textContent('#simpan-kata')), tulis);
+  if (process.env.FOTO) { await page.waitForTimeout(350); await page.screenshot({ path: `${process.env.FOTO}/kamus-1.png` }); }
+  const kotak = await page.evaluate(() => { const r = document.querySelector('.kata-lembar').getBoundingClientRect(); return r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth; });
+  await page.click('.kata-lembar .tutup'); cek('Kamus: kartu arti di dalam layar dan bisa ditutup', kotak && !(await page.$('.kata-lembar')));
+  const beda = await page.evaluate((t) => { const a = [...document.querySelectorAll('.ketuk')], x = a.find((e) => e.textContent === t || e.classList.contains('pilih')) || a[0]; return a.findIndex((e) => e.dataset.kata !== x.dataset.kata && !e.textContent.includes(t)); }, tulis);
+  await page.locator('.ketuk').nth(beda).click(); const lain = await page.textContent('.kata-lembar b'); await page.click('#simpan-kata'); await page.click('#simpan-kata');
+  cek('Kamus: ketuk lagi menghapus', /Simpan ke/.test(await page.textContent('#simpan-kata')));
+  await page.click('.kata-lembar .tutup'); await page.click('#alur-tutup');
+  await page.click('.nav a[href="#pustaka"]'); await page.waitForSelector('.simpan'); await page.locator('.simpan').first().click();
+  await page.click('[data-tab="kamus"]');
+  cek('Kamusku: dua kata, yang dihapus tidak ada', (await page.locator('#isi-pustaka .baris-kata').count()) === 2 && (await page.textContent('#isi-pustaka')).includes(tulis) && (lain === tulis || !(await page.locator('#isi-pustaka .baris-kata b', { hasText: new RegExp(`^${lain}$`) }).count())), lain);
+  if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/kamus-2.png` });
+  for (const w of [320, 390]) { await page.setViewportSize({ width: w, height: 844 }); cek(`Pustaka ${w}: empat tab muat, bintang di dalam baris`, await page.evaluate(() => document.querySelector('#isi').scrollWidth <= innerWidth && [...document.querySelectorAll('.simpan')].every((b) => { const r = b.getBoundingClientRect(), p = b.parentNode.getBoundingClientRect(); return r.right <= p.right && r.top >= p.top - 6 && r.bottom <= p.bottom + 6; }))); }
+  await page.waitForTimeout(300); await page.click('[data-tab="kamus"]');
+  await page.click('#latih-kamus'); let n = 0; await page.waitForSelector('.soal');
+  while (await page.$('.soal')) { const b = await page.evaluate(() => Number(document.querySelector('.soal').dataset.benar)); await page.click(`.opsi[data-i="${b}"]`); await page.click('#lanjut-soal'); n++; }
+  await page.click('#selesai-latihan'); await page.waitForSelector('#isi-pustaka .baris-kata');
+  const st = await page.evaluate(() => ({ k: JSON.parse(localStorage.getItem('app_kamus_v1:tes:N5')), s: localStorage.getItem('app_salah_v2:tes:N5') }));
+  cek('Kamusku: latihan 2 soal menaikkan jadwal, kembali ke tab Kamusku, daftar salah tidak tersentuh', n === 2 && Object.values(st.k).filter((e) => !e.h).every((e) => e.kotak === 1) && (await page.getAttribute('[data-tab="kamus"]', 'aria-selected')) === 'true' && !JSON.parse(st.s || '[]').length, JSON.stringify(st));
+  await page.click('.nav a[href="#latihan"]'); cek('Latihan: kartu Kamusku', /2 kata tersimpan/.test(await page.textContent('#lat-kamus')), await page.textContent('#lat-kamus'));
+  cek('Kamusku: tidak melebar, tanpa galat', await page.evaluate(() => document.querySelector('#isi').scrollWidth <= innerWidth) && galat.length === 0, galat.join(' | '));
+  await ctx.close();
+}
+
 // --- Pustaka: bunpou per fungsi
 {
   const { page, ctx, galat } = await buka('N3', { mulaiHariLalu: 19, hash: '#pustaka' });

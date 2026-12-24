@@ -25,6 +25,7 @@ import { hariMulaiKanji, buatPaket } from './soal.mjs';
 import { susunUjian, dialogUjian, DIALOG_UJIAN } from './ujian.mjs';
 import { uraiKata } from './soal.mjs';
 import { kataDipelajari } from './sesi.mjs';
+import { simpanKata, hapusKata, tersimpan, catatLatihan, daftarKamus, tempoKamus, kartuKamus, gabungKamus } from './kamus.mjs';
 import { renderStrategi } from './strategi.mjs';
 import { mulaiPenempatan, paketPenempatan } from './penempatan.mjs';
 import { perluKenalan, adaLangkah, mulaiKenalan } from './kenalan.mjs';
@@ -75,7 +76,7 @@ if (!mulai) { mulai = hariEfektifTeks(); tulis(kunci('app_mulai_v2'), mulai); }
 const progres = bukaProgres(simpananLokal(kunci('app_progres_v2')));
 
 let data = null;
-let hariDipilih = null;
+let hariDipilih = null, tabPustaka = null;                 // tab Pustaka yang dibuka lagi setelah latihan
 const hariSrs = () => Math.floor((Date.now() - 5 * 3600 * 1000) / 86400000);   // ganti hari jam 05:00, sama seperti peta
 const salah = bukaSalah(simpananLokal(kunci('app_salah_v2')), { ...simpananLokal(kunci('app_srs_v2')), hariIni: hariSrs });
 const ubahRekap = (f, ...isi) => tulis(kunci('app_rekap_v1'), JSON.stringify(f(bacaJson(kunci('app_rekap_v1'), {}), hariEfektifTeks(), ...isi)));
@@ -92,7 +93,7 @@ const bacaJson = (k, awal) => { try { const v = JSON.parse(baca(k)); return v ==
 /** Daftar jadwal ulang berisi kata dan juga soal bunpou/kanji dan pemahaman (lihat kunciKata); hitungan 'kata' hanya kata. */
 const soalKata = (daftar) => daftar.filter(kunciKata);
 const liburHari = () => Math.max(0, parseInt(baca(kunci('app_libur_v2')) || '0', 10) || 0);
-const keadaanLokal = () => ({ mulai: baca(kunci('app_mulai_v2')), hari: bacaJson(kunci('app_progres_v2'), {}), salah: bacaJson(kunci('app_salah_v2'), []), cek: bacaJson(kunci('app_cek_v2'), []), kana: bacaJson(kunci('app_kana_v2'), {}), ujian: bacaJson(kunci('app_ujian_v2'), []), srs: bacaJson(kunci('app_srs_v2'), {}), kanjiTulis: bacaJson(kunci('app_kanji_v2'), []), stat: bacaJson(kunci('app_stat_v2'), {}), rekap: bacaJson(kunci('app_rekap_v1'), {}), libur: liburHari() });
+const keadaanLokal = () => ({ mulai: baca(kunci('app_mulai_v2')), hari: bacaJson(kunci('app_progres_v2'), {}), salah: bacaJson(kunci('app_salah_v2'), []), cek: bacaJson(kunci('app_cek_v2'), []), kana: bacaJson(kunci('app_kana_v2'), {}), ujian: bacaJson(kunci('app_ujian_v2'), []), srs: bacaJson(kunci('app_srs_v2'), {}), kanjiTulis: bacaJson(kunci('app_kanji_v2'), []), stat: bacaJson(kunci('app_stat_v2'), {}), rekap: bacaJson(kunci('app_rekap_v1'), {}), kamus: bacaJson(kunci('app_kamus_v1'), {}), libur: liburHari() });
 const simpanKeadaan = (st) => {
   if (st.mulai) { mulai = st.mulai; tulis(kunci('app_mulai_v2'), st.mulai); }
   tulis(kunci('app_progres_v2'), JSON.stringify(st.hari));
@@ -103,6 +104,7 @@ const simpanKeadaan = (st) => {
   if (st.srs) tulis(kunci('app_srs_v2'), JSON.stringify(st.srs));
   if (st.kanjiTulis) tulis(kunci('app_kanji_v2'), JSON.stringify(st.kanjiTulis));
   if (st.libur > liburHari()) tulis(kunci('app_libur_v2'), String(st.libur));
+  if (st.kamus) tulis(kunci('app_kamus_v1'), JSON.stringify(gabungKamus(bacaJson(kunci('app_kamus_v1'), {}), st.kamus)));
   if (st.rekap) tulis(kunci('app_rekap_v1'), JSON.stringify(gabungRekap(bacaJson(kunci('app_rekap_v1'), {}), st.rekap)));
   if (st.stat) tulis(kunci('app_stat_v2'), JSON.stringify(gabungStat(bacaJson(kunci('app_stat_v2'), {}), st.stat)));
   migrasiWajib();   // hari lama dari perangkat lain ikut dianggap beres
@@ -260,10 +262,11 @@ function render() {
     if (level === 'N5' && !kanaData) muatKana().then(() => { if ((location.hash || '') === '#belajar') render(); }, () => {});
     return renderBelajar(isi, { level, kanaSelesai, kanaTotal: kanaData ? kanaData.pelajaran.length : 10 });
   }
-  if (layar === 'pustaka') return renderPustaka(isi, { data, sampai: hariBuka });
+  if (layar === 'pustaka') { const tab = tabPustaka || 'kata'; tabPustaka = null; return renderPustaka(isi, { data, sampai: hariBuka, tab }); }
   if (layar === 'latihan') {
     return renderLatihan(isi, {
       sampai: hariBuka, jumlahSalah: soalKata(salah.daftarTempo()).length, jumlahSalahSemua: soalKata(salah.sering()).length, level,
+      kamus: { jumlah: daftarKamus(data.kamus.isi()).length, tempo: data.kamus.tempo().length, latih: data.kamus.latih },
       mulaiDengar: bisaUcap() ? async () => {
         suara.bukaKunci(); bukaKunciSuara();
         const bahan = Array.from({ length: hariBuka }, (_, i) => data.hari(i + 1).kotoba).flat();
@@ -469,6 +472,23 @@ async function mulaiApp() {
   data.muatDialog = muatDialog;
   const muatJson = (f) => fetch('../aset/v2/' + f).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   data.suaraNyala = suaraAktif;
+  let kb = null;
+  const isiK = () => bacaJson(kunci('app_kamus_v1'), {}), ubahK = (s) => tulis(kunci('app_kamus_v1'), JSON.stringify(gabungKamus(s, {})));
+  data.kamus = {
+    muat: () => (kb ||= muatJson(`kamus-${level.toLowerCase()}.json`).then((j) => { if (!j) kb = null; return j; })),
+    isi: isiK, ada: (t) => tersimpan(isiK(), t), tempo: () => tempoKamus(isiK(), hariSrs()),
+    simpan: (k) => { ubahK(simpanKata(isiK(), k, hariSrs(), Date.now())); dorongKeAkun(); },
+    hapus: (t) => { ubahK(hapusKata(isiK(), t, Date.now())); dorongKeAkun(); },
+    latih: async () => {
+      const semua = daftarKamus(isiK()), tempo = data.kamus.tempo(), bahan = (tempo.length ? tempo : [...semua].sort((a, b) => a.jatuh - b.jatuh)).slice(0, 10).map(kartuKamus);
+      if (!bahan.length) return;
+      suara.bukaKunci(); bukaKunciSuara();
+      const catat = (t, ya) => ubahK(catatLatihan(isiK(), t, ya, hariSrs(), Date.now()));
+      const paket = buatPaket(bahan, bahan.length, [...semua.map(kartuKamus), ...data.semua], Math.random);
+      await mulaiAlur(app, { latihan: { judul: 'Kamusku', paket }, data, progres, jumlahHari: data.jumlahHari, suara, gerak: bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() }), salah: { tambah: (t) => catat(t, false), benar: (t) => catat(t, true), sering: () => [], daftarTempo: () => [] } });
+      dorongKeAkun(); tabPustaka = 'kamus'; render();
+    },
+  };
   data.muatFungsi = () => muatJson('bunpou-fungsi.json');   // kelompok fungsi bunpou, hanya diunduh saat dibuka di Pustaka
   data.muatChoukai = () => Promise.all([muatJson('choukai-harian.json'), muatJson('choukai-panjang.json'), muatJson('choukai-jenis.json')])
     .then(([j, p, jn]) => j && { dialog: pilihPercakapan(j.dialog[level], p && p[level]), cepat: j.cepat[level], jenis: (jn && jn[level]) || {} });   // gagal -> bank umum

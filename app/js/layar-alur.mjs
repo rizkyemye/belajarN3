@@ -15,6 +15,7 @@ import { ucapSoal, ucapKata, ucapKalimat, hentikanSuara, bukaKunciSuara } from '
 import { pecahKalimat } from './dengar.mjs';
 import { soalKosakata } from './kosakata-soal.mjs';
 import { ungkap, ungkapBerikutnya, WARNA } from './ungkap.mjs';
+import { htmlKetuk } from './kamus.mjs';
 import { petaFurigana, htmlFurigana, htmlNaskah } from './furigana.mjs';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -164,6 +165,27 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
     return { selesai: true };
   }
 
+  // --- kartu kecil arti kata di bacaan, dengan tombol simpan ke Kamusku
+  const tutupKata = () => { const l = el.querySelector('.kata-lembar'); if (l) l.remove(); badan.querySelectorAll('.ketuk.pilih').forEach((x) => x.classList.remove('pilih')); };
+  function pasangKetuk(kb) {
+    const buka = (x) => {
+      tutupKata(); x.classList.add('pilih'); suara.bunyi('pop');
+      const [tulis, kana, arti] = kb.kata[Number(x.dataset.kata)], kotak = document.createElement('div');
+      kotak.className = 'kata-lembar'; kotak.setAttribute('role', 'dialog'); kotak.setAttribute('aria-label', 'Arti ' + tulis);
+      const gambar = () => {
+        const ada = data.kamus.ada(tulis);
+        kotak.innerHTML = `<div class="kl-atas"><div><b lang="ja">${esc(tulis)}</b>${kana && kana !== tulis ? `<small lang="ja">${esc(kana)}</small>` : ''}</div>${tombolUcap(kana || tulis)}<button class="tutup" type="button" aria-label="Tutup">×</button></div>
+          <p>${esc(arti)}</p><button class="tombol ${ada ? 'abu' : ''}" id="simpan-kata" type="button">${ada ? '✓ Tersimpan · Hapus' : 'Simpan ke Kamusku'}</button>`;
+        kotak.querySelector('.tutup').addEventListener('click', tutupKata);
+        kotak.querySelector('.ucap').addEventListener('click', (ev) => { ev.stopPropagation(); ucapKata(kana || tulis); });
+        kotak.querySelector('#simpan-kata').addEventListener('click', () => { if (ada) data.kamus.hapus(tulis); else data.kamus.simpan({ tulis, kana, arti }); suara.bunyi(ada ? 'klik' : 'benar'); gambar(); });
+      };
+      gambar(); el.appendChild(kotak);
+    };
+    badan.querySelector('.teks-bacaan').addEventListener('click', (ev) => { const x = ev.target.closest('.ketuk'); if (x) buka(x); else tutupKata(); });
+    badan.querySelector('.teks-bacaan').addEventListener('keydown', (ev) => { const x = ev.target.closest('.ketuk'); if (x && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); buka(x); } });
+  }
+
   // --- layar: dokkai (bacaan pendek yang memakai kata hari ini + soal pemahaman)
   async function sesiDokkai() {
     const e = data.dokkai(hari);
@@ -176,7 +198,9 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
     }).join('');
     persen(0);
     await siapkanFuri();
-    badan.innerHTML = `<div class="bacaan"><div class="bacaan-atas"><h1>${htmlFurigana(e.judul, furi)}</h1>${tombolFuri()}</div><div class="teks-bacaan" lang="ja">${htmlFurigana(e.teks, furi)}</div>
+    const kb = data.kamus ? await tahan(data.kamus.muat()) : null;                    // kata yang bisa diketuk; gagal dimuat = bacaan biasa
+    const isiTeks = kb ? e.teks.split('\n').map((t) => htmlKetuk(htmlFurigana(t, furi), kb.baris[t])).join('<br>') : htmlFurigana(e.teks, furi);
+    badan.innerHTML = `<div class="bacaan"><div class="bacaan-atas"><h1>${htmlFurigana(e.judul, furi)}</h1>${tombolFuri()}</div><div class="teks-bacaan" lang="ja">${isiTeks}</div>${isiTeks.includes('class="ketuk"') ? '<div class="redup petunjuk-ketuk">Ketuk kata bergaris untuk lihat artinya.</div>' : ''}
         <div class="terjemah" id="terjemah" hidden>${esc(e.arti).replace(/\n/g, '<br>')}</div>
         <div class="baris-tombol"><button class="tombol abu" id="dengar-bacaan" type="button">🔊 Dengarkan</button><button class="tombol abu" id="lihat-arti" type="button">Lihat terjemahan</button></div>
         <div class="kata-hari"><small>Kata hari ini di bacaan</small>${chips}</div></div>
@@ -195,7 +219,9 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
       ev.currentTarget.textContent = t.hidden ? 'Lihat terjemahan' : 'Sembunyikan terjemahan';
       suara.bunyi('klik');
     });
+    if (kb) pasangKetuk(kb);
     await klik('#mulai-soal');
+    tutupKata();
     putaran++; hentikanSuara();
     ungkapBerikutnya(badan, { warna: WARNA.dokkai });
     suara.bunyi('klik');
