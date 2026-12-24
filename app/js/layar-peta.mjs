@@ -46,7 +46,8 @@ export function renderPeta(el, k) {
   const tertinggal = p.node.filter((n) => n.status === 'tertinggal' && n.fase === 'materi');
   const geser = k.geserJadwal && hariIni <= data.jumlahHari ? hariGeser(hariIni, tertinggal.length ? tertinggal[0].hari : null) : 0;
   let ekspresi = 'cheer', ucapan = `Ayo, tinggal ${sisaLangkah} langkah lagi!`;
-  if (hariIni > data.jumlahHari) { ekspresi = 'happy'; ucapan = 'Fase ulang: jaga ingatanmu!'; }
+  if (k.sibuk && k.sibuk.hariIni) { ekspresi = 'happy'; ucapan = 'Istirahat dulu, besok lanjut lagi!'; }
+  else if (hariIni > data.jumlahHari) { ekspresi = 'happy'; ucapan = 'Fase ulang: jaga ingatanmu!'; }
   else if (sisaLangkah === 0) { ekspresi = 'party'; ucapan = 'Hari ini beres!'; }
   else if (hariIni === 1 && sisaLangkah === wajibHari(data, 1).length) ucapan = 'Hari pertama ringan: 2 langkah saja!';
   else if (tertinggal.length) { ekspresi = 'sleepy'; ucapan = `Hari ${tertinggal[0].hari} masih tertinggal…`; }
@@ -97,7 +98,8 @@ export function renderPeta(el, k) {
     <div class="aksi"><button class="tombol" id="lanjut" type="button">${hariIni === 1 && tambahan ? 'Lanjut materi tambahan' : 'Lanjut hari ini'}</button>
       ${tambahan && !(hariIni === 1) ? `<button class="tombol abu" id="tambahan" type="button">Materi tambahan Hari 1 (${tambahan} langkah)</button>` : ''}
       ${geser ? `<button class="tombol abu" id="geser" type="button">Tertinggal ${geser} hari? Mulai lagi dari Hari ${hariIni - geser}</button>` : ''}
-      <div class="redup" style="text-align:center">${hariIni === 1 && tambahan ? 'Sampai besok! Materi tambahan boleh dilewati.' : `Hari ${hariIni} · ${sisaLangkah} langkah tersisa`}</div></div>
+      ${k.sibuk && k.sibuk.boleh && !geser ? '<button class="sibuk" id="sibuk" type="button">Lagi sibuk? 5 menit aja</button>' : ''}
+      <div class="redup" style="text-align:center">${k.sibuk && k.sibuk.hariIni ? `Mode sibuk dipakai hari ini. Besok Hari ${hariIni + 1}.` : hariIni === 1 && tambahan ? 'Sampai besok! Materi tambahan boleh dilewati.' : `Hari ${hariIni} · ${sisaLangkah} langkah tersisa`}</div></div>
     <aside class="panel" id="panel" aria-live="polite"></aside>`;
   el.classList.add('peta-layar');
 
@@ -138,6 +140,8 @@ export function renderPeta(el, k) {
   el.querySelector('#lanjut').addEventListener('click', () => { k.suara.bunyi('klik'); k.mulai(hariIni); });
   const tombolTambahan = el.querySelector('#tambahan');
   if (tombolTambahan) tombolTambahan.addEventListener('click', () => { k.suara.bunyi('klik'); k.mulai(1); });
+  const tombolSibuk = el.querySelector('#sibuk');
+  if (tombolSibuk) tombolSibuk.addEventListener('click', () => { if (window.confirm(`Hari ini cukup 10 soal ulang. Materi Hari ${hariIni} pindah ke besok dan runtunmu tetap aman. Jatah minggu ini: ${k.sibuk.sisa} kali lagi.`)) { k.suara.bunyi('klik'); k.sibuk.mulai(); } });
   const tombolGeser = el.querySelector('#geser');
   if (tombolGeser) tombolGeser.addEventListener('click', () => { if (window.confirm(`Geser jadwal ${geser} hari? Hari ini jadi Hari ${hariIni - geser}. Progres tidak hilang.`)) k.geserJadwal(geser); });
 }

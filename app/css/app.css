@@ -367,3 +367,4 @@ ruby rt{font-size:.5em;font-weight:700;letter-spacing:0;color:#6b7785;user-selec
 .kn-level{display:flex;gap:14px;align-items:center}.kn-level>b{font-size:22px;color:var(--biru-b)}.kn-level small{display:block;font-weight:700;font-size:12px;color:var(--redup)}
 .kn-daftar{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;gap:18px;justify-content:center}.kn-daftar li{display:flex;gap:14px;font-weight:700;line-height:1.45}.kn-daftar i{font-style:normal;font-size:28px;line-height:1.2}.kn-daftar b{display:block;font-size:17px}
 .kn-tumpuk{flex-direction:column}.kn-tumpuk .tombol{flex:none}.kenalan .alur-badan>.aksi2{margin-top:auto}.tambahan{margin-top:8px}
+.sibuk{appearance:none;font:inherit;font-weight:900;font-size:14px;border:0;background:none;color:var(--biru-b);min-height:44px;margin:-4px 0 -8px;cursor:pointer}

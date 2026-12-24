@@ -98,7 +98,8 @@ function ringkasPeta(baris, ring, kini) {
   const kv = {};
   baris.forEach((b) => { kv[b.kunci] = b.nilai; });
   if (typeof kv.mulai !== "string") return null;                          // belum pernah memulai Peta
-  const hari = hariKe(kv.mulai, kini);
+  const libur = Number.isInteger(kv.libur) && kv.libur > 0 ? kv.libur : 0;   // jadwal yang digeser (tertinggal atau mode sibuk)
+  const hari = Math.max(1, hariKe(kv.mulai, kini) - libur);
   const selesaiHari = (n) => {
     const a = Array.isArray(kv["hari:" + n]) ? kv["hari:" + n] : [];
     return n === 1 ? a.filter((l) => l === "sesi1" || l === "kuis").length : a.length;

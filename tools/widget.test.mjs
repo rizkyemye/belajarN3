@@ -32,6 +32,10 @@ test('ringkasPeta: hari ini, langkah selesai, hari beres, kata salah', () => {
   const p = ringkasPeta(baris, ring, new Date(2026, 11, 21, 12, 0));
   assert.deepEqual(p, { hari: 2, jumlahHari: 80, selesai: 2, total: 8, beres: 1, beresHari: [1], salah: 2 });
 });
+test('ringkasPeta: jadwal yang digeser ikut dihitung, minimal Hari 1', () => {
+  const p = (libur) => ringkasPeta([{ kunci: 'mulai', nilai: '2026-12-01' }, { kunci: 'libur', nilai: libur }], ring, new Date(2026, 11, 20, 12, 0)).hari;
+  assert.deepEqual([p(0), p(3), p(99), p('x')], [20, 17, 1, 20]);
+});
 test('ringkasPeta: Hari 1 beres dengan sesi pagi + kuis; tambahan saja tidak dihitung', () => {
   const p = (l) => ringkasPeta([{ kunci: 'mulai', nilai: '2026-12-20' }, { kunci: 'hari:1', nilai: l }], ring, new Date(2026, 11, 20, 12, 0));
   assert.equal(p(['sesi1', 'kuis']).beres, 1); assert.equal(p(['sesi1', 'sesi2', 'sesi3']).beres, 0); assert.equal(p(['sesi1', 'sesi2']).selesai, 1);
