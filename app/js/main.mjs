@@ -27,7 +27,7 @@ import { catatUjian, ringkasRiwayat } from './riwayat.mjs';
 import { kunciKata, soalPaham, ulangDokkai, ulangChoukai } from './paham-ulang.mjs';
 import { paketDengar, paketDialog } from './dengar.mjs';
 import { bisaUcap } from './ucap.mjs';
-import { bukaKunciSuara, muatIndeks, pilihPercakapan } from './suara-mp3.mjs';
+import { bukaKunciSuara, pilihPercakapan } from './suara-mp3.mjs';
 import { renderBicara, mulaiBicara } from './layar-bicara.mjs';
 import { siapkanKartu } from './bicara-app.mjs';
 import { kanjiPerHari, rincianKanji, daftarTulis } from './kanji.mjs';
@@ -398,8 +398,8 @@ async function mulaiApp() {
   data.muatDialog = muatDialog;
   const muatJson = (f) => fetch('../aset/v2/' + f).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   data.suaraNyala = suaraAktif;
-  data.muatChoukai = () => Promise.all([muatJson('choukai-harian.json'), muatJson('choukai-panjang.json'), muatIndeks()])
-    .then(([j, p, indeks]) => j && { dialog: pilihPercakapan(j.dialog[level], p && p[level], indeks), cepat: j.cepat[level] });   // gagal -> bank umum
+  data.muatChoukai = () => Promise.all([muatJson('choukai-harian.json'), muatJson('choukai-panjang.json')])
+    .then(([j, p]) => j && { dialog: pilihPercakapan(j.dialog[level], p && p[level]), cepat: j.cepat[level] });   // gagal -> bank umum
   // Furigana Dokkai/Choukai: pilihan disimpan per tingkat; N5 menyala sejak awal.
   data.muatFurigana = () => fetch(`../aset/v2/furigana-${level.toLowerCase()}.json`).then((r) => (r.ok ? r.json() : [])).catch(() => []);
   data.furigana = { nyala: () => { const v = baca(kunci('app_furigana')); return v === null ? level === 'N5' : v === '1'; }, simpan: (v) => tulis(kunci('app_furigana'), v ? '1' : '0') };

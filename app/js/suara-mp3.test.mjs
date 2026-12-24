@@ -61,11 +61,17 @@ test('percakapan panjang: pertanyaan dibacakan sebelum dan sesudah percakapan', 
   const s = paketDialog([{ ...dialog[0], id: 'hp-n5-1' }], 1)[0];
   assert.deepEqual(urlBerkas(s, ['hp-n5-1-1.mp3', 'hp-n5-1-2.mp3', 'hp-n5-1-tanya.mp3'], '/'), ['/hp-n5-1-tanya.mp3', '/hp-n5-1-1.mp3', '/hp-n5-1-2.mp3', '/hp-n5-1-tanya.mp3']);
 });
-test('pilihPercakapan: yang panjang dipakai hanya bila semua rekamannya sudah ada', () => {
-  const lama = [{ id: 'hd-1' }, { id: 'hd-2' }], baru = [1, 2].map((n) => ({ id: 'hp-' + n, baris: [{}, {}] }));
-  const pilih = (i) => pilihPercakapan(lama, baru, i).map((d) => d.id);
-  assert.deepEqual(pilih(['hp-1-1.mp3', 'hp-1-2.mp3', 'hp-1-tanya.mp3', 'hp-2-1.mp3', 'hp-2-tanya.mp3']), ['hp-1', 'hd-2']);
-  assert.deepEqual(pilih(['hp-1-1.mp3', 'hp-1-2.mp3']), ['hd-1', 'hd-2']);
-  assert.deepEqual(pilih(null), ['hd-1', 'hd-2']);
-  assert.deepEqual(pilihPercakapan(lama, null, ['x']).map((d) => d.id), ['hd-1', 'hd-2']);
+test('pilihPercakapan: yang panjang dipakai; yang lama hanya bila berkasnya gagal dimuat', () => {
+  const lama = [{ id: 'hd-1' }, { id: 'hd-2' }];
+  assert.deepEqual(pilihPercakapan(lama, [{ id: 'hp-1' }, { id: 'hp-2' }]).map((d) => d.id), ['hp-1', 'hp-2']);
+  assert.deepEqual(pilihPercakapan(lama, null).map((d) => d.id), ['hd-1', 'hd-2']);
+});
+test('bank nyata: percakapan yang dipakai aplikasi memakai nama atau peran, bukan A dan B', () => {
+  for (const f of ['dengar-dialog.json', 'choukai-panjang.json']) {
+    const j = JSON.parse(readFileSync(new URL('../../aset/v2/' + f, import.meta.url), 'utf8'));
+    for (const d of Object.values(j).flat()) {
+      assert.ok(d.baris.every((b) => !/^[AB]$/.test(b.p) && 'WL'.includes(b.s)), d.id);
+      assert.ok(!/[AB]さん/.test(d.tanya + d.pilihan.join() + d.baris.map((b) => b.t).join()), d.id);
+    }
+  }
 });
