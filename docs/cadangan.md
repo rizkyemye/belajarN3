@@ -1,0 +1,46 @@
+# Cadangan data pengguna
+
+Progres semua pengguna disimpan di Supabase. Skrip ini menyalinnya ke satu berkas di komputermu.
+
+**Kapan:** seminggu sekali, dan setiap kali mau menjalankan SQL di Supabase.
+
+## Yang perlu dijaga
+
+- **Secret key** (`sb_secret_...`) bisa membaca dan mengubah semua data. Jangan dikirim di chat, jangan ditulis di berkas, jangan di-commit.
+- **Berkas cadangan** berisi data pengguna. Skrip menyimpannya di folder `CadanganBelajarN3` di folder pengguna Windows, di luar repo. Jangan dibagikan.
+
+## Menyimpan cadangan (PowerShell)
+
+1. Buka Supabase, proyek BelajarN3, **Project Settings → API Keys**, lalu salin **secret key**.
+2. Jalankan:
+
+```powershell
+cd "E:\github saya\belajarN3"
+git switch main
+git pull
+$env:SUPABASE_SECRET_KEY = Read-Host "Tempel secret key"
+node tools/cadangan.mjs simpan
+```
+
+Bila berhasil, muncul `Tersimpan: ...` dan jumlah baris tiap tabel. Pastikan `profiles` dan `progres_v2` tidak nol. Tutup jendela PowerShell setelah selesai supaya kuncinya hilang.
+
+Melihat cadangan terakhir (tidak butuh kunci): `node tools/cadangan.mjs lihat`
+
+## Mengembalikan data
+
+Semua perintah di bawah hanya **simulasi** sampai ditambah `--tulis`. Baca dulu hasil simulasinya. Ganti `BERKAS` dengan lokasi berkas cadangan, dalam tanda kutip.
+
+| Kejadian | Perintah |
+|---|---|
+| Sebagian data hilang | `node tools/cadangan.mjs pulihkan "BERKAS"` |
+| Progres satu orang hilang | `node tools/cadangan.mjs pulihkan "BERKAS" --user nama` |
+| Akunnya terhapus | Minta orangnya daftar lagi, lalu `node tools/cadangan.mjs pulihkan "BERKAS" --dari namaLama --ke namaBaru` |
+| Datanya ada tapi rusak | Tambahkan `--timpa`. Progres sesudah cadangan dibuat akan hilang |
+
+Tanpa `--timpa`, baris yang masih ada di server tidak pernah disentuh.
+
+## Yang tidak tercakup
+
+- **Akun dan sandi.** Supabase tidak memberikan sandi lewat jalur ini. Kalau akun terhapus, orangnya harus daftar lagi, lalu progresnya dipindahkan.
+- Laporan soal dan tabel lama ikut dicadangkan, tetapi tidak dikembalikan otomatis.
+- Orang yang menghapus akunnya sendiri memang minta datanya dihapus. Jangan dikembalikan tanpa diminta, dan hapus cadangan lama secara berkala.

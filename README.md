@@ -46,7 +46,7 @@ aset/v2/               data v2: data-n3/n4/n5, rumus, dokkai-n3/n4/n5, kana-n5, 
 aset/                  n3-auth.js (login + sinkron), supabase-config.js, bicara*.mjs, kanji*.json, kana-svg.json, analitik.js, ikon & logo
 tools/                 pembangun data (dokkai, kana, ringkas) + tes data; tools/sumber/ sumber dokkai
 widget/                belajarn3.js, kosakata.js (Scriptable)
-docs/                  desain, rencana, review-konten.md (lembar untuk dicek penutur Jepang)
+docs/                  cadangan.md (mencadangkan data pengguna), desain, rencana, review-konten.md (lembar untuk dicek penutur Jepang)
 schema-*.sql           skema Supabase
 sw.js, manifest.webmanifest   service worker (jaringan dulu) dan PWA
 ```
