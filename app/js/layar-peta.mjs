@@ -1,6 +1,6 @@
 // Layar Peta: kartu hitung mundur + jalur node + Ollie + tombol "Lanjut hari ini".
 import { hitungPeta, tataLetak, runtun, hariGeser } from './peta.mjs';
-import { langkahWajib } from './progres.mjs';
+import { langkahWajib, urutHari1, WAJIB_HARI_1 } from './progres.mjs';
 import { jumlahTersedia } from './bunpou-soal.mjs';
 import { maskot } from './maskot.mjs';
 import { zonaPeta, svgLatar, gradienPeta } from './latar-peta.mjs';
@@ -10,15 +10,21 @@ const CEKLIS = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="
 const ULANG = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 10-2.3 5.7"/><path d="M20 5v5h-5"/></svg>';
 const BENDERA = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 5c4-2 6 2 10 0 2-1 3-1 4-.5v8c-1-.5-2-.5-4 .5-4 2-6-2-10 0"/></svg>';
 
-export const wajibHari = (data, hari) => {
+/** Semua langkah satu hari, berurutan. Di Hari 1 yang wajib lebih dulu, sisanya tambahan. */
+export const semuaLangkah = (data, hari) => {
   if (hari > data.jumlahHari) return ['ulang'];          // fase ulang: satu langkah Ulang cerdas
   const d = data.hari(hari);
   const bp = jumlahTersedia(data.bunpouSoal, hari);
-  return langkahWajib(hari, {
+  const semua = langkahWajib(hari, {
     adaBunpou: d.bunpou.length > 0, adaDokkai: d.adaDokkai,
     adaBunpouSoal: bp.lengkapi + bp.bintang > 0, adaChoukai: true,
   });
+  return hari === 1 ? urutHari1(semua) : semua;
 };
+/** Langkah yang harus selesai supaya hari itu dianggap beres. */
+export const wajibHari = (data, hari) => (hari === 1 ? WAJIB_HARI_1 : semuaLangkah(data, hari));
+/** Langkah tambahan Hari 1 yang belum dikerjakan (hanya setelah yang wajib beres). */
+export const sisaTambahan = (data, progres) => (progres.hariBeres(1, WAJIB_HARI_1) ? semuaLangkah(data, 1).filter((l) => !progres.selesaiLangkah(1).includes(l)) : []);
 
 export const tglIndah = (d) => new Intl.DateTimeFormat('id-ID', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(d);
 
@@ -36,11 +42,13 @@ export function renderPeta(el, k) {
 
   const langkahHariIni = wajibHari(data, hariIni);
   const sisaLangkah = langkahHariIni.filter((l) => !progres.selesaiLangkah(hariIni).includes(l)).length;
+  const tambahan = hariIni <= 7 ? sisaTambahan(data, progres).length : 0;   // ditawarkan selama minggu pertama
   const tertinggal = p.node.filter((n) => n.status === 'tertinggal' && n.fase === 'materi');
   const geser = k.geserJadwal && hariIni <= data.jumlahHari ? hariGeser(hariIni, tertinggal.length ? tertinggal[0].hari : null) : 0;
   let ekspresi = 'cheer', ucapan = `Ayo, tinggal ${sisaLangkah} langkah lagi!`;
   if (hariIni > data.jumlahHari) { ekspresi = 'happy'; ucapan = 'Fase ulang: jaga ingatanmu!'; }
   else if (sisaLangkah === 0) { ekspresi = 'party'; ucapan = 'Hari ini beres!'; }
+  else if (hariIni === 1 && sisaLangkah === wajibHari(data, 1).length) ucapan = 'Hari pertama ringan: 2 langkah saja!';
   else if (tertinggal.length) { ekspresi = 'sleepy'; ucapan = `Hari ${tertinggal[0].hari} masih tertinggal…`; }
 
   /** Gambar garis dan node untuk lebar `LEBAR` (px). */
@@ -86,9 +94,10 @@ export function renderPeta(el, k) {
     <div class="petawrap"><div class="peta" id="peta"><div class="peta-latar" id="peta-latar"><div class="peta-isi" id="peta-isi" style="height:${tinggi}px"></div></div></div>
       <div class="ollie"><div class="gelembung">${ucapan}</div>${maskot(ekspresi, 64)}</div>
     </div>
-    <div class="aksi"><button class="tombol" id="lanjut" type="button">Lanjut hari ini</button>
+    <div class="aksi"><button class="tombol" id="lanjut" type="button">${hariIni === 1 && tambahan ? 'Lanjut materi tambahan' : 'Lanjut hari ini'}</button>
+      ${tambahan && !(hariIni === 1) ? `<button class="tombol abu" id="tambahan" type="button">Materi tambahan Hari 1 (${tambahan} langkah)</button>` : ''}
       ${geser ? `<button class="tombol abu" id="geser" type="button">Tertinggal ${geser} hari? Mulai lagi dari Hari ${hariIni - geser}</button>` : ''}
-      <div class="redup" style="text-align:center">Hari ${hariIni} · ${sisaLangkah} langkah tersisa</div></div>
+      <div class="redup" style="text-align:center">${hariIni === 1 && tambahan ? 'Sampai besok! Materi tambahan boleh dilewati.' : `Hari ${hariIni} · ${sisaLangkah} langkah tersisa`}</div></div>
     <aside class="panel" id="panel" aria-live="polite"></aside>`;
   el.classList.add('peta-layar');
 
@@ -127,6 +136,8 @@ export function renderPeta(el, k) {
     klik(Number(b.dataset.hari), b);
   }));
   el.querySelector('#lanjut').addEventListener('click', () => { k.suara.bunyi('klik'); k.mulai(hariIni); });
+  const tombolTambahan = el.querySelector('#tambahan');
+  if (tombolTambahan) tombolTambahan.addEventListener('click', () => { k.suara.bunyi('klik'); k.mulai(1); });
   const tombolGeser = el.querySelector('#geser');
   if (tombolGeser) tombolGeser.addEventListener('click', () => { if (window.confirm(`Geser jadwal ${geser} hari? Hari ini jadi Hari ${hariIni - geser}. Progres tidak hilang.`)) k.geserJadwal(geser); });
 }

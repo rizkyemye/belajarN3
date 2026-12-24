@@ -27,10 +27,18 @@ export const BATAS_LULUS = 0.9;
 export const butuhBenar = (total, batas = BATAS_LULUS) => Math.ceil(total * batas - 1e-9);
 export const lulus = (benar, total, batas = BATAS_LULUS) => total > 0 && benar >= butuhBenar(total, batas);
 
-/** Kata Tes kemarin untuk `hari`: kosakata dua hari sebelumnya; Hari 1-2 tanpa tes. */
-export function kataTes(data, hari) {
+/** Kata satu hari yang sudah dibuka di sesi kartu. Hanya Hari 1 yang boleh selesai tanpa ketiga sesinya (lihat WAJIB_HARI_1). */
+export function kataDipelajari(data, hari, progres) {
+  const kata = data.hari(hari).kotoba;
+  if (hari !== 1 || !progres) return kata;
+  const sudah = progres.selesaiLangkah(1);
+  return bagiSesi(kata).filter((_, i) => sudah.includes('sesi' + (i + 1))).flat();
+}
+
+/** Kata Tes kemarin untuk `hari`: kosakata dua hari sebelumnya; Hari 1-2 tanpa tes. Materi Hari 1 yang belum dibuka tidak diujikan. */
+export function kataTes(data, hari, progres = null) {
   if (hari < 3) return [];
-  return [...data.hari(hari - 2).kotoba, ...data.hari(hari - 1).kotoba];
+  return [...kataDipelajari(data, hari - 2, progres), ...data.hari(hari - 1).kotoba];
 }
 
 /** Kata yang pernah salah, disimpan di `simpan` ({baca, tulis}). Data rusak dibaca sebagai kosong. */

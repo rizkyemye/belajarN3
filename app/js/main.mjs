@@ -24,6 +24,8 @@ import { mulaiUjian } from './layar-ujian.mjs';
 import { hariMulaiKanji } from './soal.mjs';
 import { susunUjian, dialogUjian, DIALOG_UJIAN } from './ujian.mjs';
 import { uraiKata } from './soal.mjs';
+import { kataDipelajari } from './sesi.mjs';
+import { perluKenalan, adaLangkah, mulaiKenalan } from './kenalan.mjs';
 import { catatUjian, ringkasRiwayat } from './riwayat.mjs';
 import { catatAktif, catatJawab, catatKataSalah, catatBeres, gabungRekap, ringkasRekap, htmlRekap } from './rekap.mjs';
 import { kunciKata, soalPaham, ulangDokkai, ulangChoukai } from './paham-ulang.mjs';
@@ -36,7 +38,7 @@ import { kanjiPerHari, rincianKanji, daftarTulis } from './kanji.mjs';
 import { catatStat, gabungStat, ringkasStat } from './statistik.mjs';
 import { paketKalimat } from './kalimat.mjs';
 import { mulaiKalimat } from './layar-kalimat.mjs';
-import { wajibHari, tglIndah } from './layar-peta.mjs';
+import { wajibHari, semuaLangkah, tglIndah } from './layar-peta.mjs';
 
 const app = document.getElementById('app');
 const baca = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
@@ -306,7 +308,7 @@ function render() {
   if (layar === 'profil') {
     let hariBeres = 0, kata = 0;
     const beres = [];
-    for (let h = 1; h <= data.jumlahHari; h++) if (progres.hariBeres(h, wajibHari(data, h))) { hariBeres++; beres.push(h); kata += data.hari(h).kotoba.length; }
+    for (let h = 1; h <= data.jumlahHari; h++) if (progres.hariBeres(h, wajibHari(data, h))) { hariBeres++; beres.push(h); kata += kataDipelajari(data, h, progres).length; }
     const riwayatUjian = bacaJson(kunci('app_ujian_v2'), []);
     let kanaSelesai = 0;
     for (let i = 1; i <= 10; i++) if (selesaiPelajaran(progresKana.selesaiLangkah(i))) kanaSelesai++;
@@ -364,15 +366,7 @@ function render() {
     geserJadwal: (n) => { tulis(kunci('app_libur_v2'), String(liburHari() + n)); dorongKeAkun(); render(); },
     level, data, progres, hariIni, ujian, suara, gerak: bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() }),
     hariUjianKe: hariIni + selisihHari(sekarang, ujian),
-    mulai: async (h, dari) => {
-      suara.bukaKunci();
-      const cuplik = () => ({ langkah: baca(kunci('app_progres_v2')), beres: Array.from({ length: data.jumlahHari }, (_, i) => i + 1).filter((n) => progres.hariBeres(n, wajibHari(data, n))) }), sebelum = cuplik();
-      await mulaiAlur(app, { hari: h, dari, hariKanji: hariMulaiKanji(level), data, progres, jumlahHari: data.jumlahHari, suara, gerak: bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() }), salah });
-      const kini = cuplik(), baru = kini.beres.filter((n) => !sebelum.beres.includes(n));
-      if (baru.length) ubahRekap(catatBeres, baru); else if (kini.langkah !== sebelum.langkah) ubahRekap(catatAktif);
-      dorongKeAkun();
-      render();
-    },
+    mulai: mulaiHari,
     bukaLembar: (hari) => {
       hariDipilih = hari;
       const opsi = {
@@ -394,6 +388,30 @@ function render() {
   if (lebarDesktop.matches) ctx.bukaLembar(hariDipilih && hariDipilih <= hariIni ? hariDipilih : hariIni);
 }
 
+async function mulaiHari(h, dari) {
+  suara.bukaKunci();
+  const cuplik = () => ({ langkah: baca(kunci('app_progres_v2')), beres: Array.from({ length: data.jumlahHari }, (_, i) => i + 1).filter((n) => progres.hariBeres(n, wajibHari(data, n))) }), sebelum = cuplik();
+  await mulaiAlur(app, { hari: h, dari, hariKanji: hariMulaiKanji(level), data, progres, jumlahHari: data.jumlahHari, suara, gerak: bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() }), salah });
+  const kini = cuplik(), baru = kini.beres.filter((n) => !sebelum.beres.includes(n));
+  if (baru.length) ubahRekap(catatBeres, baru); else if (kini.langkah !== sebelum.langkah) ubahRekap(catatAktif);
+  dorongKeAkun();
+  render();
+}
+
+/** Akun baru (belum ada progres): perkenalan singkat, lalu Hari 1 dimulai hari ini walau akunnya sudah lama dibuat. */
+async function kenalkan() {
+  const K = 'app_kenalan_v1:' + (pengguna || '-') + ':semua', simpanan = () => ['N5', 'N4', 'N3'].flatMap((lv) => ['app_progres_v2', 'app_kana_v2'].map((n) => bacaJson(`${n}:${pengguna || '-'}:${lv}`, {})));
+  const awal = perluKenalan({ nilai: baca(K), adaProgres: adaLangkah(...simpanan()), gagalSinkron: statusSinkron === 'gagal' });
+  if (!awal || app.querySelector('.alur') || !['', '#peta'].includes(location.hash)) return;
+  const h = await mulaiKenalan(app, { level, awal, suara });
+  if (h.aksi === 'ganti') { tulis(K, '2'); location.href = '?lv=' + h.level; return; }
+  tulis(K, '1');
+  const telat = nomorHari(mulai, hariEfektifTeks()) - 1;
+  if (telat > liburHari()) { tulis(kunci('app_libur_v2'), String(telat)); dorongKeAkun(); render(); }
+  if (h.aksi === 'kana') location.hash = '#kana';
+  if (h.aksi === 'mulai') await mulaiHari(1);
+}
+
 /** Hari yang sudah beres sebelum soal bunpou/kuis kanji jadi wajib tetap dianggap beres (batas dicatat sekali per tingkat). */
 function migrasiWajib() {
   if (!data || !data.level) return;
@@ -404,9 +422,10 @@ function migrasiWajib() {
     for (let h = 1; h <= data.jumlahHari; h++) if (progres.hariBeres(h, lama(h))) batas = h;
     tulis(kunci('app_wajibbaru_v1'), String(batas));
   }
-  migrasiWajibBaru(progres, { jumlahHari: data.jumlahHari, batas: Number(batas), wajibLama: lama, wajibBaru: (h) => wajibHari(data, h).filter((l) => l.endsWith('-soal')) });
+  migrasiWajibBaru(progres, { jumlahHari: data.jumlahHari, batas: Number(batas), wajibLama: lama, wajibBaru: (h) => semuaLangkah(data, h).filter((l) => l.endsWith('-soal')) });
   // Choukai menyusul belakangan. Kuis terkunci sampai choukai selesai, jadi hari yang lengkap tanpa choukai pasti dari versi lama: tetap beres.
-  migrasiWajibBaru(progres, { jumlahHari: data.jumlahHari, batas: data.jumlahHari, wajibLama: (h) => wajibHari(data, h).filter((l) => l !== 'choukai'), wajibBaru: () => ['choukai'] });
+  // Hari 1 tidak ikut: di sana choukai hanya tambahan, jadi belum dikerjakan bukan berarti versi lama.
+  migrasiWajibBaru(progres, { jumlahHari: data.jumlahHari, batas: data.jumlahHari, wajibLama: (h) => wajibHari(data, h).filter((l) => l !== 'choukai'), wajibBaru: (h) => (h === 1 ? [] : ['choukai']) });
 }
 
 async function mulaiApp() {
@@ -436,7 +455,7 @@ async function mulaiApp() {
     ambil('kosakata-soal.json', null, (j) => j[level])]);
   migrasiWajib();
   render();
-  sinkronAkun();
+  sinkronAkun().then(kenalkan);
 }
 
 window.addEventListener('hashchange', render);

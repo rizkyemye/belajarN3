@@ -128,7 +128,7 @@ async function kerjakanChoukai(page) {
   await page.click('#lanjut-hasil').catch(() => {});
 }
 
-async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false, hash = '', tanpaAuth = false, akun = null, sekarang = null, ukuran = { width: 390, height: 844 } } = {}) {
+async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false, hash = '', tanpaAuth = false, akun = null, sekarang = null, kenalan = false, ukuran = { width: 390, height: 844 } } = {}) {
   const ctx = await browser.newContext({ viewport: ukuran, serviceWorkers: 'block' });
   // Rekaman choukai harian dianggap sudah ada (berkasnya dibuat terpisah di PC pemilik).
   await ctx.route('**/aset/suara/indeks.json', async (rt) => { const a = await (await rt.fetch()).json(); await rt.fulfill({ json: [...a, ...INDEKS_HARIAN] }); });
@@ -148,12 +148,13 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   if (gagalData) await page.route('**/aset/v2/**', (r) => r.fulfill({ status: 500, body: 'x' }));
   if (sekarang) await page.clock.install({ time: sekarang });
   const mulai = sekarang ? new Date(sekarang.getTime() - 5 * 3600 * 1000) : efektif(); mulai.setDate(mulai.getDate() - mulaiHariLalu);
-  await page.addInitScript(({ level, mulai, progres }) => {
-    localStorage.setItem('n3_level', level);
+  await page.addInitScript(({ level, mulai, progres, kenalan }) => {
+    if (!kenalan) localStorage.setItem('app_kenalan_v1:tes:semua', '1');
+    if (!kenalan || !localStorage.getItem('n3_level')) localStorage.setItem('n3_level', level);
     localStorage.setItem('n3_username', 'tes');
     localStorage.setItem('app_mulai_v2:tes:' + level, mulai);
     if (Object.keys(progres).length) localStorage.setItem('app_progres_v2:tes:' + level, JSON.stringify(progres));
-  }, { level, mulai: teks(mulai), progres });
+  }, { level, mulai: teks(mulai), progres, kenalan });
   await page.goto(`${URL_DASAR}/app/index.html${hash}`);
   return { page, ctx, galat };
 }
@@ -290,12 +291,12 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
 }
 
 
-// --- Sesi berurutan: siang baru terbuka setelah pagi selesai, malam setelah siang (Hari 1, tanpa tes)
+// --- Sesi berurutan: siang baru terbuka setelah pagi selesai, malam setelah siang (Hari 2, tanpa tes)
 {
-  const { page, ctx } = await buka('N3', { mulaiHariLalu: 0 });
+  const { page, ctx } = await buka('N3', { mulaiHariLalu: 1 });
   page.setDefaultTimeout(4000);
   await page.waitForSelector('.node', { timeout: 5000 }).catch(() => {});
-  await ketukNode(page, 1);
+  await ketukNode(page, 2);
   const kelas = (l) => page.getAttribute(`.langkah[data-langkah="${l}"]`, 'class');
   cek('Sesi: pagi terbuka, siang dan malam terkunci', !(await kelas('sesi1')).includes('locked') && (await kelas('sesi2')).includes('locked') && (await kelas('sesi3')).includes('locked'));
   await page.click('.langkah[data-langkah="sesi1"]');
@@ -303,7 +304,7 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   for (let i = 0; i < 10; i++) { await page.click('#balik'); await page.click('#ingat'); }
   await page.click('#alur-tutup');                          // tutup di layar "Sesi pagi beres"
   await page.waitForSelector('.node');
-  await ketukNode(page, 1);
+  await ketukNode(page, 2);
   cek('Sesi: setelah pagi selesai, siang terbuka, malam masih terkunci', !(await kelas('sesi2')).includes('locked') && (await kelas('sesi3')).includes('locked'));
   await ctx.close();
 }
@@ -406,14 +407,14 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
 
 // --- Dokkai: bacaan dari kata hari ini + soal (N5 Hari 1)
 {
-  const { page, ctx, galat } = await buka('N5', { mulaiHariLalu: 0 });
+  const { page, ctx, galat } = await buka('N5', { mulaiHariLalu: 0, progres: { 1: ['sesi1', 'kuis'] } });
   page.setDefaultTimeout(4000);
   await page.waitForSelector('.node', { timeout: 5000 }).catch(() => {});
   await ketukNode(page, 1);
   cek('Dokkai: langkah Dokkai ada di lembar Hari 1', !!(await page.$('.langkah[data-langkah="dokkai"]')));
   await page.click('#mulai-hari');
   await page.click('#mulai');
-  for (const _ of [1, 2, 3]) {
+  for (const _ of [2, 3]) {
     for (let i = 0; i < 10; i++) { await page.click('#balik'); await page.click('#ingat'); }
     await page.click('#lanjut-hasil');
     if (_ < 3) await page.click('#mulai');
@@ -438,10 +439,10 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
     await page.click(`.opsi[data-i="${b}"]`); await page.click('#lanjut-soal');
   }
   cek('Dokkai: hasil soal bacaan', /Dokkai selesai/.test(await page.textContent('.alur h1')));
-  await page.click('#lanjut-hasil');                  // beres -> berikutnya Kuis harian
+  await page.click('#lanjut-hasil');                  // beres -> berikutnya Choukai
   await page.click('#lanjut-hasil').catch(() => {});
   await kerjakanChoukai(page);
-  cek('Choukai: kuis harian menyusul', /Kuis harian/.test(await page.textContent('.alur h1')));
+  cek('Hari 1: semua tambahan selesai -> hari beres', /Hari 1 beres/.test(await page.textContent('.alur h1')), await page.textContent('.alur h1'));
   cek('Dokkai: tanpa galat JS', galat.length === 0, galat.join(' | '));
   await ctx.close();
 }
@@ -499,7 +500,7 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
     let lepas; const tahan = new Promise((r) => { lepas = r; });
     await page.route('**/aset/v2/data-n5.json*', async (r) => { await tahan; return mode === 'gagal' ? r.fulfill({ status: 500, body: 'x' }) : r.fallback(); });
     await page.route('**/n3-auth.js*', (r) => r.abort());                    // tanpa akun, halaman akan dialihkan ke login
-    await page.addInitScript(() => { localStorage.setItem('n3_level', 'N5'); localStorage.setItem('n3_username', 'tes'); });
+    await page.addInitScript(() => { localStorage.setItem('n3_level', 'N5'); localStorage.setItem('n3_username', 'tes'); localStorage.setItem('app_kenalan_v1:tes:semua', '1'); });
     await page.goto(`${URL_DASAR}/app/index.html`);
     await page.waitForTimeout(300);
     cek(`Pembuka ${mode}: menutup layar selama memuat`, await page.evaluate(() => { const e = document.elementFromPoint(195, 420); return !!(e && e.closest('#pembuka')) && !document.querySelector('.node'); }));
@@ -520,7 +521,7 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   const ctx = await browser.newContext({ viewport: { width: 393, height: 793 }, screen: { width: 393, height: 852 }, serviceWorkers: 'block' });
   const page = await ctx.newPage(); page.setDefaultTimeout(4000);
   await page.route('**/n3-auth.js*', (r) => r.abort());
-  await page.addInitScript(() => { Object.defineProperty(navigator, 'standalone', { value: true }); localStorage.setItem('n3_level', 'N5'); localStorage.setItem('n3_username', 'tes'); });
+  await page.addInitScript(() => { Object.defineProperty(navigator, 'standalone', { value: true }); localStorage.setItem('n3_level', 'N5'); localStorage.setItem('n3_username', 'tes'); localStorage.setItem('app_kenalan_v1:tes:semua', '1'); });
   await page.goto(`${URL_DASAR}/app/index.html`);
   await page.waitForSelector('.node');
   const bawah = (q) => page.evaluate((s) => Math.round(document.querySelector(s).getBoundingClientRect().bottom), q);
@@ -549,7 +550,7 @@ async function buka(level, { mulaiHariLalu = 12, progres = {}, gagalData = false
   cek('Hapus akun: sandi salah ditolak, akun tetap', /Sandi salah/.test(await page.textContent('#pesan-hapus')) && (await page.evaluate(() => localStorage.getItem('n3_username'))) === 'tes');
   await page.fill('#sandi-hapus', 'rahasia'); await page.click('#hapus-ya');
   await page.waitForURL(/login\.html\?dihapus=1/, { timeout: 5000 });
-  const sisa = (await page.evaluate(() => Object.keys(localStorage))).filter((k) => k !== 'app_mulai_v2:tes:N5');   // yang ini diisi ulang oleh skrip awal tes di tiap halaman
+  const sisa = (await page.evaluate(() => Object.keys(localStorage))).filter((k) => !['app_mulai_v2:tes:N5', 'app_kenalan_v1:tes:semua'].includes(k));   // yang ini diisi ulang oleh skrip awal tes di tiap halaman
   cek('Hapus akun: data akun ini bersih dari perangkat', !sisa.some((k) => k.includes(':tes:') || ['n3_level_tes', 'study_time_tes_2026-01-01'].includes(k)), sisa.join(' '));
   cek('Hapus akun: data akun lain tetap ada', ['app_progres_v2:tes_dua:N5', 'n3_level_tes_dua', 'study_time_tes_dua_2026-01-01'].every((k) => sisa.includes(k)), sisa.join(' '));
   cek('Hapus akun: halaman masuk memberi kabar', /sudah dihapus/.test(await page.textContent('#lencanaTingkat')));
@@ -1116,7 +1117,7 @@ for (const tanpaAuth of [false, true]) {
 // --- Choukai panjang: dipakai begitu rekamannya ada; pertanyaan diputar dulu, naskah memakai nama
 {
   const d = JSON.parse(fs.readFileSync(new URL('../aset/v2/choukai-panjang.json', import.meta.url), 'utf8')).N3[0];
-  const { page, ctx, galat } = await buka('N3', { mulaiHariLalu: 0, progres: { 1: ['sesi1', 'sesi2', 'sesi3', 'bunpou', 'bunpou-soal', 'dokkai'] } });
+  const { page, ctx, galat } = await buka('N3', { mulaiHariLalu: 0, progres: { 1: ['sesi1', 'kuis', 'sesi2', 'sesi3', 'bunpou', 'bunpou-soal', 'dokkai'] } });
   const mp3 = []; page.on('request', (r) => { if (r.url().endsWith('.mp3')) mp3.push(r.url().split('/').pop()); });
   await ctx.route('**/aset/suara/indeks.json', (rt) => rt.fulfill({ json: [...INDEKS_HARIAN, ...d.baris.map((_, i) => `${d.id}-${i + 1}.mp3`), `${d.id}-tanya.mp3`] }));
   await ctx.route(/\/aset\/suara\/hp-.*\.mp3$/, (rt) => rt.fulfill({ contentType: 'audio/wav', body: WAV_HENING }));
@@ -1178,7 +1179,7 @@ for (const tanpaAuth of [false, true]) {
     await ctx.close();
   }
   {
-    const { page, ctx, galat, mp3, tunggu } = await siapkan({ progres: { 1: ['sesi1', 'sesi2', 'sesi3', 'bunpou', 'bunpou-soal'] } });
+    const { page, ctx, galat, mp3, tunggu } = await siapkan({ progres: { 1: ['sesi1', 'kuis', 'sesi2', 'sesi3', 'bunpou', 'bunpou-soal'] } });
     await page.click('#dengar-bacaan'); await tunggu(bacaan.length);
     cek('Dokkai: Dengarkan memutar semua kalimat berurutan', mp3.join() === bacaan.map((t) => `${idKalimat(t)}-1.mp3`).join(), String(mp3));
     await page.waitForFunction(() => /Dengarkan/.test(document.querySelector('#dengar-bacaan').textContent), null, { timeout: 3000 }).catch(() => {});
@@ -1223,6 +1224,54 @@ for (const tanpaAuth of [false, true]) {
   await page.click('#rk-maju'); await page.click('#rk-latih'); await page.waitForSelector('.soal');
   cek('Rekap: Latih kata ini membuka latihan', /1\/4/.test(await page.textContent('.soal .kecil')), await page.textContent('.soal .kecil'));
   cek('Tanpa galat skrip (kuis N3)', galat.length === 0, galat.join(' | '));
+  await ctx.close();
+}
+
+// --- Akun baru: perkenalan 3 layar -> Hari 1 ringan (10 kartu + kuis 5 soal) -> tambahan boleh dilewati
+{
+  const { page, ctx, galat } = await buka('N3', { mulaiHariLalu: 40, kenalan: true });   // akun lama dibuat, belum pernah belajar
+  page.setDefaultTimeout(4000);
+  const foto = async (n) => { if (process.env.FOTO) { await page.waitForTimeout(500); await page.screenshot({ path: `${process.env.FOTO}/${n}.png` }); } };
+  await page.waitForSelector('#kenalan', { timeout: 12000 });
+  cek('Kenalan: tingkat akun sudah terpilih', (await page.getAttribute('.kn-level[data-lv="N3"]', 'aria-checked')) === 'true');
+  await page.click('.kn-level[data-lv="N5"]'); await foto('kenalan-1');
+  await Promise.all([page.waitForURL(/lv=N5/), page.click('#kn-lanjut')]);
+  await page.waitForSelector('#kenalan', { timeout: 12000 });
+  cek('Kenalan: ganti tingkat -> dimuat ulang dan lanjut ke layar 2', /Satu lingkaran/.test(await page.textContent('#kenalan h1')) && /N5/.test(await page.textContent('.kepala')));
+  await foto('kenalan-2'); await page.click('#kn-lanjut'); await foto('kenalan-3');
+  cek('Kenalan: N5 ditanya soal kana', !!(await page.$('#kn-kana')));
+  cek('Kenalan: tidak melebar', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.click('#kn-mulai'); await page.click('#mulai');
+  let kartu = 0; while (await page.$('#balik')) { await page.click('#balik'); await page.click('#ingat'); kartu++; }
+  await page.click('#lanjut-hasil');
+  cek('Hari 1: setelah 10 kartu langsung kuis', kartu === 10 && /Kuis harian/.test(await page.textContent('.alur h1')));
+  await page.click('#mulai'); let soal = 0;
+  while (await page.$('.soal')) { const b = await page.evaluate(() => Number(document.querySelector('.soal').dataset.benar)); await page.click(`.opsi[data-i="${b}"]`); await page.click('#lanjut-soal'); soal++; }
+  await page.click('#lanjut-hasil'); await page.waitForSelector('#lanjut-tambahan');
+  cek('Hari 1: kuis 5 soal lalu dirayakan', soal === 5 && /Hari pertama beres/.test(await page.textContent('.alur h1')), String(soal)); await foto('hari1-beres');
+  await page.click('#ke-peta'); await page.waitForSelector('.node');
+  cek('Hari 1: dihitung selesai di peta', (await page.getAttribute('[data-hari="1"]', 'data-status')) === 'selesai' && /1 hari/.test(await page.textContent('#runtun')));
+  await foto('hari1-peta'); await ketukNode(page, 1); await foto('hari1-lembar');
+  cek('Hari 1: lembar memisahkan tambahan, Sesi siang terbuka', /Tambahan/.test(await page.textContent('.tambahan')) && !(await page.getAttribute('.langkah[data-langkah="sesi2"]', 'class')).includes('locked'));
+  await page.click('.lembar [data-tutup]'); await page.click('.nav a[href="#profil"]');
+  cek('Profil: 1 hari beres, 10 kata', /^\s*1\s*hari beres\s*10\s*kata/.test(await page.textContent('#statistik .statistik')), await page.textContent('#statistik .statistik'));
+  await page.goto(`${URL_DASAR}/app/index.html`); await page.waitForSelector('.node'); await page.waitForTimeout(1200);
+  cek('Kenalan: tidak muncul lagi', !(await page.$('#kenalan')));
+  cek('Tanpa galat skrip (akun baru)', galat.length === 0, galat.join(' | '));
+  await ctx.close();
+}
+{
+  const { page, ctx, galat } = await buka('N5', { mulaiHariLalu: 0, kenalan: true });
+  await page.waitForSelector('#kenalan', { timeout: 12000 });
+  await page.click('#kn-lanjut'); await page.click('#kn-lanjut'); await page.click('#kn-kana');
+  await page.waitForFunction(() => location.hash === '#kana' && !document.querySelector('#kenalan'));
+  cek('Kenalan: belum bisa kana -> kursus Kana', galat.length === 0, galat.join(' | '));
+  await ctx.close();
+}
+{
+  const { page, ctx } = await buka('N3', { mulaiHariLalu: 3, kenalan: true, progres: { 1: ['sesi1', 'kuis'] } });
+  await page.waitForSelector('#tambahan'); await page.waitForTimeout(1200);
+  cek('Kenalan: yang sudah punya progres tidak melihatnya; tambahan Hari 1 ditawarkan', !(await page.$('#kenalan')) && /6 langkah/.test(await page.textContent('#tambahan')), await page.textContent('#tambahan'));
   await ctx.close();
 }
 

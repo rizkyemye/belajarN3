@@ -13,6 +13,10 @@ export function langkahWajib(hari, { adaBunpou, adaDokkai, adaBunpouSoal, adaCho
   ];
 }
 
+/** Hari 1 sengaja ringan: hanya langkah ini yang wajib. Langkah lain di Hari 1 jadi tambahan sesudahnya, tetap berurutan. */
+export const WAJIB_HARI_1 = ['sesi1', 'kuis'];
+export const urutHari1 = (langkah) => [...WAJIB_HARI_1, ...langkah.filter((l) => !WAJIB_HARI_1.includes(l))];
+
 /**
  * Hari yang sudah beres sebelum soal bunpou/kuis kanji jadi wajib tidak boleh mendadak belum beres:
  * hari <= `batas` yang langkah lamanya lengkap diberi langkah barunya. Idempoten.
