@@ -1368,6 +1368,7 @@ for (const tanpaAuth of [false, true]) {
   const tulis = await page.textContent('.kata-lembar b'); await page.click('#simpan-kata');
   cek('Kamus: arti tampil dan tersimpan', (await page.textContent('.kata-lembar p')).length > 2 && /Tersimpan/.test(await page.textContent('#simpan-kata')), tulis);
   if (process.env.FOTO) { await page.waitForTimeout(350); await page.screenshot({ path: `${process.env.FOTO}/kamus-1.png` }); }
+  await page.evaluate(() => Promise.all(document.querySelector('.kata-lembar').getAnimations().map((x) => x.finished.catch(() => {}))));   // kartunya naik dulu
   const kotak = await page.evaluate(() => { const r = document.querySelector('.kata-lembar').getBoundingClientRect(); return r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth; });
   await page.click('.kata-lembar .tutup'); cek('Kamus: kartu arti di dalam layar dan bisa ditutup', kotak && !(await page.$('.kata-lembar')));
   const beda = await page.evaluate((t) => { const a = [...document.querySelectorAll('.ketuk')], x = a.find((e) => e.textContent === t || e.classList.contains('pilih')) || a[0]; return a.findIndex((e) => e.dataset.kata !== x.dataset.kata && !e.textContent.includes(t)); }, tulis);
