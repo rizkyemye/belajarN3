@@ -6,12 +6,14 @@
 //   (satu ID per opsi juga boleh; --suara-a / --suara-b hanya untuk rekaman lama, bawaannya suara perempuan / laki-laki pertama)
 //
 // Opsi: --level N5|N4|N3 (default semua), --coba (hanya daftar & hitung karakter, tanpa memanggil API),
+//       --hanya AWALAN (misalnya kt- = kosakata, kl- = kalimat),
+//       --serempak N (jumlah permintaan bersamaan, default 3),
 //       --batas N (maksimal N file per jalan, untuk uji coba kecil).
 // Hasil: aset/suara/<id>-<nomor baris>.mp3 + aset/suara/indeks.json. File yang sudah ada dilewati,
 // jadi aman diulang kalau terputus.
 import { readFile, writeFile, mkdir, access, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { kataRekam, idKalimat } from '../app/js/dengar.mjs';
+import { kataRekam, idKalimat, idKata, bacaanKata, pecahKalimat } from '../app/js/dengar.mjs';
 import { uraiKata } from '../app/js/soal.mjs';
 import { NAMA } from './bangun-choukai.mjs';
 
@@ -43,6 +45,7 @@ export function kerjaKalimat(kotoba) {
 export function pilihSuara(pembicara, suara) {
   const [jenis, nama] = pembicara.split(':');
   if (!nama) return suara[pembicara] || null;
+  if (jenis === 'S') { const semua = [...(suara.W || []), ...(suara.L || [])]; return semua.length ? semua[Number(nama) % semua.length] : null; }
   const daftar = suara[jenis] || [];
   const n = NAMA[jenis].indexOf(nama);
   return daftar.length ? daftar[(n < 0 ? [...nama].reduce((a, c) => a + c.codePointAt(0), 0) : n) % daftar.length] : null;
@@ -52,6 +55,24 @@ export function pilihSuara(pembicara, suara) {
 export function gabungBahan(dialog, cepat, harian, panjang = {}) {
   const satu = (a, b) => Object.fromEntries(Object.keys(a).map((lv) => [lv, [...a[lv], ...(b[lv] || [])]]));
   return { dialog: satu(satu(dialog, harian.dialog), panjang), cepat: satu(cepat, harian.cepat) };
+}
+
+/** Kalimat bacaan dokkai, urut; dipakai juga oleh tombol Dengarkan. */
+export { pecahKalimat };
+
+/**
+ * Semua teks tunggal: kosakata (dibaca dari kananya supaya bacaannya pasti benar), contoh kalimat kata dan bunpou, kalimat soal bunpou,
+ * bacaan dokkai, dan kata contoh Kana. Id dari isi teks, jadi yang sama cukup sekali. Pembicara 'S:n' = suara ke-n dari semua suara.
+ */
+export function kerjaTeks({ data, bunpouSoal, dokkai, kana = null }) {
+  const m = new Map(), isi = (id, teks, n) => { if (teks && !m.has(id)) m.set(id, { berkas: `${id}-1.mp3`, teks, pembicara: `S:${n ?? parseInt(id.slice(3), 16) % 60}` }); };
+  const kalimat = (t, n) => isi(idKalimat(t || ''), t, n), kata = (t) => { const b = bacaanKata(t); if (b) isi(idKata(b), b); };
+  for (const e of dokkai) for (const t of pecahKalimat(e.teks)) kalimat(t, e.hari);   // satu bacaan satu suara
+  for (const k of data) { const u = uraiKata(k); if (k.jenis === 'kotoba') kata(u.kana || u.front); kalimat(u.contoh); }
+  for (const x of bunpouSoal.lengkapi) kalimat(x.k.replace('＿', x.p[0]));
+  for (const x of bunpouSoal.bintang) kalimat(x.pre + x.c.join('') + x.post);
+  if (kana) for (const p of kana.pelajaran) for (const x of p.item) kata(x.w);
+  return [...m.values()];
 }
 
 const ada = (p) => access(p).then(() => true, () => false);
@@ -70,33 +91,41 @@ async function utama() {
   const baca = async (f) => JSON.parse(await readFile(AKAR + 'aset/v2/' + f, 'utf8'));
   const { dialog, cepat } = gabungBahan(await baca('dengar-dialog.json'), await baca('tanggap-cepat.json'), await baca('choukai-harian.json'), await baca('choukai-panjang.json'));
   const semuaKerja = susunPekerjaan(dialog, arg('level'), cepat);
-  for (const lv of arg('level') ? [arg('level')] : Object.keys(dialog)) semuaKerja.push(...kerjaKalimat((await baca(`data-${lv.toLowerCase()}.json`)).filter((k) => k.jenis === 'kotoba')));
+  const bunpouSoal = await baca('bunpou-soal.json');
+  for (const lv of arg('level') ? [arg('level')] : Object.keys(dialog)) {
+    const l = lv.toLowerCase(), data = await baca(`data-${l}.json`);
+    semuaKerja.push(...kerjaKalimat(data.filter((k) => k.jenis === 'kotoba')), ...kerjaTeks({ data, bunpouSoal: bunpouSoal[lv], dokkai: await baca(`dokkai-${l}.json`), kana: lv === 'N5' ? await baca('kana-n5.json') : null }));
+  }
   const dir = AKAR + 'aset/suara/', kerja = [];
-  for (const k of semuaKerja) if (!(await ada(dir + k.berkas))) kerja.push(k);
+  const nama = new Set();
+  for (const k of semuaKerja) if (!nama.has(k.berkas) && !(await ada(dir + k.berkas))) { nama.add(k.berkas); kerja.push(k); }
+  if (arg('hanya')) for (let i = kerja.length - 1; i >= 0; i--) if (!kerja[i].berkas.startsWith(arg('hanya'))) kerja.splice(i, 1);
   const batas = Number(arg('batas')) || Infinity;
   const karakter = kerja.reduce((n, k) => n + k.teks.length, 0);
-  console.log(`${kerja.length} file baru (${semuaKerja.length - kerja.length} sudah ada), ${karakter} karakter (kira-kira ${karakter} kredit ElevenLabs).`);
+  console.log(`${kerja.length} file baru (${new Set(semuaKerja.map((k) => k.berkas)).size - kerja.length} sudah ada), ${karakter} karakter (kira-kira ${karakter} kredit ElevenLabs).`);
   if (coba) return;
   const tanpa = [...new Set(kerja.filter((k) => !pilihSuara(k.pembicara, suara)).map((k) => k.pembicara[0]))];
   if (tanpa.length) {
-    console.error(`Belum ada Voice ID untuk: ${tanpa.map((x) => ({ W: '--perempuan', L: '--laki', A: '--suara-a', B: '--suara-b', Q: '--suara-tanya' }[x])).join(', ')}`);
+    console.error(`Belum ada Voice ID untuk: ${tanpa.map((x) => ({ W: '--perempuan', L: '--laki', A: '--suara-a', B: '--suara-b', Q: '--suara-tanya', S: '--perempuan' }[x])).join(', ')}`);
     process.exit(1);
   }
 
   await mkdir(dir, { recursive: true });
-  let baru = 0;
-  for (const k of kerja) {
-    if (baru >= batas) break;
-    const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${pilihSuara(k.pembicara, suara)}?output_format=mp3_44100_64`, {
-      method: 'POST',
-      headers: { 'xi-api-key': kunci, 'content-type': 'application/json' },
-      body: JSON.stringify({ text: k.teks, model_id: MODEL, language_code: 'ja' }),
-    });
-    if (!r.ok) { console.error(`GAGAL ${k.berkas}: ${r.status} ${(await r.text()).slice(0, 200)}`); process.exitCode = 1; break; }   // indeks tetap ditulis untuk yang sudah jadi
-    await writeFile(dir + k.berkas, Buffer.from(await r.arrayBuffer()));
-    baru++;
-    console.log(`ok ${k.berkas}`);
-  }
+  let baru = 0, henti = false;
+  const antre = kerja.slice(0, batas), jeda = (ms) => new Promise((r) => setTimeout(r, ms));
+  const satu = async (k) => {
+    for (let coba = 1; ; coba++) {
+      const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${pilihSuara(k.pembicara, suara)}?output_format=mp3_44100_64`, {
+        method: 'POST',
+        headers: { 'xi-api-key': kunci, 'content-type': 'application/json' },
+        body: JSON.stringify({ text: k.teks, model_id: MODEL, language_code: 'ja', ...(k.berkas.startsWith('kl-') ? { apply_language_text_normalization: true } : {}) }),
+      }).catch((e) => ({ ok: false, status: 0, text: async () => String(e) }));
+      if (r.ok) { await writeFile(dir + k.berkas, Buffer.from(await r.arrayBuffer())); baru++; console.log(`ok ${k.berkas}`); return; }
+      if (coba < 12 && (r.status === 0 || r.status === 429 || r.status >= 500)) { if (coba > 3) console.error(`ulang ${coba} ${k.berkas}: ${r.status}`); await jeda(Math.min(15000, 1500 * coba) * (0.5 + Math.random())); continue; }   // penuh atau jaringan putus: tunggu, ulangi
+      console.error(`GAGAL ${k.berkas}: ${r.status} ${(await r.text()).slice(0, 200)}`); process.exitCode = 1; henti = true; return;   // indeks tetap ditulis untuk yang sudah jadi
+    }
+  };
+  await Promise.all(Array.from({ length: Math.max(1, Number(arg('serempak')) || 3) }, async () => { while (antre.length && !henti) await satu(antre.shift()); }));
   const semua = (await readdir(dir)).filter((f) => f.endsWith('.mp3')).sort();   // semua yang ada di folder, juga saat --level dipakai
   await writeFile(dir + 'indeks.json', JSON.stringify(semua));
   console.log(`Selesai: ${baru} baru, ${semua.length} total di aset/suara/.`);

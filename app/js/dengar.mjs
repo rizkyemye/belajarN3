@@ -4,10 +4,24 @@ import { uraiKata } from './soal.mjs';
 const kocok = (a, acak) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(acak() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 
 /** Id rekaman dari isi kalimatnya (FNV-1a), jadi rekaman tidak pernah tertukar walau urutan data berubah. */
-export function idKalimat(teks) {
-  let h = 0x811c9dc5;
-  for (const c of teks) h = Math.imul(h ^ c.codePointAt(0), 0x01000193) >>> 0;
-  return 'kl-' + h.toString(16).padStart(8, '0');
+const sidik = (teks) => { let h = 0x811c9dc5; for (const c of teks) h = Math.imul(h ^ c.codePointAt(0), 0x01000193) >>> 0; return h.toString(16).padStart(8, '0'); };
+export const idKalimat = (teks) => 'kl-' + sidik(teks);
+/** Id rekaman satu kata, dari bacaannya (lihat bacaanKata). */
+export const idKata = (bacaan) => 'kt-' + sidik(bacaan);
+/** Bacaan yang direkam: pilihan pertama, tanpa tanda 〜, kurung, dan spasi. */
+export const bacaanKata = (kana) => String(kana || '').replace(/[（(].*?[)）]/g, '').split(/[・、,;；／/]/)[0].replace(/[〜～\s　]/g, '');
+/** Potong bacaan jadi kalimat; titik di dalam 「」 tidak memotong. */
+export function pecahKalimat(teks) {
+  const hasil = []; let kini = '', dalam = 0;
+  const simpan = () => { if (kini.trim()) hasil.push(kini.trim()); kini = ''; };
+  for (const c of String(teks || '')) {
+    if (c === '\n') { simpan(); dalam = 0; continue; }
+    kini += c;
+    if (c === '「' || c === '『') dalam++; else if (c === '」' || c === '』') dalam = Math.max(0, dalam - 1);
+    if (!dalam && /[。！？]/.test(c)) simpan();
+  }
+  simpan();
+  return hasil;
 }
 
 export const REKAM_PER_HARI = 4;

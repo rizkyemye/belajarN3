@@ -161,6 +161,45 @@
   },
   "世の中": {
    "furi": "<ruby>世知<rt>せち</rt></ruby><ruby>辛い<rt>がらい</rt></ruby><ruby>世の中<rt>よのなか</rt></ruby>だね。"
+  },
+  "外す": {
+   "back": "はずす - melepas; melepaskan; keluar (sebentar)\n\n【Contoh Kalimat】\nボタンを外す。\n(Melepas kancing.)",
+   "furi": "ボタンを<ruby>外す<rt>はずす</rt></ruby>。"
+  },
+  "採用": {
+   "back": "さいよう - Perekrutan / Penerimaan\n\n【Contoh Kalimat】\n試験に合格して無事に採用された。\n(Lulus ujian dan berhasil diterima bekerja.)"
+  },
+  "一時": {
+   "back": "いちじ - sementara; sesaat\n\n【Contoh Kalimat】\n一時的に閉めます。\n(Ditutup untuk sementara.)",
+   "furi": "<ruby>一時的<rt>いちじてき</rt></ruby>に<ruby>閉め<rt>しめ</rt></ruby>ます。"
+  },
+  "演奏": {
+   "back": "えんそう - pertunjukan musik; memainkan alat musik\n\n【Contoh Kalimat】\n演奏が上手だ。\n(Dia pandai bermain musik.)",
+   "furi": "<ruby>演奏<rt>えんそう</rt></ruby>が<ruby>上手<rt>じょうず</rt></ruby>だ。"
+  },
+  "下り": {
+   "back": "くだり - turun; arah turun (kereta/jalan)\n\n【Contoh Kalimat】\n下りの電車に乗る。\n(Naik kereta jurusan turun.)",
+   "furi": "<ruby>下り<rt>くだり</rt></ruby>の<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗る<rt>のる</rt></ruby>。"
+  },
+  "衣服": {
+   "back": "いふく - pakaian\n\n【Contoh Kalimat】\n衣服を洗濯する。\n(Mencuci pakaian.)",
+   "furi": "<ruby>衣服<rt>いふく</rt></ruby>を<ruby>洗濯<rt>せんたく</rt></ruby>する。"
+  },
+  "加減": {
+   "back": "かげん - kondisi; penyesuaian; takaran\n\n【Contoh Kalimat】\n塩の加減を見る。\n(Mengecek takaran garam.)",
+   "furi": "<ruby>塩<rt>しお</rt></ruby>の<ruby>加減<rt>かげん</rt></ruby>を<ruby>見る<rt>みる</rt></ruby>。"
+  },
+  "解釈": {
+   "back": "かいしゃく - penafsiran; tafsir\n\n【Contoh Kalimat】\nこの文の解釈は難しい。\n(Menafsirkan kalimat ini sulit.)",
+   "furi": "この<ruby>文<rt>ぶん</rt></ruby>の<ruby>解釈<rt>かいしゃく</rt></ruby>は<ruby>難しい<rt>むずかしい</rt></ruby>。"
+  },
+  "意思": {
+   "back": "いし - maksud; niat\n\n【Contoh Kalimat】\n何も意思がない。\n(Tidak ada niat apa-apa.)",
+   "furi": "<ruby>何<rt>なに</rt></ruby>も<ruby>意思<rt>いし</rt></ruby>がない。"
+  },
+  "一致": {
+   "back": "いっち - kesamaan; cocok; sepakat\n\n【Contoh Kalimat】\n意見が一致した。\n(Pendapat kami cocok.)",
+   "furi": "<ruby>意見<rt>いけん</rt></ruby>が<ruby>一致<rt>いっち</rt></ruby>した。"
   }
  }
 }

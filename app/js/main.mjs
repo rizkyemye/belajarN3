@@ -397,6 +397,7 @@ async function mulaiApp() {
   data.level = level;
   data.muatDialog = muatDialog;
   const muatJson = (f) => fetch('../aset/v2/' + f).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  data.suaraNyala = suaraAktif;
   data.muatChoukai = () => Promise.all([muatJson('choukai-harian.json'), muatJson('choukai-panjang.json'), muatIndeks()])
     .then(([j, p, indeks]) => j && { dialog: pilihPercakapan(j.dialog[level], p && p[level], indeks), cepat: j.cepat[level] });   // gagal -> bank umum
   // Furigana Dokkai/Choukai: pilihan disimpan per tingkat; N5 menyala sejak awal.

@@ -1,5 +1,6 @@
 // Tab Belajar > Bicara: ucapkan kalimat contoh lewat mic (atau nilai sendiri). Kata yang gagal masuk daftar "kata salah".
 import { ungkap } from './ungkap.mjs';
+import { ucapKalimat, hentikanSuara } from './suara-mp3.mjs';
 import { nilaiBicara, kartuHari, kartuSalah } from './bicara-app.mjs';
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -40,15 +41,7 @@ export async function mulaiBicara(root, { judul, daftar, suara, B, catat }) {
   const pilih = (peta) => tahan(new Promise((res) => {
     for (const [id, nilai] of Object.entries(peta)) badan.querySelector('#' + id).addEventListener('click', () => res(nilai), { once: true });
   }));
-  const ucap = (teks) => {
-    if (!('speechSynthesis' in window)) return;
-    try {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(teks); u.lang = 'ja-JP'; u.rate = 0.9;
-      const v = speechSynthesis.getVoices().find((s) => /^ja/i.test(s.lang)); if (v) u.voice = v;
-      speechSynthesis.speak(u);
-    } catch (e) { /* abaikan */ }
-  };
+  const ucap = ucapKalimat;
   const kepala = (x, i, coba) => `<div class="redup">${i + 1} / ${daftar.length}${coba === 2 ? ' · percobaan 2' : ''}</div>
     <div class="bc-id">${esc(x.id)}</div><div class="bc-kata">Pakai kata: <b>${esc(x.kata)}</b>${x.yomi && x.yomi !== x.kata ? ' ' + esc(x.yomi) : ''}</div>`;
   const benarJp = (x) => `<div class="bc-benar"><span class="redup">kalimat benar</span>${x.furiHtml || esc(x.jp)}<br><button class="tombol abu bc-suara" id="bc-ucap" type="button">🔊 Putar suara</button></div>`;
@@ -109,6 +102,6 @@ export async function mulaiBicara(root, { judul, daftar, suara, B, catat }) {
       <div class="aksi2"><button class="tombol" id="bc-beres" type="button">Kembali</button></div>`;
     suara.bunyi('langkah');
     await pilih({ 'bc-beres': 1 });
-  } catch (e) { if (e !== TUTUP) throw e; } finally { if (rekam) rekam.batal(); el.remove(); }
+  } catch (e) { if (e !== TUTUP) throw e; } finally { hentikanSuara(); if (rekam) rekam.batal(); el.remove(); }
   return { lolos, belum };
 }

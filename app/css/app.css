@@ -352,3 +352,6 @@ ruby rt{font-size:.5em;font-weight:700;letter-spacing:0;color:#6b7785;user-selec
 .rw-kaki{display:flex;gap:8px;margin-top:-5px}.rw-kaki small{flex:1 1 0;text-align:center;font-weight:900;color:var(--redup)}
 .rw-tabel summary{cursor:pointer;font-weight:900;padding:8px 0;color:var(--biru-b)}.rw-gulir{overflow-x:auto}
 .rw-tabel table{border-collapse:collapse;font-size:12px;width:100%;white-space:nowrap}.rw-tabel th,.rw-tabel td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--abu);font-variant-numeric:tabular-nums}.rw-tabel th{color:var(--redup)}.rw-tabel :is(th,td):first-child{text-align:left}
+.ucap{appearance:none;font:inherit;font-size:18px;line-height:1;float:right;width:44px;height:44px;margin:-4px -6px 2px 8px;border-radius:12px;border:2px solid var(--abu);background:#fff;cursor:pointer}
+.ucap:active{transform:translateY(2px)}
+.baris-tombol{display:flex;gap:8px}.baris-tombol .tombol{flex:1;height:44px;min-width:0;padding:0 8px;font-size:13px}
