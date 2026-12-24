@@ -4,6 +4,7 @@
 import { paketDialog, paketDengar } from './dengar.mjs';
 import { paketCepat } from './ujian.mjs';
 import { uraiKata } from './soal.mjs';
+import { kunciChoukai } from './paham-ulang.mjs';
 
 const giliran = (daftar, hari) => (Array.isArray(daftar) && daftar.length ? [daftar[(hari - 1) % daftar.length]] : []);
 
@@ -12,7 +13,7 @@ export function paketChoukai({ hari, harian = null, dialog, cepat, kotoba = [], 
   const kataHari = (e) => (e.kata || []).filter((k) => arti.get(k)).map((k) => `${k} = ${arti.get(k).split(';')[0]}`).join(' · ');
   const pilih = (bank, umum, paket) => {
     const khusus = harian && harian[bank] && harian[bank][hari - 1];
-    return khusus ? paket([khusus], 1, acak).map((s) => ({ ...s, kataHari: kataHari(khusus) })) : paket(giliran(umum, hari), 1, acak);
+    return khusus ? paket([khusus], 1, acak).map((s) => ({ ...s, kataHari: kataHari(khusus), kunci: kunciChoukai(hari, bank === 'dialog' ? 'd' : 'c') })) : paket(giliran(umum, hari), 1, acak);
   };
   return [...pilih('dialog', dialog, paketDialog), ...pilih('cepat', cepat, paketCepat), ...paketDengar(kotoba, 1, kolam, acak)];
 }

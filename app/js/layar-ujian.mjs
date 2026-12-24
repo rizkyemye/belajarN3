@@ -10,7 +10,7 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': 
 const TUTUP = Symbol('tutup');
 const menit = (d) => `${String(Math.floor(d / 60)).padStart(2, '0')}:${String(d % 60).padStart(2, '0')}`;
 
-/** `ujian` dari susunUjian. `salahkan(kunci)` dipanggil untuk kosakata yang salah. Mengembalikan hasil nilaiUjian atau null bila ditutup. */
+/** `ujian` dari susunUjian. `salahkan(kunci)` dipanggil untuk soal yang salah. Mengembalikan hasil nilaiUjian atau null bila ditutup. */
 export async function mulaiUjian(root, { level, ujian, suara, pengecoh = null, lapor = null, salahkan = () => {}, sekarang = () => Date.now() }) {
   const el = document.createElement('div');
   el.className = 'alur';
@@ -91,7 +91,7 @@ export async function mulaiUjian(root, { level, ujian, suara, pengecoh = null, l
     badan.innerHTML = `<div class="hasil"><h1>${n.lulus ? 'Lulus simulasi!' : 'Belum lulus simulasi'}</h1>
         <p class="skor">${n.total.benar} dari ${n.total.total} benar (${persen(n.total.persen)}%)</p>
         <ul class="ujian-bagian">${n.bagian.map((x, i) => `<li class="${x.lulus ? 'ok' : 'gagal'}"><b>${esc(NAMA_BAGIAN[x.id])}</b><small>${x.benar}/${x.total} · ${persen(x.persen)}%${hasil[i].waktuHabis ? ' · waktu habis' : ''}${x.lulus ? '' : ' · di bawah batas'}</small></li>`).join('')}</ul>
-        <p class="redup">${n.lulus ? 'Pertahankan! Ulangi lagi sebelum hari ujian.' : 'Syarat lulus: total ≥ 60% dan tiap bagian ≥ 32%. Kosakata yang salah masuk daftar ulang.'}</p></div>
+        <p class="redup">${n.lulus ? 'Pertahankan! Ulangi lagi sebelum hari ujian.' : 'Syarat lulus: total ≥ 60% dan tiap bagian ≥ 32%. Soal yang salah masuk daftar ulang.'}</p></div>
       <div class="aksi2">${salahan.length ? '<button class="tombol abu" id="lihat-salah" type="button">Lihat pembahasan</button>' : ''}<button class="tombol" id="selesai-ujian" type="button">Selesai</button></div>`;
     suara.bunyi(n.lulus ? 'hari' : 'salah');
     const pilih = await tahan(new Promise((r) => {

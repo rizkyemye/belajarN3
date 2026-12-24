@@ -1059,6 +1059,58 @@ for (const tanpaAuth of [false, true]) {
   await ctx.close();
 }
 
+// --- Riwayat nilai ujian di Profil, dan soal dokkai/choukai yang salah kembali keesokan harinya
+{
+  const kemarin = efektif(); kemarin.setDate(kemarin.getDate() - 1);
+  const nilai = (i, g, b, d, c) => ({ tgl: Date.UTC(2026, 10, 3 + i * 4), lulus: g + b + d + c >= 24, b: { goi: [g, 10], bunpou: [b, 10], dokkai: [d, 10], dengar: [c, 10] } });
+  const ujian = [{ tgl: 5, lulus: false }, nilai(0, 4, 3, 5, 4), nilai(1, 5, 5, 4, 5), nilai(2, 7, 5, 6, 5), nilai(3, 6, 6, 5, 5), nilai(4, 7, 7, 7, 4), nilai(5, 9, 7, 7, 6)];
+  const { page, ctx, galat } = await buka('N3', { mulaiHariLalu: 1, hash: '#profil', akun: { baris: [
+    { kunci: 'mulai', nilai: teks(kemarin) }, { kunci: 'ujian', nilai: ujian },
+    { kunci: 'hari:1', nilai: ['sesi1', 'sesi2', 'sesi3', 'bunpou', 'bunpou-soal', 'dokkai', 'choukai', 'kuis'] },
+    { kunci: 'hari:2', nilai: ['sesi1', 'sesi2', 'sesi3', 'bunpou', 'bunpou-soal'] },
+    { kunci: 'salah', nilai: ['dk:1:1', 'ck:1:d'] },
+    { kunci: 'srs', nilai: { 'dk:1:1': { kotak: 0, jatuh: 2 }, 'ck:1:d': { kotak: 0, jatuh: 2 } } }] } });
+  await page.waitForFunction(() => document.querySelectorAll('.rw-kolom').length === 6, null, { timeout: 5000 }).catch(() => {});
+  cek('Riwayat ujian: 6 batang (catatan lama tanpa nilai tidak digambar)', (await page.$$('.rw-kolom')).length === 6);
+  const isi = await page.textContent('#riwayat-ujian');
+  cek('Riwayat ujian: 4 bagian, naik, dan tetap', (await page.$$('.rw-bagian .kmp')).length === 4 && /▲ naik 20/.test(isi) && /= tetap/.test(isi), isi.slice(0, 200));
+  await page.click('.rw-tabel summary');
+  cek('Riwayat ujian: tabel berisi semua ujian', (await page.$$('.rw-tabel tbody tr')).length === 6);
+  cek('Riwayat ujian: halaman tidak melebar', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  cek('Kata perlu diulang tidak menghitung soal dokkai/choukai', /0\s*kata perlu diulang/.test(await page.textContent('#statistik')), await page.textContent('#statistik'));
+  await page.waitForSelector('#pembuka', { state: 'detached' });
+  if (process.env.FOTO) await page.locator('#riwayat-ujian').screenshot({ path: `${process.env.FOTO}/riwayat.png` });
+  await page.evaluate(() => { location.hash = '#latihan'; });
+  await page.waitForSelector('#lat-paham');
+  cek('Latihan: 2 soal bacaan & choukai menunggu', /2 soal yang pernah salah/.test(await page.textContent('#lat-paham')) && !(await page.isDisabled('#lat-paham')), await page.textContent('#lat-paham'));
+  await page.evaluate(() => { location.hash = '#peta'; });
+  await page.waitForSelector('.node');
+  await ketukNode(page, 2); await page.click('#mulai-hari'); await page.click('#mulai');
+  await page.click('#mulai-soal');
+  const jawab = async () => {
+    const hasil = [];
+    while (await page.$('.soal')) {
+      const label = await page.textContent('.soal .kecil');
+      hasil.push([label, (await page.$('.bacaan .teks-bacaan')) !== null]);
+      if (process.env.FOTO && /Ulang/.test(label)) await page.screenshot({ path: `${process.env.FOTO}/ulang-${await page.getAttribute('.soal', 'data-tipe')}.png` });
+      const b = await page.evaluate(() => Number(document.querySelector('.soal').dataset.benar));
+      await page.click(`.opsi[data-i="${b}"]`); await page.click('#lanjut-soal');
+    }
+    return hasil;
+  };
+  const d = await jawab(), akhir = d[d.length - 1];
+  cek('Dokkai Hari 2: soal Hari 1 yang salah muncul lagi beserta bacaannya', d.length === 4 && /Ulang Hari 1/.test(akhir[0]) && akhir[1] && !d[0][1], JSON.stringify(d));
+  await page.click('#lanjut-hasil'); await page.click('#lanjut-hasil').catch(() => {});
+  if (await page.$('#mulai')) await page.click('#mulai');
+  await page.waitForSelector('.soal');
+  const c = await jawab();
+  cek('Choukai Hari 2: 3 soal hari ini + 1 percakapan Hari 1', c.length === 4 && /Ulang Hari 1 · percakapan/.test(c[3][0]), JSON.stringify(c));
+  const srs = await page.evaluate(() => JSON.parse(localStorage.getItem('app_srs_v2:tes:N3') || '{}'));
+  cek('Ulang benar: naik ke jeda berikutnya; soal hari ini yang benar tidak dijadwalkan', srs['dk:1:1'].kotak === 1 && srs['ck:1:d'].kotak === 1 && !Object.keys(srs).some((k) => /^(dk|ck):2:/.test(k)), JSON.stringify(Object.keys(srs)));
+  cek('Tanpa galat skrip (riwayat dan ulang)', galat.length === 0, galat.join(' | '));
+  await ctx.close();
+}
+
 // --- Data gagal dimuat -> pesan ramah
 {
   const { page, ctx } = await buka('N3', { gagalData: true });

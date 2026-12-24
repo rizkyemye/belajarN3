@@ -1,4 +1,5 @@
 // Simulasi hari ujian: tiga bagian berwaktu (kosakata, tata bahasa, bacaan) dari materi yang sudah terbuka, dengan penilaian ala JLPT.
+import { soalDokkai } from './paham-ulang.mjs';
 import { buatPaket } from './soal.mjs';
 import { paketDengar } from './dengar.mjs';
 import { paketBunpou } from './bunpou-soal.mjs';
@@ -75,10 +76,7 @@ export function susunUjian(data, level, hariBuka, acak = Math.random, { dengar =
   const stok = panjang || [];   // satu bacaan panjang menggantikan satu bacaan biasa; `ke` = nomor ujian (0..), supaya bergiliran dan tidak berulang
   const panjangPilih = Number.isInteger(ke) && stok.length ? [stok[ke % stok.length]] : kocok(stok, acak).slice(0, 1);
   const bacaan = [...kocok(hari.map((n) => data.dokkai(n)).filter(Boolean), acak).slice(0, t.bacaan - panjangPilih.length), ...panjangPilih];
-  const dok = bacaan.flatMap((e) => e.soal.map((q) => {
-    const urut = kocok([0, 1, 2, 3], acak);
-    return { tipe: 'dokkai', label: 'Soal bacaan', bacaan: { judul: e.judul, teks: e.teks }, tanya: q.tanya, pilihan: urut.map((i) => q.pilihan[i]), benar: urut.indexOf(q.benar), kunci: '', contoh: q.jelas || '', contohArti: '' };
-  }));
+  const dok = bacaan.flatMap((e) => e.soal.map((_, i) => soalDokkai(e, i, acak, true)));
   const [m1, m2, m3] = t.menit.map((m) => m * 60);
   const bagian = [{ id: 'goi', nama: NAMA_BAGIAN.goi, detik: m1, paket: goi }, { id: 'bunpou', nama: NAMA_BAGIAN.bunpou, detik: m2, paket: bp }, { id: 'dokkai', nama: NAMA_BAGIAN.dokkai, detik: m3, paket: dok }];
   if (dengar) bagian.push({ id: 'dengar', nama: NAMA_BAGIAN.dengar, detik: t.menitDengar * 60, paket: ((cp) => [...dialog, ...cp, ...paketDengar(kotoba, Math.max(0, t.dengar - dialog.length - cp.length), data.semua, acak)])(paketCepat(cepat, Math.floor((t.dengar - dialog.length) / 2), acak)) });

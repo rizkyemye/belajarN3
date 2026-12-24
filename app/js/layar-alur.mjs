@@ -1,4 +1,5 @@
 // Alur belajar terpandu: overlay layar penuh yang menjalankan langkah-langkah satu hari berurutan.
+import { soalDokkai, ulangDokkai, ulangChoukai } from './paham-ulang.mjs';
 import { maskot } from './maskot.mjs';
 import { buatPaket, uraiKata } from './soal.mjs';
 import { buatLaporan, pasangLapor } from './lapor.mjs';
@@ -115,7 +116,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
     for (let i = 0; i < paket.length; i++) {
       const s = paket[i], pakaiFuri = PAKAI_FURI.has(s.tipe), jp = (t) => (pakaiFuri ? htmlFurigana(t, furi) : esc(t));   // jenis lain tidak boleh membocorkan bacaan
       persen(i / paket.length);
-      badan.innerHTML = `<div class="soal" data-benar="${s.benar}" data-tipe="${s.tipe}"><div class="kecil">${esc(s.label)} · ${i + 1}/${paket.length}${pakaiFuri ? tombolFuri() : ''}</div>
+      badan.innerHTML = `${s.bacaan ? `<div class="bacaan"><h1>${jp(s.bacaan.judul)}</h1><div class="teks-bacaan" lang="ja">${jp(s.bacaan.teks)}</div></div>` : ''}<div class="soal" data-benar="${s.benar}" data-tipe="${s.tipe}"><div class="kecil">${esc(s.label)} · ${i + 1}/${paket.length}${pakaiFuri ? tombolFuri() : ''}</div>
           <div class="tanya">${jp(s.tanya)}</div>${s.suara ? '<button class="tombol abu putar" id="putar" type="button">🔊 Putar kalimat</button>' : ''}
           <div class="opsi-daftar">${s.pilihan.map((p, j) => `<button class="opsi" type="button" data-i="${j}">${jp(p)}</button>`).join('')}</div></div>
         <div class="umpan" id="umpan" hidden></div>`;
@@ -133,7 +134,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
       um.className = 'umpan ' + (betul ? 'ok' : 'gagal');
       um.innerHTML = `<div class="umpan-isi">${ollie(betul ? 'cheer' : 'oops', 56)}<div><b>${betul ? 'Benar!' : 'Jawaban: ' + jp(s.pilihan[s.benar])}</b>${s.contoh ? `${s.naskah ? htmlNaskah(s.naskah, furi) : `<small>${jp(s.contoh)}${s.contohArti ? '<br>' + esc(s.contohArti) : ''}</small>`}${kenapa ? `<small class="jelas kenapa">${esc(kenapa).replace(/\n/g, '<br>')}</small>` : ''}${s.kataHari ? `<small class="jelas kata-hari">Kata hari ini: ${esc(s.kataHari)}</small>` : ''}${jelas(s) ? `<small class="jelas">${esc(jelas(s)).replace(/\n/g, '<br>')}</small>` : ''}` : ''}<div class="lapor"></div></div></div>
         <button class="tombol" id="lanjut-soal" type="button">Lanjut</button>`;
-      if (data.lapor) pasangLapor(um.querySelector('.lapor'), (alasan) => data.lapor(buatLaporan({ level: data.level, hari, soal: s, pilih, alasan })));
+      if (data.lapor) pasangLapor(um.querySelector('.lapor'), (alasan) => data.lapor(buatLaporan({ level: data.level, hari: s.hari ?? hari, soal: s, pilih, alasan })));
       await klik('#lanjut-soal');
       if (s.suara) hentikanSuara();
     }
@@ -177,11 +178,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
     await klik('#mulai-soal');
     ungkapBerikutnya(badan, { warna: WARNA.dokkai });
     suara.bunyi('klik');
-    const acakUrut = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(acak() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
-    const paket = e.soal.map((q) => {
-      const urut = acakUrut([0, 1, 2, 3]);
-      return { tipe: 'dokkai', label: 'Soal bacaan', tanya: q.tanya, pilihan: urut.map((i) => q.pilihan[i]), benar: urut.indexOf(q.benar), kunci: '', contoh: q.jelas, contohArti: '' };
-    });
+    const paket = [...e.soal.map((_, i) => soalDokkai(e, i, acak)), ...ulangDokkai({ data, tempo: salah.daftarTempo(), hari }, acak)];
     const h = await jalankanSoal(paket);
     badan.innerHTML = `<div class="hasil">${ollie(h.benar === h.total ? 'party' : 'happy', 120)}<h1>Dokkai selesai</h1><p class="skor">${h.benar} dari ${h.total} benar</p></div>
       <div class="aksi2"><button class="tombol" id="lanjut-hasil" type="button">Lanjut</button></div>`;
@@ -191,12 +188,13 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
   }
 
   // --- layar: choukai (3 soal dengar). Tanpa suara di perangkat, teksnya ditampilkan supaya langkah tetap bisa selesai.
+  const tanpaSuara = (paket) => (bisaUcap() ? paket : paket.map((s) => (s.suara ? { ...s, tanya: `${s.contoh}\n${s.tanya}`, label: s.label + ' (perangkat ini tidak punya suara)' } : s)));
   async function sesiChoukai() {
     bukaKunciSuara();                                // masih dalam ketukan tombol Mulai
     const [bahan, harian] = await tahan(Promise.all([data.muatDialog ? data.muatDialog() : {}, data.muatChoukai ? data.muatChoukai() : null]));
     let paket = paketChoukai({ hari, harian, dialog: bahan[data.level], cepat: data.tanggapCepat, kotoba: kataHari, kolam }, acak);
     if (!paket.length) return { selesai: true };
-    if (!bisaUcap()) paket = paket.map((s) => ({ ...s, tanya: `${s.contoh}\n${s.tanya}`, label: s.label + ' (perangkat ini tidak punya suara)' }));
+    paket = tanpaSuara([...paket, ...ulangChoukai({ harian, tempo: salah.daftarTempo(), hari }, acak)]);
     const h = await jalankanSoal(paket);
     badan.innerHTML = `<div class="hasil">${ollie(h.benar === h.total ? 'party' : 'happy', 120)}<h1>Choukai selesai</h1><p class="skor">${h.benar} dari ${h.total} benar</p></div>
       <div class="aksi2"><button class="tombol" id="lanjut-hasil" type="button">Lanjut</button></div>`;
@@ -206,11 +204,13 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
   }
 
   async function sesiUlang() {
-    const { bahan } = kataUlang(data, hari, salah.daftarTempo());
-    const paket = buatPaket(bahan, 20, kolam, acak, salah.sering(), opsiSoal);
+    bukaKunciSuara();
+    const tempo = salah.daftarTempo(), { bahan } = kataUlang(data, hari, tempo);
+    const harian = data.muatChoukai && tempo.some((k) => k.startsWith('ck:')) ? await tahan(data.muatChoukai()) : null;   // hanya diunduh bila ada yang perlu diulang
+    const paket = [...buatPaket(bahan, 20, kolam, acak, salah.sering(), opsiSoal), ...ulangDokkai({ data, tempo }, acak), ...tanpaSuara(ulangChoukai({ harian, tempo }, acak))];
     if (!paket.length) return { selesai: true };
     const h = await jalankanSoal(paket);
-    badan.innerHTML = `<div class="hasil">${ollie(h.benar / h.total >= 0.7 ? 'party' : 'happy', 120)}<h1>Ulang selesai</h1><p class="skor">${h.benar} dari ${h.total} benar</p><p class="redup">Kata yang salah akan muncul lagi di ulang berikutnya.</p></div>
+    badan.innerHTML = `<div class="hasil">${ollie(h.benar / h.total >= 0.7 ? 'party' : 'happy', 120)}<h1>Ulang selesai</h1><p class="skor">${h.benar} dari ${h.total} benar</p><p class="redup">Soal yang salah akan muncul lagi di ulang berikutnya.</p></div>
       <div class="aksi2"><button class="tombol" id="lanjut-hasil" type="button">Lanjut</button></div>`;
     suara.bunyi('langkah');
     await klik('#lanjut-hasil');
