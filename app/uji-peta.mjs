@@ -1337,6 +1337,24 @@ for (const tanpaAuth of [false, true]) {
   await ctx.close();
 }
 
+// --- Pustaka: bunpou per fungsi
+{
+  const { page, ctx, galat } = await buka('N3', { mulaiHariLalu: 19, hash: '#pustaka' });
+  await page.waitForSelector('#pembuka', { state: 'detached' });
+  cek('Pustaka: pilihan urutan hanya di tab Bunpou', !(await page.isVisible('#urut')));
+  await page.click('[data-tab="bunpou"]'); const jumlahHari = await page.locator('#isi-pustaka [data-cari]').count();
+  await page.click('[data-urut="fungsi"]'); await page.waitForSelector('.fungsi');
+  cek('Pustaka per fungsi: semua pola yang terbuka ada, kelompok tertutup dulu', (await page.locator('#isi-pustaka [data-cari]').count()) === jumlahHari && (await page.locator('.fungsi[open]').count()) === 0, String(jumlahHari));
+  await page.locator('.fungsi>summary', { hasText: 'Sebab' }).click();
+  cek('Pustaka per fungsi: kelompok Sebab memuat おかげで dan せいで berikut harinya', /おかげで/.test(await page.textContent('.fungsi[open]')) && /せいで/.test(await page.textContent('.fungsi[open]')) && /Hari \d+/.test(await page.textContent('.fungsi[open] .baris-kata summary small')));
+  if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/fungsi.png` });
+  await page.fill('#cari', 'tentang');
+  cek('Pustaka per fungsi: hasil cari langsung terbuka', (await page.locator('.fungsi[open]').count()) >= 1 && (await page.locator('#isi-pustaka [data-cari]:visible').count()) >= 1);
+  await page.click('[data-tab="kata"]'); await page.fill('#cari', ''); await page.click('[data-tab="bunpou"]');
+  cek('Pustaka per fungsi: pilihan diingat, tidak melebar, tanpa galat', (await page.locator('.fungsi').count()) > 3 && await page.evaluate(() => document.querySelector('#isi').scrollWidth <= innerWidth) && galat.length === 0, galat.join(' | '));
+  await ctx.close();
+}
+
 // --- Strategi ujian: dari tab Latihan, muat di layar sempit
 {
   for (const [lv, width] of [['N3', 390], ['N5', 320]]) {

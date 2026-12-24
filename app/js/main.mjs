@@ -469,6 +469,7 @@ async function mulaiApp() {
   data.muatDialog = muatDialog;
   const muatJson = (f) => fetch('../aset/v2/' + f).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   data.suaraNyala = suaraAktif;
+  data.muatFungsi = () => muatJson('bunpou-fungsi.json');   // kelompok fungsi bunpou, hanya diunduh saat dibuka di Pustaka
   data.muatChoukai = () => Promise.all([muatJson('choukai-harian.json'), muatJson('choukai-panjang.json'), muatJson('choukai-jenis.json')])
     .then(([j, p, jn]) => j && { dialog: pilihPercakapan(j.dialog[level], p && p[level]), cepat: j.cepat[level], jenis: (jn && jn[level]) || {} });   // gagal -> bank umum
   // Furigana Dokkai/Choukai: pilihan disimpan per tingkat; N5 menyala sejak awal.
