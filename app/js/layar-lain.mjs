@@ -1,5 +1,7 @@
 // Pustaka, Latihan, dan Profil (versi awal: tautan ke halaman lama + pengaturan).
 
+import { htmlRiwayat } from './riwayat.mjs';
+
 const tautan = (href, judul, sub) => `<a class="tautan" href="${href}">${judul}<small>${sub}</small></a>`;
 
 /** Pembelajaran: kana (N5 saja), kanji, latihan tulis, dan bicara. Masih memakai halaman fitur lama, dibuka dengan level yang sama. */
@@ -11,12 +13,13 @@ export function renderBelajar(el, { level, kanaSelesai = 0, kanaTotal = 10 }) {
 }
 
 /** Latihan: kuis dari kata yang sudah dibuka. `mulaiLatihan(opsi)` menjalankan kuis; `bahan(jenis, hari?)` memberi daftar kata. */
-export function renderLatihan(el, { sampai, jumlahSalah, jumlahSalahSemua = jumlahSalah, bahan, mulaiLatihan, mulaiUjian, mulaiDengar, mulaiKalimat, level = '' }) {
+export function renderLatihan(el, { sampai, jumlahSalah, jumlahSalahSemua = jumlahSalah, bahan, mulaiLatihan, mulaiUjian, mulaiDengar, mulaiKalimat, mulaiPaham = null, jumlahPaham = 0, level = '' }) {
   const opsiHari = Array.from({ length: Math.max(0, sampai) }, (_, i) => `<option value="${sampai - i}">Hari ${sampai - i}</option>`).join('');
   const kartu = (id, judul, sub, mati) => `<button class="tautan" id="${id}" type="button" ${mati ? 'disabled' : ''}>${judul}<small>${sub}</small></button>`;
   el.innerHTML = `<div class="kepala"><h1>Latihan</h1></div><div class="daftar">
     ${kartu('lat-acak', 'Kuis acak', sampai < 1 ? 'Selesaikan sesi Hari 1 dulu' : `20 soal dari semua kata Hari 1–${sampai}`, sampai < 1)}
     ${kartu('lat-salah', 'Kata yang sering salah', jumlahSalah ? `${jumlahSalah} kata menunggu diulang` : jumlahSalahSemua ? `${jumlahSalahSemua} kata terjadwal, belum jatuh tempo (boleh diulang lebih awal)` : 'Belum ada kata yang salah. Bagus!', !jumlahSalahSemua)}
+    ${kartu('lat-paham', 'Ulang bacaan & choukai', jumlahPaham ? `${jumlahPaham} soal yang pernah salah menunggu diulang` : 'Belum ada yang perlu diulang hari ini', !jumlahPaham || !mulaiPaham)}
     ${kartu('lat-lama', 'Ulang kata lama', sampai < 8 ? 'Terbuka setelah Hari 8' : `20 kata dari Hari 1–${sampai - 7} yang mulai terlupa`, sampai < 8)}
     ${kartu('lat-dengar', 'Latihan mendengar', sampai < 1 ? 'Selesaikan sesi Hari 1 dulu' : mulaiDengar ? 'Dengarkan kalimat, pilih artinya (10 soal)' : 'Suara tidak didukung di peramban ini', sampai < 1 || !mulaiDengar)}
     ${kartu('lat-kalimat', 'Tulis kalimat', !mulaiKalimat ? 'Bank kalimat belum dimuat' : sampai < 1 ? 'Selesaikan sesi Hari 1 dulu' : 'Lihat artinya, ketik kalimat Jepangnya (8 soal)', sampai < 1 || !mulaiKalimat)}
@@ -26,6 +29,7 @@ export function renderLatihan(el, { sampai, jumlahSalah, jumlahSalahSemua = juml
       <button class="tombol" id="lat-mulai-hari" type="button" style="height:44px" ${sampai < 1 ? 'disabled' : ''}>Mulai</button></div></div></div>`;
   const jalan = (judul, daftar, jumlah) => { if (daftar.length) mulaiLatihan({ judul, bahan: daftar, jumlah }); };
   el.querySelector('#lat-dengar').addEventListener('click', () => { if (mulaiDengar) mulaiDengar(); });
+  el.querySelector('#lat-paham').addEventListener('click', () => { if (mulaiPaham) mulaiPaham(); });
   el.querySelector('#lat-kalimat').addEventListener('click', () => { if (mulaiKalimat) mulaiKalimat(); });
   el.querySelector('#lat-ujian').addEventListener('click', () => { if (mulaiUjian) mulaiUjian(); });
   el.querySelector('#lat-lama').addEventListener('click', () => jalan('Ulang kata lama', bahan('lama'), 20));
@@ -40,7 +44,7 @@ const CATATAN_SINKRON = {
   lokal: '<b>Hanya di perangkat ini</b><small>Masuk dengan akun supaya progres ikut tersimpan di server.</small>',
 };
 
-export function renderProfil(el, { statistik = { hariBeres: 0, kata: 0, salah: 0 }, level, pengguna, sinkron = 'lokal', masukHref = '../fitur/login.html', keluar, hapusAkun, suaraAktif, kurangiGerak, ubahSuara, ubahGerak, pengingat, pencapaian, kemampuan = { baris: [], fokus: null } }) {
+export function renderProfil(el, { statistik = { hariBeres: 0, kata: 0, salah: 0 }, level, pengguna, sinkron = 'lokal', masukHref = '../fitur/login.html', keluar, hapusAkun, suaraAktif, kurangiGerak, ubahSuara, ubahGerak, pengingat, pencapaian, kemampuan = { baris: [], fokus: null }, riwayat = null }) {
   const chip = (lv) => `<a class="pil ${lv === level ? 'biru' : ''}" style="${lv === level ? '' : 'border:2px solid var(--abu)'}" href="?lv=${lv}#profil">${lv}</a>`;
   el.innerHTML = `<div class="kepala"><h1>Profil</h1></div><div class="daftar">
     <div class="kartu"><div class="redup">Akun</div><b>${pengguna ? pengguna : 'Belum masuk'}</b>
@@ -49,6 +53,7 @@ export function renderProfil(el, { statistik = { hariBeres: 0, kata: 0, salah: 0
     <div class="kartu" id="statistik"><div class="redup">Perjalananmu di ${level}</div>
       <div class="statistik"><div><b>${statistik.hariBeres}</b><small>hari beres</small></div><div><b>${statistik.kata}</b><small>kata dipelajari</small></div><div><b>${statistik.salah}</b><small>kata perlu diulang</small></div></div></div>
     <div class="kartu" id="kemampuan"><div class="redup">Akurasi per kemampuan</div>${kemampuan.baris.length ? kemampuan.baris.map((b) => `<div class="kmp"><span>${b.nama}</span><div class="kmp-bar"><i style="width:${b.persen}%"></i></div><b>${b.persen}%</b><small>${b.total} soal</small></div>`).join('') + (kemampuan.fokus ? `<p class="kmp-fokus">Fokus berikutnya: <b>${kemampuan.fokus.nama}</b> (${kemampuan.fokus.persen}%).</p>` : '<p class="redup">Fokus disarankan muncul setelah 10 soal per kemampuan.</p>') : '<p class="redup">Kerjakan beberapa soal dulu; hasilnya muncul di sini.</p>'}</div>
+    ${riwayat ? htmlRiwayat(riwayat) : ''}
     ${pencapaian ? `<div class="kartu" id="pencapaian"><div class="baris"><b>Level ${pencapaian.level.no}</b><span class="redup">${pencapaian.xp} XP</span></div>
       <div class="bar"><i style="width:${Math.round((pencapaian.level.xpDiLevel / pencapaian.level.perlu) * 100)}%"></i></div>
       <div class="redup">${pencapaian.level.perlu - pencapaian.level.xpDiLevel} XP lagi ke level ${pencapaian.level.no + 1}</div>

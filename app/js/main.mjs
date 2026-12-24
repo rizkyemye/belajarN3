@@ -23,6 +23,8 @@ import { buatIcs, parseJam } from './pengingat.mjs';
 import { mulaiUjian } from './layar-ujian.mjs';
 import { hariMulaiKanji } from './soal.mjs';
 import { susunUjian, DIALOG_UJIAN } from './ujian.mjs';
+import { catatUjian, ringkasRiwayat } from './riwayat.mjs';
+import { kunciKata, soalPaham, ulangDokkai, ulangChoukai } from './paham-ulang.mjs';
 import { paketDengar, paketDialog } from './dengar.mjs';
 import { bisaUcap } from './ucap.mjs';
 import { bukaKunciSuara } from './suara-mp3.mjs';
@@ -78,8 +80,8 @@ const laporan = bukaLapor(simpananLokal(kunci('app_lapor_v1')), () => { const N 
 // --- Sinkron ke akun (tabel progres_v2). Lokal tetap jadi sumber utama; gagal = jalan terus, coba lagi nanti.
 let sink = null, statusSinkron = 'lokal';          // lokal | ok | gagal
 const bacaJson = (k, awal) => { try { const v = JSON.parse(baca(k)); return v == null ? awal : v; } catch (e) { return awal; } };
-/** Daftar jadwal ulang berisi kata dan juga soal bunpou/kanji (kunci bp:/kj:); hitungan 'kata' hanya kata. */
-const soalKata = (daftar) => daftar.filter((k) => !/^(bp|kj|kl):/.test(k));
+/** Daftar jadwal ulang berisi kata dan juga soal bunpou/kanji dan pemahaman (lihat kunciKata); hitungan 'kata' hanya kata. */
+const soalKata = (daftar) => daftar.filter(kunciKata);
 const liburHari = () => Math.max(0, parseInt(baca(kunci('app_libur_v2')) || '0', 10) || 0);
 const keadaanLokal = () => ({ mulai: baca(kunci('app_mulai_v2')), hari: bacaJson(kunci('app_progres_v2'), {}), salah: bacaJson(kunci('app_salah_v2'), []), cek: bacaJson(kunci('app_cek_v2'), []), kana: bacaJson(kunci('app_kana_v2'), {}), ujian: bacaJson(kunci('app_ujian_v2'), []), srs: bacaJson(kunci('app_srs_v2'), {}), kanjiTulis: bacaJson(kunci('app_kanji_v2'), []), stat: bacaJson(kunci('app_stat_v2'), {}), libur: liburHari() });
 const simpanKeadaan = (st) => {
@@ -260,6 +262,15 @@ function render() {
         await mulaiAlur(app, { latihan: { judul: 'Latihan mendengar', paket }, data, progres, jumlahHari: data.jumlahHari, suara, gerak: bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() }), salah });
         render();
       } : null,
+      jumlahPaham: salah.daftarTempo().filter((k) => soalPaham(k) && (bisaUcap() || k.startsWith('dk:'))).length,
+      mulaiPaham: async () => {
+        suara.bukaKunci(); bukaKunciSuara();
+        const tempo = salah.daftarTempo();
+        const paket = [...ulangDokkai({ data, tempo, maks: 6 }), ...(bisaUcap() ? ulangChoukai({ harian: await data.muatChoukai(), tempo, maks: 6 }) : [])];
+        if (!paket.length) return;
+        await mulaiAlur(app, { latihan: { judul: 'Ulang bacaan dan choukai', paket }, data, progres, jumlahHari: data.jumlahHari, suara, gerak: bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() }), salah });
+        dorongKeAkun(); render();
+      },
       mulaiKalimat: data.bunpouSoal ? async () => {
         const paket = paketKalimat(data.bunpouSoal, hariBuka, 8, Math.random, salah.daftarTempo());
         if (!paket.length) return;
@@ -270,7 +281,7 @@ function render() {
         suara.bukaKunci(); bukaKunciSuara();
         const dd = await muatDialog();
         const hasilUjian = await mulaiUjian(app, { level, ujian: susunUjian(data, level, hariBuka, Math.random, { dengar: bisaUcap(), dialog: paketDialog(dd[level], DIALOG_UJIAN[level]), cepat: data.tanggapCepat, bunpouSoal: data.bunpouSoal, panjang: data.bacaanPanjang, ke: bacaJson(kunci('app_ujian_v2'), []).length }), suara, pengecoh: data.bunpouPengecoh, lapor: data.lapor, salahkan: (k) => salah.tambah(k) });
-        if (hasilUjian) tulis(kunci('app_ujian_v2'), JSON.stringify([...bacaJson(kunci('app_ujian_v2'), []), { tgl: Date.now(), lulus: hasilUjian.lulus }].slice(-50)));
+        if (hasilUjian) tulis(kunci('app_ujian_v2'), JSON.stringify([...bacaJson(kunci('app_ujian_v2'), []), catatUjian(hasilUjian, Date.now())].slice(-50)));
         dorongKeAkun(); render();
       },
       bahan: (jenis, h) => {
@@ -296,6 +307,7 @@ function render() {
     for (let i = 1; i <= 10; i++) if (selesaiPelajaran(progresKana.selesaiLangkah(i))) kanaSelesai++;
     return renderProfil(isi, {
       statistik: { hariBeres, kata, salah: soalKata(salah.sering()).length },
+      riwayat: ringkasRiwayat(riwayatUjian),
       kemampuan: ringkasStat(bacaJson(kunci('app_stat_v2'), {})),
       pencapaian: tinjau({ hariBeres, kata, runtunTerbaik: runtun(beres, hariBuka).terbaik, kanaSelesai, ujianSelesai: riwayatUjian.length, ujianLulus: riwayatUjian.filter((u) => u.lulus).length }),
       level, pengguna, suaraAktif: suaraAktif(), kurangiGerak: kurangiGerak(),

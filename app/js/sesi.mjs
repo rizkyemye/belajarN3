@@ -1,4 +1,5 @@
 // Logika sesi belajar: pembagian sesi, antrian kartu, skor lulus, bahan Tes kemarin, daftar kata salah.
+import { soalPaham } from './paham-ulang.mjs';
 import { catatSalah, catatBenar, jatuhTempo, sudahLulus, jadwalkan } from './srs.mjs';
 
 /** 3 sesi berurutan (pagi, siang, malam) isi hingga 10 kata. */
@@ -65,6 +66,7 @@ export function bukaSalah(simpan, srs) {
     /** Dijawab benar: dengan srs naik kotak dan baru keluar dari daftar setelah lulus; tanpa srs langsung dihapus. */
     benar(kunci) {
       if (!srs) return hapus(kunci);
+      if (!muatSrs()[kunci] && soalPaham(kunci)) return;   // dokkai/choukai diulang hanya kalau pernah salah
       if (!muatSrs()[kunci]) { simpanSrs(jadwalkan(muatSrs(), kunci, srs.hariIni())); return; }   // benar sejak awal: jadwalkan, tidak masuk daftar salah
       const { state, lulus } = catatBenar(muatSrs(), kunci, srs.hariIni());
       simpanSrs(state);

@@ -2,11 +2,15 @@
 // perubahan dikirim pada kesempatan berikutnya. Keadaan = { mulai, hari:{n:[langkah]}, salah:[], cek:[] }.
 
 import { gabungStat } from './statistik.mjs';
+import { rapikanUjian } from './riwayat.mjs';
 const gabungDaftar = (a, b) => [...new Set([...(a || []), ...(b || [])])];
 
 const gabungUjian = (a, b) => {
   const peta = new Map();
-  for (const u of [...(a || []), ...(b || [])]) if (u && typeof u.tgl === 'number') peta.set(u.tgl, { tgl: u.tgl, lulus: !!u.lulus });
+  for (const u of [...(a || []), ...(b || [])]) {
+    const r = rapikanUjian(u);
+    if (r && (r.b || !peta.has(r.tgl))) peta.set(r.tgl, r);   // catatan yang punya nilai per bagian menang
+  }
   return [...peta.values()].sort((x, y) => x.tgl - y.tgl).slice(-50);
 };
 
