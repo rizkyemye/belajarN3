@@ -1,13 +1,12 @@
 // Cadangan data pengguna dari Supabase ke komputer sendiri, dan cara mengembalikannya. Panduan: docs/cadangan.md
 //
-//   Windows (PowerShell):  $env:SUPABASE_SECRET_KEY = Read-Host "Tempel secret key"
 //   node tools/cadangan.mjs simpan
 //   node tools/cadangan.mjs lihat [berkas]
 //   node tools/cadangan.mjs pulihkan <berkas> [--user nama] [--timpa] [--tulis]
 //   node tools/cadangan.mjs pulihkan <berkas> --dari namaLama --ke namaBaru [--timpa] [--tulis]
 //
 // Tanpa --tulis, pulihkan hanya simulasi. Tanpa --timpa, baris yang masih ada di server tidak disentuh.
-// Secret key hanya dibaca dari env, tidak pernah ditulis ke berkas. Berkas cadangan berisi data pengguna: simpan di luar repo, jangan dibagikan.
+// Secret key ditanyakan saat dijalankan dan tidak tampil di layar (atau dari env SUPABASE_SECRET_KEY); tidak pernah ditulis ke berkas. Berkas cadangan berisi data pengguna: simpan di luar repo, jangan dibagikan.
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -86,15 +85,41 @@ export function rencanaPulih(cadangan, kini, { user = null, dari = null, ke = nu
   return { tabel, tanpaAkun: [...tanpaAkun].map((x) => (cadangan.tabel.profiles.find((p) => p.id === x) || {}).username || x) };
 }
 
+/** Pesan kesalahan bila `kunci` jelas bukan secret key, atau null. Isinya tidak pernah ikut di pesan. */
+export function periksaKunci(kunci) {
+  if (!kunci) return 'Secret key kosong.';
+  if (kunci.startsWith('sb_publishable_')) return 'Itu publishable key. Yang dibutuhkan secret key (sb_secret_...).';
+  if (!/^(sb_secret_|eyJ)\S{20,}$/.test(kunci)) return 'Itu bukan secret key. Secret key diawali sb_secret_.';
+  return null;
+}
+
+/** Tanya satu baris tanpa menampilkannya. Menempel (klik kanan atau Ctrl+V) lalu Enter. */
+export function tanyaRahasia(teks, masuk = process.stdin, keluar = process.stdout) {
+  return new Promise((ok, gagal) => {
+    if (!masuk.isTTY) return gagal(new Error('Jalankan langsung di PowerShell atau Terminal supaya bisa menempel secret key.'));
+    let isi = '';
+    keluar.write(teks);
+    masuk.setRawMode(true); masuk.setEncoding('utf8'); masuk.resume();
+    const selesai = (f) => { masuk.setRawMode(false); masuk.pause(); masuk.off('data', baca); keluar.write('\n'); f(); };
+    const baca = (potongan) => {
+      for (const c of potongan.replace(/\x1b\[20[01]~/g, '')) {
+        if (c === '\r' || c === '\n') return selesai(() => ok(isi.trim()));
+        if (c === '\x03') return selesai(() => gagal(new Error('Dibatalkan.')));
+        if (c === '\b' || c === '\x7f') isi = isi.slice(0, -1); else if (c >= ' ') isi += c;
+      }
+    };
+    masuk.on('data', baca);
+  });
+}
+
 const ringkas = (c) => Object.entries(c.tabel).map(([n, b]) => `  ${n.padEnd(16)} ${b.length} baris`).join('\n');
 const folder = () => process.env.CADANGAN_DIR || join(homedir(), 'CadanganBelajarN3');
 
 async function utama() {
   const [perintah, ...sisa] = process.argv.slice(2), nilai = (n) => { const i = sisa.indexOf('--' + n); return i >= 0 ? sisa[i + 1] : null; }, ada = (n) => sisa.includes('--' + n);
   const klien = async () => {
-    const kunci = (process.env.SUPABASE_SECRET_KEY || '').trim();
-    if (!kunci) throw new Error('SUPABASE_SECRET_KEY belum diisi. Lihat docs/cadangan.md.');
-    if (kunci.startsWith('sb_publishable_')) throw new Error('Itu publishable key. Yang dibutuhkan secret key (sb_secret_...).');
+    const env = (process.env.SUPABASE_SECRET_KEY || '').trim(), kunci = env && !periksaKunci(env) ? env : await tanyaRahasia('Tempel secret key, lalu Enter (tidak akan terlihat): '), salah = periksaKunci(kunci);
+    if (salah) throw new Error(salah);
     const url = (/url:\s*"([^"]+)"/.exec(await readFile(AKAR + 'aset/supabase-config.js', 'utf8')) || [])[1];
     return buatKlien({ url, kunci });
   };
