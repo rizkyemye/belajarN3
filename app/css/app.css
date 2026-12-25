@@ -391,3 +391,5 @@ html:has(#pembuka),html:has(#pembuka) body,html:has(#app>.memuat),html:has(#app>
 .tab-pustaka{flex:none;overflow-x:auto;scrollbar-width:none;gap:6px}.isi>.cari,.isi>.urut{flex-shrink:0}.tab-pustaka::-webkit-scrollbar{display:none}.tab-pustaka .pil{flex:1 0 auto;padding-left:9px;padding-right:9px;font-size:14px;white-space:nowrap}
 div.baris-kata:has(>.simpan){position:relative;padding-right:52px}div.baris-kata>.simpan{position:absolute;right:4px;top:50%;margin:-22px 0 0}
 .umpan-isi .ucap{margin-right:0}
+a.tombol{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}.beres~.aksi2:has(#ke-kerja){flex-direction:column}.beres~.aksi2 #ke-kerja{flex:none;background:var(--emas);box-shadow:0 5px 0 var(--emas-b);color:var(--teks);letter-spacing:.02em;text-transform:none}.beres~.aksi2:has(#ke-kerja) .tombol{flex:none}
+.tautan.kerja{background:#fff7dc;border-color:var(--emas);box-shadow:0 4px 0 var(--emas-b)}

@@ -1,0 +1,36 @@
+// Karier di game kerja: pangkat dari jumlah bintang, gaji, dan barang yang dibeli. Murni.
+// Simpanan = { bintang, dapat, shift, beli: [id], pakai: { baju, topi, ollie, hias: [id] }, waktu }.
+export const PANGKAT = [
+  { jp: '新人[しんじん]', id: 'Anak baru', bintang: 0, baru: 'Atasan menunggu lama dan semua furigana tampil.' },
+  { jp: '先輩[せんぱい]', id: 'Senior', bintang: 6, baru: 'Kedai ramen terbuka. Pesanan bisa dua barang.' },
+  { jp: 'リーダー', id: 'Ketua regu', bintang: 15, baru: 'Stasiun terbuka. Teks disembunyikan, jadi pakai telinga.' },
+  { jp: '副店長[ふくてんちょう]', id: 'Wakil kepala', bintang: 30, baru: 'Furigana hilang dan tugasnya lebih banyak.' },
+  { jp: '店長[てんちょう]', id: 'Kepala toko', bintang: 50, baru: 'Pangkat tertinggi. Semua serba cepat.' },
+];
+export const pangkatDari = (bintang) => PANGKAT.reduce((n, p, i) => (bintang >= p.bintang ? i : n), 0);
+/** Aturan main per pangkat: detik kesabaran, teks tersembunyi (mendengar), furigana. */
+export const aturan = (pangkat) => ({ sabar: [42, 36, 34, 30, 25][pangkat], dengar: pangkat >= 2, furigana: pangkat < 3 });
+
+export const TOKO = [
+  { id: 'baju-merah', jenis: 'baju', nama: 'Celemek merah', harga: 200, warna: '#d9483b' }, { id: 'baju-biru', jenis: 'baju', nama: 'Celemek biru', harga: 200, warna: '#1c7fc4' }, { id: 'baju-ungu', jenis: 'baju', nama: 'Celemek ungu', harga: 350, warna: '#8f6fd8' }, { id: 'baju-emas', jenis: 'baju', nama: 'Celemek emas', harga: 1200, warna: '#e5b400' },
+  { id: 'topi-merah', jenis: 'topi', nama: 'Topi merah', harga: 300, bentuk: 'topi', warna: '#ff4b4b' }, { id: 'topi-koki', jenis: 'topi', nama: 'Topi koki', harga: 500, bentuk: 'koki' }, { id: 'topi-kucing', jenis: 'topi', nama: 'Bando kucing', harga: 800, bentuk: 'kucing' },
+  { id: 'ollie-biru', jenis: 'ollie', nama: 'Topi Ollie biru', harga: 250, warna: ['#8fd0ff', '#5fb4ee'] }, { id: 'ollie-merah', jenis: 'ollie', nama: 'Topi Ollie merah', harga: 250, warna: ['#ff8f86', '#ea6a60'] }, { id: 'ollie-emas', jenis: 'ollie', nama: 'Topi Ollie emas', harga: 1000, warna: ['#ffd84d', '#e5b400'] },
+  { id: 'hias-kucing', jenis: 'hias', nama: 'Maneki-neko', harga: 400 }, { id: 'hias-tv', jenis: 'hias', nama: 'Televisi', harga: 600 }, { id: 'hias-akuarium', jenis: 'hias', nama: 'Akuarium', harga: 900 }, { id: 'hias-sakura', jenis: 'hias', nama: 'Pohon sakura mini', harga: 700 }, { id: 'hias-daruma', jenis: 'hias', nama: 'Daruma', harga: 300 },
+];
+const angka = (x) => (Number.isFinite(x) && x > 0 ? Math.floor(x) : 0);
+export function rapikan(g) {
+  const s = g && typeof g === 'object' ? g : {}, beli = [...new Set(Array.isArray(s.beli) ? s.beli : [])].filter((x) => TOKO.some((t) => t.id === x)).sort(), p = s.pakai || {}, punya = (x) => (beli.includes(x) ? x : null);
+  return { bintang: angka(s.bintang), dapat: angka(s.dapat), shift: angka(s.shift), beli, pakai: { baju: punya(p.baju), topi: punya(p.topi), ollie: punya(p.ollie), hias: (Array.isArray(p.hias) ? p.hias : []).filter(punya) }, waktu: angka(s.waktu) };
+}
+export const saldo = (g) => Math.max(0, g.dapat - g.beli.reduce((n, id) => n + TOKO.find((t) => t.id === id).harga, 0));
+export const catatShift = (g, { bintang, gaji }, kini) => ({ ...g, bintang: g.bintang + bintang, dapat: g.dapat + gaji, shift: g.shift + 1, waktu: kini });
+const pasangkan = (g, t) => (t.jenis === 'hias' ? { ...g.pakai, hias: [...new Set([...g.pakai.hias, t.id])] } : { ...g.pakai, [t.jenis]: t.id });
+/** Beli lalu langsung dipakai. Koin kurang atau sudah punya: keadaan tidak berubah. */
+export function beli(g, id, kini) { const t = TOKO.find((x) => x.id === id); if (!t || g.beli.includes(id) || saldo(g) < t.harga) return g; return { ...g, beli: [...g.beli, id].sort(), pakai: pasangkan(g, t), waktu: kini }; }
+/** Pakai atau lepas barang yang sudah dibeli. */
+export function pakai(g, id, kini) { const t = TOKO.find((x) => x.id === id); if (!t || !g.beli.includes(id)) return g; const lepas = t.jenis === 'hias' ? g.pakai.hias.includes(id) : g.pakai[t.jenis] === id; return { ...g, waktu: kini, pakai: lepas ? (t.jenis === 'hias' ? { ...g.pakai, hias: g.pakai.hias.filter((x) => x !== id) } : { ...g.pakai, [t.jenis]: null }) : pasangkan(g, t) }; }
+/** Gabungan dua perangkat: angka terbesar menang, barang tidak pernah hilang, yang dipakai mengikuti perangkat terakhir. */
+export function gabungGame(a, b) {
+  if (!a && !b) return {}; const x = rapikan(a), y = rapikan(b); if (!x.shift && !y.shift) return {}; const baru = x.waktu >= y.waktu ? x : y;
+  return rapikan({ bintang: Math.max(x.bintang, y.bintang), dapat: Math.max(x.dapat, y.dapat), shift: Math.max(x.shift, y.shift), beli: [...x.beli, ...y.beli], pakai: baru.pakai, waktu: baru.waktu });
+}

@@ -13,9 +13,10 @@
 // jadi aman diulang kalau terputus.
 import { readFile, writeFile, mkdir, access, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { kataRekam, idKalimat, idKata, bacaanKata, pecahKalimat } from '../app/js/dengar.mjs';
+import { kataRekam, idKalimat, idKata, idGame, bacaanKata, pecahKalimat } from '../app/js/dengar.mjs';
 import { uraiKata } from '../app/js/soal.mjs';
 import { NAMA } from './bangun-choukai.mjs';
+import { semuaUcapan, polos, bacaan } from '../app/js/konbini.mjs';
 import { bacaContoh } from './pasang-contoh.mjs';
 
 /** Kalimat yang dikirim dengan satu kata ditulis kana, supaya mesin suara tidak salah baca (金メダル = きん, bukan かね). */
@@ -49,6 +50,7 @@ export function kerjaKalimat(kotoba) {
 export function pilihSuara(pembicara, suara) {
   const [jenis, nama] = pembicara.split(':');
   if (!nama) return suara[pembicara] || null;
+  if (jenis === 'G') { const [j, n] = SUARA_GAME[nama], d = suara[j] || []; return d.length ? d[n % d.length] : null; }
   if (jenis === 'S') { const semua = [...(suara.W || []), ...(suara.L || [])]; return semua.length ? semua[Number(nama) % semua.length] : null; }
   const daftar = suara[jenis] || [];
   const n = NAMA[jenis].indexOf(nama);
@@ -91,6 +93,11 @@ export function kerjaJenis(jenis) {
   return kerja;
 }
 
+/** Ucapan game kerja. Kalimat pendek gampang salah baca, jadi kanji yang punya banyak bacaan dikirim sebagai kana. */
+const RAWAN = /(床|棚|台|汚|拭|積|越|空|昼|一|来|明日|洗|見|今日|水|字|落|早|次|入|焼|物|悪|出)\[([^\]]+)\]/g;
+const SUARA_GAME = { a: ['L', 0], b: ['L', 1], c: ['W', 0], w: ['W', 1], l: ['L', 2], pw: ['W', 2], pl: ['L', 2] };
+export const kerjaGame = () => semuaUcapan().map(({ v, jp }) => ({ berkas: `${idGame(v, polos(jp).replace(/ /g, ''))}-1.mp3`, teks: polos(jp.replace(RAWAN, '$2')).replace(/([。、！？…]) /g, '$1').replace(/ /g, ''), pembicara: `G:${v}` }));
+
 const ada = (p) => access(p).then(() => true, () => false);
 
 async function utama() {
@@ -112,6 +119,7 @@ async function utama() {
     const l = lv.toLowerCase(), data = await baca(`data-${l}.json`);
     semuaKerja.push(...kerjaJenis(jenis[lv]), ...kerjaKalimat(data.filter((k) => k.jenis === 'kotoba')), ...kerjaTeks({ data, bunpouSoal: bunpouSoal[lv], dokkai: await baca(`dokkai-${l}.json`), kana: lv === 'N5' ? await baca('kana-n5.json') : null }));
   }
+  if (!arg('level')) semuaKerja.push(...kerjaGame());
   const dir = AKAR + 'aset/suara/', kerja = [];
   const nama = new Set();
   for (const k of semuaKerja) if (!nama.has(k.berkas) && !(await ada(dir + k.berkas))) { nama.add(k.berkas); kerja.push(k); }
@@ -122,7 +130,7 @@ async function utama() {
   if (coba) return;
   const tanpa = [...new Set(kerja.filter((k) => !pilihSuara(k.pembicara, suara)).map((k) => k.pembicara[0]))];
   if (tanpa.length) {
-    console.error(`Belum ada Voice ID untuk: ${tanpa.map((x) => ({ W: '--perempuan', L: '--laki', A: '--suara-a', B: '--suara-b', Q: '--suara-tanya', S: '--perempuan' }[x])).join(', ')}`);
+    console.error(`Belum ada Voice ID untuk: ${tanpa.map((x) => ({ W: '--perempuan', L: '--laki', A: '--suara-a', B: '--suara-b', Q: '--suara-tanya', S: '--perempuan', G: '--perempuan dan --laki' }[x])).join(', ')}`);
     process.exit(1);
   }
 

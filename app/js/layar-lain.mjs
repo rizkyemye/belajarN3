@@ -13,10 +13,11 @@ export function renderBelajar(el, { level, kanaSelesai = 0, kanaTotal = 10 }) {
 }
 
 /** Latihan: kuis dari kata yang sudah dibuka. `mulaiLatihan(opsi)` menjalankan kuis; `bahan(jenis, hari?)` memberi daftar kata. */
-export function renderLatihan(el, { sampai, jumlahSalah, jumlahSalahSemua = jumlahSalah, bahan, mulaiLatihan, mulaiUjian, mulaiDengar, mulaiKalimat, mulaiPaham = null, jumlahPaham = 0, level = '', kamus = null }) {
+export function renderLatihan(el, { sampai, jumlahSalah, jumlahSalahSemua = jumlahSalah, bahan, mulaiLatihan, mulaiUjian, mulaiDengar, mulaiKalimat, mulaiPaham = null, jumlahPaham = 0, level = '', kamus = null, kerja = null }) {
   const opsiHari = Array.from({ length: Math.max(0, sampai) }, (_, i) => `<option value="${sampai - i}">Hari ${sampai - i}</option>`).join('');
   const kartu = (id, judul, sub, mati) => `<button class="tautan" id="${id}" type="button" ${mati ? 'disabled' : ''}>${judul}<small>${sub}</small></button>`;
   el.innerHTML = `<div class="kepala"><h1>Latihan</h1></div><div class="daftar">
+    ${kerja ? `<a class="tautan kerja" id="lat-kerja" href="${kerja.alamat}">Kerja sambilan di Jepang<small>Pangkatmu: ${kerja.pangkat}. Turuti atasan, layani tamu, pakai kata yang baru dipelajari</small></a>` : ''}
     ${kartu('lat-acak', 'Kuis acak', sampai < 1 ? 'Selesaikan sesi Hari 1 dulu' : `20 soal dari semua kata Hari 1–${sampai}`, sampai < 1)}
     ${kartu('lat-salah', 'Kata yang sering salah', jumlahSalah ? `${jumlahSalah} kata menunggu diulang` : jumlahSalahSemua ? `${jumlahSalahSemua} kata terjadwal, belum jatuh tempo (boleh diulang lebih awal)` : 'Belum ada kata yang salah. Bagus!', !jumlahSalahSemua)}
     ${kartu('lat-paham', 'Ulang bacaan & choukai', jumlahPaham ? `${jumlahPaham} soal yang pernah salah menunggu diulang` : 'Belum ada yang perlu diulang hari ini', !jumlahPaham || !mulaiPaham)}

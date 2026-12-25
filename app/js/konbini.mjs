@@ -1,95 +1,92 @@
-// Aturan main "Ollie jaga konbini": menyusun satu shift, memeriksa jawaban, menghitung hasil. Murni, tanpa layar.
-// Atasan bicara santai, pemain menjawab sopan. Teks Jepang memakai tanda 漢字[かんじ]; `ruby()` mengubahnya jadi furigana dan `polos()` jadi teks untuk suara.
+// Aturan game kerja: menyusun satu shift, daftar semua ucapan, menghitung hasil. Murni, tanpa layar. Isinya di tempat-kerja.mjs.
+import { TEMPAT_KERJA, POLA, TETAP, TANYA, PUJI, BERIKUT, DATANG, SERAHKAN, HARGA, PAMIT, TAWAR, SAMBUT, KETEMU, SALAH } from './tempat-kerja.mjs';
 
-export const RAK = {
-  kulkas: { jp: '冷蔵庫[れいぞうこ]', id: 'kulkas' }, roti: { jp: 'パンの棚[たな]', id: 'rak roti' }, bekal: { jp: 'お弁当[べんとう]の棚[たな]', id: 'rak bekal' },
-  camilan: { jp: 'お菓子[かし]の棚[たな]', id: 'rak camilan' }, gudang: { jp: '倉庫[そうこ]', id: 'gudang' }, kasir: { jp: 'レジ', id: 'kasir' },
-};
-export const BARANG = {
-  susu: { jp: '牛乳[ぎゅうにゅう]', kana: 'ぎゅうにゅう', id: 'susu', rak: 'kulkas', harga: 200 }, teh: { jp: 'お茶[ちゃ]', kana: 'おちゃ', id: 'teh', rak: 'kulkas', harga: 150 },
-  air: { jp: '水[みず]', kana: 'みず', id: 'air', rak: 'kulkas', harga: 100 }, jus: { jp: 'ジュース', kana: 'ジュース', id: 'jus', rak: 'kulkas', harga: 180 },
-  roti: { jp: 'パン', kana: 'パン', id: 'roti', rak: 'roti', harga: 150 }, sandwich: { jp: 'サンドイッチ', kana: 'サンドイッチ', id: 'sandwich', rak: 'roti', harga: 300 },
-  bekal: { jp: 'お弁当[べんとう]', kana: 'おべんとう', id: 'bekal', rak: 'bekal', harga: 500 }, onigiri: { jp: 'おにぎり', kana: 'おにぎり', id: 'nasi kepal', rak: 'bekal', harga: 130 },
-  camilan: { jp: 'お菓子[かし]', kana: 'おかし', id: 'camilan', rak: 'camilan', harga: 120 }, kue: { jp: 'ケーキ', kana: 'ケーキ', id: 'kue', rak: 'camilan', harga: 400 },
-};
 const TANDA = /([\u3400-\u9fff々]+)\[([^\]]+)\]/g;
 export const ruby = (t) => t.replace(TANDA, '<ruby>$1<rt>$2</rt></ruby>');
 export const polos = (t) => t.replace(TANDA, '$1');
 export const bacaan = (t) => t.replace(TANDA, '$2');
 
 const kocok = (a, acak) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(acak() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
-const ambil = (a, n, acak) => kocok(a, acak).slice(0, n);
+const ambil = (a, n, acak) => kocok(a, acak).slice(0, n), satu = (a, acak) => a[Math.floor(acak() * a.length)];
 const TIGA = { 1: 'ひゃく', 2: 'にひゃく', 3: 'さんびゃく', 4: 'よんひゃく', 5: 'ごひゃく', 6: 'ろっぴゃく', 7: 'ななひゃく', 8: 'はっぴゃく', 9: 'きゅうひゃく' };
 const PULUH = ['', 'じゅう', 'にじゅう', 'さんじゅう', 'よんじゅう', 'ごじゅう', 'ろくじゅう', 'ななじゅう', 'はちじゅう', 'きゅうじゅう'];
-/** Bacaan harga 100-990 yen, kelipatan sepuluh. */
-export const bacaHarga = (n) => TIGA[Math.floor(n / 100)] + PULUH[Math.floor(n / 10) % 10] + 'えん';
+/** Bacaan harga 100-1990 yen, kelipatan sepuluh. */
+export const bacaHarga = (n) => (n >= 1000 ? 'せん' : '') + (TIGA[Math.floor(n / 100) % 10] || '') + PULUH[Math.floor(n / 10) % 10] + 'えん';
+const isi = (t, nilai) => t.replace(/\{(\w)\}/g, (_, k) => nilai[k]);
+const barangJp = (T, k) => T.barang[k].jp, barangId = (T, k) => T.barang[k].id;
+const suaraPasang = (i) => (i % 2 ? 'l' : 'w');
 
-export const ATASAN = {
-  tencho: { jp: '店長[てんちょう]', id: 'kepala toko', puji: ['サンキュー、助[たす]かるよ！', 'おっ、早[はや]いね！'] },
-  shacho: { jp: '社長[しゃちょう]', id: 'direktur', puji: ['よし、よくやった。', 'おう、ありがとな。'] },
-  ryouri: { jp: '料理長[りょうりちょう]', id: 'kepala koki', puji: ['早[はや]い！ 助[たす]かる！', 'うん、ばっちり！'] },
-};
-/* Perintah santai atasan. {b} = barang, {r} = rak. [kalimat, arti, kata yang dipelajari] */
-const AMBIL = {
-  tencho: [['悪[わる]い、{r}から {b} 取[と]ってきて。', 'Maaf ya, ambilin {b} dari {r}.', [['取[と]ってきて', 'ambilin (santai dari 取ってきてください)']]], ['ねえ、{b} 持[も]ってきてくれる？', 'Eh, bisa bawain {b}?', [['持[も]ってきてくれる？', 'bisa bawain? (santai)']]], ['{b} 飲[の]み食[く]いしたいなあ。{r}にあるよ。', 'Pengin {b} nih. Ada di {r}, lho.', [['〜たいなあ', 'pengin ... nih (santai)']]]],
-  shacho: [['おい、{r}の {b} 持[も]ってこい。', 'Hei, bawa sini {b} yang di {r}.', [['持[も]ってこい', 'bawa sini (perintah kasar)']]], ['{b} あるか？ 一[ひと]つ 頼[たの]む。', 'Ada {b}? Tolong satu.', [['頼[たの]む', 'tolong ya (santai, dari atasan)']]]],
-  ryouri: [['{b}、急[いそ]いで！ {r}に あるから！', '{b}, cepetan! Ada di {r}!', [['急[いそ]いで', 'cepetan (santai)']]], ['ごめん、{r}から {b} 出[だ]して！', 'Sori, keluarin {b} dari {r}!', [['出[だ]して', 'keluarin (santai)']]]],
-};
-const TATA = {
-  tencho: [['{b}、もうないよ。倉庫[そうこ]から 出[だ]して、{r}に 並[なら]べといて。', '{b} udah habis. Ambil dari gudang, terus susun di {r}, ya.', [['並[なら]べといて', 'susunin, ya (santai dari 並べておいてください)']]]],
-  shacho: [['{b}が 足[た]りないぞ。倉庫[そうこ]から 持[も]ってきて、{r}に 並[なら]べとけ。', '{b} kurang, tuh. Bawa dari gudang, susun di {r}.', [['足[た]りない', 'kurang'], ['並[なら]べとけ', 'susun! (perintah kasar)']]]],
-  ryouri: [['倉庫[そうこ]に {b} あるから、{r}に 出[だ]しといて！', 'Di gudang ada {b}, taruh di {r}, ya!', [['出[だ]しといて', 'taruh, ya (santai)']]]],
-};
-const TUMPUK = { tencho: ['荷物[にもつ] 来[き]たよ。箱[はこ]、積[つ]んどいて。', 'Kiriman datang. Tumpukin kotaknya, ya.'], shacho: ['おい、箱[はこ] 積[つ]んどけ。落[お]とすなよ。', 'Hei, tumpuk kotaknya. Jangan sampai jatuh.'], ryouri: ['食材[しょくざい] 来[き]たよ！ 箱[はこ]、積[つ]んどいて！', 'Bahan makanan datang! Tumpukin kotaknya!'] };
-const BERSIH = { tencho: ['床[ゆか]、汚[よご]れてるよ。ちょっと 拭[ふ]いといて。', 'Lantainya kotor. Pel bentar, ya.'], shacho: ['なんだ、この床[ゆか]は。すぐ 拭[ふ]いとけ。', 'Apa-apaan lantai ini. Cepat pel.'], ryouri: ['うわ、こぼした！ 床[ゆか]、拭[ふ]いて！', 'Aduh, tumpah! Pel lantainya!'] };
-/* Pertanyaan santai atasan, dijawab sopan. */
-const TANYA = {
-  tencho: [['おはよう。今日[きょう]も よろしくね。', 'Pagi. Hari ini mohon bantuannya juga, ya.', 'おはようございます。', 'Selamat pagi.'], ['もう 終[お]わった？', 'Udah selesai?', 'はい、終[お]わりました。', 'Ya, sudah selesai.'], ['疲[つか]れてない？', 'Nggak capek?', 'はい、大丈夫[だいじょうぶ]です。', 'Ya, tidak apa-apa.']],
-  shacho: [['調子[ちょうし]は どうだ？', 'Gimana keadaanmu?', 'はい、元気[げんき]です。', 'Ya, saya baik.'], ['店[みせ]、忙[いそが]しいか？', 'Tokonya ramai?', 'はい、とても 忙[いそが]しいです。', 'Ya, sangat sibuk.']],
-  ryouri: [['ちゃんと 手[て] 洗[あら]った？', 'Udah cuci tangan yang bener?', 'はい、洗[あら]いました。', 'Ya, sudah saya cuci.'], ['これ、味[あじ] どう？', 'Ini, rasanya gimana?', 'とても おいしいです。', 'Enak sekali.']],
-};
-const SALAH = [['おやすみなさい。', 'Selamat tidur.'], ['いただきます。', 'Selamat makan (sebelum makan).'], ['はじめまして。', 'Salam kenal.'], ['いってきます。', 'Aku berangkat dulu.'], ['ただいま。', 'Aku pulang.'], ['ごちそうさまでした。', 'Terima kasih makanannya.'], ['お大事[だいじ]に。', 'Semoga lekas sembuh.'], ['おめでとうございます。', 'Selamat, ya.']];
-const DATANG = [['すみません。', 'Permisi.'], ['こんにちは。', 'Halo, selamat siang.'], ['あのう…', 'Anu...']];
-const MINTA = [['{b}を ください。', 'Minta {b}, ya.', [['ください', 'minta; tolong beri']]], ['{b} ありますか。', 'Ada {b}?', [['ありますか', 'ada ...?']]], ['{b} 一[ひと]つ お願[ねが]いします。', 'Tolong {b} satu.', [['一[ひと]つ', 'satu (buah)']]]];
-const DIMANA = [['すみません、{b}は どこですか。', 'Permisi, {b} di mana?', [['どこ', 'di mana']]], ['あの、{b} どこに ありますか。', 'Anu, {b} ada di mana?', [['どこに ありますか', 'ada di mana?']]]];
-const PAMIT = [['ありがとう。', 'Terima kasih.', 'ありがとうございました。', 'Terima kasih banyak.'], ['じゃあ、また 来[き]ます。', 'Kalau begitu, nanti saya datang lagi.', 'また お越[こ]しください。', 'Silakan datang lagi.']];
-const satu = (a, acak) => a[Math.floor(acak() * a.length)], isi = (t, b, r) => t.replace('{b}', b).replace('{r}', r);
+/** Semua ucapan yang mungkin muncul: [{ v: suara, jp }]. Dipakai untuk merekam; test memastikan tidak ada ucapan di luar daftar ini. */
+export function semuaUcapan() {
+  const m = new Map(), t = (v, jp) => m.set(v + '|' + jp, { v, jp }), pemain = (jp) => { t('pw', jp); t('pl', jp); };
+  for (const T of Object.values(TEMPAT_KERJA)) {
+    const harga = new Set();
+    for (const [k, b] of Object.entries(T.barang)) {
+      const n = { b: b.jp, r: T.rak[b.rak][0] }; for (const p of [...POLA.ambil, ...POLA.tata, ...POLA.dimana, ...(b.hilang ? POLA.hilang : POLA.minta)]) t(p[0], isi(p[1], n)); if (!b.hilang) harga.add(b.harga);
+    }
+    T.pasang.forEach(([x, y], i) => { const n = { x: barangJp(T, x), y: barangJp(T, y) }; t('a', isi(POLA.dua[0][1], n)); t('c', isi(POLA.bukan[0][1], n)); t(suaraPasang(i), isi(POLA.mintaDua[0][1], n)); harga.add(T.barang[x].harga + T.barang[y].harga); });
+    for (const h of harga) pemain(bacaHarga(h) + 'です。'); for (const r of Object.values(T.rak)) pemain(r[0] + 'です。');
+  }
+  for (const j of Object.values(TETAP)) for (const [v, x] of Object.entries(j)) t(v, x[0]); for (const [v, jp, , jawab] of TANYA) { t(v, jp); pemain(jawab); }
+  for (const [v, d] of Object.entries(PUJI)) for (const x of d) t(v, x); for (const [v, x] of Object.entries(BERIKUT)) t(v, x); for (const [v, x] of DATANG) t(v, x);
+  for (const v of ['w', 'l']) { t(v, SERAHKAN[0]); t(v, HARGA[0]); for (const p of PAMIT) t(v, p[0]); } for (const p of PAMIT) pemain(p[2]); for (const x of Object.values(TAWAR)) pemain(x[0]); pemain(SAMBUT[0]); pemain(KETEMU[0]);
+  return [...m.values()];
+}
 
-/** Satu shift yang susunannya berbeda-beda: 2 tamu dan 3 urusan atasan, diacak. `siapa` = 'tamu' atau kunci ATASAN. Tugas tamu pertama bertanda `masuk`, terakhir `pulang`. */
-export function susunShift(acak = Math.random) {
-  const antre = kocok(Object.keys(BARANG), acak), barang = () => antre.shift() || satu(Object.keys(BARANG), acak), bos = kocok(Object.keys(ATASAN), acak), rakLain = Object.keys(RAK).filter((r) => r !== 'gudang' && r !== 'kasir');
-  const isiRak = (x) => { const teman = Object.keys(BARANG).filter((y) => BARANG[y].rak === BARANG[x].rak); return kocok([...teman, ...ambil(Object.keys(BARANG).filter((y) => !teman.includes(y)), 4 - teman.length, acak)], acak); };
-  const kataBarang = (x) => [BARANG[x].jp, BARANG[x].id], kataRak = (r) => [RAK[r].jp, RAK[r].id];
-  const pilih = (siapa, jp, arti, benar, artiBenar, salah, kata, lebih = {}) => ({ jenis: 'pilih', siapa, jp, arti, benar, artiBenar, opsi: kocok([{ jp: benar, arti: artiBenar }, ...salah.map(([a, b]) => ({ jp: a, arti: b }))], acak), kata, ...lebih });
-  const keliru = () => ambil(SALAH, 2, acak);
+/**
+ * Satu shift yang susunannya berbeda-beda: 2 tamu dan beberapa urusan atasan.
+ * bahan = { kata: [{ kunci, jp, kana, arti }], bunpou: [{ kunci, k, p, t }] } dari pelajaran pemain (kata yang perlu diulang ditaruh paling depan).
+ * Tiap tugas: jenis, siapa ('a' 'b' 'c' atasan, 'w' 'l' tamu), jp, arti, kata. Tugas tamu pertama bertanda `masuk`, terakhir `pulang`. `kunci` = catatan untuk jadwal ulang.
+ */
+export function susunShift({ tempat = 'konbini', pangkat = 0, bahan = {}, acak = Math.random } = {}) {
+  const T = TEMPAT_KERJA[tempat], semua = Object.keys(T.barang), antre = kocok(semua, acak), barang = (cocok = () => true) => { const i = antre.findIndex(cocok); return i >= 0 ? antre.splice(i, 1)[0] : satu(semua.filter(cocok), acak); }, rakLain = Object.keys(T.rak).filter((r) => r !== 'gudang' && r !== 'kasir');
+  const isiRak = (x) => { const teman = semua.filter((y) => T.barang[y].rak === T.barang[x].rak).slice(0, 4); return kocok([...new Set([x, ...teman])].slice(0, 4).concat(ambil(semua.filter((y) => !teman.includes(y) && y !== x), 4, acak)).slice(0, 4), acak); };
+  const kataBarang = (x) => [T.barang[x].jp, T.barang[x].id], kataRak = (r) => [...T.rak[r]], nilai = (x) => ({ b: barangJp(T, x), r: T.rak[T.barang[x].rak][0] }), nilaiId = (x) => ({ b: barangId(T, x), r: T.rak[T.barang[x].rak][1] });
+  const besar = (s) => s[0].toUpperCase() + s.slice(1), dua = ([v, jp, ar, k], x, y, lebih) => ({ siapa: v, jp: isi(jp, { x: barangJp(T, x), y: barangJp(T, y) }), arti: besar(isi(ar, { x: barangId(T, x), y: barangId(T, y) })), kata: [kataBarang(x), kataBarang(y), ...k], ...lebih });
+  const pilih = (siapa, jp, arti, benar, artiBenar, salah, kata, lebih = {}) => ({ jenis: 'pilih', siapa, jp, arti, benar, artiBenar, opsi: kocok([{ jp: benar, arti: artiBenar }, ...salah.map(([a, b]) => ({ jp: a, arti: b }))], acak), kata, ...lebih }), keliru = () => ambil(SALAH, 2, acak);
+  const asal = (x, dari = T.barang[x].rak) => ({ barang: x, dari, isi: dari === 'gudang' ? kocok([x, ...ambil(semua.filter((y) => y !== x), 3, acak)], acak) : isiRak(x) });
+  const pamit = (v) => { const [a, b, c, d] = satu(PAMIT, acak); return pilih(v, a, b, c, d, keliru(), [[c.replace('。', ''), d.replace('.', '').toLowerCase()]]); };
+
   const tamuBeli = () => {
-    const x = barang(), h = BARANG[x].harga, [djp, dar] = satu(DATANG, acak), hasil = [pilih('tamu', djp, dar, 'いらっしゃいませ。', 'Selamat datang.', keliru(), [['いらっしゃいませ', 'selamat datang (ke tamu)']])]; let y = null;
-    if (acak() < 0.45) { y = antre.find((k) => BARANG[k].rak !== BARANG[x].rak) || null; if (y) antre.splice(antre.indexOf(y), 1); }
-    if (y) hasil.push({ jenis: 'ambil', siapa: 'tamu', daftar: [x, y].map((k) => ({ barang: k, dari: BARANG[k].rak, isi: isiRak(k) })), ke: 'kasir', jp: `${BARANG[x].jp}と ${BARANG[y].jp}を ください。`, arti: `Minta ${BARANG[x].id} dan ${BARANG[y].id}, ya.`, kata: [kataBarang(x), kataBarang(y), ['と', 'dan']] });
-    else { const [jp, ar, k] = satu(MINTA, acak); hasil.push({ jenis: 'ambil', siapa: 'tamu', daftar: [{ barang: x, dari: BARANG[x].rak, isi: isiRak(x) }], ke: 'kasir', jp: isi(jp, BARANG[x].jp), arti: isi(ar, BARANG[x].id), kata: [kataBarang(x), ...k] }); }
-    const total = h + (y ? BARANG[y].harga : 0);
-    if ([x, y].includes('bekal') || acak() < 0.4) { const hangat = [x, y].includes('bekal'), [b, a, k] = hangat ? ['温[あたた]めますか。', 'Mau dihangatkan?', ['温[あたた]める', 'menghangatkan']] : ['袋[ふくろ]は いりますか。', 'Perlu kantong?', ['袋[ふくろ]', 'kantong']]; hasil.push(pilih('tamu', 'これ、お願[ねが]いします。', 'Tolong yang ini.', b, a, keliru(), [k, ['お願[ねが]いします', 'tolong']], { petunjuk: hangat ? 'Bekalnya dingin. Tawarkan sesuatu.' : 'Tamunya nggak bawa tas. Tawarkan sesuatu.' })); }
-    const sl = ambil([total + 100, total + 50, total > 200 ? total - 100 : total + 200].filter((n) => n < 1000), 2, acak);
-    hasil.push(pilih('tamu', satu(['いくらですか。', '全部[ぜんぶ]で いくらですか。'], acak), 'Berapa harganya?', bacaHarga(total) + 'です。', `${total} yen.`, sl.map((n) => [bacaHarga(n) + 'です。', `${n} yen.`]), [['いくら', 'berapa (harga)'], [bacaHarga(total), `${total} yen`]], { harga: total }));
-    if (acak() < 0.7) { const [a, b, c, d] = satu(PAMIT, acak); hasil.push(pilih('tamu', a, b, c, d, keliru(), [[c.replace('。', ''), d.replace('.', '').toLowerCase()]])); } return hasil;
+    const [v, djp, dar] = satu(DATANG, acak), hasil = [pilih(v, djp, dar, SAMBUT[0], SAMBUT[1], keliru(), [['いらっしゃいませ', 'selamat datang (ke tamu)']])], psg = T.pasang.map((p, i) => [...p, i]).filter((p) => suaraPasang(p[2]) === v); let beli;
+    if (acak() < 0.3 + pangkat * 0.12) { const [x, y] = satu(psg, acak); beli = [x, y]; hasil.push({ jenis: 'ambil', ke: 'kasir', daftar: beli.map((k) => asal(k)), ...dua(POLA.mintaDua[0], x, y), siapa: v }); }
+    else { const x = barang(), p = satu((T.barang[x].hilang ? POLA.hilang : POLA.minta).filter((q) => q[0] === v), acak); beli = [x]; hasil.push({ jenis: 'ambil', siapa: v, ke: 'kasir', daftar: [asal(x)], jp: isi(p[1], nilai(x)), arti: besar(isi(p[2], nilaiId(x))), kata: [kataBarang(x), ...p[3]] }); }
+    if (T.barang[beli[0]].hilang) { hasil.push(pilih(v, 'ありがとう。', 'Terima kasih.', KETEMU[0], KETEMU[1], keliru(), [['見[み]つかる', 'ditemukan; ketemu']], { petunjuk: 'Barangnya ketemu. Bilang apa ke tamunya?' })); return hasil; }
+    const total = beli.reduce((n, k) => n + T.barang[k].harga, 0), hangat = beli.some((k) => T.barang[k].hangat);
+    if (hangat || (tempat === 'konbini' && acak() < 0.4)) { const [b, a, k, petunjuk] = TAWAR[hangat ? 'hangat' : 'kantong']; hasil.push(pilih(v, SERAHKAN[0], SERAHKAN[1], b, a, keliru(), [k, ['お願[ねが]いします', 'tolong']], { petunjuk })); }
+    hasil.push(pilih(v, HARGA[0], HARGA[1], bacaHarga(total) + 'です。', `${total} yen.`, ambil([total + 100, total + 50, total > 200 ? total - 100 : total + 200], 2, acak).map((n) => [bacaHarga(n) + 'です。', `${n} yen.`]), [['いくら', 'berapa (harga)'], [bacaHarga(total), `${total} yen`]], { harga: total }));
+    if (acak() < 0.6) hasil.push(pamit(v)); return hasil;
   };
-  const tamuTanya = () => { const x = barang(), [jp, ar, k] = satu(DIMANA, acak), [a, b, c, d] = satu(PAMIT, acak); return [{ jenis: 'tunjuk', siapa: 'tamu', rak: BARANG[x].rak, jp: isi(jp, BARANG[x].jp), arti: isi(ar, BARANG[x].id), pilihan: rakLain, kata: [kataBarang(x), kataRak(BARANG[x].rak), ...k] }, pilih('tamu', a, b, c, d, keliru(), [[c.replace('。', ''), d.replace('.', '').toLowerCase()]])]; };
+  const tamuTanya = () => { const x = barang(), [v, jp, ar, k] = satu(POLA.dimana, acak), r = T.barang[x].rak; return [{ jenis: 'tunjuk', siapa: v, rak: r, jp: isi(jp, nilai(x)), arti: besar(isi(ar, nilaiId(x))), pilihan: rakLain, kata: [kataBarang(x), kataRak(r), ...k] }, pamit(v)]; };
+  const kataHari = [...(bahan.kata || [])], soalHari = [...(bahan.bunpou || [])];
   const urusan = {
-    ambil: (w) => { const [jp, ar, k] = satu(AMBIL[w], acak), x = barang(), r = BARANG[x].rak, makan = jp.includes('飲[の]み食[く]い'); return { jenis: 'ambil', siapa: w, daftar: [{ barang: x, dari: r, isi: isiRak(x) }], ke: 'kasir', jp: isi(jp, BARANG[x].jp, RAK[r].jp).replace('飲[の]み食[く]いしたいなあ', r === 'kulkas' ? '飲[の]みたいなあ' : '食[た]べたいなあ'), arti: isi(ar, BARANG[x].id, RAK[r].id), kata: [kataBarang(x), kataRak(r), ...(makan ? [r === 'kulkas' ? ['飲[の]みたいなあ', 'pengin minum nih (santai)'] : ['食[た]べたいなあ', 'pengin makan nih (santai)']] : k)] }; },
-    tata: (w) => { const [jp, ar, k] = satu(TATA[w], acak), x = barang(), r = BARANG[x].rak; return { jenis: 'ambil', siapa: w, daftar: [{ barang: x, dari: 'gudang', isi: kocok([x, ...ambil(Object.keys(BARANG).filter((y) => y !== x), 3, acak)], acak) }], ke: r, jp: isi(jp, BARANG[x].jp, RAK[r].jp), arti: isi(ar, BARANG[x].id, RAK[r].id), kata: [['倉庫[そうこ]', 'gudang'], kataBarang(x), ...k] }; },
-    tumpuk: (w) => ({ jenis: 'tumpuk', siapa: w, urutan: ambil(Object.keys(BARANG), 3 + Math.floor(acak() * 2), acak), jp: TUMPUK[w][0], arti: TUMPUK[w][1], kata: [['箱[はこ]', 'kotak'], w === 'shacho' ? ['積[つ]んどけ', 'tumpuk! (perintah kasar)'] : ['積[つ]んどいて', 'tumpukin, ya (santai)']] }),
-    bersih: (w) => ({ jenis: 'bersih', siapa: w, noda: 3 + Math.floor(acak() * 2), jp: BERSIH[w][0], arti: BERSIH[w][1], kata: [['床[ゆか]', 'lantai'], ['拭[ふ]く', 'mengepel; mengelap']] }),
-    tanya: (w) => { const [a, b, c, d] = satu(TANYA[w], acak); return pilih(w, a, b, c, d, keliru(), [[a.replace(/[。？]$/, ''), b.replace(/[.?]$/, '') + ' (santai)'], [c.replace('。', ''), d.replace('.', '')]]); },
+    ambil: (w) => {
+      if (w === 'a' && pangkat >= 1 && acak() < 0.55) { const [x, y] = satu(T.pasang, acak); return { jenis: 'ambil', ke: 'kasir', daftar: [asal(x), asal(y)], ...dua(POLA.dua[0], x, y) }; }
+      if (w === 'c' && pangkat >= 2 && acak() < 0.55) { const [x, y] = satu(T.pasang, acak); return { jenis: 'ambil', ke: 'kasir', daftar: [asal(y)], ...dua(POLA.bukan[0], x, y) }; }
+      const x = barang(), p = satu(POLA.ambil.filter((q) => q[0] === w), acak); return { jenis: 'ambil', siapa: w, daftar: [asal(x)], ke: 'kasir', jp: isi(p[1], nilai(x)), arti: besar(isi(p[2], nilaiId(x))), kata: [kataBarang(x), kataRak(T.barang[x].rak), ...p[3]] };
+    },
+    tata: (w) => { const p = POLA.tata.find((q) => q[0] === w), x = barang(); return { jenis: 'ambil', siapa: w, daftar: [asal(x, 'gudang')], ke: T.barang[x].rak, jp: isi(p[1], nilai(x)), arti: besar(isi(p[2], nilaiId(x))), kata: [['倉庫[そうこ]', 'gudang'], kataBarang(x), ...p[3]] }; },
+    tumpuk: (w) => {                                                                             // kotak bertulisan arti; atasan menyebut kata pelajaran hari ini
+      const [jp, arti, k] = TETAP.tumpuk[w], n = 3 + Math.floor(acak() * 2), pakai = kataHari.length >= 5 ? kataHari.splice(0, n).map((x) => ({ ...x, jp: x.jp })) : ambil(semua, n, acak).map((x) => ({ jp: T.barang[x].jp, arti: T.barang[x].id, barang: x })), lain = (kataHari.length >= 2 ? kataHari : semua.filter((x) => !pakai.some((p) => p.barang === x)).map((x) => ({ jp: T.barang[x].jp, arti: T.barang[x].id, barang: x })));
+      return { jenis: 'tumpuk', siapa: w, urutan: pakai.map((x) => ({ ...x, salah: ambil(lain.filter((y) => y.arti !== x.arti), 2, acak) })), jp, arti, kata: [['箱[はこ]', 'kotak'], k, ...pakai.map((x) => [x.jp, x.arti])] };
+    },
+    bersih: (w) => { const [jp, arti, k] = TETAP.bersih[w]; return { jenis: 'bersih', siapa: w, noda: 3 + Math.floor(acak() * 2), jp, arti, kata: [['床[ゆか]', 'lantai'], ['拭[ふ]く', 'mengepel; mengelap'], k] }; },
+    tanya: (w) => { const [, a, b, c, d] = satu(TANYA.filter((q) => q[0] === w), acak); return pilih(w, a, b, c, d, keliru(), [[a.replace(/[。？]$/, ''), b.replace(/[.?]$/, '') + ' (santai)'], [c.replace('。', ''), d.replace('.', '')]]); },
+    arti: (w) => { const x = kataHari.shift(), [jp, arti, k] = TETAP.arti[w], salah = ambil(kataHari.filter((y) => y.arti !== x.arti), 2, acak); return { jenis: 'arti', siapa: w, jp, arti, soal: x, opsi: kocok([x, ...salah], acak), benar: x, kunci: x.kunci, kata: [[x.jp, x.arti], k] }; },
+    memo: (w) => { const x = soalHari.shift(), [jp, arti, k] = TETAP.memo[w]; return { jenis: 'memo', siapa: w, jp, arti, soal: x, opsi: kocok(x.p, acak), benar: x.p[0], kunci: x.kunci, kata: [k] }; },
   };
-  const jenis = [satu(['ambil', 'tata'], acak), ...ambil(['tumpuk', 'bersih', 'tanya', 'tata'].filter(Boolean), 2, acak)], blokBos = jenis.map((j, i) => [urusan[j](bos[i % 3])]), tamu = kocok([tamuBeli, acak() < 0.5 ? tamuTanya : tamuBeli], acak).map((f) => { const b = f(); b[0].masuk = true; b[b.length - 1].pulang = true; return b; });
+  const jenis = [satu(['ambil', 'tata'], acak), ...ambil(['tumpuk', 'bersih', 'tanya', 'ambil'], pangkat >= 3 ? 3 : 2, acak)];
+  if (kataHari.length >= 3) jenis.push('arti'); if (kataHari.length >= 12) jenis.push('arti'); if (soalHari.length) jenis.push('memo');
+  const w = []; while (w.length < jenis.length) w.push(...kocok(['a', 'b', 'c'], acak)); jenis.sort((a, b) => (b === 'arti') - (a === 'arti'));
+  const blokBos = jenis.map((j, i) => [urusan[j](w[i])]), tamu = kocok([tamuBeli, acak() < 0.5 ? tamuTanya : tamuBeli], acak).map((f) => { const b = f(); b[0].masuk = true; b[b.length - 1].pulang = true; return b; });
   return kocok([...blokBos, ...tamu], acak).flat();
 }
 
 export const NYAWA = 3;
-/** Bintang 0-3 dan gaji dari hasil satu shift. */
-export function hitungHasil({ tugas, salah, bantuan, nyawa }) {
-  const lulus = nyawa > 0, bintang = !lulus ? 0 : salah === 0 && bantuan <= 1 ? 3 : salah <= 2 ? 2 : 1;
-  return { lulus, bintang, gaji: lulus ? tugas * 10 + bintang * 20 : tugas * 5 };
+/** Bintang 0-3 dan gaji dari hasil satu shift. `beres` = tugas harian hari ini sudah selesai: gaji dobel. */
+export function hitungHasil({ tugas, salah, bantuan, nyawa, pangkat = 0, beres = false }) {
+  const lulus = nyawa > 0, bintang = !lulus ? 0 : salah === 0 && bantuan <= 1 ? 3 : salah <= 2 ? 2 : 1, dasar = lulus ? tugas * 10 + bintang * 20 + pangkat * 20 : tugas * 5;
+  return { lulus, bintang, gaji: beres ? dasar * 2 : dasar };
 }
 /** Tumpuk: kotak mendarat bila pusatnya tidak bergeser lebih dari 60% lebar kotak di bawahnya. */
 export const mendarat = (x, dasar, lebar) => Math.abs(x - dasar) <= lebar * 0.6;
