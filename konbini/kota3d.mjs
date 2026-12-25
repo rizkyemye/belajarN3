@@ -57,3 +57,4 @@ export function bangunKota(adegan) {
     meong.t -= dt; if (meong.t <= 0) { meong.v = meong.v ? 0 : (meong.x > 5 ? -1 : 1) * 0.8; meong.t = 1.5 + Math.random() * 2.5; } meong.x += meong.v * dt; kc.position.set(meong.x, meong.v ? Math.abs(Math.sin(waktu * 9)) * 0.05 : 0, 8.25); if (meong.v) kc.rotation.y = meong.v > 0 ? 0 : Math.PI;
   } };
 }
+export { gedung, sakura, tiang, mesinMinum, kotakPos, torii, bendera, sepeda, mobil, kucing, pejalan };
