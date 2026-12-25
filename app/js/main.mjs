@@ -39,7 +39,7 @@ import { bukaKunciSuara, pilihPercakapan } from './suara-mp3.mjs';
 import { renderBicara, mulaiBicara } from './layar-bicara.mjs';
 import { siapkanKartu } from './bicara-app.mjs';
 import { kanjiPerHari, rincianKanji, daftarTulis } from './kanji.mjs';
-import { gabungGame, pangkatDari, rapikan, PANGKAT } from './karier.mjs';
+import { gabungGame, pangkatDari, pindahTamu, rapikan, PANGKAT } from './karier.mjs';
 import { catatStat, gabungStat, ringkasStat } from './statistik.mjs';
 import { paketKalimat } from './kalimat.mjs';
 import { mulaiKalimat } from './layar-kalimat.mjs';
@@ -55,6 +55,7 @@ const dariAlamat = /[?&]lv=(N[345])/i.exec(location.search);
 const level = String(window.N3_LEVEL || (dariAlamat && dariAlamat[1]) || baca('n3_level') || 'N3').toUpperCase();
 if (dariAlamat) tulis('n3_level', level);
 const kunci = (n) => n + ':' + (pengguna || '-') + ':' + level;
+pindahTamu({ baca, tulis, hapus: (k) => { try { localStorage.removeItem(k); } catch (e) { /* abaikan */ } }, pengguna, level });   // sebelum sinkron, supaya ikut terkirim
 
 const teks = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const hariEfektifTeks = () => (window.N3Unlock ? window.N3Unlock.hariEfektif() : teks(new Date(Date.now() - 5 * 3600 * 1000)));

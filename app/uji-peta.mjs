@@ -1481,6 +1481,26 @@ for (const tanpaAuth of [false, true]) {
   cek('Tanpa galat skrip (bunpou Hari 60)', galat.length === 0, galat.join(' | ')); await ctx.close();
 }
 
+// --- Game tanpa akun: dari halaman depan, ajakan daftar setelah shift, lalu hasilnya pindah ke akun yang masuk
+{
+  const ctx = await browser.newContext({ viewport: { width: 375, height: 640 }, serviceWorkers: 'block' }), page = await ctx.newPage(), galat = []; page.setDefaultTimeout(25000); page.on('pageerror', (e) => galat.push(e.message));
+  await page.goto(`${URL_DASAR}/index.html`); cek('Halaman depan: dua tombol ke game', await page.getAttribute('#cta-game', 'href') === 'konbini/' && await page.getAttribute('#cta-game2', 'href') === 'konbini/' && await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), '');
+  await page.goto(`${URL_DASAR}/konbini/#uji`); await page.waitForFunction(() => window.__konbini && !document.querySelector('#kerja').disabled); cek('Game tanpa akun: tombol tutup ke halaman depan', await page.getAttribute('#pulang', 'href') === '../', '');
+  await page.evaluate(() => window.__konbini.atur({ bintang: 7, dapat: 450, shift: 3, beli: [], waktu: 1 })); await page.click('#kerja'); await page.waitForFunction(() => window.__konbini.sedang); await page.evaluate(() => { window.__konbini.sedang.nyawa = 0; window.__konbini.sedang.gagal(); }); await page.waitForSelector('#selesai:not([hidden])');
+  const ajak = await page.evaluate(() => { const muat = (q) => { const r = document.querySelector(q).getBoundingClientRect(); return r.height > 0 && r.top >= 0 && r.bottom <= innerHeight; }; return { a: muat('#ajak'), l: muat('#lagi'), g: muat('#ke-awal'), h: document.querySelector('#ajak').getAttribute('href') }; });
+  if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/game-tamu.png` });
+  cek('Game tanpa akun: ajakan daftar tampil utuh di layar kecil', ajak.a && ajak.l && ajak.g && ajak.h === '../fitur/login.html?daftar=1', JSON.stringify(ajak));
+  await page.evaluate(() => localStorage.setItem('n3_username', 'budi')); await page.reload(); await page.waitForFunction(() => window.__konbini && !document.querySelector('#kerja').disabled);
+  const pindah = await page.evaluate(() => ({ akun: JSON.parse(localStorage.getItem('app_game_v1:budi:N3')), tamu: localStorage.getItem('app_game_v1:-:N3'), koin: document.querySelector('#ke-toko').textContent }));
+  cek('Game: setelah masuk, koin dan pangkat pindah ke akun', pindah.akun.bintang === 7 && pindah.akun.dapat >= 450 && pindah.tamu === null && /45\d/.test(pindah.koin), JSON.stringify(pindah));
+  cek('Tanpa galat skrip (game tanpa akun)', galat.length === 0, galat.join(' | ')); await ctx.close();
+}
+{
+  const { page, ctx } = await buka('N3', { akun: {}, mulaiHariLalu: 1 }); const nama = await page.evaluate(() => localStorage.getItem('n3_username'));
+  await page.evaluate(() => localStorage.setItem('app_game_v1:-:N3', JSON.stringify({ bintang: 7, dapat: 450, shift: 3, beli: [], waktu: 1 }))); await page.reload(); await page.waitForSelector('.nav');
+  cek('Aplikasi: hasil main tanpa akun pindah ke akun yang masuk', await page.evaluate((u) => (JSON.parse(localStorage.getItem(`app_game_v1:${u}:N3`)) || {}).bintang === 7 && !localStorage.getItem('app_game_v1:-:N3'), nama), nama); await ctx.close();
+}
+
 // --- Kerja sambilan: tautan di Latihan, kata pelajaran dipakai, kata salah masuk jadwal ulang, gaji dan belanja tersimpan
 {
   const penuh = ['tes', 'sesi1', 'sesi2', 'sesi3', 'bunpou', 'bunpou-soal', 'dokkai', 'choukai', 'kuis'], { page, ctx, galat } = await buka('N3', { mulaiHariLalu: 2, progres: { 1: penuh, 2: penuh } });

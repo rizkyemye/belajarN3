@@ -34,3 +34,9 @@ export function gabungGame(a, b) {
   if (!a && !b) return {}; const x = rapikan(a), y = rapikan(b); if (!x.shift && !y.shift) return {}; const baru = x.waktu >= y.waktu ? x : y;
   return rapikan({ bintang: Math.max(x.bintang, y.bintang), dapat: Math.max(x.dapat, y.dapat), shift: Math.max(x.shift, y.shift), beli: [...x.beli, ...y.beli], pakai: baru.pakai, waktu: baru.waktu });
 }
+/** Hasil main tanpa akun (kunci '-') pindah ke akun yang baru masuk, sekali. Simpanan tamu dihapus hanya bila yang baru terbukti tersimpan. */
+export function pindahTamu({ baca, tulis, hapus, pengguna, level }) {
+  if (!pengguna) return false; const ambil = (k) => { try { return JSON.parse(baca(k)); } catch (e) { return null; } }, tamu = ['N5', 'N4', 'N3'].map((lv) => `app_game_v1:-:${lv}`).filter((k) => rapikan(ambil(k)).shift);
+  if (!tamu.length) return false; const tujuan = `app_game_v1:${pengguna}:${level}`, isi = JSON.stringify(tamu.reduce((g, k) => gabungGame(g, ambil(k)), ambil(tujuan)));
+  tulis(tujuan, isi); if (baca(tujuan) !== isi) return false; tamu.forEach(hapus); return true;
+}
