@@ -46,3 +46,9 @@ test('paketKalimat: kalimat yang ada di soal lengkapi dan bintang hanya muncul s
   const bank = { lengkapi: [{ d: 1, k: '駅＿行く。', p: ['まで', 'を', 'が', 'は'], t: 'x' }], bintang: [{ d: 1, pre: '駅', c: ['ま', 'で', '行', 'く'], post: '。', t: 'x' }] };
   assert.equal(paketKalimat(bank, 1, 8).length, 1);
 });
+
+test('kalimat lain yang artinya sama persis juga dinilai benar', () => {
+  const b = { lengkapi: [{ d: 1, k: 'はし＿ご飯を食べます。', p: ['で', 'を', 'に', 'が'], t: 'Saya makan nasi dengan sumpit.' }], bintang: [{ d: 7, pre: 'わたしは', c: ['はし', 'で', 'ごはん', 'を食べます'], post: '。', t: 'Saya makan nasi dengan sumpit.' }] };
+  const [s] = paketKalimat(b, 1, 5); assert.deepEqual(s.lain, ['わたしははしでごはんを食べます。']);
+  assert.equal(nilaiKalimat('わたしははしでごはんを食べます', s.kalimat, s.lain), 'benar'); assert.equal(nilaiKalimat('わたしは水を飲みます', s.kalimat, s.lain), 'salah');
+});

@@ -390,3 +390,4 @@ html:has(#pembuka),html:has(#pembuka) body,html:has(#app>.memuat),html:has(#app>
 /* flex:none wajib: elemen ber-overflow boleh menciut sampai 0 bila daftar di bawahnya panjang */
 .tab-pustaka{flex:none;overflow-x:auto;scrollbar-width:none;gap:6px}.isi>.cari,.isi>.urut{flex-shrink:0}.tab-pustaka::-webkit-scrollbar{display:none}.tab-pustaka .pil{flex:1 0 auto;padding-left:9px;padding-right:9px;font-size:14px;white-space:nowrap}
 div.baris-kata:has(>.simpan){position:relative;padding-right:52px}div.baris-kata>.simpan{position:absolute;right:4px;top:50%;margin:-22px 0 0}
+.umpan-isi .ucap{margin-right:0}

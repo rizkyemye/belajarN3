@@ -5,10 +5,12 @@ const kocok = (a, acak) => { const b = [...a]; for (let i = b.length - 1; i > 0;
 /** Kalimat utuh dari bank (lengkapi diisi jawabannya, bintang disusun), sampai hari `hari`; yang jatuh tempo (`sering`) didahulukan. */
 export function paketKalimat(bank, hari, jumlah, acak = Math.random, sering = []) {
   if (!bank || !(hari >= 1)) return [];
-  const semua = [
-    ...(bank.lengkapi || []).filter((x) => x.d <= hari).map((x) => ({ kalimat: x.k.replace('＿', x.p[0]), arti: x.t })),
-    ...(bank.bintang || []).filter((x) => x.d <= hari).map((x) => ({ kalimat: x.pre + x.c.join('') + x.post, arti: x.t })),
-  ].map((x) => ({ ...x, kunci: 'kl:' + x.kalimat }));
+  const isi = [
+    ...(bank.lengkapi || []).map((x) => ({ d: x.d, kalimat: x.k.replace('＿', x.p[0]), arti: x.t })),
+    ...(bank.bintang || []).map((x) => ({ d: x.d, kalimat: x.pre + x.c.join('') + x.post, arti: x.t })),
+  ], seArti = new Map();
+  for (const x of isi) seArti.set(x.arti, [...(seArti.get(x.arti) || []), x.kalimat]);          // satu arti bisa punya beberapa kalimat yang sama-sama benar
+  const semua = isi.filter((x) => x.d <= hari).map((x) => ({ kalimat: x.kalimat, arti: x.arti, lain: seArti.get(x.arti).filter((k) => k !== x.kalimat), kunci: 'kl:' + x.kalimat }));
   const unik = [...new Map(semua.map((x) => [x.kunci, x])).values()];   // sebagian kalimat ada di kedua jenis soal
   const ada = new Set(sering), a = kocok(unik, acak);
   return [...a.filter((x) => ada.has(x.kunci)), ...a.filter((x) => !ada.has(x.kunci))].slice(0, jumlah);
@@ -24,11 +26,11 @@ const jarak = (a, b) => {
   return d[a.length][b.length];
 };
 
-/** 'benar' (sama), 'hampir' (mirip >= 80%), atau 'salah'. */
-export function nilaiKalimat(jawab, kalimat) {
+/** 'benar' (sama), 'hampir' (mirip >= 80%), atau 'salah'. `lain` = kalimat lain yang artinya sama persis, juga diterima. */
+export function nilaiKalimat(jawab, kalimat, lain = []) {
   const a = normalisasi(jawab), b = normalisasi(kalimat);
   if (!a) return 'salah';
-  if (a === b) return 'benar';
+  if (a === b || lain.some((x) => normalisasi(x) === a)) return 'benar';
   return 1 - jarak(a, b) / Math.max(a.length, b.length) >= 0.8 ? 'hampir' : 'salah';
 }
 

@@ -1,0 +1,379 @@
+# Soal bunpou tambahan supaya tiap hari punya minimal 5 lengkapi (L) dan 5 bintang (B) dari pola hari itu.
+# L: tingkat|hari|L|pola|kalimat dengan ＿|benar/salah/salah/salah|arti      B: tingkat|hari|B|pola|awal^potong1^potong2^potong3^potong4^akhir|arti
+# Dipasang ke aset/v2/bunpou-soal.json dengan: node tools/pasang-bunpou.mjs
+N5|1|L|〜の|あれはわたし＿かさです。|の/を/に/で|Itu payung saya.
+N5|2|L|〜にあります|駅は銀行の前＿あります。|に/で/を/と|Stasiun ada di depan bank.
+N5|3|L|〜が好きです|弟は野球＿好きです。|が/を/に/で|Adik saya suka bisbol.
+N5|3|L|〜へ行きたいです|日曜日に京都へ行き＿です。|たい/ます/た/て|Hari Minggu saya ingin pergi ke Kyoto.
+N5|4|L|な形容詞 + 名詞|図書館はとても＿所です。|静かな/静かに/静かだ/新しく|Perpustakaan adalah tempat yang sangat tenang.
+N5|5|L|〜に習います|わたしは母＿料理を習いました。|に/を/が/へ|Saya belajar memasak dari ibu.
+N5|5|L|〜へ行きます|あしたデパート＿行きます。|へ/を/が/で|Besok saya pergi ke toserba.
+N5|6|L|〜に乗ります|毎朝、バス＿乗ります。|に/を/へ/が|Setiap pagi saya naik bus.
+N5|6|L|〜に帰ります|六時にうち＿帰ります。|に/を/で/が|Saya pulang ke rumah jam enam.
+N5|6|L|〜と一緒に|家族＿一緒に食事をします。|と/を/に/が|Saya makan bersama keluarga.
+N5|6|L|です|わたしの父は医者＿。|です/ます/ました/たい|Ayah saya dokter.
+N5|7|L|で|えんぴつ＿名前を書きます。|で/を/に/が|Saya menulis nama dengan pensil.
+N5|7|L|に|けさ七時＿起きました。|に/で/を/が|Tadi pagi saya bangun jam tujuh.
+N5|8|L|の|これはだれ＿かばんですか。|の/を/に/が|Ini tas siapa?
+N5|9|L|〜から（reason）|おなかが痛い＿、病院へ行きます。|から/まで/でも/しか|Karena sakit perut, saya pergi ke rumah sakit.
+N5|9|L|〜がいます / 〜があります|公園に子ども＿います。|が/を/で/へ|Ada anak-anak di taman.
+N5|10|L|〜ではありません|これはわたしのかさ＿。|ではありません/ます/ました/たい|Ini bukan payung saya.
+N5|10|L|〜が好きです / 〜が嫌いです|わたしは魚＿嫌いです。|が/を/に/で|Saya tidak suka ikan.
+N5|11|L|〜と（and/with）|パン＿牛乳を買いました。|と/を/に/で|Saya membeli roti dan susu.
+N5|11|L|〜なくてもいいです|あしたは休みだから、早く起きなく＿いいです。|ても/ては/でも/たり|Besok libur, jadi tidak perlu bangun pagi.
+N5|11|L|〜なければなりません / 〜なくてはいけません|明日までにお金を払わ＿なりません。|なければ/なくて/ないで/なく|Saya harus membayar paling lambat besok.
+N5|12|L|〜ながら|音楽を聞き＿、宿題をします。|ながら/とき/あとで/ほど|Saya mengerjakan PR sambil mendengarkan musik.
+N5|13|L|〜ないでください|ここで写真をとら＿ください。|ないで/なくて/なく/ないと|Tolong jangan memotret di sini.
+N5|13|L|〜てください|暑いですから、窓を開け＿ください。|て/た/たり/ながら|Karena panas, tolong buka jendelanya.
+N5|15|L|〜たことがあります|わたしは富士山に登っ＿ことがあります。|た/て/たり/ても|Saya pernah mendaki Gunung Fuji.
+N5|15|L|〜より|電車はバス＿速いです。|より/まで/から/だけ|Kereta lebih cepat daripada bus.
+N5|16|L|〜のが好きです|わたしは本を読む＿が好きです。|の/を/に/は|Saya suka membaca buku.
+N5|16|L|〜ことができます|母は車を運転する＿ができます。|こと/もの/ところ/とき|Ibu bisa menyetir mobil.
+N5|17|L|〜かもしれません|あの店はもう休み＿。|かもしれません/ます/ました/たい|Toko itu mungkin sudah tutup.
+N5|17|L|〜てから|手を洗って＿、ごはんを食べます。|から/まで/ので/しか|Saya makan setelah mencuci tangan.
+N5|19|L|〜やすいです|このペンはとても書き＿です。|やすい/やすく/たく/ながら|Pulpen ini sangat mudah dipakai menulis.
+N5|21|L|〜くなります|十二月になると、寒＿なります。|く/い/くて/に|Kalau masuk Desember, cuaca menjadi dingin.
+N5|21|L|〜でも|いっしょにお茶＿飲みませんか。|でも/から/まで/しか|Mau minum teh bersama?
+N5|22|L|〜てもいいですか|ここに座って＿いいですか。|も/は/を/が|Boleh saya duduk di sini?
+N5|22|L|〜に〜があります|駅の前＿大きいスーパーがあります。|に/で/を/へ|Di depan stasiun ada supermarket besar.
+N5|22|L|〜たほうがいいです|つかれたときは、早く寝た＿がいいです。|ほう/こと/とき/もの|Kalau lelah, sebaiknya tidur cepat.
+N5|23|L|〜たり〜たりします|夏休みは海で泳い＿、山に登ったりしました。|だり/たり/で/でも|Liburan musim panas saya berenang di laut, naik gunung, dan sebagainya.
+N5|23|L|〜てきます|パンを買って＿から、待っていてください。|くる/ある/すぎる/やすい|Saya mau beli roti dulu, tolong tunggu.
+N5|23|L|〜ですね|今日はいい天気です＿。|ね/を/に/と|Hari ini cuacanya bagus, ya.
+N5|23|L|〜ですか|あなたの部屋はどこです＿。|か/を/に/も|Kamar Anda di mana?
+N5|24|L|〜はどうですか|土曜日＿どうですか。|は/を/に/で|Bagaimana kalau hari Sabtu?
+N5|24|L|〜も〜も|兄＿弟もサッカーが好きです。|も/を/に/で|Kakak dan adik saya sama-sama suka sepak bola.
+N5|24|L|〜や〜など|つくえの上に本＿ノートなどがあります。|や/を/に/で|Di atas meja ada buku, buku tulis, dan lain-lain.
+N5|25|L|〜ずつ|子どもにお菓子を二つ＿あげました。|ずつ/ごろ/まで/しか|Saya memberi anak-anak masing-masing dua kue.
+N5|25|L|〜ぐらい|きのうは十時間＿寝ました。|ぐらい/ごろ/しか/に|Kemarin saya tidur sekitar sepuluh jam.
+N5|26|L|〜にします|わたしはこのケーキ＿します。|に/を/で/が|Saya pilih kue ini.
+N5|26|L|〜までに|レポートは金曜日＿出してください。|までに/まで/しか/より|Tolong kumpulkan laporannya paling lambat hari Jumat.
+N5|27|L|〜くないです|この料理はあまり辛＿ないです。|く/い/くて/に|Masakan ini tidak begitu pedas.
+N5|27|L|〜そうです|そのケーキ、とてもおいし＿ですね。|そう/よう/たい/く|Kue itu kelihatannya enak sekali, ya.
+N5|28|L|〜じゃありません|わたしは学生じゃ＿。|ありません/です/ます/ました|Saya bukan pelajar.
+N5|28|L|〜なら|北海道へ行く＿、冬がいいですよ。|なら/ながら/より/だけ|Kalau mau ke Hokkaido, musim dingin bagus, lho.
+N5|29|L|〜くて|兄は背が高＿、足が速いです。|くて/く/に/で|Kakak saya tinggi dan larinya cepat.
+N5|30|L|〜けど|この道は暗い＿、駅に近いです。|けど/より/まで/しか|Jalan ini gelap, tapi dekat dengan stasiun.
+N5|30|L|〜ないと|もう十時だから、早く寝＿。|ないと/ながら/たり/ても|Sudah jam sepuluh, harus cepat tidur.
+N5|30|L|〜たいです(希望)|夏休みは海で泳ぎ＿です。|たい/ます/た/て|Liburan musim panas saya ingin berenang di laut.
+N5|31|L|〜がします|となりの部屋から声＿します。|が/を/に/で|Terdengar suara dari kamar sebelah.
+N5|31|L|〜に見えます|あの先生はとても若く＿。|見えます/おきます/しまいます/ください|Guru itu kelihatan sangat muda.
+N5|31|L|〜ようです|電気が消えていますね。だれもいない＿です。|よう/たい/すぎ/まえに|Lampunya mati, ya. Sepertinya tidak ada siapa-siapa.
+N5|31|L|〜だろう|父はもうすぐ帰る＿。|だろう/ました/ください/ませ|Ayah mungkin sebentar lagi pulang.
+N5|32|L|〜かしら|この服、わたしに似合う＿。|かしら/ください/ました/ます|Baju ini cocok untukku tidak, ya?
+N5|32|L|〜というのは|「コンビニ」という＿、二十四時間開いている店のことです。|のは/ので/のに/ほど|Yang disebut "konbini" adalah toko yang buka 24 jam.
+N5|32|L|〜なんて|うそ＿、言いませんよ。|なんて/ごろ/ずつ/ながら|Aku tidak akan berbohong.
+N5|32|L|〜ほしいです|新しいくつが＿です。|ほしい/たい/よう/らしい|Saya ingin sepatu baru.
+N5|32|L|〜なんて|おばけ＿、いませんよ。|なんて/ごろ/ずつ/ながら|Hantu itu tidak ada.
+N5|33|L|〜かどうか|おいしい＿どうか、食べてみましょう。|か/を/と/に|Ayo coba makan, enak atau tidak.
+N5|34|L|〜まま|くつをはいた＿、部屋に入りました。|まま/ながら/たり/まえに|Saya masuk kamar dengan sepatu masih terpakai.
+N5|34|L|〜から(理由2)|危ない＿、さわらないでください。|から/まで/しか/より|Berbahaya, jadi jangan disentuh.
+N5|34|L|〜から(理由2)|今日は日曜日だ＿、銀行は休みです。|から/まで/しか/より|Hari ini hari Minggu, jadi bank libur.
+N5|4|B|な形容詞 + 名詞|きのう、^とても^きれいな^花を^買いました^。|Kemarin saya membeli bunga yang sangat cantik.
+N5|6|B|〜に帰ります|姉は^友だちの^車^で^うちに帰ります^。|Kakak pulang ke rumah dengan mobil temannya.
+N5|6|B|〜と一緒に|わたしは^犬^と^いっしょに^散歩します^。|Saya jalan-jalan bersama anjing.
+N5|6|B|です|あの人は^日本語^の^先生^です^。|Orang itu guru bahasa Jepang.
+N5|7|B|を|母は^毎朝^パン^を^食べます^。|Ibu makan roti setiap pagi.
+N5|7|B|で|わたしは^はし^で^ごはん^を食べます^。|Saya makan nasi dengan sumpit.
+N5|7|B|で|弟は^学校の^プール^で^泳ぎました^。|Adik berenang di kolam renang sekolah.
+N5|7|B|に|わたしは^日曜日^に^部屋^を掃除します^。|Saya membersihkan kamar pada hari Minggu.
+N5|9|B|〜がいます / 〜があります|冷蔵庫の中に^冷たい^水^が^あります^。|Di dalam kulkas ada air dingin.
+N5|9|B|〜から（reason）|今日は^仕事が^いそがしい^です^から^、行きません。|Hari ini pekerjaan sibuk, jadi saya tidak pergi.
+N5|10|B|〜でした|きのうは^妹^の^誕生日^でした^。|Kemarin ulang tahun adik perempuan saya.
+N5|11|B|〜に（time/destination）|わたしは^八時^に^駅^へ行きます^。|Saya pergi ke stasiun jam delapan.
+N5|15|B|〜がほしいです|弟は^大きい^犬^が^ほしいです^と言いました。|Adik bilang ingin anjing besar.
+N5|17|B|〜まえに|ごはんを^食べる^まえ^に^手を洗います^。|Saya mencuci tangan sebelum makan.
+N5|18|B|〜しか〜ません|さいふの中に^百円^しか^入って^いません^。|Di dompet hanya ada seratus yen.
+N5|18|B|〜とき|子どもの^とき^は^野菜^がきらいでした^。|Waktu kecil saya tidak suka sayur.
+N5|19|B|〜すぎます|このかばんは^重^すぎ^て^持てません^。|Tas ini terlalu berat, tidak bisa saya bawa.
+N5|19|B|〜てもらいます|友だちに^漢字の^読み方^を^教えてもらいました^。|Saya diajari cara membaca kanji oleh teman.
+N5|20|B|〜てあげます|わたしは^弟^に^自転車^を貸してあげました^。|Saya meminjamkan sepeda kepada adik.
+N5|20|B|〜つもりです|来月^新しい^車^を^買うつもりです^。|Bulan depan saya berencana membeli mobil baru.
+N5|20|B|〜と言いました|母は^早く^寝^なさい^と言いました^。|Ibu berkata, "Cepat tidur."
+N5|21|B|〜になります|もう^春^に^なり^ました^。|Sudah masuk musim semi.
+N5|21|B|〜ませんでした|きのうは^どこへ^も^行き^ませんでした^。|Kemarin saya tidak pergi ke mana-mana.
+N5|22|B|〜に〜があります|かばんの中^に^本^が^あります^。|Di dalam tas ada buku.
+N5|22|B|〜ないほうがいいです|たばこは^吸わ^ない^ほう^がいいです^。|Sebaiknya tidak merokok.
+N5|23|B|〜たり〜たりします|日曜日は^本を^読ん^だり^テレビを見たりします^。|Hari Minggu saya membaca buku, menonton TV, dan sebagainya.
+N5|23|B|〜ですか|この^かばんは^だれ^の^ですか^。|Tas ini punya siapa?
+N5|23|B|〜てきます|ちょっと^飲み物^を^買って^きます^。|Saya beli minuman dulu sebentar.
+N5|23|B|〜ですね|今日の^テストは^難し^かった^ですね^。|Ujian hari ini sulit, ya.
+N5|24|B|〜はいかがですか|冷たい^お茶^は^いかが^ですか^。|Mau teh dingin?
+N5|24|B|〜も〜も|わたしも^姉^も^野球^が好きです^。|Saya dan kakak sama-sama suka bisbol.
+N5|24|B|〜や〜など|かばんの中に^さいふや^かぎ^など^が^入っています。|Di dalam tas ada dompet, kunci, dan lain-lain.
+N5|24|B|〜はどうですか|あしたの^パーティー^は^どう^ですか^。|Bagaimana dengan pesta besok?
+N5|25|B|〜ぐらい|学校まで^バスで^二十分^ぐらい^かかります^。|Ke sekolah naik bus sekitar dua puluh menit.
+N5|25|B|〜ずつ|子どもたちに^りんご^を^一つ^ずつあげました^。|Saya memberi anak-anak masing-masing satu apel.
+N5|25|B|〜ごろ|きのうは^夜十一時^ごろ^まで^起きていました^。|Kemarin saya terjaga sampai sekitar jam sebelas malam.
+N5|26|B|〜くします|テレビの^音^を^小さく^してください^。|Tolong kecilkan suara TV.
+N5|26|B|〜にします|わたしは^あの^店^の^ラーメンにします^。|Saya pilih ramen toko itu.
+N5|26|B|〜たばかりです|この本は^先週^買った^ばかり^です^。|Buku ini baru saya beli minggu lalu.
+N5|27|B|〜ところです|今から^昼ごはんを^食べる^ところ^です^。|Saya baru akan makan siang sekarang.
+N5|27|B|〜かったです|きのうの^映画^は^おもしろ^かったです^。|Film kemarin menarik.
+N5|27|B|〜くないです|この^りんごは^あまり^甘^くないです^。|Apel ini tidak begitu manis.
+N5|28|B|〜じゃありません|これは^わたし^の^かさ^じゃありません^。|Ini bukan payung saya.
+N5|28|B|〜と(条件)|右に^曲がる^と、^銀行^があります^。|Kalau belok kanan, ada bank.
+N5|28|B|〜なら|カメラ^を^買う^なら^、あの店が^安いですよ。|Kalau mau beli kamera, toko itu murah, lho.
+N5|29|B|〜ので|かぜを^ひいた^ので^学校を^休みました^。|Karena masuk angin, saya tidak masuk sekolah.
+N5|29|B|〜くて|この店は^安く^て^とても^おいしいです^。|Toko ini murah dan sangat enak.
+N5|30|B|〜けど|この服は^高い^けど^とても^きれいです^。|Baju ini mahal, tapi sangat bagus.
+N5|30|B|〜ないと|早く^行か^ない^と^遅れますよ^。|Kalau tidak cepat pergi, nanti terlambat, lho.
+N5|30|B|〜じゃないですか|この店の^ケーキ^、おいしい^じゃない^ですか^。|Kue toko ini enak, kan?
+N5|30|B|〜たいです(希望)|いつか^自分^の^店^を持ちたいです^。|Suatu saat saya ingin punya toko sendiri.
+N5|31|B|〜がします|外で^大きい^音^が^しました^。|Di luar terdengar bunyi keras.
+N5|31|B|〜ようです|弟は^もう^寝て^いる^ようです^。|Adik sepertinya sudah tidur.
+N5|31|B|〜に見えます|あの人は^とても^若^く^見えます^。|Orang itu kelihatan sangat muda.
+N5|32|B|〜かしら|この^くつは^少し^小さい^かしら^。|Sepatu ini agak kekecilan tidak, ya?
+N5|32|B|〜というのは|「えき」^という^の^は^電車に乗る所です^。|Yang disebut "eki" adalah tempat naik kereta.
+N5|32|B|〜ほしいです|わたしは^大きい^机^が^ほしいです^。|Saya ingin meja besar.
+N5|32|B|〜なんて|一人^で^旅行する^なんて^、こわい^です。|Bepergian sendirian itu menakutkan.
+N5|32|B|〜かしら|これは^だれ^の^かさ^かしら^。|Ini payung siapa, ya?
+N5|33|B|〜かどうか|あした^雨が^降る^か^どうかわかりません^。|Saya tidak tahu besok hujan atau tidak.
+N5|33|B|〜てあります|壁に^きれいな^絵が^かけて^あります^。|Di dinding tergantung lukisan yang indah.
+N5|34|B|〜まま|めがねを^かけた^まま^寝て^しまいました^。|Saya tertidur dengan kacamata masih terpakai.
+N5|34|B|〜から(理由2)|あぶない^から^ここで^遊ばないで^ください^。|Berbahaya, jadi jangan bermain di sini.
+N5|34|B|〜まま|きのうと^同じ^服^の^ままです^。|Bajunya masih sama dengan kemarin.
+N4|1|L|受身|宿題を忘れて、母にしから＿ました。|れ/せ/て/た|Saya lupa PR dan dimarahi ibu.
+N4|2|L|使役|先生は学生に本を読ま＿た。|せ/れ/て/ない|Guru menyuruh murid membaca buku.
+N4|3|L|〜らしい|あの二人は来月結婚する＿。|らしい/たい/ながら/ほど|Kabarnya mereka berdua menikah bulan depan.
+N4|3|L|〜ように|忘れない＿、手帳に書いてください。|ように/ために/ながら/ほど|Tulislah di buku agenda supaya tidak lupa.
+N4|4|L|〜つもりだ|来年、留学する＿です。|つもり/ながら/たい/まま|Saya berencana kuliah di luar negeri tahun depan.
+N4|4|L|〜そうだ(伝聞)|ニュースによると、昨日大きい地震があった＿です。|そう/たい/やすい/ながら|Menurut berita, kemarin ada gempa besar.
+N4|6|L|〜ながら|スマホを見＿歩くのは危ないです。|ながら/たり/まま/ほど|Berjalan sambil melihat HP itu berbahaya.
+N4|6|L|〜ので|おいしかった＿、全部食べてしまいました。|ので/のに/ながら/まで|Karena enak, saya habiskan semuanya.
+N4|7|L|〜れる/〜られる|この歌は多くの人に歌わ＿います。|れて/て/ても/たり|Lagu ini dinyanyikan banyak orang.
+N4|7|L|〜させる/〜させる|父は弟に犬の世話をさ＿ました。|せ/れ/て/た|Ayah menyuruh adik mengurus anjing.
+N4|7|L|〜そうだ(様態)|空が暗くて、今にも雨が降り＿です。|そう/よう/たい/らしい|Langit gelap, sepertinya sebentar lagi hujan.
+N4|8|L|〜おきに|この道には、十メートル＿に木が植えてあります。|おき/まで/しか/ほど|Di jalan ini ditanam pohon setiap sepuluh meter.
+N4|8|L|〜ようだ|あの雲はまるで魚の＿です。|よう/そう/たい/らしい|Awan itu mirip ikan.
+N4|8|L|〜そうだ (様態)|このかばんはとても丈夫＿です。|そう/たい/よう/ほど|Tas ini kelihatannya sangat kuat.
+N4|9|L|〜てくる|だんだん暖かくなって＿ね。|きました/おきます/みます/ください|Lama-lama jadi hangat, ya.
+N4|10|L|〜みたい|彼は子ども＿に笑いました。|みたい/らしい/そう/よう|Dia tertawa seperti anak kecil.
+N4|10|L|〜かた|この漢字の書き＿がわかりません。|かた/こと/もの/ところ|Saya tidak tahu cara menulis kanji ini.
+N4|12|L|〜なければならない|明日は朝早く起き＿ならない。|なければ/なくて/ないで/ながら|Besok harus bangun pagi-pagi.
+N4|13|L|〜がい|この小説は長くて、読み＿がある。|がい/こと/もの/ところ|Novel ini panjang dan layak dibaca.
+N4|13|L|〜づらい|この薬は苦くて飲み＿。|づらい/たい/やすい/そう|Obat ini pahit dan susah diminum.
+N4|14|L|〜だす|晴れていたのに、急に雨が降り＿。|だした/しまう/ある/くる|Padahal tadi cerah, tiba-tiba hujan turun.
+N4|14|L|〜はじめる|先月からピアノを習い＿ました。|はじめ/ながら/やすく/たがり|Saya mulai belajar piano sejak bulan lalu.
+N4|16|L|〜すぎる|このコーヒーは熱＿飲めません。|すぎて/ながら/たくて/そう|Kopi ini terlalu panas, tidak bisa diminum.
+N4|16|L|〜がる|弟はいつも新しいおもちゃをほし＿ます。|がり/すぎ/たく/やす|Adik selalu menginginkan mainan baru.
+N4|17|L|〜てあげる|寝る前に、妹に本を読んで＿。|あげました/くれました/でした/すぎた|Sebelum tidur, saya membacakan buku untuk adik.
+N4|17|L|〜てから|先に電話をかけて＿、出かけます。|から/まで/より/しか|Saya berangkat setelah menelepon dulu.
+N4|18|L|〜かもしれない|道が込んでいるから、少し遅れる＿。|かもしれない/ながら/ものの/ばかり|Jalanan macet, jadi mungkin agak terlambat.
+N4|19|L|〜あとで|授業が終わった＿、図書館へ行きます。|あとで/まえに/ながら/まで|Setelah pelajaran selesai, saya pergi ke perpustakaan.
+N4|20|L|〜しか〜ない|朝はコーヒー＿飲みません。|しか/だけ/ばかり/まで|Pagi hari saya hanya minum kopi.
+N4|20|L|〜だけ|甘い物は少し＿食べました。|だけ/しか/ほど/より|Saya hanya makan sedikit makanan manis.
+N4|21|L|〜ようにする|寝る前に日記を書く＿しています。|ように/ために/のに/ほど|Saya berusaha menulis buku harian sebelum tidur.
+N4|22|L|〜と思う|この映画はおもしろい＿思います。|と/を/に/で|Menurut saya film ini menarik.
+N4|22|L|〜かどうか|パーティーに行く＿どうか、まだ決めていません。|か/を/と/に|Saya belum memutuskan pergi ke pesta atau tidak.
+N4|23|L|〜ずに|傘を持た＿に出かけました。|ず/なくて/ても/ながら|Saya pergi tanpa membawa payung.
+N4|24|L|〜くらい|学校は駅から歩いて十分＿です。|くらい/しか/ごろ/ながら|Sekolah sekitar sepuluh menit jalan kaki dari stasiun.
+N4|25|L|〜てはいけない|病院の中で走って＿いけません。|は/も/を/に|Tidak boleh berlari di dalam rumah sakit.
+N4|25|L|〜てもいい|このパソコンを使って＿いいですか。|も/は/を/に|Boleh saya memakai komputer ini?
+N4|26|L|〜たり〜たりする|休みの日は、映画を見＿、買い物をしたりします。|たり/だり/ながら/たく|Di hari libur saya menonton film, berbelanja, dan sebagainya.
+N4|26|L|〜ていただけませんか|ここにお名前を書いて＿。|いただけませんか/でした/すぎた/たい|Bisakah Anda menulis nama di sini?
+N4|27|L|〜でしょうか|すみません、これはいくら＿。|でしょうか/ました/ます/たい|Permisi, ini berapa harganya?
+N4|27|L|〜ような|人形の＿かわいい赤ちゃんですね。|ような/ように/らしい/そう|Bayinya lucu seperti boneka, ya.
+N4|27|L|〜つもりはない|今の仕事をやめる＿はありません。|つもり/まま/ながら/とき|Saya tidak berniat berhenti dari pekerjaan sekarang.
+N4|28|L|お〜になる|社長はこの本をお読み＿なりましたか。|に/を/で/と|Apakah Bapak Direktur sudah membaca buku ini?
+N4|29|L|〜なくてはならない|明日までに宿題を出さなくては＿。|なりません/ください/でした/ました|PR harus dikumpulkan paling lambat besok.
+N4|29|L|〜と言っていた|山田さんは、来週引っ越す＿言っていました。|と/を/に/で|Yamada bilang dia pindah minggu depan.
+N4|29|L|〜ていただく|先生に辞書を貸して＿ました。|いただき/なさい/すぎ/やすく|Saya dipinjami kamus oleh guru.
+N4|30|L|〜てやる|毎朝、犬を散歩に連れて行って＿。|やった/でした/すぎた/たい|Setiap pagi aku mengajak anjing jalan-jalan.
+N4|30|L|〜たらよかった|もっと早く家を出＿よかった。|たら/たり/ながら/のに|Seandainya tadi berangkat lebih awal.
+N4|30|L|〜んです|遅れてすみません。電車が止まった＿。|んです/ます/たい/ください|Maaf terlambat. Soalnya keretanya berhenti.
+N4|31|L|〜ことはない|まだ時間があるから、急ぐ＿はないよ。|こと/もの/ところ/とき|Masih ada waktu, jadi tidak perlu buru-buru.
+N4|32|L|〜はずだった|電車は九時に着く＿だったが、まだ来ない。|はず/ながら/ほど/まま|Kereta seharusnya tiba jam sembilan, tapi belum datang.
+N4|32|L|〜かな|明日は晴れる＿。|かな/たい/ながら/ました|Besok cerah tidak, ya?
+N4|5|B|〜ことにする|来年^日本へ^留学する^こと^にしました^。|Saya memutuskan kuliah ke Jepang tahun depan.
+N4|6|B|〜ながら|母は^歌を^歌い^ながら^料理をしています^。|Ibu memasak sambil bernyanyi.
+N4|7|B|〜れる/〜られる|この絵は^百年前^に^かかれ^ました^。|Lukisan ini dilukis seratus tahun lalu.
+N4|7|B|〜させる/〜させる|父は^弟^を^塾^に行かせました^。|Ayah menyuruh adik pergi ke tempat les.
+N4|7|B|〜そうだ(様態)|彼女は^とても^眠^そうな^顔をしています^。|Wajahnya kelihatan sangat mengantuk.
+N4|8|B|〜おきに|この薬は^四時間^おき^に^飲んでください^。|Minumlah obat ini setiap empat jam.
+N4|8|B|〜ようだ|彼の^手は^氷^の^ように冷たい^。|Tangannya dingin seperti es.
+N4|8|B|〜そうだ（appearance）|この^料理は^とても^辛^そうだ^。|Masakan ini kelihatannya sangat pedas.
+N4|9|B|〜てくる|外が^暗く^なって^きた^から帰りましょう^。|Di luar mulai gelap, ayo pulang.
+N4|9|B|〜つもり|夏休みに^国へ^帰る^つもり^です^。|Saya berencana pulang kampung saat liburan musim panas.
+N4|10|B|〜みたい|この^おもちゃは^本物の^車^みたいだ^。|Mainan ini seperti mobil sungguhan.
+N4|10|B|〜かた|はしの^使い^かた^を^習いました^。|Saya belajar cara memakai sumpit.
+N4|11|B|〜くする|もう少し^部屋^を^明るく^してください^。|Tolong buat kamarnya sedikit lebih terang.
+N4|12|B|〜なければならない|明日は^六時に^起き^なければ^なりません^。|Besok saya harus bangun jam enam.
+N4|13|B|〜がい|この仕事は^大変^だが^やり^がいがある^。|Pekerjaan ini berat, tapi layak dijalani.
+N4|14|B|〜だす|赤ちゃん^が^急に^泣き^だした^。|Bayinya tiba-tiba menangis.
+N4|14|B|〜つづける|一時間前から^雨が^降り^つづけて^います^。|Hujan terus turun sejak satu jam lalu.
+N4|15|B|〜し〜し|彼は^頭も^いい^し^スポーツもできる^。|Dia pintar, dan olahraga pun bisa.
+N4|15|B|〜とおりに|地図の^とおり^に^歩いて^来ました^。|Saya berjalan ke sini sesuai peta.
+N4|16|B|〜がる|子どもは^注射^を^こわ^がります^。|Anak-anak takut disuntik.
+N4|17|B|〜てあげる|おばあさんの^荷物^を^持って^あげました^。|Saya membawakan barang seorang nenek.
+N4|18|B|〜たほうがいい|熱があるなら^早く^寝た^ほう^がいい^。|Kalau demam, sebaiknya cepat tidur.
+N4|19|B|〜あとで|食事の^あと^で^薬を^飲みます^。|Saya minum obat setelah makan.
+N4|19|B|〜でしょう|あの店は^日曜日^も^開いている^でしょう^。|Toko itu mungkin buka juga hari Minggu.
+N4|19|B|〜とき|困った^とき^は^いつでも^電話してください^。|Kalau kesulitan, telepon saja kapan pun.
+N4|20|B|〜しか〜ない|さいふに^千円^しか^残って^いない^。|Di dompet hanya tersisa seribu yen.
+N4|21|B|〜ようにする|夜は^甘い^物を^食べない^ようにしている^。|Aku berusaha tidak makan makanan manis di malam hari.
+N4|22|B|〜という|「もみじ」^という^店^で^食事をした^。|Aku makan di restoran bernama "Momiji".
+N4|22|B|〜と思う|彼の^話は^本当だ^と^思います^。|Menurut saya ceritanya benar.
+N4|23|B|〜はずがない|彼が^うそ^を^つく^はずがない^。|Dia tidak mungkin berbohong.
+N4|24|B|〜として|彼女は^医者^として^病院^で働いている^。|Dia bekerja di rumah sakit sebagai dokter.
+N4|24|B|〜について|この町の^歴史^について^調べて^います^。|Saya sedang mencari tahu tentang sejarah kota ini.
+N4|25|B|〜てはいけない|ここに^車^を^止めて^はいけません^。|Tidak boleh memarkir mobil di sini.
+N4|25|B|〜ばかりだ|物価は^上がる^ばかり^で^生活が大変だ^。|Harga barang terus naik, hidup jadi berat.
+N4|26|B|〜たり〜たりする|休みの日は^ゲームを^し^たり^本を読んだりする^。|Di hari libur aku main game, membaca buku, dan sebagainya.
+N4|26|B|〜てくださいませんか|すみませんが^窓^を^開けて^くださいませんか^。|Maaf, bisakah Anda membukakan jendela?
+N4|26|B|〜と(条件)|この^ボタンを^押す^と^お湯が出ます^。|Kalau tombol ini ditekan, keluar air panas.
+N4|27|B|〜ような|あなたの^ような^親切な^人^は少ない^。|Orang sebaik kamu jarang ada.
+N4|27|B|〜でしょうか|この席に^座っても^よろしい^でしょう^か^。|Bolehkah saya duduk di kursi ini?
+N4|28|B|お〜する|お荷物は^わたし^が^お持ち^します^。|Barangnya biar saya yang bawakan.
+N4|29|B|〜させられる|子どものころ^嫌いな^野菜^を^食べさせられました^。|Waktu kecil saya dipaksa makan sayur yang tidak saya suka.
+N4|29|B|〜と言っていた|田中さんは^明日^休む^と^言っていました^。|Tanaka bilang besok dia tidak masuk.
+N4|29|B|〜なくてはならない|レポートは^今週中に^出さ^なくて^はならない^。|Laporan harus dikumpulkan minggu ini.
+N4|30|B|〜ばよかった|昨日^早く^寝れ^ば^よかった^。|Seandainya kemarin aku tidur lebih cepat.
+N4|30|B|〜てやる|弟の^宿題^を^手伝って^やった^。|Aku membantu PR adikku.
+N4|31|B|〜ことはない|何も^心配^する^こと^はない^。|Tidak perlu khawatir apa pun.
+N4|31|B|〜ばかりでなく|彼は^英語^ばかりで^なく^中国語も話せる^。|Dia bukan hanya bisa bahasa Inggris, tapi juga Mandarin.
+N4|31|B|〜てしかたがない|合格できて^うれしくて^しかた^が^ない^。|Aku senang sekali karena lulus.
+N4|32|B|〜ないうちに|雨が^降ら^ない^うち^に出かけましょう^。|Ayo berangkat sebelum hujan.
+N4|32|B|〜ようにと言う|先生に^もっと^練習する^ように^と言われた^。|Aku disuruh guru berlatih lebih banyak.
+N4|32|B|〜はずだった|荷物は^昨日^届く^はず^だった^。|Paketnya seharusnya sampai kemarin.
+N4|33|B|〜そうにない|この雨は^すぐに^は^やみ^そうにない^。|Hujan ini sepertinya tidak akan segera reda.
+N4|33|B|〜ことにしている|毎朝^三十分^走る^こと^にしている^。|Aku membiasakan diri lari tiga puluh menit setiap pagi.
+N3|1|L|〜によって|人＿考え方は違う。|によって/において/として/にわたって|Cara berpikir berbeda tergantung orangnya.
+N3|2|L|〜かもしれない|電気が消えているから、彼はもう帰った＿。|かもしれない/わけにはいかない/ものの/たびに|Lampunya mati, jadi mungkin dia sudah pulang.
+N3|2|L|〜べきだ|困っている人がいたら、助ける＿。|べきだ/っぱなし/がち/くせに|Kalau ada orang kesusahan, seharusnya ditolong.
+N3|3|L|〜ようにする|健康のために、毎日歩く＿している。|ように/ために/ものの/たびに|Demi kesehatan, aku berusaha berjalan kaki setiap hari.
+N3|3|L|〜ざるを得ない|大雨で、試合を中止せ＿を得ない。|ざる/ず/ぬ/なく|Karena hujan lebat, pertandingan terpaksa dibatalkan.
+N3|3|L|〜つもりだ|来年、会社をやめる＿だ。|つもり/きり/まま/がち|Aku berniat berhenti dari perusahaan tahun depan.
+N3|4|L|〜ということ|返事がないという＿は、来ないのだろう。|こと/もの/ところ/ほう|Tidak ada balasan berarti dia tidak akan datang.
+N3|4|L|〜ように|みんなに聞こえる＿、大きい声で話した。|ように/ために/くせに/たびに|Aku bicara keras supaya terdengar semua orang.
+N3|4|L|〜ために|家を買う＿、毎月貯金している。|ために/ように/くせに/ながら|Aku menabung tiap bulan untuk membeli rumah.
+N3|4|L|〜ほど|立っていられない＿、おなかが痛い。|ほど/しか/さえ/ながら|Perutku sakit sampai tidak sanggup berdiri.
+N3|5|L|〜ばよかった|あのとき、本当のことを言え＿よかった。|ば/て/ながら/ても|Seandainya waktu itu aku mengatakan yang sebenarnya.
+N3|6|L|〜につれて|練習する＿、だんだん上手になっていった。|につれて/に反して/にとって/について|Seiring berlatih, dia makin mahir.
+N3|7|L|〜およそ|駅から学校まで＿二キロだ。|およそ/まるで/せっかく/必ずしも|Dari stasiun ke sekolah kira-kira dua kilometer.
+N3|7|L|〜ように見える|この絵は写真の＿見える。|ように/ために/くせに/たびに|Lukisan ini terlihat seperti foto.
+N3|7|L|〜ものだ|だれでも失敗はする＿だ。|もの/まま/きり/がち|Siapa pun memang bisa gagal.
+N3|8|L|〜ため|事故の＿、電車が止まっている。|ため/くせに/とおりに/ながら|Karena kecelakaan, kereta berhenti.
+N3|8|L|〜に関して|日本の歴史＿番組を見た。|に関する/に沿う/に限る/にわたる|Aku menonton acara tentang sejarah Jepang.
+N3|9|L|〜として|彼は医者＿この病院で働いている。|として/にとって/に対して/によって|Dia bekerja di rumah sakit ini sebagai dokter.
+N3|9|L|〜にほかならない|合格できたのは、毎日の努力の結果＿。|にほかならない/に越したことはない/わけにはいかない/ないことはない|Bisa lulus tidak lain adalah hasil usaha setiap hari.
+N3|9|L|〜を通じて|インターネット＿、世界中の人と話せる。|を通じて/を込めて/をめぐって/を問わず|Lewat internet kita bisa bicara dengan orang di seluruh dunia.
+N3|10|L|〜にあたって|会議を始める＿、資料を配ります。|にあたって/に反して/にちなんで/につれて|Menjelang rapat dimulai, saya akan membagikan materinya.
+N3|10|L|〜に沿って|会社の規則＿、働いてください。|に沿って/にとって/に限って/にちなんで|Bekerjalah sesuai peraturan perusahaan.
+N3|13|L|〜とともに|人口が増える＿、ごみも増えた。|とともに/くせに/ついでに/ことなく|Seiring bertambahnya penduduk, sampah juga bertambah.
+N3|13|L|〜ばかりに|うそをついた＿、友だちを失った。|ばかりに/ついでに/ながら/ものの|Gara-gara berbohong, aku kehilangan teman.
+N3|15|L|〜反面|この薬はよく効く＿、副作用も強い。|反面/たびに/とおりに/ために|Obat ini manjur, tapi di sisi lain efek sampingnya kuat.
+N3|16|L|〜ようがない|こんなに壊れていては、直し＿がない。|よう/こと/もの/ほう|Kalau rusak separah ini, tidak ada cara memperbaikinya.
+N3|17|L|〜はずだ|彼は真面目だから、約束を守る＿だ。|はず/まま/がち/きり|Dia orangnya serius, jadi pasti menepati janji.
+N3|17|L|〜とはいえ|春＿、まだ朝晩は寒い。|とはいえ/をはじめ/によると/に応じて|Meskipun sudah musim semi, pagi dan malam masih dingin.
+N3|18|L|〜といっても|料理ができる＿、卵を焼くくらいだ。|といっても/からこそ/たびに/ついでに|Meskipun dibilang bisa masak, paling cuma menggoreng telur.
+N3|18|L|〜きる|お金を一週間で使い＿。|きった/がち/っぽい/気味|Aku menghabiskan uangku dalam seminggu.
+N3|19|L|〜ばかりか|この店は味がいい＿、値段も安い。|ばかりか/くせに/とおりに/せいで|Toko ini bukan hanya rasanya enak, harganya juga murah.
+N3|20|L|〜をはじめ|この歌は日本＿、多くの国で人気がある。|をはじめ/をめぐって/を込めて/を問わず|Lagu ini populer di banyak negara, dimulai dari Jepang.
+N3|21|L|〜を通して|ここは一年＿暖かい島だ。|を通して/を込めて/をめぐって/に反して|Ini pulau yang hangat sepanjang tahun.
+N3|21|L|〜べく|真実を知る＿、彼は調査を始めた。|べく/くせに/ものの/たびに|Dia memulai penyelidikan untuk mengetahui kebenaran.
+N3|22|L|〜に反して|親の期待＿、彼は大学をやめた。|に反して/に基づいて/に沿って/を込めて|Bertentangan dengan harapan orang tua, dia berhenti kuliah.
+N3|24|L|〜ことだ|やせたいなら、まず運動する＿だ。|こと/まま/きり/うち|Kalau ingin kurus, sebaiknya olahraga dulu.
+N3|24|L|〜たびごとに|彼に会う＿、新しいことを学ぶ。|たびごとに/とおりに/くせに/ばかりに|Setiap kali bertemu dengannya, aku belajar hal baru.
+N3|25|L|〜なり〜なり|電車＿バスなり、好きな方法で来てください。|なり/しか/さえ/ほど|Datanglah dengan cara yang kamu suka, entah kereta atau bus.
+N3|25|L|〜だけのことはある|おいしい。さすが有名な店＿のことはある。|だけ/ばかり/しか/ながら|Enak. Pantas saja toko ini terkenal.
+N3|26|L|〜の際に|詳しいことは、お会いした＿お話しします。|際に/たびに/くせに/ものに|Detailnya akan saya sampaikan saat kita bertemu.
+N3|27|L|〜ようでは|あいさつもできない＿、社会人として失格だ。|ようでは/たびに/ついでに/とおりに|Kalau menyapa saja tidak bisa, tidak pantas disebut orang dewasa yang bekerja.
+N3|27|L|〜というものだ|困ったときに助け合うのが、友だちという＿だ。|もの/まま/きり/ところ|Saling menolong saat susah, itulah yang namanya teman.
+N3|28|L|〜つもりはない|いまさら彼に謝る＿はない。|つもり/まま/きり/がち|Aku tidak berniat minta maaf padanya sekarang.
+N3|28|L|〜ないまでも|毎日とは言わ＿、週に三日は運動したい。|ないまでも/ないくせに/ないかのように/ないで|Tidak usah setiap hari, setidaknya aku ingin olahraga tiga hari seminggu.
+N3|29|L|〜であれ|たとえ子ども＿、ルールは守るべきだ。|であれ/を問わず/をはじめ/に限って|Sekalipun anak-anak, aturan harus dipatuhi.
+N3|30|L|〜ともなると|大学生＿、自分で考えて行動しなければならない。|ともなると/ものなら/からこそ/ながら|Kalau sudah jadi mahasiswa, harus bisa berpikir dan bertindak sendiri.
+N3|31|L|〜そうにする|弟はプレゼントをもらって、うれし＿していた。|そうに/ように/くせに/まま|Adikku tampak senang menerima hadiah.
+N3|31|L|〜ところ|今、ちょうど出かける＿だ。|ところ/もの/まま/きり|Aku baru mau berangkat sekarang.
+N3|31|L|〜によると|友だちの話＿、あの店はもうないそうだ。|によると/によって/にとって/として|Menurut cerita teman, toko itu sudah tidak ada.
+N3|31|L|〜ばかりでなく|この店は安い＿、味もいい。|ばかりでなく/ばかりに/くせに/とおりに|Toko ini bukan hanya murah, rasanya juga enak.
+N3|32|L|〜ようになる|日本に来てから、納豆が食べられる＿なった。|ように/ために/くせに/ほどに|Sejak datang ke Jepang, aku jadi bisa makan natto.
+N3|32|L|〜よう|この問題は、考え＿によっては簡単だ。|よう/こと/もの/ところ|Soal ini mudah, tergantung cara berpikirnya.
+N3|33|L|〜一方|この仕事は給料がいい＿、残業が多い。|一方/たびに/ために/とおりに|Pekerjaan ini gajinya bagus, tapi di sisi lain banyak lemburnya.
+N3|33|L|〜ほど〜ない|試験は思っていた＿難しくなかった。|ほど/しか/さえ/ながら|Ujiannya tidak sesulit yang kukira.
+N3|33|L|〜ずつ|この薬は一回に二つ＿飲んでください。|ずつ/ごと/さえ/しか|Minumlah obat ini dua butir setiap kali minum.
+N3|34|L|〜ずに|彼は何も言わ＿に部屋を出ていった。|ず/なくて/ても/ながら|Dia keluar kamar tanpa berkata apa-apa.
+N3|34|L|〜あう|困ったときは、お互いに助け＿ましょう。|あい/すぎ/たがり/やすく|Ayo saling menolong saat kesulitan.
+N3|34|L|〜きれない|量が多すぎて、一人では食べ＿。|きれない/がち/っぽい/気味|Porsinya terlalu banyak, tidak habis dimakan sendiri.
+N3|35|L|〜こむ|窓から雨が吹き＿きた。|こんで/すぎて/ながら/たくて|Hujan masuk tertiup dari jendela.
+N3|35|L|〜中|父は今、旅行＿です。|中/間/上/時|Ayah sedang bepergian.
+N3|2|B|〜かもしれない|彼は^もう^日本^に^いないかもしれない^。|Dia mungkin sudah tidak ada di Jepang.
+N3|3|B|〜ようにする|寝る前に^スマホ^を^見ない^ようにしている^。|Aku berusaha tidak melihat HP sebelum tidur.
+N3|3|B|〜つもりだ|来月から^一人^で^暮らす^つもりだ^。|Aku berniat tinggal sendiri mulai bulan depan.
+N3|3|B|〜っぽい|彼は^少し^子ども^っぽい^ところがある^。|Dia punya sisi yang agak kekanak-kanakan.
+N3|4|B|〜ということ|電気が^消えている^という^こと^は^、留守なのだろう。|Lampunya mati, berarti dia sedang tidak di rumah.
+N3|4|B|〜ように|約束の^時間に^遅れない^ように^家を早く出た^。|Aku berangkat lebih awal supaya tidak terlambat dari waktu janji.
+N3|7|B|〜およそ|この町の^人口^は^およそ^三万人だ^。|Penduduk kota ini kira-kira tiga puluh ribu orang.
+N3|7|B|〜に違いない|彼女は^何か^隠している^に^違いない^。|Dia pasti menyembunyikan sesuatu.
+N3|8|B|〜ため|大雪の^ため^に^飛行機^が欠航した^。|Karena salju lebat, penerbangan dibatalkan.
+N3|8|B|〜に関して|この^事件に^関して^何か^知っていますか^。|Apakah Anda tahu sesuatu mengenai kasus ini?
+N3|9|B|〜にとって|この問題は^私^に^とって^とても難しい^。|Bagi saya soal ini sangat sulit.
+N3|10|B|〜に基づいて|実際の^事件^に^基づいて^作られた映画だ^。|Ini film yang dibuat berdasarkan kejadian nyata.
+N3|11|B|〜上で|よく^考えた^上^で^返事をします^。|Saya akan menjawab setelah memikirkannya baik-baik.
+N3|11|B|〜に限る|寒い日は^家で^寝ている^に^限る^。|Di hari dingin paling enak tidur di rumah.
+N3|12|B|〜に過ぎない|彼は^まだ^十歳の^子ども^に過ぎない^。|Dia hanyalah anak berumur sepuluh tahun.
+N3|13|B|〜つつ|悪いと^知り^つつ^うそ^をついてしまった^。|Meski tahu itu salah, aku terlanjur berbohong.
+N3|14|B|〜ながらも|古い^建物^ながら^も^とてもきれいだ^。|Meskipun bangunan tua, tempat ini sangat bersih.
+N3|14|B|〜ないことには|実際に^会って^みない^ことに^は何もわからない^。|Kalau tidak bertemu langsung, tidak akan tahu apa-apa.
+N3|15|B|〜反面|都会は^便利な^反面^家賃^が高い^。|Kota besar itu praktis, tapi di sisi lain sewanya mahal.
+N3|16|B|〜がたい|この^結果は^とても^信じ^がたい^。|Hasil ini sungguh sulit dipercaya.
+N3|17|B|〜わけだ|窓が^開いている^から^寒い^わけだ^。|Pantas saja dingin, jendelanya terbuka.
+N3|18|B|〜ことなく|彼は^一度も^休む^ことなく^働き続けた^。|Dia terus bekerja tanpa beristirahat sekali pun.
+N3|18|B|〜ぬく|四十二キロ^を^最後まで^走り^ぬいた^。|Aku berlari empat puluh dua kilometer sampai akhir.
+N3|19|B|〜っぱなし|水を^出し^っぱなし^に^しないでください^。|Jangan biarkan airnya mengalir terus.
+N3|20|B|〜に限って|大事な^試験の^日^に^限って寝坊する^。|Justru di hari ujian penting aku kesiangan.
+N3|20|B|〜において|会議は^京都^に^おいて^行われた^。|Rapatnya diadakan di Kyoto.
+N3|21|B|〜を通して|この町は^一年を^通して^観光客^が多い^。|Kota ini ramai turis sepanjang tahun.
+N3|22|B|〜一方で|彼は^働く^一方^で^大学にも通っている^。|Dia bekerja, sementara di sisi lain juga kuliah.
+N3|22|B|〜に反して|予想^に^反して^試合^に負けてしまった^。|Di luar dugaan, kami kalah dalam pertandingan.
+N3|23|B|〜あまり|うれしさ^の^あまり^泣いて^しまった^。|Saking senangnya aku sampai menangis.
+N3|23|B|〜ずにはすまない|壊した^のだから^弁償^せず^にはすまない^。|Karena merusakkannya, mau tidak mau harus ganti rugi.
+N3|23|B|〜のみならず|彼は^国内^のみ^ならず^海外でも有名だ^。|Dia terkenal bukan hanya di dalam negeri, tapi juga di luar negeri.
+N3|24|B|〜ことだ|疲れたときは^早く^寝る^こと^だ^。|Kalau lelah, sebaiknya cepat tidur.
+N3|24|B|〜がてら|買い物^がてら^友だちの^家に^寄った^。|Sambil belanja, aku mampir ke rumah teman.
+N3|25|B|〜とあって|人気の^店^と^あって^いつも混んでいる^。|Karena toko populer, selalu ramai.
+N3|25|B|〜なり〜なり|電話なり^メール^なり^で^知らせて^ください。|Beri tahu lewat telepon atau email.
+N3|25|B|〜だけのことはある|さすが^プロ^だけ^の^ことはある^。|Memang pantas disebut profesional.
+N3|26|B|〜の際に|お降りの^際^に^は^足元にご注意ください^。|Saat turun, harap perhatikan langkah Anda.
+N3|26|B|〜にちなんで|この町の名は^昔の^城^に^ちなんでいる^。|Nama kota ini berasal dari kastel zaman dulu.
+N3|27|B|〜ようでは|そんな^簡単な^ことも^できない^ようでは困る^。|Repot kalau hal semudah itu saja tidak bisa.
+N3|27|B|〜というものだ|親を^大切にする^の^が^子どもというものだ^。|Menyayangi orang tua, begitulah seharusnya seorang anak.
+N3|27|B|〜ずじまい|結局^あの本は^読ま^ず^じまいだった^。|Pada akhirnya buku itu tidak jadi kubaca.
+N3|28|B|〜ようとしている|彼は^今にも^走り出そう^と^している^。|Dia sudah hampir berlari.
+N3|28|B|〜つもりはない|人を^だます^つもり^は^なかった^。|Aku tidak berniat menipu orang.
+N3|28|B|〜に越したことはない|お金は^ある^に^越した^ことはない^。|Lebih baik kalau punya uang.
+N3|29|B|〜をめぐって|遺産^を^めぐって^兄弟^が争っている^。|Kakak beradik bertengkar soal warisan.
+N3|29|B|〜つもりで|旅行^に^行った^つもり^で貯金する^。|Aku menabung dengan anggapan seolah sudah pergi berlibur.
+N3|30|B|〜に加えて|英語^に^加えて^中国語^も話せる^。|Selain bahasa Inggris, dia juga bisa bahasa Mandarin.
+N3|30|B|〜ともなると|十二月^とも^なる^と^町がにぎやかになる^。|Kalau sudah bulan Desember, kota menjadi ramai.
+N3|31|B|〜そうにする|妹は^何か^言いたそう^に^していた^。|Adikku tampak ingin mengatakan sesuatu.
+N3|31|B|〜ところ|あやうく^車^に^ひかれる^ところだった^。|Aku nyaris tertabrak mobil.
+N3|31|B|〜によると|ニュースに^よると^来週^台風^が来るそうだ^。|Menurut berita, minggu depan ada topan.
+N3|32|B|〜ものではない|約束は^簡単に^破る^もの^では^ない。|Janji tidak boleh dilanggar begitu saja.
+N3|32|B|〜ようになる|最近^やっと^早く^起きられる^ようになった^。|Akhir-akhir ini aku akhirnya bisa bangun pagi.
+N3|32|B|〜わけではない|高い物が^全部^いい^という^わけではない^。|Bukan berarti semua barang mahal itu bagus.
+N3|33|B|〜一方|兄は^よく話す^一方^弟^は静かだ^。|Kakak banyak bicara, sedangkan adik pendiam.
+N3|33|B|〜ほど〜ない|この問題は^思った^ほど^難しく^ない^。|Soal ini tidak sesulit yang kukira.
+N3|33|B|〜ぶりに|友だちに^五年^ぶり^に^会った^。|Aku bertemu teman setelah lima tahun.
+N3|33|B|〜ずつ|一人に^二枚^ずつ^紙^を配った^。|Aku membagikan kertas dua lembar per orang.
+N3|34|B|〜ずに|朝ご飯^を^食べ^ずに^出かけた^。|Aku pergi tanpa sarapan.
+N3|34|B|〜っけ|あの人の^名前^は^何^だったっけ^。|Nama orang itu siapa, ya?
+N3|35|B|〜わけにはいかない|約束した^のだから^行かない^わけには^いかない^。|Karena sudah berjanji, tidak bisa tidak pergi.
+N5|8|B|まで|うちから^会社^まで^四十分^かかります^。|Dari rumah ke kantor butuh empat puluh menit.
+N5|16|B|〜ことができます|あの子は^ピアノ^を^ひく^ことができます^。|Anak itu bisa bermain piano.
+N5|25|B|〜まで|この図書館は^夜^八時^まで^開いています^。|Perpustakaan ini buka sampai jam delapan malam.
+N5|26|B|〜までに|レポートは^来週^の^月曜日^までに^書きます。|Saya akan menulis laporannya paling lambat Senin depan.
+N5|34|B|〜から(理由2)|もう^おそい^から^タクシーで^帰りましょう^。|Sudah malam, jadi ayo pulang naik taksi.
+N4|8|B|〜ようだ|となりの^部屋に^だれか^いる^ようだ^。|Sepertinya ada orang di kamar sebelah.
+N4|20|B|〜ほど|この夏は^去年^ほど^暑く^なかった^。|Musim panas ini tidak sepanas tahun lalu.
+N4|25|B|〜てもいい|この^椅子に^座っても^いい^ですか^。|Boleh saya duduk di kursi ini?
+N4|28|B|〜させてください|その仕事は^わたし^に^やら^せてください^。|Izinkan saya mengerjakan tugas itu.
+N4|30|B|〜たらよかった|もっと^早く^電話^したら^よかった^。|Seandainya tadi menelepon lebih cepat.
+N4|32|B|〜かな|この道で^本当^に^いい^かな^。|Benar tidak ya lewat jalan ini?
+N3|13|B|〜に伴って|町の^発展^に^伴って^人口^が増えた。|Seiring berkembangnya kota, penduduknya bertambah.
+N3|21|B|〜にわたって|工事は^三か月^に^わたって^続いた^。|Pengerjaannya berlangsung selama tiga bulan.
+N3|26|B|〜にかけて|料理に^かけて^は^彼が^一番だ^。|Soal memasak, dialah yang terbaik.
+N3|29|B|〜にこたえて|客の^要望^に^こたえて^メニューを^増やした。|Menanggapi permintaan pelanggan, kami menambah menu.
+N3|30|B|〜はもとより|子ども^は^もとより^大人^も^楽しめる映画だ。|Film ini bisa dinikmati anak-anak, bahkan orang dewasa juga.
+N3|15|L|〜に決まっている|あんなに練習したのだから、勝つ＿。|に決まっている/っぱなし/ようがない/がち|Sudah berlatih sekeras itu, pasti menang.
