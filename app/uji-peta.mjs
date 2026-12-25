@@ -1481,6 +1481,27 @@ for (const tanpaAuth of [false, true]) {
   cek('Tanpa galat skrip (bunpou Hari 60)', galat.length === 0, galat.join(' | ')); await ctx.close();
 }
 
+// --- Kerja sambilan: tautan di Latihan, kata pelajaran dipakai, kata salah masuk jadwal ulang, gaji dan belanja tersimpan
+{
+  const penuh = ['tes', 'sesi1', 'sesi2', 'sesi3', 'bunpou', 'bunpou-soal', 'dokkai', 'choukai', 'kuis'], { page, ctx, galat } = await buka('N3', { mulaiHariLalu: 2, progres: { 1: penuh, 2: penuh } });
+  page.setDefaultTimeout(25000); await page.waitForSelector('#pembuka', { state: 'detached' }); await page.click('.nav a[href="#latihan"]'); const teksLatihan = await page.textContent('#lat-kerja'); const alamat = await page.getAttribute('#lat-kerja', 'href');
+  cek('Latihan: tautan kerja sambilan dengan pangkat', /Anak baru/.test(teksLatihan) && alamat === '../konbini/?lv=N3', `${teksLatihan} ${alamat}`);
+  await page.goto(new URL(alamat + '#uji', page.url()).href); await page.waitForFunction(() => window.__konbini && !document.querySelector('#kerja').disabled);
+  await page.evaluate(() => window.__konbini.atur({ bintang: 5, dapat: 900, shift: 2, beli: [], waktu: 1 })); cek('Kerja: kedai ramen masih terkunci di pangkat pertama', await page.isDisabled('[data-t="ramen"]') && /900/.test(await page.textContent('#ke-toko')), '');
+  await page.click('#ke-toko'); await page.click('[data-b="baju-merah"]'); cek('Kerja: beli celemek mengurangi koin dan langsung dipakai', /700/.test(await page.textContent('#belanja .koin')) && await page.getAttribute('[data-b="baju-merah"]', 'aria-pressed') === 'true', await page.textContent('#belanja .koin')); await page.click('#tutup-toko');
+  await page.click('#kerja'); let salahKata = null; const batas = Date.now() + 100000;
+  while (Date.now() < batas && await page.$('#selesai[hidden]')) {
+    const st = await page.evaluate(() => { const k = window.__konbini; return { j: k.tugas && k.tugas.jenis, kunci: k.tugas && k.tugas.kunci, siap: !!k.target && !k.target.disabled && k.target.isConnected, peti: !!k.tumpukan && !k.tumpukan.jatuh }; });
+    if (st.peti) await page.evaluate(() => new Promise((r) => { const c = () => { const t = window.__konbini.tumpukan; if (!t) return r(); if (!t.jatuh && t.ke === 1 && t.model && t.model.length === 3 && Math.abs(t.x - ((t.jadi.at(-1) || { x: 0 }).x)) < 0.9) { document.querySelector('#toko').dispatchEvent(new PointerEvent('pointerdown')); return setTimeout(r, 700); } requestAnimationFrame(c); }; c(); }));
+    else if (st.siap) { if (st.j === 'arti' && !salahKata) { salahKata = st.kunci; await page.evaluate(() => [...document.querySelectorAll('.pilih')].find((x) => x !== window.__konbini.target).click()); } await page.evaluate(() => { const t = window.__konbini.target; if (t) t.click(); }); }
+    await page.waitForTimeout(120);
+  }
+  const akhir = await page.evaluate(() => { const ambil = (n) => Object.keys(localStorage).filter((k) => k.startsWith(n)).map((k) => JSON.parse(localStorage.getItem(k)))[0]; return { game: ambil('app_game_v1'), salah: ambil('app_salah_v2'), srs: ambil('app_srs_v2'), judul: document.querySelector('#judul').textContent }; });
+  cek('Kerja: satu shift selesai, gaji dan bintang tercatat, naik pangkat', akhir.game.shift === 3 && akhir.game.dapat > 900 && akhir.game.bintang >= 6 && akhir.judul === 'Naik pangkat!', JSON.stringify(akhir.game) + akhir.judul);
+  cek('Kerja: kata pelajaran yang salah masuk jadwal ulang aplikasi', !!salahKata && akhir.salah.includes(salahKata) && akhir.srs[salahKata].kotak === 0, `${salahKata} ${JSON.stringify(akhir.salah)}`);
+  cek('Tanpa galat skrip (kerja sambilan)', galat.length === 0, galat.join(' | ')); await ctx.close();
+}
+
 // --- Data gagal dimuat -> pesan ramah
 {
   const { page, ctx } = await buka('N3', { gagalData: true });

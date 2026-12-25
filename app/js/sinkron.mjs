@@ -5,6 +5,7 @@ import { gabungStat } from './statistik.mjs';
 import { rapikanUjian } from './riwayat.mjs';
 import { gabungRekap } from './rekap.mjs';
 import { gabungKamus } from './kamus.mjs';
+import { gabungGame } from './karier.mjs';
 const gabungDaftar = (a, b) => [...new Set([...(a || []), ...(b || [])])];
 
 const gabungUjian = (a, b) => {
@@ -52,6 +53,8 @@ export function gabung(lokal, jauh) {
   if (Object.keys(rekap).length) hasil.rekap = rekap;
   const kamus = gabungKamus(lokal.kamus, jauh.kamus);  // kata yang disimpan sendiri; hanya ada bila terisi
   if (Object.keys(kamus).length) hasil.kamus = kamus;
+  const game = gabungGame(lokal.game, jauh.game);      // karier di game kerja; hanya ada bila pernah main
+  if (Object.keys(game).length) hasil.game = game;
   const libur = Math.max(Number.isInteger(lokal.libur) ? lokal.libur : 0, Number.isInteger(jauh.libur) ? jauh.libur : 0);   // hari yang digeser (istirahat); angka terbesar menang
   if (libur > 0) hasil.libur = libur;
   const beda = (a, b) => JSON.stringify(norm(a)) !== JSON.stringify(norm(b));
@@ -65,6 +68,7 @@ const norm = (s) => ({
   cek: [...(s.cek || [])].sort(),
   kana: Object.fromEntries(Object.keys(s.kana || {}).sort().map((n) => [n, [...s.kana[n]].sort()])),
   ujian: gabungUjian(s.ujian, []),
+  game: s.game ? gabungGame(s.game, null) : {},
   srs: gabungSrs(s.srs, {}),
   kanjiTulis: [...new Set(s.kanjiTulis || [])].sort((x, y) => x - y),
   stat: gabungStat(s.stat, {}),

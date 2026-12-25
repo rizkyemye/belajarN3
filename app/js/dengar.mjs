@@ -8,6 +8,8 @@ const sidik = (teks) => { let h = 0x811c9dc5; for (const c of teks) h = Math.imu
 export const idKalimat = (teks) => 'kl-' + sidik(teks);
 /** Id rekaman satu kata, dari bacaannya (lihat bacaanKata). */
 export const idKata = (bacaan) => 'kt-' + sidik(bacaan);
+/** Id rekaman ucapan game kerja: kalimat yang sama diucapkan orang berbeda = rekaman berbeda. */
+export const idGame = (suara, teks) => 'gm-' + sidik(suara + '|' + teks);
 /** Bacaan yang direkam: pilihan pertama, tanpa tanda 〜, kurung, dan spasi. */
 export const bacaanKata = (kana) => String(kana || '').replace(/[（(].*?[)）]/g, '').split(/[・、,;；／/]/)[0].replace(/[〜～\s　]/g, '');
 /** Potong bacaan jadi kalimat; titik di dalam 「」 tidak memotong. */

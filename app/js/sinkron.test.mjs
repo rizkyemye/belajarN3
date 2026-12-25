@@ -204,3 +204,8 @@ test('libur: jumlah hari yang digeser digabung (angka terbesar), dikirim sebagai
   assert.equal(dariBaris(baris).libur, 3);
   assert.equal(keBaris({ ...kosong, libur: 0 }).some((x) => x.kunci === 'libur'), false);
 });
+
+test('gabung: karier game kerja ikut tersimpan, angka terbesar menang, dan tidak ada bila belum pernah main', () => {
+  const a = { bintang: 5, dapat: 400, shift: 2, beli: ['baju-merah'], waktu: 1 }, b = { bintang: 3, dapat: 500, shift: 3, beli: [], waktu: 2 }, g = gabung({ hari: {}, game: a }, { hari: {}, game: b });
+  assert.deepEqual([g.hasil.game.bintang, g.hasil.game.dapat, g.hasil.game.shift, g.hasil.game.beli], [5, 500, 3, ['baju-merah']]); assert.ok(g.perluDorong); assert.ok(!('game' in gabung({ hari: {}, game: null }, { hari: {} }).hasil)); assert.ok(!gabung({ hari: {}, game: g.hasil.game }, { hari: {}, game: g.hasil.game }).perluDorong);
+});

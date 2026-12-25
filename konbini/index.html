@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Jaga konbini</title>
+<meta name="claude:search" content="Game belajar bahasa Jepang 3D: pemain bekerja satu shift di minimarket Jepang, ditemani tutor Ollie si burung putih. Pemain mengikuti perintah santai kepala toko, direktur, dan kepala koki, serta melayani tamu dalam bahasa Jepang, mengambil barang, menjawab, dan menumpuk kotak. Toko digambar miring dari atas dengan warna cerah. Ada tiga tempat kerja, pangkat, dan toko seragam. Simulasi toko, kosakata JLPT.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--hijau:#58cc02;--hijau-b:#58a700;--teks:#4a2f25;--garis:#6b4a3a;--krem:#fffaf0;--merah:#ff4b4b;--emas:#ffc800;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#ffd9a8;color:var(--teks);font:700 16px/1.45 'Zen Maru Gothic',system-ui,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}button:focus-visible{outline:4px solid #1cb0f6;outline-offset:2px}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+[hidden]{display:none!important}
+.kotak{background:var(--krem);border:2.5px solid var(--garis);border-radius:16px;box-shadow:0 4px 0 rgba(107,74,58,.35)}
+#atas{position:fixed;left:50%;transform:translateX(-50%);top:0;width:100%;max-width:480px;padding:calc(env(safe-area-inset-top) + 10px) 10px 0;display:grid;gap:8px;pointer-events:none}
+#atas>*,#bawah>*{pointer-events:auto}
+.hud{display:flex;gap:8px;align-items:center}.hud button{width:44px;height:44px;font-weight:900;font-size:18px;flex:none}
+#maju{flex:1;height:14px;border-radius:9px;background:#fff;border:2.5px solid var(--garis);overflow:hidden}#maju i{display:block;height:100%;width:0;background:var(--hijau);transition:width .5s}
+#nyawa{padding:0 10px;height:44px;display:flex;align-items:center;gap:3px}#nyawa svg{width:22px;height:22px}#nyawa svg.habis path{fill:#e8dccb}
+#ucapan{padding:10px 12px 12px;position:relative}#ucapan small{display:flex;justify-content:space-between;align-items:center;color:var(--hijau-b);font-weight:900;font-size:14px}
+#ucapan small span{display:flex;gap:6px}#ucapan button{height:36px;min-width:44px;padding:0 12px;border-radius:11px;background:#fff;border:2px solid #e2d3bd;font-size:14px;color:var(--teks)}
+#jp{font-size:20px;line-height:1.75;font-weight:700;word-break:keep-all;overflow-wrap:anywhere}rt{font-size:.52em;font-weight:700}#arti{font-size:14px;color:#80685a}
+#ucapan.goyang{animation:goyang .35s}@keyframes goyang{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#tutor{display:flex;align-items:flex-end;gap:4px;pointer-events:none!important}#ollie{flex:none;width:74px;margin-bottom:-6px;filter:drop-shadow(0 3px 0 rgba(107,74,58,.25))}#ollie svg{width:74px;height:auto}
+#pesan{position:relative;padding:9px 14px;font-size:15px;margin:0 0 16px 6px;border-color:var(--hijau-b)}#pesan::before{content:"";position:absolute;left:-9px;bottom:14px;width:14px;height:14px;background:inherit;border:2.5px solid;border-color:inherit;border-width:0 0 2.5px 2.5px;transform:rotate(45deg)}#pesan.salah{border-color:var(--merah);background:#fff1ef}
+#noda{position:fixed;inset:0;pointer-events:none}#noda button{position:absolute;width:64px;height:56px;border-radius:50%;transform:translate(-50%,-50%);pointer-events:auto;border:3px dashed rgba(255,255,255,.9)}
+#panel{display:grid;gap:9px}#cincin{position:fixed;width:38px;height:38px;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}#cincin::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#fffaf0 radial-gradient(circle at 34% 42%,#4a2f25 2.2px,transparent 2.7px),#fffaf0;background:radial-gradient(circle at 34% 40%,#4a2f25 2.1px,transparent 2.6px),radial-gradient(circle at 66% 40%,#4a2f25 2.1px,transparent 2.6px),#fffaf0}#cincin::after{content:"";position:absolute;left:13px;top:19px;width:12px;height:6px;border:2.4px solid #4a2f25;border-width:0 0 2.4px;border-radius:0 0 12px 12px}#cincin[data-m=b]::after{height:3px;border-radius:0}#cincin[data-m=c]::after{border-width:2.4px 0 0;border-radius:12px 12px 0 0;top:22px}
+.siapa{display:grid;grid-template-columns:1fr 1fr;gap:10px}.siapa button{min-height:48px;border-radius:14px;background:#fff;border:2.5px solid #e2d3bd}.siapa button[aria-pressed=true]{border-color:var(--hijau-b);background:#e6f9d2}.utama:disabled{opacity:.5}
+#label{position:fixed;inset:0;pointer-events:none}
+#label button{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;padding:3px 9px 5px;min-height:38px;font-size:13px;line-height:1.5;white-space:nowrap;border-radius:12px;background:#fffdf7;border:2px solid #d9c3a5}
+#label button:disabled{opacity:.72;cursor:default}#label button.sorot,.sorot{animation:sorot 1s infinite;border-color:var(--emas)!important}@keyframes sorot{50%{box-shadow:0 0 0 8px rgba(255,200,0,.55)}}
+#bawah{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;padding:0 10px calc(env(safe-area-inset-bottom) + 14px);display:grid;gap:9px;pointer-events:none}
+.pilih{min-height:54px;padding:8px 16px;text-align:left;font-size:18px;line-height:1.6;width:100%}.pilih:active,.barang:active{transform:translateY(3px);box-shadow:none}
+.pilih.benar,.barang.benar{background:#d7f5b8;border-color:var(--hijau-b)}.pilih.keliru,.barang.keliru{background:#ffdcd8;border-color:var(--merah)}
+.rak{padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#f6dcb4}.barang{padding:8px 6px 6px;display:grid;justify-items:center;gap:2px;background:#fff}.barang img{width:78px;height:78px;border-radius:14px}
+.tirai{position:fixed;inset:0;display:grid;place-items:end center;padding:16px 14px calc(env(safe-area-inset-bottom) + 18px);overflow:auto}
+.papan{width:100%;max-width:440px;padding:18px;display:grid;gap:12px;text-align:center;border-radius:24px}.papan h1{margin:0;font-size:32px;line-height:1.1;font-weight:900}.papan p{margin:0}
+.utama{min-height:56px;border-radius:16px;background:var(--hijau);color:#fff;font-size:19px;font-weight:900;box-shadow:0 5px 0 var(--hijau-b)}.utama:active{transform:translateY(4px);box-shadow:none}
+#selesai{background:rgba(74,47,37,.45);place-items:center}#bintang{display:flex;justify-content:center;gap:4px}#bintang svg{width:52px;height:52px}
+#potret svg{height:96px;width:auto;margin:auto}#kata{display:grid;gap:6px;text-align:left;max-height:26vh;overflow:auto;padding-right:4px}
+#kata div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 12px;background:#fff;border:2px solid #e8dac4;border-radius:12px;text-align:left;min-height:42px}#kata span{color:#80685a;font-size:14px;text-align:right}
+#kata .salah{border-color:#ffb3ac;background:#fff4f2}
+#jp i{font-style:normal;color:#80685a;font-size:17px}#jp i::before{content:"";display:inline-block;width:26px;height:18px;margin-right:8px;vertical-align:-2px;background:linear-gradient(90deg,var(--hijau-b) 4px,transparent 0 7px) 0 100%/7px 60%}
+.tanpa-furi:not(.buka-furi) #ucapan rt,.tanpa-furi:not(.buka-furi) #label rt,.tanpa-furi #panel rt{display:none}
+#panel>div:not([class*=" "]):not(.rak):not(.memo),#panel>.dua{display:grid;gap:9px}#panel>.dua{grid-template-columns:1fr 1fr}
+.kata{justify-self:center;padding:4px 28px 8px;font-size:32px;font-weight:900;line-height:1.7}.memo{padding:12px 16px;font-size:20px;line-height:1.7;background:#fffbe0}.memo u{display:inline-block;min-width:62px;text-align:center;color:var(--hijau-b);text-decoration:none;border-bottom:3px solid var(--garis);line-height:1.3}
+.baris{display:flex;justify-content:space-between;align-items:center;gap:10px}.baris a{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;border:2.5px solid #e2d3bd;background:#fff;color:inherit;text-decoration:none;font-weight:900}
+.karier{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;text-align:left}#pangkat{display:grid;line-height:1.35}#pangkat b{font-size:19px;font-weight:900}#pangkat span{font-size:13px;color:#80685a}#naik{height:14px;border-radius:9px;background:#fff;border:2.5px solid var(--garis);overflow:hidden}#naik i{display:block;height:100%;background:var(--emas)}
+.koin{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:14px;background:#fff;border:2.5px solid #e2d3bd;font-weight:900}.koin svg,.kisi svg{width:20px;height:20px}
+.siapa.tiga{grid-template-columns:repeat(3,minmax(0,1fr))}.siapa.tiga button{padding:4px;line-height:1.25;font-size:15px}.siapa small{display:block;font-size:12px;color:#80685a}.siapa button:disabled{opacity:.6;cursor:default}.siapa button svg{width:15px;height:15px;vertical-align:-2px;margin-right:3px}
+#barang-toko{max-height:44vh;overflow:auto;text-align:left}#barang-toko h2{font-size:15px;margin:10px 0 6px;font-weight:900}#barang-toko h2:first-child{margin-top:0}.kisi{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kisi button{display:grid;grid-template-columns:22px 1fr;gap:2px 8px;align-items:center;text-align:left;padding:8px 10px;border-radius:14px;background:#fff;border:2.5px solid #e2d3bd;font-size:14px;line-height:1.3;min-height:58px}.kisi button i{width:22px;height:22px;border-radius:7px;border:2px solid var(--garis);grid-row:span 2}.kisi button b{display:flex;align-items:center;gap:4px;font-size:13px}.kisi button[aria-pressed=true]{border-color:var(--hijau-b);background:#e6f9d2}.kisi button:disabled{opacity:.55}
+@media(max-height:680px){.papan{padding:14px;gap:9px}.papan h1{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="toko" aria-label="Toko Ollie Mart dilihat dari atas"></canvas>
+<div id="label"></div>
+<div id="noda"></div>
+<div id="atas" hidden>
+  <div class="hud"><button id="keluar" class="kotak" aria-label="Berhenti">✕</button><button id="bantu" class="kotak" aria-label="Minta petunjuk">?</button><div id="maju" role="progressbar" aria-label="Kemajuan shift"><i></i></div><div id="nyawa" class="kotak"></div></div>
+  <div id="ucapan" class="kotak"><small><b id="siapa"></b><span><button id="dengar" aria-label="Dengar lagi">Dengar</button><button id="lihat-arti">Arti</button></span></small><div id="jp" lang="ja"></div><div id="arti" hidden></div></div>
+</div>
+<div id="cincin" hidden></div>
+<div id="bawah"><div id="tutor" hidden><div id="ollie"></div><div id="pesan" class="kotak" role="status"></div></div><div id="panel"></div></div>
+<div id="mulai" class="tirai"><div class="papan kotak">
+  <div class="baris"><h1 id="nama-kerja">Jaga konbini</h1><a id="pulang" href="../app/index.html#latihan" aria-label="Kembali ke aplikasi">✕</a></div>
+  <div class="karier"><div id="pangkat"></div><div id="naik"></div><button class="koin" id="ke-toko" aria-label="Belanja pakai koin"></button></div>
+  <div id="tempat" class="siapa tiga"></div>
+  <div class="siapa"><button data-pekerja="cowok" aria-pressed="true">Cowok</button><button data-pekerja="cewek" aria-pressed="false">Cewek</button></div>
+  <button id="kerja" class="utama" disabled>Mulai kerja</button></div></div>
+<div id="belanja" class="tirai" hidden><div class="papan kotak"><div class="baris"><h1>Belanja</h1><span class="koin"></span></div><div id="barang-toko"></div><button id="tutup-toko" class="utama">Selesai</button></div></div>
+<div id="selesai" class="tirai" hidden><div class="papan kotak"><div id="potret"></div><h1 id="judul"></h1><div id="bintang"></div><p id="gaji"></p><div id="kata"></div><button id="lagi" class="utama">Main lagi</button><div class="siapa"><button id="ke-toko2">Belanja</button><button id="ke-awal">Ganti tempat</button></div></div></div>
+<script type="module" src="main.mjs"></script>
+</body>
+</html>

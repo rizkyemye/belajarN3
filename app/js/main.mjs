@@ -39,6 +39,7 @@ import { bukaKunciSuara, pilihPercakapan } from './suara-mp3.mjs';
 import { renderBicara, mulaiBicara } from './layar-bicara.mjs';
 import { siapkanKartu } from './bicara-app.mjs';
 import { kanjiPerHari, rincianKanji, daftarTulis } from './kanji.mjs';
+import { gabungGame, pangkatDari, rapikan, PANGKAT } from './karier.mjs';
 import { catatStat, gabungStat, ringkasStat } from './statistik.mjs';
 import { paketKalimat } from './kalimat.mjs';
 import { mulaiKalimat } from './layar-kalimat.mjs';
@@ -93,7 +94,7 @@ const bacaJson = (k, awal) => { try { const v = JSON.parse(baca(k)); return v ==
 /** Daftar jadwal ulang berisi kata dan juga soal bunpou/kanji dan pemahaman (lihat kunciKata); hitungan 'kata' hanya kata. */
 const soalKata = (daftar) => daftar.filter(kunciKata);
 const liburHari = () => Math.max(0, parseInt(baca(kunci('app_libur_v2')) || '0', 10) || 0);
-const keadaanLokal = () => ({ mulai: baca(kunci('app_mulai_v2')), hari: bacaJson(kunci('app_progres_v2'), {}), salah: bacaJson(kunci('app_salah_v2'), []), cek: bacaJson(kunci('app_cek_v2'), []), kana: bacaJson(kunci('app_kana_v2'), {}), ujian: bacaJson(kunci('app_ujian_v2'), []), srs: bacaJson(kunci('app_srs_v2'), {}), kanjiTulis: bacaJson(kunci('app_kanji_v2'), []), stat: bacaJson(kunci('app_stat_v2'), {}), rekap: bacaJson(kunci('app_rekap_v1'), {}), kamus: bacaJson(kunci('app_kamus_v1'), {}), libur: liburHari() });
+const keadaanLokal = () => ({ mulai: baca(kunci('app_mulai_v2')), hari: bacaJson(kunci('app_progres_v2'), {}), salah: bacaJson(kunci('app_salah_v2'), []), cek: bacaJson(kunci('app_cek_v2'), []), kana: bacaJson(kunci('app_kana_v2'), {}), ujian: bacaJson(kunci('app_ujian_v2'), []), srs: bacaJson(kunci('app_srs_v2'), {}), kanjiTulis: bacaJson(kunci('app_kanji_v2'), []), stat: bacaJson(kunci('app_stat_v2'), {}), rekap: bacaJson(kunci('app_rekap_v1'), {}), kamus: bacaJson(kunci('app_kamus_v1'), {}), game: bacaJson(kunci('app_game_v1'), null), libur: liburHari() });
 const simpanKeadaan = (st) => {
   if (st.mulai) { mulai = st.mulai; tulis(kunci('app_mulai_v2'), st.mulai); }
   tulis(kunci('app_progres_v2'), JSON.stringify(st.hari));
@@ -106,6 +107,7 @@ const simpanKeadaan = (st) => {
   if (st.libur > liburHari()) tulis(kunci('app_libur_v2'), String(st.libur));
   if (st.kamus) tulis(kunci('app_kamus_v1'), JSON.stringify(gabungKamus(bacaJson(kunci('app_kamus_v1'), {}), st.kamus)));
   if (st.rekap) tulis(kunci('app_rekap_v1'), JSON.stringify(gabungRekap(bacaJson(kunci('app_rekap_v1'), {}), st.rekap)));
+  if (st.game) tulis(kunci('app_game_v1'), JSON.stringify(gabungGame(bacaJson(kunci('app_game_v1'), null), st.game)));   // game berjalan di halaman lain: jangan menimpa hasil shift terbaru
   if (st.stat) tulis(kunci('app_stat_v2'), JSON.stringify(gabungStat(bacaJson(kunci('app_stat_v2'), {}), st.stat)));
   migrasiWajib();   // hari lama dari perangkat lain ikut dianggap beres
 };
@@ -265,6 +267,7 @@ function render() {
   if (layar === 'pustaka') { const tab = tabPustaka || 'kata'; tabPustaka = null; return renderPustaka(isi, { data, sampai: hariBuka, tab }); }
   if (layar === 'latihan') {
     return renderLatihan(isi, {
+      kerja: { alamat: '../konbini/?lv=' + level, pangkat: PANGKAT[pangkatDari(rapikan(bacaJson(kunci('app_game_v1'), null)).bintang)].id },
       sampai: hariBuka, jumlahSalah: soalKata(salah.daftarTempo()).length, jumlahSalahSemua: soalKata(salah.sering()).length, level,
       kamus: { jumlah: daftarKamus(data.kamus.isi()).length, tempo: data.kamus.tempo().length, latih: data.kamus.latih },
       mulaiDengar: bisaUcap() ? async () => {
@@ -415,7 +418,7 @@ async function mulaiSibuk(h, kata) {
 async function mulaiHari(h, dari) {
   suara.bukaKunci();
   const cuplik = () => ({ langkah: baca(kunci('app_progres_v2')), beres: Array.from({ length: data.jumlahHari }, (_, i) => i + 1).filter((n) => progres.hariBeres(n, wajibHari(data, n))) }), sebelum = cuplik();
-  await mulaiAlur(app, { hari: h, dari, hariKanji: hariMulaiKanji(level), data, progres, jumlahHari: data.jumlahHari, suara, gerak: bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() }), salah });
+  await mulaiAlur(app, { hari: h, dari, hariKanji: hariMulaiKanji(level), kerja: '../konbini/?lv=' + level, saatBeres: () => tulis(kunci('app_beres_tgl'), hariEfektifTeks()), data, progres, jumlahHari: data.jumlahHari, suara, gerak: bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() }), salah });
   const kini = cuplik(), baru = kini.beres.filter((n) => !sebelum.beres.includes(n));
   if (baru.length) ubahRekap(catatBeres, baru); else if (kini.langkah !== sebelum.langkah) ubahRekap(catatAktif);
   dorongKeAkun();
