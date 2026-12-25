@@ -34,7 +34,7 @@ export async function mulaiKalimat(root, { paket, suara, salahkan = () => {}, be
       const isi = badan.querySelector('#kl-isi');
       isi.focus();
       await tahan(new Promise((r) => { badan.querySelector('#kl-periksa').addEventListener('click', r, { once: true }); isi.addEventListener('keydown', (e) => { if (e.key === 'Enter') r(); }, { once: true }); }));
-      const nilai = nilaiKalimat(isi.value, s.kalimat);
+      const nilai = nilaiKalimat(isi.value, s.kalimat, s.lain);
       isi.disabled = true;
       const um = badan.querySelector('#umpan');
       um.hidden = false;
