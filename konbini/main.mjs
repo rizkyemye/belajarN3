@@ -10,6 +10,7 @@ import { maskot } from '../app/js/maskot.mjs';
 import { idKata, idGame, idKalimat, bacaanKata } from '../app/js/dengar.mjs';
 import { bukaSalah } from '../app/js/sesi.mjs';
 import { simpananLokal } from '../app/js/progres.mjs';
+import { buatPemutar } from '../app/js/suara-mp3.mjs';
 
 const AKAR = '../aset/', SUARA = AKAR + 'suara/', $ = (id) => document.getElementById(id), kanvas = $('toko'), tunggu = (ms) => new Promise((r) => setTimeout(r, ms)), aman = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 await Promise.race([document.fonts.load('900 60px "Zen Maru Gothic"', 'いりぐち').catch(() => {}), tunggu(2500)]);
@@ -23,11 +24,10 @@ const muatBahan = (async () => { const f = (n) => fetch(`${AKAR}v2/${n}`).then((
 const CONTOH = document.documentElement.dataset.contoh ? { 1: ['sesi1', 'sesi2', 'sesi3', 'bunpou'] } : null;   // halaman contoh tanpa akun
 
 /* ---------- suara: satu elemen audio supaya iPhone tidak memblokir baris berikutnya ---------- */
-let ac = null, urut = 0; const el = new Audio();
+let ac = null, terblokir = false; const el = new Audio(), pemutar = buatPemutar(() => el);
 const nada = (f, t = 0, d = 0.14, jenis = 'triangle', v = 0.16) => { if (!ac) return; const o = ac.createOscillator(), a = ac.createGain(), s = ac.currentTime + t; o.type = jenis; o.frequency.setValueAtTime(f, s); a.gain.setValueAtTime(v, s); a.gain.exponentialRampToValueAtTime(0.001, s + d); o.connect(a).connect(ac.destination); o.start(s); o.stop(s + d); };
 const bunyi = { benar: () => { nada(660); nada(880, 0.1, 0.22); }, salah: () => { nada(220, 0, 0.18, 'square', 0.07); nada(165, 0.14, 0.26, 'square', 0.07); }, ambil: () => nada(520, 0, 0.09), pintu: () => { nada(784, 0, 0.3); nada(622, 0.22, 0.45); }, jatuh: () => nada(120, 0, 0.16, 'sine', 0.3), koin: () => { nada(988, 0, 0.1); nada(1319, 0.09, 0.3); } };
-const main1 = (berkas) => new Promise((r) => { const beres = () => { el.onended = el.onerror = null; r(); }; el.onended = beres; el.onerror = beres; el.src = SUARA + berkas; el.play().catch(beres); });
-async function putarSuara(...berkas) { const saya = ++urut; el.pause(); for (const b of berkas) { if (saya !== urut) return; await main1(b); } }
+const putarSuara = async (...berkas) => { const h = await pemutar.putar(berkas.map((b) => SUARA + b)); if (h === 'diblokir') terblokir = true; else if (h === 'selesai') terblokir = false; };
 const berkasUcap = (v, jp) => `${idGame(v, polos(jp).replace(/ /g, ''))}-1.mp3`, berkasKata = (kana) => `${idKata(bacaanKata(kana))}-1.mp3`, ucap = (v, jp) => putarSuara(berkasUcap(v, jp)), pemain = () => (pilihanku === 'cewek' ? 'pw' : 'pl'), ucapKata = (kana) => putarSuara(berkasKata(kana));
 const kanaDari = (jp) => jp.replace(/([\u3400-\u9fff々]+)\[([^\]]+)\]/g, '$2');
 
@@ -218,7 +218,7 @@ async function shift() {
   })();
   const hasil = await Promise.race([main, kalah]); if (hasil === 'batal' || s !== sedang) return; if (hasil === 'kalah') await tunggu(1500); tutup(s, daftar);
 }
-function berhenti() { sedang = null; tugas = null; sabar = null; target = null; urut++; el.pause(); bersihTumpukan(); noda?.forEach((n) => adegan.remove(n.m)); noda = null; $('noda').innerHTML = ''; Aku.antre = null; kanvas.onpointerdown = null; bAda = false; Object.assign(BOS.b, { x: 16, z: 30, rute: [], tiba: null }); $('atas').hidden = $('label').hidden = true; $('panel').innerHTML = ''; pesan(''); mundur(); }
+function berhenti() { sedang = null; tugas = null; sabar = null; target = null; pemutar.henti(); bersihTumpukan(); noda?.forEach((n) => adegan.remove(n.m)); noda = null; $('noda').innerHTML = ''; Aku.antre = null; kanvas.onpointerdown = null; bAda = false; Object.assign(BOS.b, { x: 16, z: 30, rute: [], tiba: null }); $('atas').hidden = $('label').hidden = true; $('panel').innerHTML = ''; pesan(''); mundur(); }
 function tutup(s, daftar) {
   const h = hitungHasil({ tugas: s.beres || 0, salah: s.salah, bantuan: s.bantuan, nyawa: s.nyawa, pangkat: s.pangkat, beres: tugasBeres }); berhenti(); bunyi.koin(); simpan(catatShift(game, h, Date.now())); const p = pangkatDari(game.bintang), naik = p > s.pangkat, lanjut = PANGKAT[p + 1];
   $('potret').innerHTML = warnaOllie(maskot(h.lulus ? 'party' : 'oops', 96)); muka(Aku, h.lulus ? 'senang' : 'kesal', h.lulus ? 2 : 0); $('judul').textContent = naik ? 'Naik pangkat!' : h.lulus ? 'Shift selesai!' : 'Istirahat dulu, ya';
@@ -241,8 +241,9 @@ function belanja() {
   const JUDUL = { baju: 'Seragam', topi: 'Topi', ollie: 'Topi Ollie', hias: 'Hiasan toko' }; $('barang-toko').innerHTML = Object.entries(JUDUL).map(([j, judul]) => `<h2>${judul}</h2><div class="kisi">${TOKO.filter((t) => t.jenis === j).map((t) => { const punya = game.beli.includes(t.id), pakaiKah = j === 'hias' ? game.pakai.hias.includes(t.id) : game.pakai[j] === t.id; return `<button data-b="${t.id}" aria-pressed="${pakaiKah}" ${!punya && saldo(game) < t.harga ? 'disabled' : ''}><i style="background:${Array.isArray(t.warna) ? t.warna[0] : t.warna || '#ffe3b8'}"></i><span>${t.nama}</span><b>${pakaiKah ? 'Dipakai' : punya ? 'Pakai' : KOIN + t.harga}</b></button>`; }).join('')}</div>`).join('');
   for (const b of $('barang-toko').querySelectorAll('[data-b]')) b.onclick = () => { const id = b.dataset.b, lama = game; simpan(game.beli.includes(id) ? pakai(game, id, Date.now()) : beli(game, id, Date.now())); if (lama !== game) bunyi.koin(); gantiAku(); gantiHias(); rautTutor = ''; const y = $('barang-toko').scrollTop; belanja(); $('barang-toko').scrollTop = y; muka(Aku, 'senang', 0.9); };
 }
-const DIAM = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA', bukaSuara = () => { try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); if (!el.src) { el.src = DIAM; el.play().catch(() => {}); } } catch { /* tanpa suara */ } };
-document.addEventListener('pointerdown', bukaSuara); $('kerja').onclick = $('lagi').onclick = () => { bukaSuara(); shift(); }; $('ke-toko').onclick = $('ke-toko2').onclick = belanja; $('tutup-toko').onclick = $('ke-awal').onclick = awal;
+// iPhone: suara hanya terbuka oleh ketukan penuh (click), jadi jangan dibuka di pointerdown. Bila tetap ditolak, ketukan berikutnya mengulang ucapannya.
+const bukaSuara = () => { try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch { /* tanpa nada */ } pemutar.bukaKunci(); };
+document.addEventListener('click', () => { ac?.resume(); if (terblokir && tugas) { terblokir = false; ulangi(); } }, true); $('kerja').onclick = $('lagi').onclick = () => { bukaSuara(); shift(); }; $('ke-toko').onclick = $('ke-toko2').onclick = belanja; $('tutup-toko').onclick = $('ke-awal').onclick = awal;
 $('keluar').onclick = () => { berhenti(); hapusTamu(); taruhMeja(null); pegang(Aku, null); Object.assign(Aku, kaki('kasir'), { rute: [] }); awal(); };
 $('dengar').onclick = () => tugas && ulangi();
 $('lihat-arti').onclick = () => { if (!terbuka) { terbuka = true; $('jp').innerHTML = $('jp').dataset.isi; $('lihat-arti').textContent = 'Arti'; if (sedang) sedang.bantuan++; return; } $('arti').hidden = !$('arti').hidden; document.body.classList.toggle('buka-furi', !$('arti').hidden); if (!$('arti').hidden && sedang) sedang.bantuan++; };
