@@ -56,7 +56,7 @@ canvas{touch-action:none;position:fixed;inset:0;width:100%;height:100%;display:b
 #kata div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 12px;background:#fff;border:2px solid #e8dac4;border-radius:12px;text-align:left;min-height:42px}#kata span{color:#80685a;font-size:14px;text-align:right}
 #kata .salah{border-color:#ffb3ac;background:#fff4f2}
 #jp i{font-style:normal;color:#80685a;font-size:17px}#jp i::before{content:"";display:inline-block;width:26px;height:18px;margin-right:8px;vertical-align:-2px;background:linear-gradient(90deg,var(--hijau-b) 4px,transparent 0 7px) 0 100%/7px 60%}
-.tanpa-furi:not(.buka-furi) #ucapan rt,.tanpa-furi:not(.buka-furi) #label rt,.tanpa-furi #panel rt{display:none}
+.tanpa-furi:not(.buka-furi) #ucapan rt,.tanpa-furi:not(.buka-furi) #label rt,.tanpa-furi:not(.buka-furi) #rambu rt,.tanpa-furi #panel rt{display:none}
 #panel>div:not([class*=" "]):not(.rak):not(.memo),#panel>.dua{display:grid;gap:9px}#panel>.dua{grid-template-columns:1fr 1fr}
 .kata{justify-self:center;padding:4px 28px 8px;font-size:32px;font-weight:900;line-height:1.7}.memo{padding:12px 16px;font-size:20px;line-height:1.7;background:#fffbe0}.memo u{display:inline-block;min-width:62px;text-align:center;color:var(--hijau-b);text-decoration:none;border-bottom:3px solid var(--garis);line-height:1.3}
 .baris{display:flex;justify-content:space-between;align-items:center;gap:10px}.baris a{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;border:2.5px solid #e2d3bd;background:#fff;color:inherit;text-decoration:none;font-weight:900}
@@ -69,6 +69,7 @@ canvas{touch-action:none;position:fixed;inset:0;width:100%;height:100%;display:b
 #nyawa.jam{font-weight:900;font-size:18px;padding:0 14px;font-variant-numeric:tabular-nums}#nyawa.telat{color:#c42f2f}
 #lewati{justify-self:center;min-height:44px;padding:0 18px;border-radius:14px;background:rgba(255,250,240,.92);border:2.5px solid #e2d3bd;font-size:14px;font-weight:900}#lewati[hidden]{display:none}
 #pesan .aksi{display:block;font-size:26px;font-weight:900;line-height:1.5}#pesan .aksi+small{font-size:14px}.geser{justify-self:center;padding:6px 16px;border-radius:14px;background:rgba(74,47,37,.8);color:#fff;font-size:15px;font-weight:900}
+#rambu{justify-self:center;max-width:100%;padding:8px 20px 9px;border-radius:16px;background:#1b6fc2;color:#fff;border:3px solid #fff;box-shadow:0 0 0 3px #1b6fc2,0 5px 0 3px #134f8c;font-size:20px;font-weight:900;line-height:1.6;text-align:center}#rambu[hidden]{display:none}#rambu small{display:block;font-size:14px;line-height:1.35}
 .arah{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}.arah button{height:84px;display:grid;place-items:center;border-radius:20px;color:var(--hijau-b)}.arah svg{width:46px;height:46px}.arah .keliru{color:#c42f2f}.arah .benar{color:#fff;background:var(--hijau)}
 #panel .peron{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#panel .peron button{min-height:64px;font-size:20px;justify-content:center;text-align:center}
 #bekal{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:0 4px;font-size:13px;text-align:left;line-height:1.35}#bekal button{flex:none;min-height:44px;padding:4px 14px;border-radius:14px;background:#fff6d6;border:2.5px solid #e0b83a;font-weight:900;font-size:14px}#bekal button:disabled{background:#fff;border-color:#e2d3bd;opacity:.6}
@@ -88,7 +89,7 @@ canvas{touch-action:none;position:fixed;inset:0;width:100%;height:100%;display:b
 <div id="noda"></div><div id="pudar"></div>
 <div id="atas" hidden>
   <div class="hud"><button id="keluar" class="kotak" aria-label="Berhenti">✕</button><button id="bantu" class="kotak" aria-label="Minta petunjuk">?</button><div id="maju" role="progressbar" aria-label="Kemajuan shift"><i></i></div><div id="nyawa" class="kotak"></div></div>
-  <div id="ucapan" class="kotak"><small><b id="siapa"></b><span><button id="dengar" aria-label="Dengar lagi">Dengar</button><button id="lihat-arti">Arti</button></span></small><div id="jp" lang="ja"></div><div id="arti" hidden></div></div>
+  <button id="rambu" lang="ja" hidden></button><div id="ucapan" class="kotak"><small><b id="siapa"></b><span><button id="dengar" aria-label="Dengar lagi">Dengar</button><button id="lihat-arti">Arti</button></span></small><div id="jp" lang="ja"></div><div id="arti" hidden></div></div>
 </div>
 <div id="cincin" hidden></div>
 <div id="bawah"><div id="tutor" hidden><div id="ollie"></div><div id="pesan" class="kotak" role="status"></div></div><div id="panel"></div><button id="lewati" hidden>Lewati</button></div>
@@ -107,6 +108,6 @@ canvas{touch-action:none;position:fixed;inset:0;width:100%;height:100%;display:b
   <form id="papan-ikut" hidden><label for="papan-nama">Mau ikut? Pilih nama panggilan. Nama ini terlihat oleh semua pemain.</label><div><input id="papan-nama" maxlength="16" autocomplete="off" autocapitalize="words" required><button>Ikut</button></div><p id="papan-pesan" role="status"></p></form>
   <a id="papan-daftar" href="../fitur/login.html?daftar=1" hidden>Daftar gratis buat ikut peringkat</a><button id="papan-keluar" hidden>Berhenti ikut peringkat</button><button id="tutup-papan" class="utama">Tutup</button></div></div>
 <div id="selesai" class="tirai" hidden><div class="papan kotak"><div id="potret"></div><h1 id="judul"></h1><div id="bintang"></div><p id="gaji"></p><div id="kata"></div><a id="ajak" href="../fitur/login.html?daftar=1" hidden><b>Daftar gratis</b><span>Biar koin dan pangkatmu kesimpen, dan kata yang kamu pelajari ikut muncul di sini</span></a><button id="lagi" class="utama">Main lagi</button><div class="siapa tiga"><button id="pamer">Pamerkan</button><button id="ke-papan2">Peringkat</button><button id="ke-awal">Pulang</button></div></div></div>
-<script type="module" src="main.mjs?v=6"></script>
+<script type="module" src="main.mjs?v=7"></script>
 </body>
 </html>

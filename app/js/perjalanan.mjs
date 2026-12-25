@@ -1,5 +1,5 @@
 // Perjalanan ke tempat kerja: petunjuk arah dan kereta. Murni; larinya di lari.mjs, dunianya di konbini/jalan3d.mjs.
-// Kalimat: 漢字[かな]. Suara: a = atasan (santai), w dan l = orang di jalan dan pengumuman, pw dan pl = pemain (sopan).
+// Kalimat: 漢字[かな]. Suara: w = Ollie yang menemani (santai) dan pengumuman kereta, a = atasan saat tiba, pw dan pl = pemain (sopan).
 import { TERIAK } from './lari.mjs';
 const kocok = (a, acak) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(acak() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }, satu = (a, acak) => a[Math.floor(acak() * a.length)], polos = (t) => t.replace(/\[[^\]]*\]/g, '');
 export const KENDARAAN = { konbini: 'kaki', ramen: 'sepeda', eki: 'kereta' };
@@ -20,9 +20,9 @@ const TURUN = [['降[お]ります', 'Turun'], ['まだです', 'Belum']];
 
 /** Semua ucapan yang mungkin muncul, untuk direkam. */
 export function ucapanJalan() {
-  const h = [], t = (v, x) => h.push({ v, jp: x[0] }), p = (jp) => { t('pw', [jp]); t('pl', [jp]); }; t('a', PERINTAH.lurus());
-  for (const a of ['kiri', 'kanan']) { t('a', PERINTAH.berikut(a)); t('a', PERINTAH.kedua(a)); t('w', PINTU(a)); for (const k of Object.keys(PATOKAN)) { t('a', PERINTAH.patokan(a, k)); t('a', PERINTAH.lewat(a, k)); } }
-  for (const s of STASIUN) { t('w', BERHENTI(s)); for (const n of [1, 2, 3]) t('a', NAIK(n, s)); } for (const x of Object.values(TERIAK)) t('w', x); for (const x of Object.values(LAMPU)) p(x[0]); for (const x of Object.values(TIBA)) { t('a', x); p(x[2]); }
+  const h = [], t = (v, x) => h.push({ v, jp: x[0] }), p = (jp) => { t('pw', [jp]); t('pl', [jp]); }; t('w', PERINTAH.lurus());
+  for (const a of ['kiri', 'kanan']) { t('w', PERINTAH.berikut(a)); t('w', PERINTAH.kedua(a)); t('w', PINTU(a)); for (const k of Object.keys(PATOKAN)) { t('w', PERINTAH.patokan(a, k)); t('w', PERINTAH.lewat(a, k)); } }
+  for (const s of STASIUN) { t('w', BERHENTI(s)); for (const n of [1, 2, 3]) t('w', NAIK(n, s)); } for (const x of Object.values(TERIAK)) t('w', x); for (const x of Object.values(LAMPU)) p(x[0]); for (const x of Object.values(TIBA)) { t('a', x); p(x[2]); }
   return [...new Map(h.map((x) => [x.v + x.jp, x])).values()];
 }
 /**
@@ -32,7 +32,7 @@ export function ucapanJalan() {
  *  peron   { perintah, benar: 1-3 }      turun { siapa, jp, arti, benar: jp, opsi, tujuan }      pintu { siapa, jp, arti, benar: 'kiri' | 'kanan' }
  */
 export function buatPerjalanan({ tempat, pangkat = 0, acak = Math.random }) {
-  const kendaraan = KENDARAAN[tempat], semua = Object.keys(PATOKAN), jadi = (x, siapa = 'a') => ({ siapa, jp: x[0], arti: x[1] }), belok = () => satu(['kiri', 'kanan'], acak);
+  const kendaraan = KENDARAAN[tempat], semua = Object.keys(PATOKAN), jadi = (x, siapa = 'w') => ({ siapa, jp: x[0], arti: x[1] }), belok = () => satu(['kiri', 'kanan'], acak);
   const tanpa = (t) => kocok(semua.filter((k) => k !== t), acak), simpang = (benar, perintah, baru, patokan, kenapa) => ({ jenis: 'simpang', benar, perintah, baru, patokan, kenapa: kenapa || `${polos(ARAH[benar][0])} (${ARAH[benar][0].replace(/.*\[|\]/g, '')}) = ${ARAH[benar][1]}.` }), nama = (t) => `${polos(PATOKAN[t][0])} (${PATOKAN[t][1]})`;
   const rute = {
     berikut: () => { const a = belok(), p = tanpa(); return [simpang(a, jadi(PERINTAH.berikut(a)), true, [p[0], p[1]])]; },
