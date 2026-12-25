@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pindahTamu, rapikan } from './karier.mjs';
+import { pindahTamu, rapikan, teksPamer } from './karier.mjs';
 
 const gudang = (isi) => { const d = { ...isi }; return { d, baca: (k) => d[k] ?? null, tulis: (k, v) => { d[k] = v; }, hapus: (k) => { delete d[k]; } }; };
 const main = (x) => JSON.stringify(rapikan({ shift: 1, waktu: 1, ...x }));
@@ -19,4 +19,9 @@ test('pindahTamu: tanpa akun, data rusak, atau gagal menyimpan tidak menghapus a
   const isi = { 'app_game_v1:-:N3': main({ bintang: 3 }) }, a = gudang(isi); assert.equal(pindahTamu({ ...a, pengguna: null, level: 'N3' }), false); assert.deepEqual(a.d, isi);
   const penuh = { ...gudang(isi), tulis: () => {} }; assert.equal(pindahTamu({ ...penuh, pengguna: 'budi', level: 'N3' }), false); assert.deepEqual(penuh.d, isi);
   const rusak = gudang({ 'app_game_v1:-:N3': '{x' }); assert.equal(pindahTamu({ ...rusak, pengguna: 'budi', level: 'N3' }), false);
+});
+
+test('teksPamer: bintang dan pangkat tanpa penanda furigana', () => {
+  assert.equal(teksPamer({ bintang: 2, pangkat: 1, naik: false }), 'Baru selesai satu shift kerja di Jepang ⭐⭐ Pangkatku sekarang 先輩 (senior). Cobain juga, gratis dan tanpa daftar:');
+  assert.match(teksPamer({ bintang: 3, pangkat: 4, naik: true }), /^Naik pangkat jadi 店長 \(kepala toko\) di game kerja di Jepang! ⭐⭐⭐/); assert.ok(!/\[|⭐/.test(teksPamer({ bintang: 0, pangkat: 0, naik: false })));
 });

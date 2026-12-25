@@ -40,3 +40,8 @@ export function pindahTamu({ baca, tulis, hapus, pengguna, level }) {
   if (!tamu.length) return false; const tujuan = `app_game_v1:${pengguna}:${level}`, isi = JSON.stringify(tamu.reduce((g, k) => gabungGame(g, ambil(k)), ambil(tujuan)));
   tulis(tujuan, isi); if (baca(tujuan) !== isi) return false; tamu.forEach(hapus); return true;
 }
+/** Tulisan untuk dibagikan setelah shift; alamat game ditambahkan pemanggil. */
+export function teksPamer({ bintang, pangkat, naik }) {
+  const p = PANGKAT[pangkat], nama = `${p.jp.replace(/\[[^\]]*\]/g, '')} (${p.id.toLowerCase()})`, b = bintang ? ' ' + '⭐'.repeat(bintang) : '';
+  return `${naik ? `Naik pangkat jadi ${nama} di game kerja di Jepang!${b}` : `Baru selesai satu shift kerja di Jepang${b || '.'} Pangkatku sekarang ${nama}.`} Cobain juga, gratis dan tanpa daftar:`;
+}
