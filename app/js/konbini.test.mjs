@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { susunShift, hitungHasil, mendarat, bacaHarga, ruby, polos, bacaan, semuaUcapan } from './konbini.mjs';
+import { OBROLAN, LAYANAN, TEBAK, KEJADIAN } from './obrolan.mjs';
+import { pilihKejadian, susunShift, hitungHasil, mendarat, bacaHarga, ruby, polos, bacaan, semuaUcapan } from './konbini.mjs';
 import { TEMPAT_KERJA, PUJI, BERIKUT } from './tempat-kerja.mjs';
 import { PANGKAT, pangkatDari, aturan, TOKO, rapikan, saldo, catatShift, beli, pakai, gabungGame } from './karier.mjs';
 
@@ -10,20 +11,22 @@ const bahan = { kata: Array.from({ length: 20 }, (_, i) => ({ kunci: 'k' + i, jp
 test('susunShift: selalu bisa diselesaikan, beragam, dan semua ucapannya ada di daftar rekaman, untuk semua tempat dan pangkat', () => {
   const daftar = new Set(semuaUcapan().map((u) => u.v + '|' + u.jp)), pola = new Set(), jenis = new Set();
   for (const tempat of Object.keys(TEMPAT_KERJA)) for (let pangkat = 0; pangkat < 5; pangkat++) for (let i = 1; i <= 150; i++) {
-    const T = TEMPAT_KERJA[tempat], t = susunShift({ tempat, pangkat, bahan: i % 3 ? bahan : {}, acak: benih(i * 7919 + pangkat) }); pola.add(t.map((x) => x.siapa + x.jenis).join()); assert.ok(t.length >= 6 && t.length <= 17, String(t.length)); let ada = false;
+    const T = TEMPAT_KERJA[tempat], t = susunShift({ tempat, pangkat, bahan: i % 3 ? bahan : {}, acara: [null, 'sibuk', 'kucing', 'gelap'][i % 4], pertama: i % 10 === 0, acak: benih(i * 7919 + pangkat) }); pola.add(t.map((x) => x.siapa + x.jenis).join()); assert.ok(t.length >= 7 && t.length <= 30, String(t.length)); assert.equal(t.filter((x) => x.jenis === 'obrol').length, 1); assert.equal(t.some((x) => x.jenis === 'kucing'), i % 4 === 2); let ada = false;
     for (const x of t) {
-      jenis.add(x.jenis); const tamu = 'wl'.includes(x.siapa); assert.ok(tamu || T.atasan[x.siapa]); assert.ok(daftar.has(x.siapa + '|' + x.jp), `belum ada rekaman: ${x.siapa} ${x.jp}`); if (!tamu) assert.ok(!/ください/.test(x.jp), 'atasan harus santai: ' + x.jp);
+      jenis.add(x.jenis); const tamu = 'wl'.includes(x.siapa) && !x.telepon; assert.ok(tamu || x.telepon || T.atasan[x.siapa]); assert.ok(daftar.has(x.siapa + '|' + x.jp), `belum ada rekaman: ${x.siapa} ${x.jp}`); if (!tamu) assert.ok(!/ください/.test(x.jp), 'atasan harus santai: ' + x.jp);
       if (x.masuk) { assert.ok(!ada); ada = true; } if (tamu) assert.ok(ada, 'tamu belum masuk');
       assert.ok(x.arti && x.kata.length && !/[{}]|undefined/.test(x.jp + x.arti + x.kata.flat().join()), x.jp + x.arti); for (const s of [x.jp, ...x.kata.map((k) => k[0])]) assert.ok(!KANJI.test(bacaan(s)), s);
       if (x.jenis === 'pilih') { assert.equal(new Set(x.opsi.map((o) => o.jp)).size, 3); assert.ok(x.opsi.some((o) => o.jp === x.benar)); for (const v of ['pw', 'pl']) assert.ok(daftar.has(v + '|' + x.benar), x.benar); if (x.harga) assert.equal(x.benar, bacaHarga(x.harga) + 'です。'); }
       if (x.jenis === 'ambil') { assert.equal(new Set(x.daftar.map((d) => d.dari)).size, x.daftar.length, x.jp); for (const d of x.daftar) { assert.equal(new Set(d.isi).size, 4); assert.ok(d.isi.includes(d.barang) && T.rak[d.dari] && T.rak[x.ke]); assert.ok(x.jp.includes(T.barang[d.barang].jp)); if (d.dari !== 'gudang') assert.equal(d.dari, T.barang[d.barang].rak); } }
       if (x.jenis === 'tunjuk') { assert.ok(x.pilihan.includes(x.rak)); for (const v of ['pw', 'pl']) assert.ok(daftar.has(`${v}|${T.rak[x.rak][0]}です。`)); }
       if (x.jenis === 'tumpuk') for (const u of x.urutan) { assert.equal(new Set([u.arti, ...u.salah.map((s) => s.arti)]).size, 3, JSON.stringify(u)); } if (x.jenis === 'arti' || x.jenis === 'memo') assert.ok(x.kunci && x.opsi.includes(x.benar) && new Set(x.opsi).size >= 3);
+      if (x.jenis === 'obrol') for (const g of x.giliran) { assert.ok(daftar.has(x.siapa + '|' + g.jp)); assert.equal(new Set(g.opsi.map((o) => o.jp)).size, 3); assert.ok(g.opsi.some((o) => o.jp === g.benar)); for (const v of ['pw', 'pl']) assert.ok(daftar.has(v + '|' + g.benar)); }
+      if (x.jenis === 'tebak') assert.ok(x.isi.includes(x.barang) && new Set(x.isi).size === 4); if (x.jenis === 'urut') assert.ok(new Set(x.isi).size === 4 && x.urutan.every((k) => x.isi.includes(k) && x.jp.includes(T.barang[k].jp))); if (x.jenis === 'orang') assert.ok(new Set(x.orang).size === 3 && x.orang.includes(x.benar)); if (x.jenis === 'telepon') assert.ok(new Set(x.opsi).size === 3 && x.opsi.includes(x.benar));
       if (x.pulang) ada = false;
     }
     assert.ok(!ada);
   }
-  assert.ok(pola.size > 1000, `pola ${pola.size}`); assert.deepEqual([...jenis].sort(), ['ambil', 'arti', 'bersih', 'memo', 'pilih', 'tumpuk', 'tunjuk']);
+  assert.ok(pola.size > 1000, `pola ${pola.size}`); assert.deepEqual([...jenis].sort(), ['ambil', 'arti', 'bersih', 'kucing', 'memo', 'obrol', 'orang', 'pilih', 'tebak', 'telepon', 'tumpuk', 'tunjuk', 'urut']);
 });
 test('tiap tempat kerja: 10 barang di rak yang ada, pasangan selalu dari rak berbeda', () => {
   for (const [n, T] of Object.entries(TEMPAT_KERJA)) { assert.equal(Object.keys(T.barang).length, 10); for (const b of Object.values(T.barang)) assert.ok(T.rak[b.rak] && (b.hilang || b.harga >= 100), n); for (const [x, y] of T.pasang) assert.ok(T.barang[x].rak !== T.barang[y].rak && !T.barang[x].hilang && !T.barang[y].hilang, `${n} ${x} ${y}`); }
@@ -53,4 +56,13 @@ test('karier: gabungan dua perangkat tidak menghilangkan apa pun dan bebas uruta
 test('rekaman game: kata lepas dan kalimat kebanyakan kanji dikirim sebagai kana, supaya tidak dibaca Mandarin', async () => {
   const { kerjaGame, teksGame } = await import('../../tools/buat-suara.mjs'), n = (t, r) => (t.match(r) || []).length; assert.equal(teksGame('冷蔵庫[れいぞうこ]。'), 'れいぞうこ。'); assert.equal(teksGame('次[つぎ]は、上野[うえの]、上野[うえの]です。'), 'つぎは、うえの、うえのです。');
   for (const { teks } of kerjaGame()) { const k = n(teks, /[\u3400-\u9fff々]/g); assert.ok(!k || n(teks, /[\u3041-\u3096\u30a1-\u30fa]/g) > k + 2, teks); }
+});
+
+test('shift: obrolan dan permintaan tamu tidak berulang sampai semuanya pernah keluar', () => {
+  const n = {}, pernah = (k) => n[k] || 0, obrol = [], layanan = []; let barusan = [];
+  for (let i = 0; i < OBROLAN.length; i++) { const t = susunShift({ tempat: 'konbini', pangkat: 1, bahan, pernah, barusan }); for (const x of t) if (x.jejak) { n[x.jejak] = pernah(x.jejak) + 1; if (/^obrol/.test(x.jejak)) obrol.push(x.jejak); if (/^layanan/.test(x.jejak)) layanan.push(x.jejak); } barusan = t.map((x) => x.jenis); }
+  assert.equal(new Set(obrol).size, OBROLAN.length); assert.equal(new Set(layanan.slice(0, LAYANAN.konbini.length)).size, LAYANAN.konbini.length); for (const T of Object.values(TEMPAT_KERJA)) for (const k of Object.keys(T.barang)) assert.ok(TEBAK[k]);
+});
+test('kejadian: tidak di dua shift pertama, tidak berturut-turut, mati lampu mulai pangkat kedua', () => {
+  assert.equal(pilihKejadian({ pangkat: 4, shift: 1, acak: () => 0 }), null); assert.equal(pilihKejadian({ pangkat: 4, shift: 9, lalu: 'sibuk', acak: () => 0 }), null); const a = new Set(), b = new Set(); for (let i = 0; i < 300; i++) { a.add(pilihKejadian({ pangkat: 0, shift: 5 })); b.add(pilihKejadian({ pangkat: 1, shift: 5 })); } assert.deepEqual([a.size, b.size, a.has('gelap'), b.has('gelap')], [3, 4, false, true]); assert.equal(Object.keys(KEJADIAN).length, 3);
 });
