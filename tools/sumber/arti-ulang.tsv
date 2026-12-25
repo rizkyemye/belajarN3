@@ -35,7 +35,6 @@ N3	塀	tembok; pagar (tembok)
 N3	祝い	perayaan; ucapan selamat; hadiah	
 N3	表面	permukaan; bagian luar	
 N3	次第	tergantung pada; segera setelah	
-N3	型	tipe; model; cetakan	
 N3	さっぱり	sama sekali (tidak); segar; lega	
 N3	差別	diskriminasi	
 N3	販売	penjualan; pemasaran	
@@ -97,7 +96,6 @@ N3	体育	pendidikan jasmani; olahraga
 N3	社交的	mudah bergaul	
 N3	甘える	bermanja; mengandalkan kebaikan orang	
 N3	下す	menjatuhkan (keputusan, hukuman)	くだす
-N3	未だ	masih; belum	
 N3	居眠り	tertidur; terkantuk-kantuk	
 N3	同僚	rekan kerja	
 N3	近代	zaman modern	
@@ -142,7 +140,6 @@ N3	賞味期限	batas waktu terbaik untuk dimakan
 N3	発電	pembangkitan listrik	
 N3	納得	menerima (penjelasan); benar-benar paham	
 N3	名作	mahakarya; karya terkenal	
-N3	日本	Jepang	
 N3	決勝	babak final	けっしょう
 N3	共働き	suami istri sama-sama bekerja	ともばたらき
 N3	腰	pinggang		Pinggangmu sakit?
@@ -162,3 +159,169 @@ N3	硬貨	koin; uang logam		Aku membayar dengan koin.
 N3	黒板	papan tulis		Lihat papan tulis.
 N3	骨折	patah tulang		Tidak patah tulang.
 N3	硬い	keras; kaku		Badanmu kaku, ya.
+N5	水族館	akuarium (tempat wisata)		
+N5	ここ	di sini; sini		
+N5	三日	tanggal tiga; tiga hari		
+N5	四日	tanggal empat; empat hari		
+N5	七日	tanggal tujuh; tujuh hari		
+N5	八日	tanggal delapan; delapan hari		
+N5	九日	tanggal sembilan; sembilan hari		
+N5	二日	tanggal dua; dua hari		
+N5	二十日	tanggal dua puluh; dua puluh hari		
+N5	六日	tanggal enam; enam hari		
+N5	あっち	sana; ke sana		
+N5	午前	pagi (sebelum jam 12 siang)		
+N5	午後	siang; sore (setelah jam 12 siang)		
+N5	差す	memakai (payung)		
+N5	辺	sekitar; daerah		
+N5	方	orang (sopan); beliau	かた	
+N5	雪	salju		Saljunya sudah hilang.
+N5	背広	setelan jas		
+N5	かかる	memakan (waktu, biaya)		
+N5	確か	kalau tidak salah; mungkin		
+N5	いくら	berapa (harga)		
+N5	かわいい	lucu; imut		
+N5	しごとがおそい	kerja sampai larut		
+N5	つける	menyalakan; memasang		
+N5	毎月	setiap bulan		
+N5	七	tujuh		
+N5	四	empat		
+N5	何	apa		
+N5	九	sembilan		
+N5	毎年	setiap tahun		
+N5	練習	latihan; berlatih		
+N5	消える	menghilang; padam		
+N5	お風呂	bak mandi; mandi berendam		
+N5	消す	mematikan; menghapus		
+N5	登る	memanjat; mendaki		
+N5	おとす	menjatuhkan; kehilangan		
+N5	玄関	pintu masuk rumah		
+N5	晩ご飯	makan malam		Saya makan malam jam tujuh.
+N5	昼御飯	makan siang		Saya makan siang jam dua belas.
+N5	電気	listrik; lampu		
+N5	果物	buah-buahan		
+N5	寒い	dingin (cuaca)		
+N5	ぐるっと	berkeliling; memutari		
+N5	古い	tua; lama		
+N5	ください	tolong beri; minta		
+N5	鳴く	bersuara; berkicau (hewan)		
+N5	早い	cepat; awal		
+N5	りっぱ	hebat; megah		
+N5	年	tahun; umur		
+N5	町	kota (kecil)		
+N5	きれい	cantik; bersih		
+N5	文章	tulisan; teks		
+N5	先	depan; ujung; lebih dulu		
+N5	どちら	yang mana; mana (sopan)		
+N5	磨く	menggosok; menyikat		
+N5	そっち	situ; ke situ		Bagaimana cuaca di situ?
+N5	そちら	sebelah situ; Anda (sopan)		Bagaimana keadaan di situ?
+N5	上げる	mengangkat; menaikkan		
+N5	引く	menarik		
+N5	あいにく	sayangnya		
+N5	おる	ada; berada (bentuk merendah)		
+N5	ぞんじる	tahu (bentuk merendah)		
+N5	はいけんする	melihat (bentuk merendah)		
+N5	いただく	menerima; makan; minum (bentuk merendah)		
+N5	まいる	pergi; datang (bentuk merendah)		
+N5	もうす	bernama; berkata (bentuk merendah)		Nama saya Tanaka.
+N5	うかがう	bertanya; berkunjung (bentuk merendah)		
+N5	おめにかかる	bertemu (bentuk merendah)		
+N5	なさる	melakukan (bentuk hormat)		
+N5	おいでになる	datang; hadir (bentuk hormat)		
+N5	ごらんになる	melihat (bentuk hormat)		
+N5	おっしゃる	berkata (bentuk hormat)		
+N5	より、ほう	lebih ... daripada (perbandingan)		
+N5	かま	panci besar (untuk merebus, menanak)		Saya merebus air di panci besar.
+N5	風邪	masuk angin; flu		
+N5	キロ	kilogram; kilometer		
+N5	背	tinggi badan; punggung		
+N5	困る	kesulitan; repot		
+N5	さ来年	dua tahun lagi		Dua tahun lagi saya lulus dari universitas.
+N5	青い	biru; pucat		
+N5	呼ぶ	memanggil; mengundang		
+N5	明るい	terang; cerah		
+N5	終わる	berakhir; selesai		
+N5	曲がる	berbelok; membengkok		
+N4	お金持ち	orang kaya		
+N4	放送	siaran; menyiarkan		
+N4	表	sisi depan; permukaan	おもて	
+N4	落とし物	barang hilang; barang yang terjatuh		
+N4	ぜひ	sungguh-sungguh; bagaimanapun juga (ajakan)		Ayo, mari lakukan begitu.
+N4	それほど	(tidak) sebegitu; (tidak) seberapa		
+N4	ぜんぜん	sama sekali (tidak)		
+N4	厳しい	keras; ketat		
+N4	適当	sesuai; pantas; asal-asalan		
+N4	鈍い	tumpul; lamban		
+N4	家内	istri (saya)		
+N4	乗り物	kendaraan; wahana		
+N4	きっと	pasti; kemungkinan besar		
+N4	くださる	memberi (bentuk hormat)		
+N4	頂く	menerima; makan; minum (bentuk merendah)		
+N4	申し上げる	mengatakan (bentuk merendah)		
+N4	参る	pergi; datang (bentuk merendah)		
+N4	お目にかかる	bertemu (bentuk merendah)		
+N4	伺う	berkunjung; bertanya (bentuk merendah)		
+N4	拝見	melihat; membaca (bentuk merendah)		
+N4	致す	melakukan (bentuk merendah)		
+N4	召し上がる	makan; minum (bentuk hormat)		
+N4	ご存じ	tahu (bentuk hormat)		
+N4	いらっしゃる	ada; pergi; datang (bentuk hormat)		
+N4	おっしゃる	berkata (bentuk hormat)		
+N4	なさる	melakukan (bentuk hormat)		
+N4	進む	maju; (jam) terlalu cepat		Jam tanganku agak kecepatan.
+N4	注意	perhatian; hati-hati		
+N4	込む	penuh sesak; ramai		
+N4	課長	kepala seksi		Dia menjadi kepala seksi.
+N4	気分	perasaan; suasana hati		Aku merasa tidak enak badan.
+N4	合う	cocok; pas		
+N4	空く	kosong; senggang		
+N4	焼く	memanggang; membakar		
+N4	通う	pergi rutin (sekolah, kerja)		
+N4	大体	kira-kira; pada umumnya		
+N4	こんなに	sebegini; begitu		
+N4	反対	menentang; kebalikan		
+N4	そろそろ	sudah waktunya; sebentar lagi		
+N4	怖い	menakutkan; takut		
+N4	辞典	kamus		Tom membeli kamus Tionghoa-Jepang.
+N4	確か	pasti; yakin		
+N4	塗る	mengecat; mengoleskan		
+N4	今度	lain kali; kali ini		
+N4	お世辞	pujian basa-basi		
+N4	しっかり	dengan baik; dengan teguh		
+N4	焼ける	terbakar; matang (dipanggang)		
+N4	ほど	kira-kira; (tidak) se-... (perbandingan)		
+N4	開く	membuka; terbuka		
+N4	客	tamu; pelanggan		
+N4	だから	karena itu; makanya		
+N4	細かい	kecil-kecil; detail; teliti		
+N4	以外	selain; kecuali		
+N4	ほとんど	hampir semua; hampir (tidak)		
+N4	就職	mendapat pekerjaan; mulai bekerja		
+N4	打つ	memukul		
+N4	予習	belajar lebih dulu sebelum pelajaran		
+N4	飛行場	lapangan terbang; bandara		
+N4	決して	sama sekali (tidak); (jangan) sekali-kali		
+N4	はず	seharusnya; mestinya		
+N4	坂道	jalan menanjak		
+N4	チェックする	memeriksa; mencentang		
+N4	さ来月	dua bulan lagi		Dua bulan lagi saya akan pergi ke Jepang.
+N4	さ来週	dua minggu lagi		Dua minggu lagi ada ujian.
+N4	踏切	perlintasan kereta api		Pastikan berhenti di depan perlintasan kereta.
+N4	これから	mulai sekarang; setelah ini		Sekarang saya mau pulang.
+N4	大事	penting; berharga		
+N4	招待	undangan; mengundang	しょうたい	
+N4	出発	keberangkatan; berangkat	しゅっぱつ	
+N4	退院	keluar dari rumah sakit	たいいん	
+N4	承知	mengerti; setuju	しょうち	
+N4	案内	panduan; memandu	あんない	
+N4	相談	konsultasi; berdiskusi	そうだん	
+N4	準備	persiapan; bersiap	じゅんび	
+N4	出席	kehadiran; hadir	しゅっせき	
+N4	堅い	keras; kaku		
+N4	起こす	membangunkan; menimbulkan		
+N4	決まる	ditentukan; diputuskan		
+N4	落とす	menjatuhkan		
+N3	行き先	tempat tujuan	いきさき	
+N3	同居	tinggal serumah	どうきょ	
+N3	悪口	omongan buruk; menjelekkan orang	わるぐち	
