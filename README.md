@@ -89,6 +89,7 @@ Keduanya juga jalan otomatis di GitHub Actions untuk tiap PR dan tiap perubahan 
 
 - `node tools/bangun-dokkai.mjs n3|n4|n5` memvalidasi dan membangun `aset/v2/dokkai-*.json` dari `tools/sumber/dokkai/`
 - `python3 tools/bangun-furigana.py` membangun `aset/v2/furigana-*.json` (jalankan setiap teks dokkai/choukai berubah; koreksi bacaan di `tools/sumber/furigana-koreksi.txt`)
+- Bunpou N3 Hari 36 sampai 80 (2 pola per hari) ditulis di `tools/sumber/bunpou-n3.txt`; cara memasangnya ada di baris pertama `tools/pasang-bunpou-n3.mjs`
 - Soal bunpou harian hanya dari pola hari itu (minimal 5 lengkapi + 5 bintang per hari). Tambahannya di `tools/sumber/bunpou-tambahan.txt`, lalu `node tools/pasang-bunpou.mjs`
 - Arti dan bacaan kosakata yang salah dibetulkan di `tools/sumber/arti-ulang.tsv`, dipasang dengan `node tools/pasang-contoh.mjs`
 - Contoh kalimat yang salah kata ditulis ulang di `tools/sumber/contoh-ulang.tsv`, lalu `node tools/pasang-contoh.mjs`

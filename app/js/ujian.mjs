@@ -24,12 +24,18 @@ const bagiBack = (b) => {
   return { arti: arti.trim(), contoh: baris[0] || '', contohArti: (baris[1] || '').replace(/^[(（]\s*|\s*[)）]$/g, '') };
 };
 
+// Pola yang artinya berdekatan: tidak boleh jadi pengecoh satu sama lain, karena bisa sama-sama benar.
+const MIRIP = ['からには 以上は ことから ものだから', 'しかない ほかない ざるを得ない ないわけにはいかない ずにはすまない', '最中に 間に うちに', 'わりに にしては', 'くせに ものの ながらも にしても とはいえ といっても からといって', 'とたんに と同時に ところへ 次第', 'としたら ようなら', 'につれて にしたがって に伴って とともに',
+  'において における', 'をもとに に基づいて', '上に だけでなく ばかりか のみならず ばかりでなく に加えて はもとより', 'たきり て以来', 'てしょうがない てたまらない てならない', '向け 向き', 'によって による によっては 次第で に応じて', 'を通じて を通して', 'のではないか に違いない かもしれない はずだ に決まっている',
+  'んだって ということだ とか', 'べきではない ものではない', 'といったら どんなに〜ことか', 'ことになっている べきだ', 'ても構わない ことはない', 'たびに たびごとに ごとに', 'にかけて にわたって', 'わけではない とは言えない とは限らない', 'おかげで せいで ために ため', 'つもりだ つもりだった つもりで'].map((g) => new Set(g.split(' ')));
+const mirip = (a, b) => MIRIP.some((g) => g.has(a) && g.has(b));
+
 /** Satu soal "arti pola tata bahasa" 4 pilihan; null bila pengecoh kurang. */
 export function soalBunpou(b, kolam, acak = Math.random) {
   const u = bagiBack(b), pakai = new Set([u.arti]), pengecoh = [];
   for (const c of kocok(kolam, acak)) {
     if (pengecoh.length === 3) break;
-    if (c === b) continue;
+    if (c === b || mirip(inti(c.front), inti(b.front))) continue;
     const a = bagiBack(c).arti;
     if (!a || pakai.has(a)) continue;
     pakai.add(a); pengecoh.push(a);
@@ -50,7 +56,7 @@ export function soalIsian(b, kolam, acak = Math.random) {
   for (const c of kocok(kolam, acak)) {
     if (pengecoh.length === 3) break;
     const t = inti(c.front);
-    if (c === b || t.length < 2 || !polaBersih(t) || pakai.has(t) || u.contoh.includes(t)) continue;
+    if (c === b || t.length < 2 || !polaBersih(t) || pakai.has(t) || u.contoh.includes(t) || mirip(t, inti1)) continue;
     pakai.add(t); pengecoh.push(t);
   }
   if (pengecoh.length < 3) return null;

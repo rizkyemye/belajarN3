@@ -50,7 +50,7 @@ function soalBintang(x, acak, slot = 2) {
  */
 export function paketBunpou(bank, hari, { lengkapi = 5, bintang = 5, maksUlang = [2, 2], dari = 1 } = {}, acak = Math.random, sejarah = null) {
   if (!bank || !(hari >= 1)) return [];
-  const srs = (sejarah && sejarah.srs) || {}, buka = (daftar) => terbuka(daftar, hari).filter((x) => x.d >= dari);
+  const srs = (sejarah && sejarah.srs) || {}, buka = (daftar) => terbuka(daftar, hari).filter((x) => x.d >= dari && !(dari > 1 && x.u));
   const a = pilihSoal(buka(bank.lengkapi), kunciLengkapi, lengkapi, maksUlang[0], sejarah, acak);
   const teks = new Set(a.map((x) => x.k.replace('＿', x.p[0]))), semua = buka(bank.bintang), lain = semua.filter((x) => !teks.has(x.pre + x.c.join('') + x.post));
   return [
