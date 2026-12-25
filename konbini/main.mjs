@@ -281,8 +281,9 @@ async function berangkat() {
     if (n === 'lampu') { dunia.lampu(x); aba(x === 'merah' ? 'berhenti' : 'jalan', true); } if (n === 'henti') { ucap(pemain(), LAMPU.merah[0]); pesan('Sip, tunggu hijau.'); } if (n === 'terobos') bonceng('Awas, masih merah!', 3); if (n === 'jalan') { ucap(pemain(), LAMPU.hijau[0]); pesan('Di Jepang, lampu hijau disebut 青 (biru).'); setTimeout(() => { if (hidup() && /青/.test($('pesan').textContent)) pesan(''); }, 2600); }
     if (n === 'tiba') tiba();
   } });
+  const dilewati = new Promise((r) => { $('lewati').onclick = () => r('lewati'); });              // dipasang sebelum tombolnya terlihat, supaya ketukan cepat tidak hilang
   await pudar(() => { berhentiJalan(); $('mulai').hidden = $('selesai').hidden = true; $('atas').hidden = false; $('ucapan').hidden = true; $('panel').innerHTML = ''; pesan(''); dunia = bangunJalan({ lari, ruas, kendaraan: P.kendaraan, tempat, rupa: dandan(), rupaBos: RUPA_BOS[tempat].a, cuaca, cepat }); jalanKini = j; j.lari = lari; gantiLayar('jalan'); $('maju').firstChild.style.width = 0; $('lewati').hidden = false; });
-  let lanjut; const dilewati = new Promise((r) => { lanjut = r; }); $('lewati').onclick = () => lanjut('lewati'); document.body.classList.toggle('tanpa-furi', !aturan(pangkat).furigana);
+  document.body.classList.toggle('tanpa-furi', !aturan(pangkat).furigana);
   const perjalanan = (async () => {
     pesan(j.baru ? 'Geser jari: kiri dan kanan buat belok atau pindah jalur, atas lompat, bawah nunduk.' : siap.cuaca ? `Untung bawa ${CUACA[cuaca][3]}.` : 'Dengar petunjuk atasan, belok di tempat yang benar.'); if (j.baru) { await tunggu(UJI ? 60 : 3200); if (!hidup()) return; } j.diam = false; j.lari.jalan = true; geserJalan = (a) => lari.geser(a); await sampai; if (!hidup()) return; geserJalan = null;
     const maju = () => { $('maju').firstChild.style.width = (ruas.length + ++j.ke) / (ruas.length + 1 + kereta.length) * 100 + '%'; }; j.ke = 0; pesan(''); await tunggu(UJI ? 30 : 500); if (!hidup()) return;
