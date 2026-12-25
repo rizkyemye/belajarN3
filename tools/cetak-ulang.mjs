@@ -12,7 +12,7 @@ const baca = (p) => JSON.parse(fs.readFileSync(new URL(p, akar), 'utf8'));
 const LEVEL = {
   N5: { lama: 'aset/data-n5.json', v2: 'aset/v2/data-n5.json', sumber: ['onomatope-n5', 'tambahan-n5'], bunpou: 'bunpou-n5' },
   N4: { lama: 'aset/data-n4.json', v2: 'aset/v2/data-n4.json', sumber: ['onomatope-n4', 'tambahan-n4'], bunpou: 'bunpou-n4' },
-  N3: { lama: 'aset/data.json', v2: 'aset/v2/data-n3.json', sumber: ['tambahan-n3'] },
+  N3: { lama: 'aset/data.json', v2: 'aset/v2/data-n3.json', sumber: ['tambahan-n3'], bunpou: 'bunpou-n3' },
 };
 
 /** Daftar kartu v2 satu level: kotoba diacak per hari, bunpou apa adanya. */

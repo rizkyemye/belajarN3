@@ -8,7 +8,7 @@ const baca = (p) => JSON.parse(fs.readFileSync(new URL(p, import.meta.url), 'utf
 const LV = {
   N5: { lama: '../aset/data-n5.json', v2: '../aset/v2/data-n5.json', hari: 34, ono: 100, sumber: ['onomatope-n5', 'tambahan-n5'], bunpou: 'bunpou-n5' },
   N4: { lama: '../aset/data-n4.json', v2: '../aset/v2/data-n4.json', hari: 33, ono: 100, sumber: ['onomatope-n4', 'tambahan-n4'], bunpou: 'bunpou-n4' },
-  N3: { lama: '../aset/data.json', v2: '../aset/v2/data-n3.json', hari: 80, ono: 30, sumber: ['tambahan-n3'] },
+  N3: { lama: '../aset/data.json', v2: '../aset/v2/data-n3.json', hari: 80, ono: 30, sumber: ['tambahan-n3'], bunpou: 'bunpou-n3' },
 };
 const id = (k) => `${k.front}|${k.kata_kana || ''}`;
 

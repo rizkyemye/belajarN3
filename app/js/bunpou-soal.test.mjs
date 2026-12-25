@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { paketBunpou, jumlahTersedia, jelaskanBunpou, jelaskanSalah, paketHarian } from './bunpou-soal.mjs';
+import { bacaN3 } from '../../tools/pasang-bunpou-n3.mjs';
 import { bacaTambahan } from '../../tools/pasang-bunpou.mjs';
 
 const benih = (s = 11) => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
@@ -137,7 +138,7 @@ test('paketBunpou: soal bintang yang muncul lagi boleh memakai tempat ★ lain, 
 
 test('bank nyata: soal bunpou harian hanya dari pola hari itu, 5 lengkapi + 5 bintang, apa pun riwayatnya', () => {
   const j = baca('bunpou-soal.json');
-  for (const [lv, akhir] of [['N5', 34], ['N4', 33], ['N3', 35]]) {
+  for (const [lv, akhir] of [['N5', 34], ['N4', 33], ['N3', 80]]) {
     const pola = baca(`data-${lv.toLowerCase()}.json`).filter((k) => k.jenis === 'bunpou'), acak = benih(9), srs = {};
     for (let h = 1; h <= akhir; h++) for (let kali = 0; kali < 3; kali++) {                 // termasuk mengulang setelah belum lulus, dengan soal lama yang pernah salah
       const p = paketHarian(j[lv], h, pola.some((k) => k.day === h), acak, { srs, salah: Object.keys(srs) }), asing = p.filter((s) => s.d !== h);
@@ -147,9 +148,11 @@ test('bank nyata: soal bunpou harian hanya dari pola hari itu, 5 lengkapi + 5 bi
     }
   }
 });
-test('bank nyata N3 hari 36-80 (ulangan): soal hari itu selalu ikut, sisanya pola lama', () => {
-  const j = baca('bunpou-soal.json').N3, srs = {}, acak = benih(4);
-  for (let h = 36; h <= 80; h++) { const p = paketHarian(j, h, false, acak, { srs, salah: [] }); assert.equal(p.length, 10); assert.equal(p.filter((s) => s.d === h).length, 4, `hari ${h}`); for (const s of p) srs[s.kunci] = { kotak: 0, jatuh: h + 1 }; }
+test('hari tanpa pola baru: soal hari itu selalu ikut, sisanya pola lama; soal ulangan (u) tidak masuk soal harian hari berpola', () => {
+  const L = (d, n, u) => ({ d, k: `か${n}＿`, p: ['a', 'b', 'c', 'd'], t: 'x', ...(u ? { u } : {}) }), B = (d, n) => ({ d, pre: 'き' + n, c: ['1', '2', '3', '4'], post: '', t: 'x' });
+  const j = { lengkapi: [1, 2, 3, 4, 5, 6].map((n) => L(1, n)).concat([L(2, 7), L(2, 8, 1)]), bintang: [1, 2, 3, 4, 5, 6].map((n) => B(1, n)).concat([B(2, 7)]) };
+  const p = paketHarian(j, 2, false, benih(4)); assert.equal(p.length, 10); assert.equal(p.filter((s) => s.d === 2).length, 3);
+  assert.deepEqual(paketHarian(j, 2, true, benih(4)).map((s) => s.contoh), ['か7a', 'き71234']);
 });
 test('soal tambahan: polanya memang diajarkan hari itu, terpasang di bank, dan penjelasannya menyebut pola itu saja', () => {
   const j = baca('bunpou-soal.json'), rumus = baca('rumus.json'), t = bacaTambahan(); assert.ok(t.length > 300);
@@ -160,11 +163,11 @@ test('soal tambahan: polanya memang diajarkan hari itu, terpasang di bank, dan p
   }
 });
 
-test('bank nyata N3 hari 36-80: 2 lengkapi + 2 bintang per hari, polanya sudah diajarkan, memuat kosakata hari itu, dan penjelasannya tepat', () => {
+test('bank nyata N3 hari 36-80: soal ulangan 2 lengkapi + 2 bintang per hari, polanya sudah diajarkan, memuat kosakata hari itu, dan penjelasannya tepat', () => {
   const j = baca('bunpou-soal.json').N3, semua = baca('data-n3.json'), rumus = baca('rumus.json');
   const pola = semua.filter((k) => k.jenis === 'bunpou');
   for (let d = 36; d <= 80; d++) {
-    const l = j.lengkapi.filter((x) => x.d === d), b = j.bintang.filter((x) => x.d === d);
+    const l = j.lengkapi.filter((x) => x.d === d && x.u), b = j.bintang.filter((x) => x.d === d && x.u);
     assert.equal(l.length, 2, `hari ${d}`); assert.equal(b.length, 2, `hari ${d}`);
     const kata = semua.filter((k) => k.jenis === 'kotoba' && k.day === d).map((k) => k.front).map((f) => (f.length > 1 && /[ぁ-ん]$/.test(f) ? f.slice(0, -1) : f));
     for (const x of [...l, ...b]) {
@@ -174,5 +177,20 @@ test('bank nyata N3 hari 36-80: 2 lengkapi + 2 bintang per hari, polanya sudah d
       const t = jelaskanBunpou({ d, contoh: kalimat, pola: x.pola }, pola, (f) => rumus[f]);
       assert.ok(t.startsWith(`Pola: ${x.pola} — `) && t.split('Pola:').length === 2, t);
     }
+  }
+});
+
+test('bunpou N3 Hari 36-80: 2 pola per hari, terpasang di kartu, rumus, dan kelompok; tiap pengecoh punya penjelasan; kanji di contoh diberi bacaan', () => {
+  const { kartu, soal } = bacaN3(), data = baca('data-n3.json').filter((k) => k.jenis === 'bunpou'), rumus = baca('rumus.json'), fungsi = baca('bunpou-fungsi.json').N3, peng = baca('bunpou-pengecoh.json'), bank = baca('bunpou-soal.json').N3;
+  assert.equal(new Set(data.map((k) => k.front)).size, data.length, 'nama pola kembar');
+  for (let d = 36; d <= 80; d++) assert.equal(data.filter((k) => k.day === d).length, 2, `hari ${d}`);
+  for (const k of kartu) {
+    const c = data.find((x) => x.front === k.pola); assert.ok(c && c.day === k.d && c.furi === k.furi && c.back.startsWith(k.arti), `${k.pola}: jalankan node tools/pasang-bunpou-n3.mjs`);
+    assert.equal(rumus[k.pola], k.rumus); assert.equal(fungsi[k.pola], k.kelompok); assert.ok(!/[\u3400-\u9fff]/.test(k.bacaan), k.contoh);
+    for (const j of ['lengkapi', 'bintang']) assert.ok(soal.filter((x) => x.jenis === j && x.soal.pola === k.pola).length >= 2, k.pola);
+  }
+  for (const { jenis, soal: x } of soal) {
+    assert.ok(bank[jenis].some((y) => JSON.stringify(y) === JSON.stringify(x)), x.k || x.pre);
+    if (x.p) { assert.equal(new Set(x.p).size, 4); for (const q of x.p.slice(1)) assert.ok(peng[q], `pengecoh ${q}`); } else assert.equal(new Set(x.c).size, 4, x.pre);
   }
 });

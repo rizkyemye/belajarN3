@@ -1469,6 +1469,18 @@ for (const tanpaAuth of [false, true]) {
   await ctx.close();
 }
 
+// --- Hari 60 N3: ada 2 pola bunpou baru, lengkap dengan rumus dan contohnya
+{
+  const penuh = ['tes', 'sesi1', 'sesi2', 'sesi3', 'bunpou', 'bunpou-soal', 'dokkai', 'choukai', 'kuis'];
+  const { page, ctx, galat } = await buka('N3', { mulaiHariLalu: 59, progres: { ...Object.fromEntries(Array.from({ length: 59 }, (_, i) => [i + 1, penuh])), 60: ['tes', 'sesi1', 'sesi2', 'sesi3'] } });
+  page.setDefaultTimeout(4000); await page.waitForSelector('#pembuka', { state: 'detached' }); await page.click('#lanjut'); await page.waitForSelector('#mulai');
+  await page.click('#mulai'); await page.waitForTimeout(900);
+  const isi = await page.evaluate(() => document.body.textContent);
+  if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/bunpou60.png` });
+  cek('Hari 60 N3: langkah bunpou berisi 2 pola baru dengan rumus', isi.includes('Pola 1 dari 2') && isi.includes('〜んだって') && isi.includes('普通形・な形容詞な・名詞な + んだって'), isi.slice(-400));
+  cek('Tanpa galat skrip (bunpou Hari 60)', galat.length === 0, galat.join(' | ')); await ctx.close();
+}
+
 // --- Data gagal dimuat -> pesan ramah
 {
   const { page, ctx } = await buka('N3', { gagalData: true });

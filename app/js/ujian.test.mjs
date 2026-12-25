@@ -156,3 +156,11 @@ test('dialogUjian: separuh percakapan panjang dari hari yang sudah lewat, di akh
   assert.equal(awal.length, 6); assert.deepEqual(awal.filter((s) => s.kunci).map((s) => s.kunci).sort(), ['ck:1:d', 'ck:2:d']);
   assert.equal(dialogUjian({ umum, panjang: null, hariBuka: 20, jumlah: 6 }).length, 6);
 });
+
+test('pengecoh ujian N3: pola yang artinya berdekatan tidak dipasangkan, dan semua nama di daftarnya memang pola N3', async () => {
+  const { readFileSync } = await import('node:fs'), src = readFileSync(new URL('./ujian.mjs', import.meta.url), 'utf8');
+  const kolam = JSON.parse(readFileSync(new URL('../../aset/v2/data-n3.json', import.meta.url), 'utf8')).filter((k) => k.jenis === 'bunpou'), nama = new Set(kolam.map((k) => k.front.replace(/^〜/, '').replace(/\(.*\)$/, '')));
+  const daftar = src.slice(src.indexOf('const MIRIP'), src.indexOf('.map((g) => new Set')).match(/'[^']+'/g).flatMap((g) => g.slice(1, -1).split(' ')); for (const x of daftar) assert.ok(nama.has(x), x);
+  const cari = (f) => kolam.find((k) => k.front === f), arti = (f) => cari(f).back.split('\n')[0];
+  for (let i = 0; i < 60; i++) { const s = soalBunpou(cari('〜しかない'), kolam); assert.ok(!s.pilihan.includes(arti('〜ほかない')) && !s.pilihan.includes(arti('〜ざるを得ない'))); }
+});

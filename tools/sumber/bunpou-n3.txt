@@ -1,0 +1,588 @@
+# Bunpou N3 Hari 36-80: 2 pola per hari. Dipasang dengan: node tools/pasang-bunpou-n3.mjs && node tools/cetak-ulang.mjs && node tools/bangun-fungsi.mjs && node tools/pasang-bunpou.mjs
+# K|pola|arti|rumus|kelompok|contoh kanji[bacaan]|terjemahan|teks pilihan (dipisah /)
+# L|kalimat＿|benar/salah/salah/salah|arti        B|awal^p1^p2^p3^p4^akhir|arti
+@36
+K|〜最中に|Tepat saat sedang / Di tengah-tengah|動詞て形 + いる・名詞の + 最中に|waktu|会議[かいぎ]の最中[さいちゅう]に電話[でんわ]が鳴[な]った。|Telepon berbunyi tepat di tengah rapat.|最中に
+L|休憩の＿、コーチから電話が来た。|最中に/おかげで/とおりに/わりに|Di tengah istirahat, ada telepon dari pelatih.
+L|手伝っている＿、友達が帰ってしまった。|最中に/とたんに/とおりに/ばかりか|Tepat saat aku sedang membantu, temanku malah pulang.
+L|食事の＿、席を立つのはよくない。|最中に/せいで/とおりに/おかげで|Tidak baik meninggalkan kursi di tengah makan.
+B|試合の^最中^に^雨が^降り^出した。|Hujan mulai turun di tengah pertandingan.
+B|メモを^取って^いる^最中に^ペンが^折れた。|Penanya patah tepat saat aku sedang mencatat.
+K|〜くせに|Padahal (nada mencela)|普通形・な形容詞な・名詞の + くせに|lawan|彼[かれ]は知[し]っているくせに教[おし]えてくれない。|Padahal dia tahu, tapi tidak mau memberitahuku.|くせに
+L|自分もできない＿、人のことを笑っている。|くせに/とたんに/ように/ために|Padahal sendirinya tidak bisa, dia menertawakan orang lain.
+L|病気の＿、お酒ばかり飲んでいる。|くせに/ために/おかげで/とおりに|Padahal sakit, dia minum alkohol terus.
+B|兄は^お金も^ない^くせに^高い^宝石を買った。|Padahal tidak punya uang, kakakku membeli permata mahal.
+B|彼女は^本当は^好きな^くせに^嫌いだ^と言う。|Padahal sebenarnya suka, dia bilang benci.
+B|弟は^子ども^の^くせに^大人の^ような話し方をする。|Padahal masih anak-anak, adikku bicara seperti orang dewasa.
+@37
+K|〜とたんに|Begitu ... langsung|動詞た形 + とたん(に)|waktu|窓[まど]を開[あ]けたとたんに、虫[むし]が入[はい]ってきた。|Begitu jendela kubuka, serangga langsung masuk.|とたんに
+L|恋人の顔を見た＿、真っ赤になった。|とたんに/ついでに/とおりに/わりに|Begitu melihat wajah kekasihnya, mukanya langsung merah padam.
+L|立ち上がった＿、頭が痛くなった。|とたんに/わりに/とおりに/くせに|Begitu berdiri, kepalaku langsung sakit.
+L|宣伝を始めた＿、よく売れるようになった。|とたんに/まえに/ように/とおりに|Begitu promosi dimulai, langsung laris.
+B|ドアを^開けた^とたんに^猫が^外へ^出て行った。|Begitu pintu dibuka, kucingnya langsung keluar.
+B|家を^出た^とたんに^雨が^降って^きた。|Begitu keluar rumah, hujan langsung turun.
+K|〜わりに|Untuk ukuran ... / Tidak sebanding dengan|普通形・な形容詞な・名詞の + わりに|banding|このレストランは値段[ねだん]のわりにおいしい。|Untuk harganya, restoran ini enak.|わりに
+L|この店は、安い＿料理がおいしい。|わりに/ために/とおりに/最中に|Untuk harga semurah itu, makanan toko ini enak.
+L|勉強した＿、点数がよくなかった。|わりに/おかげで/とおりに/ついでに|Tidak sebanding dengan belajarnya, nilaiku kurang bagus.
+B|父は^年^の^わりに^体が^丈夫だ。|Untuk usianya, badan ayah kuat.
+B|この仕事は^大変^な^わりに^給料が^安い。|Untuk pekerjaan seberat ini, gajinya kecil.
+B|彼は^よく^食べる^わりに^全然^太らない。|Untuk orang yang banyak makan, dia sama sekali tidak gemuk.
+@38
+K|〜てからでないと|Kalau belum ... tidak bisa|動詞て形 + からでないと|syarat|親[おや]に聞[き]いてからでないと、決[き]められません。|Kalau belum bertanya ke orang tua, saya tidak bisa memutuskan.|からでないと
+L|書類を見て＿、答えられません。|からでないと/ばかりか/からこそ/までに|Kalau belum melihat dokumennya, saya tidak bisa menjawab.
+L|料金を払って＿、中に入れません。|からでないと/からこそ/ばかりに/ついでに|Kalau belum membayar biayanya, tidak bisa masuk.
+L|うがいをして＿、おやつを食べてはいけません。|からでないと/ながら/からこそ/ために|Kalau belum berkumur, tidak boleh makan camilan.
+B|サインを^もらって^から^で^ないと^始められません。|Kalau belum dapat tanda tangan, tidak bisa dimulai.
+B|二十歳に^なって^から^でないと^お酒は^飲めません。|Kalau belum dua puluh tahun, tidak boleh minum alkohol.
+K|〜てしょうがない|Sangat ... sampai tidak tahan|動詞て形・い形容詞くて・な形容詞で + しょうがない|keadaan|試験[しけん]の結果[けっか]が気[き]になってしょうがない。|Aku kepikiran terus soal hasil ujian.|しょうがない
+L|朝から頭痛がして＿。|しょうがない/わけがない/に限る/ところだ|Kepalaku sakit sekali sejak pagi.
+L|昨日寝ていないので、眠くて＿。|しょうがない/違いない/べきだ/ものだ|Aku ngantuk sekali karena kemarin tidak tidur.
+B|一人で^暮らすのは^寂しくて^しょう^が^ない。|Hidup sendirian itu sepi sekali.
+B|父は^孫が^かわいくて^しょうが^ない^ようだ。|Ayah tampaknya gemas sekali pada cucunya.
+B|子どもが^言う^ことを^聞かなくて^腹が^立ってしょうがない。|Aku kesal sekali karena anakku tidak menurut.
+@39
+K|〜てばかりいる|Terus-menerus hanya ... (nada mengeluh)|動詞て形 + ばかりいる|keadaan|弟[おとうと]はゲームをしてばかりいる。|Adikku main game terus.|ばかり
+L|赤ちゃんは朝から泣いて＿いる。|ばかり/まえに/より/ごと|Bayinya menangis terus sejak pagi.
+L|休みの日は寝て＿いる。|ばかり/より/ほど/ごと|Hari libur kerjanya tidur terus.
+L|心配して＿いても、仕事は進まない。|ばかり/ほど/より/ごと|Kalau khawatir terus, pekerjaannya tidak maju.
+B|兄は^仕事も^しないで^遊んで^ばかり^いる。|Kakakku main terus, tidak bekerja.
+B|食べて^ばかり^いる^と^太り^ますよ。|Kalau makan terus, nanti gemuk lho.
+K|〜ところだった|Hampir saja|動詞辞書形 + ところだった|keadaan|もう少[すこ]しで電車[でんしゃ]に遅[おく]れるところだった。|Hampir saja aku ketinggalan kereta.|ところだった
+L|もう少しで転ぶ＿。|ところだった/っぽい/ものではない/に限る|Hampir saja aku jatuh.
+L|水をやらなかったので、花が枯れる＿。|ところだった/べきだ/ものか/に限る|Bunganya hampir layu karena tidak disiram.
+B|もう^少し^で^車に^ぶつかる^ところだった。|Hampir saja tertabrak mobil.
+B|大雨で^もう少しで^学校に^遅れる^ところ^だった。|Karena hujan deras, hampir saja aku terlambat ke sekolah.
+B|危なく^大切な^約束を^忘れる^ところ^だった。|Hampir saja aku lupa janji penting.
+@40
+K|〜にしては|Untuk ukuran ... (di luar dugaan)|普通形・名詞 + にしては|banding|彼[かれ]は外国人[がいこくじん]にしては日本語[にほんご]が上手[じょうず]だ。|Untuk ukuran orang asing, bahasa Jepangnya bagus.|にしては
+L|初めて作った＿、おいしくできた。|にしては/によって/について/として|Untuk pertama kali bikin, hasilnya enak.
+L|十二月＿、今日は暖かい。|にしては/として/に対して/によって|Untuk ukuran Desember, hari ini hangat.
+L|この家は、駅に近い＿家賃が安い。|にしては/として/ために/とおりに|Untuk rumah dekat stasiun, sewanya murah.
+B|あの子は^小学生^に^しては^背が^高い。|Untuk ukuran anak SD, dia tinggi.
+B|安全な^地方に^しては^警察が^多い^と思う。|Untuk ukuran daerah yang aman, menurutku polisinya banyak.
+K|〜にしても|Sekalipun / Meskipun|普通形・名詞 + にしても|lawan|忙[いそが]しいにしても、電話[でんわ]ぐらいできるだろう。|Sekalipun sibuk, setidaknya bisa menelepon.|にしても
+L|台風で遅れる＿、連絡はしてください。|にしても/おかげで/とおりに/にしては|Sekalipun terlambat karena topan, tolong kabari.
+L|冗談＿、それは言いすぎだ。|にしても/によって/に応じて/について|Sekalipun bercanda, itu keterlaluan.
+B|行かない^に^しても^早く^返事を^したほうがいい。|Sekalipun tidak pergi, sebaiknya cepat memberi jawaban.
+B|失業^した^に^しても^家族には^話すべきだ。|Sekalipun kehilangan pekerjaan, seharusnya bicara pada keluarga.
+B|安い^に^しても^三つも^買う^必要はない。|Sekalipun murah, tidak perlu beli sampai tiga.
+@41
+K|〜をきっかけに|Berawal dari / Dipicu oleh|名詞 + をきっかけに(して)|sebab|旅行[りょこう]をきっかけに、日本語[にほんご]を始[はじ]めた。|Aku mulai belajar bahasa Jepang berawal dari sebuah perjalanan.|をきっかけに
+L|祭り＿、二人は付き合い始めた。|をきっかけに/に比べて/を問わず/に沿って|Berawal dari festival, keduanya mulai pacaran.
+L|病気＿、たばこをやめた。|をきっかけに/に比べて/を込めて/に応じて|Dipicu oleh sakitnya, dia berhenti merokok.
+L|この映画＿、演奏に興味を持った。|をきっかけに/を込めて/に応じて/に沿って|Berawal dari film ini, aku tertarik pada pertunjukan musik.
+B|けが^を^きっかけに^毎日^運動する^ようになった。|Dipicu oleh cedera, aku jadi olahraga setiap hari.
+B|ある^本^を^きっかけに^医者に^なろうと思った。|Berawal dari sebuah buku, aku ingin menjadi dokter.
+K|〜に比べて|Dibandingkan dengan|名詞 + に比べて|banding|去年[きょねん]に比[くら]べて、今年[ことし]は雨[あめ]が多[おお]い。|Dibanding tahun lalu, tahun ini banyak hujan.|に比べて
+L|都会＿、田舎は静かだ。|に比べて/を込めて/に先立って/に基づいて|Dibanding kota besar, desa itu tenang.
+L|前の駅員＿、今の人は親切だ。|に比べて/に沿って/に応じて/をきっかけに|Dibanding petugas stasiun sebelumnya, yang sekarang ramah.
+B|昔^に^比べて^農民の^数が^減った。|Dibanding dulu, jumlah petani berkurang.
+B|兄^に^比べて^弟は^体が^小さい。|Dibanding kakaknya, badan adiknya kecil.
+B|この店は^ほかの^店^に^比べて^高価だ。|Dibanding toko lain, toko ini mahal.
+@42
+K|〜としたら|Seandainya / Kalau memang|普通形 + としたら|syarat|一億円[いちおくえん]もらえるとしたら、何[なに]を買[か]いますか。|Seandainya dapat seratus juta yen, kamu mau beli apa?|としたら
+L|それが確実だ＿、すぐ社長に伝えよう。|としたら/とたんに/について/ばかりに|Kalau itu memang pasti, ayo segera sampaikan ke direktur.
+L|もし一つだけ選べる＿、どれがいいですか。|としたら/くせに/ばかりに/とおりに|Seandainya hanya bisa pilih satu, mana yang bagus?
+L|引っ越す＿、寺の近くの住宅がいい。|としたら/とたんに/ばかりに/くせに|Seandainya pindah, aku mau rumah di dekat kuil.
+B|外国に^住む^と^したら^どの^国がいいですか。|Seandainya tinggal di luar negeri, negara mana yang bagus?
+B|話が^本当だ^と^したら^彼は^うそをついている。|Kalau cerita itu memang benar, dia berbohong.
+K|〜ことになっている|Sudah menjadi aturan / Sudah dijadwalkan|動詞辞書形・ない形 + ことになっている|wajib|明日[あした]、社長[しゃちょう]に会[あ]うことになっている。|Besok saya dijadwalkan bertemu direktur.|ことになっている
+L|ここでは靴を脱ぐ＿。|ことになっている/ところだった/ものか/せいだ|Aturannya, di sini harus melepas sepatu.
+L|代表が明日活動の内容を伝える＿。|ことになっている/ところだった/せいだ/ことはない|Sudah dijadwalkan besok perwakilan menyampaikan isi kegiatannya.
+B|この部屋では^食べては^いけない^ことに^なって^います。|Aturannya, tidak boleh makan di ruangan ini.
+B|来週^親戚の^家に^泊まる^ことに^なっている。|Sudah direncanakan minggu depan menginap di rumah kerabat.
+B|会議は^三時^から^始まる^ことに^なっている。|Rapat dijadwalkan mulai jam tiga.
+@43
+K|〜に代わって|Menggantikan / Mewakili|名詞 + に代わって|hubungan|父[ちち]に代[か]わって、私[わたし]が挨拶[あいさつ]します。|Mewakili ayah, saya yang memberi salam.|に代わって
+L|上司＿、私が会議に出ました。|に代わって/に比べて/に沿って/にわたって|Menggantikan atasan, saya yang hadir di rapat.
+L|人間＿、ロボットが働く時代になった。|に代わって/に先立って/に沿って/にわたって|Sudah tiba zaman robot bekerja menggantikan manusia.
+L|社長＿、秘書が電話に出た。|に代わって/に応じて/に沿って/に比べて|Sekretaris menjawab telepon menggantikan direktur.
+B|忙しい^母^に^代わって^姉が^夕食を作った。|Menggantikan ibu yang sibuk, kakak membuat makan malam.
+B|知事^に^代わって^課長が^少女と^握手した。|Kepala bagian menjabat tangan gadis itu menggantikan gubernur.
+K|〜といえば|Kalau bicara soal|名詞 + といえば|hubungan|日本[にほん]の花[はな]といえば、桜[さくら]です。|Kalau bicara soal bunga Jepang, ya sakura.|といえば
+L|夏＿、やっぱり花火だ。|といえば/に代わって/に比べて/にわたって|Kalau bicara soal musim panas, ya kembang api.
+L|日本の食べ物＿、何を思い出しますか。|といえば/に対して/にわたって/に沿って|Kalau bicara soal makanan Jepang, apa yang kamu ingat?
+B|京都^と^いえば^古い^お寺が^有名だ。|Kalau bicara soal Kyoto, kuil kunonya terkenal.
+B|博物館^と^いえば^来週^新しいのが^できるそうだ。|Omong-omong soal museum, katanya minggu depan ada yang baru dibuka.
+B|冬の^スポーツ^と^いえば^スキー^でしょう。|Kalau bicara soal olahraga musim dingin, tentu ski.
+@44
+K|〜だらけ|Penuh dengan (hal yang tidak disukai)|名詞 + だらけ|keadaan|彼[かれ]の部屋[へや]はごみだらけだ。|Kamarnya penuh sampah.|だらけ
+L|この作文は間違い＿だ。|だらけ/以来/ずつ/ごと|Karangan ini penuh kesalahan.
+L|転んで、ズボンが泥＿になった。|だらけ/がち/ごと/ずつ|Aku jatuh dan celanaku penuh lumpur.
+L|中古で買った本は傷＿だった。|だらけ/ずつ/以来/ごと|Buku bekas yang kubeli penuh goresan.
+B|公園は^祭りの^あと^ゴミ^だらけ^になった。|Taman jadi penuh sampah setelah festival.
+B|宿題の^ノートが^インク^だらけ^で^読めない。|Buku PR-ku penuh tinta sampai tidak terbaca.
+K|〜て以来|Sejak ... (sampai sekarang)|動詞て形・名詞 + 以来|waktu|日本[にほん]に来[き]て以来[いらい]、一度[いちど]も国[くに]に帰[かえ]っていない。|Sejak datang ke Jepang, aku belum pernah pulang sekali pun.|以来
+L|卒業して＿、先生に会っていない。|以来/最中に/まえに/たびに|Sejak lulus aku belum bertemu guruku.
+L|仕事を辞めて＿、毎日家にいる。|以来/まえに/最中に/とおりに|Sejak berhenti kerja, setiap hari dia di rumah.
+B|入院^して^以来^お酒を^飲んで^いない。|Sejak dirawat di rumah sakit, aku tidak minum alkohol.
+B|去年の^冬^以来^彼から^連絡が^ない。|Sejak musim dingin tahun lalu, tidak ada kabar darinya.
+B|結婚^して^以来^約束を^破った^ことがない。|Sejak menikah, aku tidak pernah melanggar janji.
+@45
+K|〜からといって|Hanya karena ... bukan berarti|普通形 + からといって|lawan|日本人[にほんじん]だからといって、漢字[かんじ]が全部[ぜんぶ]読[よ]めるわけではない。|Hanya karena orang Jepang, bukan berarti bisa membaca semua kanji.|からといって
+L|高い＿、いい品とは限らない。|からといって/おかげで/からこそ/とたんに|Hanya karena mahal, bukan berarti barangnya bagus.
+L|試験が終わった＿、怠けてはいけない。|からといって/とたんに/からこそ/おかげで|Hanya karena ujian selesai, bukan berarti boleh malas.
+L|若い＿、無理をしてはいけない。|からといって/とおりに/わりに/くせに|Hanya karena masih muda, jangan memaksakan diri.
+B|お金が^ある^からと^いって^幸せだ^とは限らない。|Hanya karena punya uang, belum tentu bahagia.
+B|寒い^からと^いって^部屋に^ばかり^いるのはよくない。|Hanya karena dingin, tidak baik di kamar terus.
+K|〜向け|Ditujukan untuk|名詞 + 向け(に・の)|niat|これは子[こ]ども向[む]けの本[ほん]です。|Ini buku yang ditujukan untuk anak-anak.|向け
+L|この番組は幼い子ども＿に作られた。|向け/だらけ/以来/がち|Acara ini dibuat untuk anak kecil.
+L|留学生＿のアパートを探している。|向け/だらけ/以来/気味|Aku mencari apartemen yang ditujukan untuk mahasiswa asing.
+B|この会社は^外国^向け^に^車を^作っている。|Perusahaan ini membuat mobil untuk pasar luar negeri.
+B|これは^初めて^試験を^受ける人^向け^の問題だ。|Ini soal yang ditujukan untuk orang yang pertama kali ikut ujian.
+B|お年寄り^向け^の^旅行が^人気に^なっている。|Wisata yang ditujukan untuk lansia sedang populer.
+@46
+K|〜ば〜ほど|Semakin ... semakin|動詞ば形 + 辞書形 + ほど|banding|練習[れんしゅう]すればするほど、上手[じょうず]になる。|Semakin berlatih, semakin mahir.|ほど
+L|この音楽は聞けば聞く＿好きになる。|ほど/しか/より/ごと|Musik ini semakin didengar semakin kusuka.
+L|日本語は勉強すればする＿おもしろい。|ほど/より/しか/ごと|Bahasa Jepang semakin dipelajari semakin menarik.
+L|借金は、返すのが遅ければ遅い＿増える。|ほど/ずつ/ごと/しか|Utang semakin lambat dibayar semakin bertambah.
+B|考えれ^ば^考える^ほど^わからなく^なる。|Semakin dipikirkan semakin tidak mengerti.
+B|文字は^大きければ^大きい^ほど^読み^やすい。|Huruf semakin besar semakin mudah dibaca.
+K|〜こそ|Justru / Inilah yang (penekanan)|名詞 + こそ|batas|今年[ことし]こそ、試験[しけん]に合格[ごうかく]したい。|Tahun ini aku benar-benar ingin lulus ujian.|こそ
+L|今度＿、締切に間に合わせたい。|こそ/ほど/しか/ずつ|Kali ini aku benar-benar ingin menepati tenggat.
+L|「ありがとう。」「いいえ、こちら＿。」|こそ/さえ/しか/ごと|"Terima kasih." "Tidak, justru saya yang berterima kasih."
+B|健康^こそ^一番^大切^だ^と思う。|Menurutku justru kesehatanlah yang paling penting.
+B|明日^こそ^早く^起きて^修理に^行くつもりだ。|Besok aku benar-benar berniat bangun pagi dan pergi memperbaikinya.
+B|これ^こそ^私が^探していた^飾り^です。|Inilah hiasan yang selama ini kucari.
+@47
+K|〜からには|Karena sudah / Selama sudah|普通形 + からには|sebab|約束[やくそく]したからには、守[まも]らなければならない。|Karena sudah berjanji, harus ditepati.|からには
+L|やると言った＿、最後までやりなさい。|からには/とたんに/わりに/くせに|Karena sudah bilang akan melakukannya, kerjakan sampai akhir.
+L|試合に出る＿、勝ちたい。|からには/とおりに/わりに/くせに|Karena ikut bertanding, aku ingin menang.
+L|キャプテンになった＿、責任がある。|からには/とたんに/わりに/最中に|Karena sudah jadi kapten, aku punya tanggung jawab.
+B|日本に^来た^から^には^富士山に^登りたい。|Karena sudah datang ke Jepang, aku ingin mendaki Gunung Fuji.
+B|仕事を^引き受けた^から^には^きちんと^するべきだ。|Karena sudah menerima pekerjaannya, harus dikerjakan dengan benar.
+K|〜ふりをする|Berpura-pura|普通形・な形容詞な・名詞の + ふりをする|keadaan|彼[かれ]は寝[ね]ているふりをしている。|Dia sedang pura-pura tidur.|ふり
+L|弟は掃除をしている＿をして、遊んでいた。|ふり/ところ/はず/せい|Adikku pura-pura bersih-bersih, padahal bermain.
+L|知っているのに、知らない＿をした。|ふり/はず/せい/ところ|Padahal tahu, dia pura-pura tidak tahu.
+B|妻は^怒って^いない^ふり^を^した。|Istriku pura-pura tidak marah.
+B|彼は^病気の^ふりを^して^会議を^欠席した。|Dia pura-pura sakit dan tidak hadir rapat.
+B|私を^見かけた^のに^気づかない^ふりを^した。|Padahal melihatku, dia pura-pura tidak sadar.
+@48
+K|〜をもとに|Berdasarkan / Bersumber dari|名詞 + をもとに(して)|hubungan|この映画[えいが]は、本当[ほんとう]の話[はなし]をもとに作[つく]られた。|Film ini dibuat berdasarkan kisah nyata.|をもとに
+L|アンケートの結果＿、商品を作った。|をもとに/に代わって/を問わず/に比べて|Berdasarkan hasil angket, kami membuat produk.
+L|昔の物語＿、この絵画が描かれた。|をもとに/を問わず/にわたって/に比べて|Lukisan ini dibuat berdasarkan cerita lama.
+L|自分の経験＿、小説を書いた。|をもとに/に代わって/にわたって/を問わず|Dia menulis novel berdasarkan pengalamannya sendiri.
+B|調査^を^もとに^みんなで^議論^した。|Kami berdiskusi bersama berdasarkan survei.
+B|この曲は^古い^歌^を^もとに^作られた。|Lagu ini dibuat berdasarkan lagu lama.
+K|〜を中心に|Berpusat pada / Terutama|名詞 + を中心に(して)|hubungan|この歌[うた]は若者[わかもの]を中心[ちゅうしん]に人気[にんき]がある。|Lagu ini populer terutama di kalangan anak muda.|を中心に
+L|駅＿、町が広がっている。|を中心に/に代わって/を込めて/に比べて|Kota itu meluas berpusat di stasiun.
+L|キャプテン＿、毎日練習している。|を中心に/を込めて/を問わず/に比べて|Kami berlatih setiap hari, dipimpin oleh kapten.
+B|関東^を^中心^に^強い^風が吹いた。|Angin kencang bertiup terutama di wilayah Kanto.
+B|この学部は^留学生^を^中心に^活動^している。|Fakultas ini berkegiatan terutama dengan mahasiswa asing.
+B|太陽^を^中心に^地球は^回って^いる。|Bumi berputar mengelilingi matahari.
+@49
+K|〜にしたがって|Seiring dengan / Sesuai dengan|動詞辞書形・名詞 + にしたがって|keadaan|山[やま]を登[のぼ]るにしたがって、寒[さむ]くなった。|Seiring mendaki gunung, udara makin dingin.|にしたがって
+L|年を取る＿、体が弱くなる。|にしたがって/に比べて/にしては/をもとに|Seiring bertambahnya usia, badan makin lemah.
+L|北へ行く＿、桜の咲く時期が遅くなる。|にしたがって/にしては/をもとに/に代わって|Semakin ke utara, musim mekarnya sakura semakin lambat.
+L|先生の指示＿、位置を決めた。|にしたがって/にしては/に比べて/といえば|Posisi ditentukan sesuai petunjuk guru.
+B|暗く^なる^に^したがって^星が^見えてきた。|Seiring hari makin gelap, bintang mulai terlihat.
+B|体温が^上がる^に^したがって^気分が^悪くなった。|Seiring suhu tubuh naik, badanku makin tidak enak.
+K|〜間に|Selagi / Selama (sebelum selesai)|動詞て形いる・名詞の + 間に|waktu|留守[るす]の間[あいだ]に、客[きゃく]が来[き]たようだ。|Sepertinya ada tamu datang selagi aku tidak di rumah.|間に
+L|母が寝ている＿、部屋を片付けた。|間に/までに/以来/からには|Selagi ibu tidur, aku merapikan kamar.
+L|旅行の＿、花が枯れてしまった。|間に/以来/とおりに/わりに|Selagi aku bepergian, bunganya layu.
+B|夏休み^の^間^に^本を^十冊読んだ。|Selama liburan musim panas aku membaca sepuluh buku.
+B|私が^出かけて^いる^間に^雨が^降ったらしい。|Sepertinya hujan turun selagi aku pergi.
+B|日本に^いる^間に^旅館に^泊まって^みたい。|Selagi di Jepang, aku ingin mencoba menginap di ryokan.
+@50
+K|〜かける|Baru setengah / Hampir (belum selesai)|動詞ます形 + かける|keadaan|テーブルに飲[の]みかけのコーヒーがある。|Di meja ada kopi yang baru diminum setengah.|かけ
+L|この本はまだ読み＿だ。|かけ/きり/ごと/たて|Buku ini baru kubaca sebagian.
+L|彼は何か言い＿て、やめた。|かけ/たて/がち/ごと|Dia hendak mengatakan sesuatu lalu berhenti.
+L|食べ＿のりんごが机の上にある。|かけ/ながら/ごと/ほど|Di atas meja ada apel yang baru dimakan sebagian.
+B|弟は^宿題を^やり^かけて^外へ^遊びに行った。|Adikku meninggalkan PR yang baru setengah dan pergi main.
+B|呼吸が^止まり^かけた^人を^助けた^ことがある。|Aku pernah menolong orang yang napasnya hampir berhenti.
+K|〜てみせる|Pasti akan ... (tekad)|動詞て形 + みせる|niat|次[つぎ]の試合[しあい]は必[かなら]ず勝[か]ってみせる。|Pertandingan berikutnya pasti akan kumenangkan.|みせる
+L|今年こそ合格して＿。|みせる/しょうがない/たまらない/ならない|Tahun ini aku pasti akan lulus, lihat saja.
+L|絶対に犯人を捕まえて＿。|みせる/たまらない/ならない/しょうがない|Aku pasti akan menangkap pelakunya.
+B|いつか^正式な^選手に^なって^みせる^と言った。|Dia bilang suatu saat pasti akan jadi atlet resmi.
+B|今度は^一人で^やって^みせる^から^見ていて。|Kali ini akan kulakukan sendiri, jadi lihat saja.
+B|必ず^新しい^薬を^作って^みせます^。|Saya pasti akan membuat obat baru.
+@51
+K|〜ことから|Karena / Berdasarkan fakta bahwa|普通形 + ことから|sebab|道[みち]がぬれていることから、雨[あめ]が降[ふ]ったことがわかる。|Karena jalannya basah, ketahuan bahwa tadi hujan.|ことから
+L|城が白い＿、「白城」と呼ばれている。|ことから/ように/くせに/とたんに|Karena kastelnya putih, disebut "Kastel Putih".
+L|人口が増えた＿、学校が足りなくなった。|ことから/くせに/とおりに/ように|Karena penduduk bertambah, sekolahnya jadi kurang.
+L|名前が同じ＿、二人は仲良くなった。|ことから/くせに/ように/ばかりか|Karena namanya sama, keduanya jadi akrab.
+B|電気が^ついている^こと^から^誰か^いると思った。|Karena lampunya menyala, kukira ada orang.
+B|富士山が^見える^こと^から^この町は^富士見町という。|Karena Gunung Fuji terlihat, kota ini dinamai Fujimi.
+K|〜たて|Baru saja selesai (segar)|動詞ます形 + たて|waktu|焼[や]きたてのパンはおいしい。|Roti yang baru dipanggang itu enak.|たて
+L|炊き＿のご飯を食べた。|たて/かけ/がち/きり|Aku makan nasi yang baru matang.
+L|ペンキ塗り＿のいすに座ってしまった。|たて/ごと/がち/ながら|Aku duduk di kursi yang baru dicat.
+B|作り^たて^の^お菓子を^みんなで^味わった。|Kami menikmati kue yang baru dibuat bersama-sama.
+B|姉は^大学を^出^たての^新人^だ。|Kakakku pegawai baru yang baru lulus kuliah.
+B|取れ^たて^の^野菜を^都会へ^送る。|Mengirim sayur yang baru dipetik ke kota besar.
+@52
+K|〜ても構わない|Tidak apa-apa kalau|動詞て形・い形容詞くて・名詞で + も構わない|wajib|ここで写真[しゃしん]を撮[と]っても構[かま]わない。|Tidak apa-apa mengambil foto di sini.|構わない
+L|授業中に水を飲んでも＿。|構わない/違いない/たまらない/限らない|Tidak apa-apa minum air saat pelajaran.
+L|返事は明日でも＿。|構わない/違いない/たまらない/限らない|Jawabannya besok juga tidak apa-apa.
+L|試着しても＿。|構いません/違いない/限らない/ようがない|Boleh dicoba dulu.
+B|辞書を^使って^も^構わない^と^先生が言った。|Guru bilang tidak apa-apa memakai kamus.
+B|手続きは^電話^でも^構いません^か^。|Apa tidak apa-apa prosedurnya lewat telepon?
+K|〜ないことはない|Bukannya tidak bisa / Bisa saja|動詞ない形 + ことはない|duga|肉[にく]は食[た]べないことはないが、あまり好[す]きではない。|Bukannya tidak makan daging, tapi aku tidak begitu suka.|ないことはない
+L|急げば間に合わ＿。|ないことはない/ずにはいられない/ざるを得ない/わけがない|Kalau buru-buru, bukannya tidak bisa keburu.
+L|バイオリンは弾け＿が、上手ではない。|ないことはない/ざるを得ない/わけがない/ずにはいられない|Bukannya tidak bisa main biola, tapi tidak mahir.
+B|難しいが^でき^ない^こと^は^ない。|Sulit, tapi bukannya tidak bisa.
+B|君の^気持ちも^わから^ない^ことは^ない。|Bukannya aku tidak mengerti perasaanmu.
+B|高いが^買え^ない^こと^は^ない。|Mahal, tapi bukannya tidak terbeli.
+@53
+K|〜さえ〜ば|Asalkan|名詞 + さえ + 動詞ば形|syarat|薬[くすり]さえ飲[の]めば、すぐ治[なお]る。|Asalkan minum obat, cepat sembuh.|さえ
+L|お金＿あれば、小屋が建てられる。|さえ/ほど/ずつ/しか|Asalkan ada uang, gubuknya bisa dibangun.
+L|天気＿よければ、花火が見られる。|さえ/しか/ずつ/ごと|Asalkan cuacanya bagus, kita bisa melihat kembang api.
+L|カード＿持っていれば、誰でも入れる。|さえ/より/ずつ/しか|Asalkan punya kartu, siapa pun bisa masuk.
+B|あなた^さえ^いれば^ほかに^何も^いらない。|Asalkan ada kamu, aku tidak butuh yang lain.
+B|これは^練習^さえ^すれば^誰でも^できる。|Ini bisa dilakukan siapa saja asalkan berlatih.
+K|〜べきではない|Seharusnya tidak|動詞辞書形 + べきではない|wajib|人[ひと]の悪口[わるくち]を言[い]うべきではない。|Seharusnya tidak menjelekkan orang.|べきではない
+L|許可なしでデータを削除する＿。|べきではない/といい/ところだった/かねない|Seharusnya tidak menghapus data tanpa izin.
+L|人の失敗を笑う＿。|べきではない/ところだった/違いない/ようがない|Seharusnya tidak menertawakan kegagalan orang.
+B|子どもに^そんな^ことを^言う^べき^ではない。|Seharusnya tidak berkata begitu kepada anak.
+B|その^ことは^彼に^話す^べき^ではなかった。|Seharusnya hal itu tidak diceritakan kepadanya.
+B|遊びで^会社の^お金を^使う^べき^ではない。|Seharusnya tidak memakai uang perusahaan untuk bersenang-senang.
+@54
+K|〜から〜にかけて|Dari ... sampai (rentang)|名詞 + から + 名詞 + にかけて|waktu|今夜[こんや]から明日[あした]にかけて、雪[ゆき]が降[ふ]るでしょう。|Dari malam ini sampai besok, kemungkinan turun salju.|にかけて
+L|六月から七月＿、雨が多い。|にかけて/にとって/にしては/に比べて|Dari Juni sampai Juli banyak hujan.
+L|土曜の夜から日曜の朝＿、道が込む。|にかけて/にとって/に対して/にしては|Dari Sabtu malam sampai Minggu pagi, jalanan macet.
+L|肩から腰＿、痛みがある。|にかけて/にしては/に応じて/にとって|Ada rasa sakit dari bahu sampai pinggang.
+B|三月^から^四月に^かけて^桜が^咲く。|Sakura mekar dari Maret sampai April.
+B|近所では^夕方から^夜に^かけて^人が^増える。|Di sekitar rumah, orang bertambah dari sore sampai malam.
+K|〜ないわけにはいかない|Mau tidak mau harus|動詞ない形 + わけにはいかない|wajib|仕事[しごと]だから、行[い]かないわけにはいかない。|Karena pekerjaan, mau tidak mau harus pergi.|わけにはいかない
+L|約束したから、行かない＿。|わけにはいかない/っぱなし/ところだった/に過ぎない|Karena sudah janji, mau tidak mau harus pergi.
+L|知り合いの結婚式だから、出ない＿。|わけにはいかない/に過ぎない/ところだった/っぱなし|Karena pernikahan kenalan, mau tidak mau harus hadir.
+B|試験が^近いので^勉強し^ない^わけには^いかない。|Karena ujian sudah dekat, mau tidak mau harus belajar.
+B|税金は^払わ^ない^わけ^には^いかない。|Pajak mau tidak mau harus dibayar.
+B|先生に^頼まれたら^手伝わ^ない^わけには^いかない。|Kalau diminta guru, mau tidak mau harus membantu.
+@55
+K|〜による|Karena / Yang disebabkan oleh|名詞 + による + 名詞|sebab|台風[たいふう]による被害[ひがい]が大[おお]きい。|Kerusakan akibat topan besar.|による
+L|地震＿火事が起きた。|による/として/までに/ばかりか|Terjadi kebakaran akibat gempa.
+L|不注意＿事故が増えている。|による/に比べて/として/をもとに|Kecelakaan akibat kelalaian meningkat.
+L|太陽の光＿発電が注目されている。|による/として/に比べて/にかけて|Pembangkitan listrik dengan cahaya matahari sedang disorot.
+B|大雨^に^よる^洪水で^橋が^壊れた。|Jembatannya rusak karena banjir akibat hujan deras.
+B|薬^に^よる^変化を^医者が^調べた。|Dokter meneliti perubahan akibat obat.
+K|〜における|Di / Dalam (formal, menerangkan benda)|名詞 + における + 名詞|hubungan|日本[にほん]における教育[きょういく]について調[しら]べた。|Aku meneliti tentang pendidikan di Jepang.|における
+L|現代＿政党の役割を考える。|における/をもとに/にしては/にかけて|Memikirkan peran partai politik di masa kini.
+L|職場＿人間関係は大切だ。|における/に代わって/にしては/にかけて|Hubungan antarmanusia di tempat kerja itu penting.
+B|会議^に^おける^彼の^発言は^激しかった。|Ucapannya dalam rapat itu keras.
+B|家庭^に^おける^子どもの^教育は^大切だ。|Pendidikan anak di dalam keluarga itu penting.
+B|アジア^に^おける^経済の^問題を^話し合った。|Kami membahas masalah ekonomi di Asia.
+@56
+K|〜によっては|Tergantung ... ada kalanya|名詞 + によっては|syarat|国[くに]によっては、左[ひだり]を走[はし]る。|Tergantung negaranya, ada yang berkendara di kiri.|によっては
+L|人＿、薬が効かないこともある。|によっては/に代わって/をもとに/にかけて|Tergantung orangnya, ada kalanya obatnya tidak manjur.
+L|店＿、値札が付いていない。|によっては/をもとに/にかけて/に代わって|Tergantung tokonya, ada yang tidak dipasangi label harga.
+L|天気＿、体育の授業は中止になる。|によっては/に比べて/に代わって/をもとに|Tergantung cuaca, pelajaran olahraga bisa dibatalkan.
+B|場合^に^よっては^会議を^延ばす^かもしれません。|Tergantung situasinya, rapat mungkin ditunda.
+B|解釈^に^よっては^違う^意味に^なる。|Tergantung penafsirannya, artinya bisa berbeda.
+K|〜上に|Selain itu juga (menambahkan)|普通形・な形容詞な・名詞の + 上に|batas|この店[みせ]は安[やす]い上[うえ]に、味[あじ]もいい。|Toko ini selain murah, rasanya juga enak.|上に
+L|彼は頭がいい＿、親切だ。|上に/くせに/とたんに/とおりに|Dia selain pintar juga ramah.
+L|今日は寒い＿、風も強い。|上に/とおりに/くせに/わりに|Hari ini selain dingin, anginnya juga kencang.
+B|道を^教えて^もらった^上に^お茶まで^いただいた。|Selain ditunjukkan jalan, aku bahkan disuguhi teh.
+B|この部屋は^狭い^上に^駅^から^遠い。|Kamar ini selain sempit, juga jauh dari stasiun.
+B|あの人は^美人^な^上に^人生の^経験も豊かだ。|Orang itu selain cantik, juga kaya pengalaman hidup.
+@57
+K|〜しかない|Terpaksa / Tidak ada pilihan selain|動詞辞書形 + しかない|batas|電車[でんしゃ]がないから、歩[ある]くしかない。|Karena tidak ada kereta, terpaksa jalan kaki.|しかない
+L|誰も手伝ってくれないので、一人でやる＿。|しかない/に過ぎない/ところだった/ことはない|Karena tidak ada yang membantu, terpaksa kukerjakan sendiri.
+L|仕事が終わらないから、残業する＿。|しかない/ところだった/に過ぎない/ことはない|Karena pekerjaan tidak selesai, terpaksa lembur.
+L|壊れたなら、新しいのを買う＿。|しかない/っぱなし/ところだった/だらけ|Kalau rusak, terpaksa beli yang baru.
+B|ここまで^来たら^最後まで^やる^しか^ない。|Kalau sudah sampai sini, tidak ada pilihan selain melakukannya sampai akhir.
+B|バスが^来ないので^タクシーで^行く^しか^ない。|Karena busnya tidak datang, terpaksa pergi naik taksi.
+K|〜といい|Semoga / Alangkah baiknya kalau|普通形現在 + といい|niat|明日[あした]、晴[は]れるといいですね。|Semoga besok cerah, ya.|といい
+L|早く元気になる＿ですね。|といい/のに/ばかり/ふり|Semoga cepat sembuh, ya.
+L|先輩も来られる＿なあ。|といい/ばかり/ふり/っぽい|Semoga senior juga bisa datang.
+B|日曜日の^ハイキングは^天気が^いい^と^いいなあ。|Semoga cuaca hiking hari Minggu bagus.
+B|試験に^合格^できる^と^いい^ですね。|Semoga bisa lulus ujian, ya.
+B|新しい^会社で^友達が^できる^と^いいね。|Semoga dapat teman di perusahaan baru, ya.
+@58
+K|〜たきり|Sejak ... tidak pernah lagi|動詞た形 + きり|waktu|彼[かれ]は朝[あさ]出[で]かけたきり、帰[かえ]ってこない。|Dia pergi pagi tadi dan belum kembali sampai sekarang.|きり
+L|去年会った＿、一度も連絡がない。|きり/たて/ほど/までに|Sejak bertemu tahun lalu, tidak ada kabar sekali pun.
+L|友達に本を貸した＿、返ってこない。|きり/ほど/までに/とおりに|Sejak kupinjamkan ke teman, bukunya tidak kembali.
+L|彼女は「ごめんなさい」と言った＿、黙っている。|きり/たて/までに/ほど|Dia bilang "maaf" lalu diam saja.
+B|祖母は^十年前に^訪問^した^きり^日本に来ていない。|Nenek belum ke Jepang lagi sejak berkunjung sepuluh tahun lalu.
+B|父は^部屋に^入った^きり^出て^こない。|Ayah masuk kamar dan belum keluar lagi.
+K|〜たらどうですか|Bagaimana kalau (saran)|動詞た形 + らどうですか|wajib|少[すこ]し休[やす]んだらどうですか。|Bagaimana kalau istirahat sebentar?|どうですか
+L|体調が悪いなら、病院に行ったら＿。|どうですか/ばかりですか/ところですか/ものですか|Kalau badan tidak enak, bagaimana kalau ke rumah sakit?
+L|友達に頼ったら＿。|どうですか/ものですか/ところですか/ばかりですか|Bagaimana kalau mengandalkan teman?
+B|先生に^相談^して^みたら^どう^ですか。|Bagaimana kalau coba konsultasi dengan guru?
+B|たばこを^やめて^禁煙^し^たら^どうですか。|Bagaimana kalau berhenti merokok?
+B|もう^少し^練習^して^みたら^どうですか。|Bagaimana kalau coba berlatih sedikit lagi?
+@59
+K|〜と同時に|Bersamaan dengan / Begitu|動詞辞書形た形・名詞 + と同時に|waktu|ベルが鳴[な]ると同時[どうじ]に、学生[がくせい]が立[た]ち上[あ]がった。|Bersamaan dengan bunyi bel, para siswa berdiri.|と同時に
+L|セールが始まる＿、客が入ってきた。|と同時に/に比べて/をもとに/にしても|Bersamaan dengan dimulainya obral, pelanggan masuk.
+L|卒業＿、国へ帰った。|と同時に/に比べて/をもとに/に代わって|Begitu lulus, dia pulang ke negaranya.
+L|時刻になる＿、ドアが開いた。|と同時に/にしても/をもとに/からといって|Bersamaan dengan tibanya waktu, pintunya terbuka.
+B|電話を^切る^と^同時に^彼女は^泣き出した。|Begitu menutup telepon, dia menangis.
+B|結婚^する^と^同時に^仕事を^変えた。|Bersamaan dengan menikah, dia pindah kerja.
+K|〜ては|Berulang kali ... lalu|動詞て形 + は|keadaan|食[た]べては寝[ね]、食[た]べては寝[ね]の生活[せいかつ]だ。|Hidupnya makan lalu tidur, makan lalu tidur.|ては
+L|書い＿消し、書いては消しを繰り返した。|ては/ても/たり/つつ|Berulang kali menulis lalu menghapus.
+L|雨が降っ＿やみ、降ってはやみの天気だ。|ては/ても/たら/つつ|Cuacanya hujan lalu berhenti, berulang-ulang.
+B|子どもは^転んで^は^起き^転んでは^起きて練習した。|Anak itu berlatih, jatuh lalu bangun berulang kali.
+B|母は^昔の^手紙を^読んで^は^泣いている。|Ibu berulang kali membaca surat lama lalu menangis.
+B|彼は^山に^登っては^写真を^撮って^いる。|Dia sering naik gunung lalu memotret.
+@60
+K|〜んだって|Katanya (percakapan)|普通形・な形容詞な・名詞な + んだって|duga|田中[たなか]さん、来月[らいげつ]結婚[けっこん]するんだって。|Katanya Tanaka menikah bulan depan.|んだって
+L|あの店、もうすぐ閉まる＿。|んだって/っぱなし/ふり/に限る|Katanya toko itu sebentar lagi tutup.
+L|山田さん、転職した＿。|んだって/っぱなし/たて/に限る|Katanya Yamada pindah kerja.
+L|今年の梅雨は長い＿。|んだって/だらけ/たて/っぱなし|Katanya musim hujan tahun ini panjang.
+B|明日の^面接^は^十時からな^んだ^って。|Katanya wawancara besok mulai jam sepuluh.
+B|同僚の^彼は^温泉が^好きな^んだ^って。|Katanya dia, rekan kerjaku, suka pemandian air panas.
+K|〜なんか|Yang seperti ... (merendahkan)|名詞 + なんか|batas|私[わたし]なんか、まだまだです。|Orang seperti saya masih jauh dari bisa.|なんか
+L|焼きもち＿焼いていないよ。|なんか/以来/ずつ/ごと|Aku tidak cemburu kok.
+L|スキー＿怖くてできない。|なんか/ごと/ずつ/だらけ|Yang namanya ski, aku takut, tidak bisa.
+B|あんな^人の^言う^こと^なんか^信じない。|Aku tidak percaya kata-kata orang seperti itu.
+B|忙しくて^テレビ^なんか^見る^時間が^ない。|Aku sibuk, tidak ada waktu untuk nonton TV segala.
+B|お金^なんか^なくても^楽しく^生き^られる。|Tanpa uang pun kita bisa hidup bahagia.
+@61
+K|〜させていただく|Izinkan saya / Saya akan (sangat sopan)|動詞使役て形 + いただく|orang|今日[きょう]は早[はや]く帰[かえ]らせていただきます。|Hari ini izinkan saya pulang lebih awal.|いただきます
+L|では、私から発表させて＿。|いただきます/みせる/たまらない/しまいます|Baik, izinkan saya mempresentasikan.
+L|明日は休ませて＿。|いただきます/たまらない/みせる/しまいます|Besok izinkan saya libur.
+L|資料を引用させて＿。|いただきます/しまいます/みせる/たまらない|Izinkan saya mengutip materinya.
+B|会場は^私が^案内^させて^いただき^ます。|Izinkan saya yang memandu di tempat acara.
+B|それでは^一般の^方の^意見も^聞かせて^いただきます。|Baik, izinkan kami mendengar pendapat masyarakat umum juga.
+K|〜てもらえませんか|Bisakah tolong ... untuk saya?|動詞て形 + もらえませんか|orang|ちょっと手伝[てつだ]ってもらえませんか。|Bisakah tolong bantu sebentar?|もらえませんか
+L|救急車を呼んで＿。|もらえませんか/しまいますか/みせますか/ばかりですか|Bisakah tolong panggilkan ambulans?
+L|騒音がひどいので、静かにして＿。|もらえませんか/しまいますか/ばかりですか/みせますか|Berisik sekali, bisakah tolong tenang?
+B|荷物を^うちまで^配達^して^もらえ^ませんか。|Bisakah tolong antarkan barangnya sampai rumah saya?
+B|すみませんが^窓を^開けて^もらえ^ません^か。|Permisi, bisakah tolong bukakan jendela?
+B|この^漢字の^読み方を^教えて^もらえ^ませんか。|Bisakah tolong ajari cara baca kanji ini?
+@62
+K|〜ちゃう|Terlanjur / Habis (bentuk lisan 〜てしまう)|動詞て形の「て」→ ちゃう、「で」→ じゃう|keadaan|宿題[しゅくだい]、もう全部[ぜんぶ]やっちゃった。|PR-nya sudah kukerjakan semua.|ちゃった
+L|財布、電車に忘れ＿。|ちゃった/てみた/ておいた/てある|Dompetku ketinggalan di kereta.
+L|ごめん、約束のこと、忘れ＿。|ちゃった/てある/ておいた/てみた|Maaf, aku lupa soal janjinya.
+L|早くしないと、バスが出＿よ。|ちゃう/てある/てみる/ておく|Kalau tidak cepat, busnya keburu berangkat lho.
+B|弟が^私の^ケーキを^食べ^ちゃった^んだ。|Adikku memakan kueku.
+B|急がないと^店が^閉まっ^ちゃう^から^走ろう。|Kalau tidak cepat tokonya keburu tutup, jadi ayo lari.
+K|〜とく|Melakukan lebih dulu (bentuk lisan 〜ておく)|動詞て形の「て」→ とく、「で」→ どく|niat|ビール、冷[ひ]やしとくね。|Birnya kudinginkan dulu, ya.|とく
+L|明日のパーティーの飲み物、買っ＿ね。|とく/ごと/たて/がち|Minuman untuk pesta besok kubeli dulu, ya.
+L|会議の資料、印刷し＿よ。|とく/たて/がち/ながら|Materi rapatnya kucetak dulu, ya.
+B|キャンプの^場所は^私が^調べ^とく^ね。|Tempat kemahnya biar aku yang cari dulu, ya.
+B|変更は^メール^で^伝え^とく^よ。|Perubahannya kuberitahukan dulu lewat email.
+B|寒いから^居間の^暖房を^つけ^とく^ね。|Karena dingin, pemanas ruang keluarga kunyalakan dulu, ya.
+@63
+K|〜を除いて|Kecuali|名詞 + を除いて|batas|日曜日[にちようび]を除[のぞ]いて、毎日[まいにち]働[はたら]いている。|Dia bekerja setiap hari kecuali Minggu.|を除いて
+L|一人＿、全員が賛成した。|を除いて/に比べて/に代わって/をもとに|Semua setuju kecuali satu orang.
+L|この部屋＿、全部禁煙です。|を除いて/をもとに/に代わって/に比べて|Semua dilarang merokok kecuali ruangan ini.
+L|例外＿、学生は寮に住む。|を除いて/に代わって/をもとに/に沿って|Kecuali pengecualian, mahasiswa tinggal di asrama.
+B|冬^を^除いて^一年中^暑い^。|Panas sepanjang tahun kecuali musim dingin.
+B|彼^を^除いて^全員^が^大会に参加した。|Semua ikut turnamen kecuali dia.
+K|〜ごとに|Setiap (kelipatan)|数量・名詞・動詞辞書形 + ごとに|batas|四年[よねん]ごとに大会[たいかい]がある。|Turnamennya ada setiap empat tahun.|ごとに
+L|この薬は六時間＿飲んでください。|ごとに/だらけ/なんか/ほどに|Minum obat ini setiap enam jam.
+L|組＿写真を撮った。|ごとに/以来/だらけ/なんか|Foto diambil per kelas.
+B|試合^ごと^に^選手を^交換^する。|Pemain diganti setiap pertandingan.
+B|会う^ごとに^彼女は^きれいに^なって^いる。|Setiap kali bertemu, dia makin cantik.
+B|この電車は^十分^ごとに^駅を^出て^いく。|Kereta ini berangkat dari stasiun setiap sepuluh menit.
+@64
+K|〜てこそ|Baru setelah / Justru dengan|動詞て形 + こそ|syarat|自分[じぶん]でやってこそ、力[ちから]がつく。|Justru dengan mengerjakan sendiri, kemampuanmu tumbuh.|こそ
+L|毎日続けて＿、習慣になる。|こそ/までに/さえ/ばかり|Baru dengan dilakukan terus setiap hari, jadi kebiasaan.
+L|失敗して＿、学べることがある。|こそ/ばかり/までに/ずつ|Ada hal yang bisa dipelajari justru dengan gagal.
+L|みんなが集中して＿、いい仕事ができる。|こそ/ずつ/までに/ばかり|Baru kalau semua fokus, pekerjaan yang baik bisa dihasilkan.
+B|健康で^あって^こそ^楽しい^毎日が^送れる。|Justru dengan sehat, kita bisa menjalani hari yang menyenangkan.
+B|親に^なって^こそ^親の^気持ちが^わかる。|Baru setelah jadi orang tua, kita mengerti perasaan orang tua.
+K|〜以上は|Karena sudah / Selama|普通形 + 以上(は)|sebab|学生[がくせい]である以上[いじょう]は、勉強[べんきょう]するべきだ。|Selama masih pelajar, harus belajar.|以上は
+L|約束した＿、必ず返事をします。|以上は/とたんに/くせに/わりに|Karena sudah berjanji, saya pasti memberi jawaban.
+L|引き受けた＿、最後まで続ける。|以上は/わりに/とたんに/くせに|Karena sudah menerima, akan kuteruskan sampai akhir.
+B|法律で^決まって^いる^以上^は^守るべきだ。|Karena sudah ditetapkan hukum, harus dipatuhi.
+B|お金を^もらう^以上は^いい^ものを^作りたい。|Karena dibayar, aku ingin membuat sesuatu yang bagus.
+B|一度^決めた^以上は^理想を^目指して^進もう。|Karena sudah memutuskan, ayo maju mengejar cita-cita.
+@65
+K|〜ずにすむ|Tidak perlu / Selesai tanpa harus|動詞ない形 + ずにすむ|bisa|バスが来[き]たので、歩[ある]かずにすんだ。|Karena busnya datang, aku tidak perlu jalan kaki.|ずにすんだ
+L|奨学金をもらったので、お金を借り＿。|ずにすんだ/ずにはいられない/ざるを得ない/ないわけにはいかない|Karena dapat beasiswa, aku tidak perlu pinjam uang.
+L|早く謝ったので、怒られ＿。|ずにすんだ/ざるを得ない/ずにはいられない/ないわけにはいかない|Karena cepat minta maaf, aku tidak sampai dimarahi.
+L|傘を持っていたので、ぬれ＿。|ずにすんだ/ずにはいられない/ないわけにはいかない/ざるを得ない|Karena bawa payung, aku tidak kebasahan.
+B|友達が^くれたので^高い^本を^買わずに^すんだ。|Karena diberi teman, aku tidak perlu membeli buku mahal.
+B|薬を^飲んだら^手術を^せずに^すんだ^。|Setelah minum obat, tidak perlu operasi.
+K|〜ものか|Mana mungkin / Tidak akan pernah|動詞辞書形・な形容詞な・名詞な + ものか|duga|あんな店[みせ]、二度[にど]と行[い]くものか。|Toko seperti itu, tidak akan pernah kudatangi lagi.|ものか
+L|彼の言うことなど、信じる＿。|ものか/かねない/ふりだ/ところだった|Mana mungkin aku percaya kata-katanya.
+L|こんな成績で満足できる＿。|ものか/かねない/ところだった/ふりだ|Mana mungkin aku puas dengan nilai begini.
+B|あんな^人に^二度と^騙される^もの^か。|Aku tidak akan pernah tertipu orang seperti itu lagi.
+B|決勝で^あの^チームに^負ける^もの^か。|Mana mungkin kami kalah dari tim itu di final.
+B|一人でも^寂しい^もの^か^と^彼は言った。|"Mana mungkin aku kesepian walau sendiri," katanya.
+@66
+K|〜も〜ば〜も|... iya, ... juga iya|名詞 + も + ば形・なら + 名詞 + も|batas|人生[じんせい]には、いい日[ひ]もあれば悪[わる]い日[ひ]もある。|Dalam hidup ada hari baik, ada juga hari buruk.|あれば
+L|意見は、賛成も＿反対もある。|あれば/あるなら/あるほど/あっても|Pendapatnya ada yang setuju, ada juga yang menentang.
+L|勝つこともあれば、負けること＿ある。|も/だけ/しか/ばかり|Ada kalanya menang, ada kalanya kalah.
+L|彼は歌も＿、ダンスもできる。|歌えば/歌うなら/歌っても/歌うほど|Dia bisa menyanyi, bisa menari juga.
+B|仕事は^楽しい^日も^あれば^つらい^日もある。|Pekerjaan ada hari menyenangkan, ada juga hari berat.
+B|ゲームには^簡単な^のも^あれば^難しい^のもある。|Game ada yang mudah, ada juga yang sulit.
+K|〜くらいなら|Daripada ... lebih baik|動詞辞書形 + くらいなら|banding|途中[とちゅう]でやめるくらいなら、始[はじ]めないほうがいい。|Daripada berhenti di tengah jalan, lebih baik tidak mulai.|くらいなら
+L|彼に頼む＿、自分でやる。|くらいなら/とおりに/最中に/とたんに|Daripada minta tolong dia, lebih baik kukerjakan sendiri.
+L|捨てる＿、私にください。|くらいなら/とたんに/とおりに/ように|Daripada dibuang, berikan saja padaku.
+B|あの人と^働く^くらい^なら^仕事を^辞めたい。|Daripada bekerja dengan orang itu, aku lebih baik berhenti kerja.
+B|高い^お金を^払う^くらい^なら^買わない。|Daripada bayar mahal, lebih baik tidak beli.
+B|うそを^つく^くらいなら^何も^言わない^ほうがいい。|Daripada berbohong, lebih baik tidak bilang apa-apa.
+@67
+K|〜とか|Kabarnya / Katanya (tidak yakin)|普通形 + とか|duga|来週[らいしゅう]、社長[しゃちょう]が来[く]るとか聞[き]いた。|Kudengar kabarnya minggu depan direktur datang.|とか
+L|隣の人は入院した＿聞きました。|とか/ふり/こそ/ばかり|Kudengar kabarnya tetangga sebelah masuk rumah sakit.
+L|あの国会議員は辞める＿言っていた。|とか/ふり/たて/だらけ|Kabarnya anggota parlemen itu akan mundur.
+L|田中さんは、昨日から発熱だ＿で休んでいる。|とか/だらけ/ふり/こそ|Tanaka kabarnya demam sejak kemarin, jadi libur.
+B|駅の^前に^ホテルが^できる^と^か聞いた。|Kudengar kabarnya akan ada hotel di depan stasiun.
+B|彼は^国へ^帰った^とか^聞いた^けど、本当？|Kudengar kabarnya dia pulang ke negaranya, benar?
+K|〜ということだ|Katanya / Artinya|普通形 + ということだ|duga|ニュースによると、来月[らいげつ]から値上[ねあ]がりするということだ。|Menurut berita, harga naik mulai bulan depan.|ということだ
+L|医者の話では、もう心配ない＿。|ということだ/ものか/といい/ふりだ|Kata dokter, tidak perlu khawatir lagi.
+L|手紙によると、父は元気だ＿。|ということだ/ものか/ふりだ/ところだった|Menurut surat, ayah sehat.
+B|会社の^発表に^よると^工場を^閉める^ということだ。|Menurut pengumuman perusahaan, pabriknya akan ditutup.
+B|店員の^話では^明日^届く^と^いうことだ。|Kata pegawai toko, barangnya sampai besok.
+B|返事が^ない^のは^行かない^と^いうことだ。|Tidak ada jawaban, artinya dia tidak pergi.
+@68
+K|〜ようとしない|Tidak mau (berusaha)|動詞意向形 + としない|niat|子[こ]どもは野菜[やさい]を食[た]べようとしない。|Anak itu tidak mau makan sayur.|としない
+L|彼は自分の間違いを認めよう＿。|としない/ではない/に過ぎない/はない|Dia tidak mau mengakui kesalahannya.
+L|弟は何度言っても片付けよう＿。|としない/に過ぎない/ではない/はない|Berapa kali pun dibilangi, adikku tidak mau beres-beres.
+L|住民は街を離れよう＿。|としない/はない/ではない/に過ぎない|Warga tidak mau meninggalkan kota.
+B|娘は^何を^聞いても^話そう^と^しない。|Ditanya apa pun, anak perempuanku tidak mau bicara.
+B|父は^疲れて^いるのに^休もう^と^しない。|Padahal lelah, ayah tidak mau istirahat.
+K|〜ますように|Semoga (doa)|動詞ます形 + ますように|niat|試験[しけん]に合格[ごうかく]できますように。|Semoga aku bisa lulus ujian.|ように
+L|みんなが幸せになります＿。|ように/ために/とおりに/くせに|Semoga semua orang bahagia.
+L|早く病気が治ります＿。|ように/ために/とおりに/くせに|Semoga penyakitnya cepat sembuh.
+B|どうか^明日^雨が^降り^ません^ように。|Semoga besok tidak hujan.
+B|今年も^いい^年に^なり^ます^ように。|Semoga tahun ini juga jadi tahun yang baik.
+B|進学^できます^ように^と^神社で^お願いした。|Aku berdoa di kuil semoga bisa melanjutkan sekolah.
+@69
+K|〜向き|Cocok untuk|名詞 + 向き|niat|この山[やま]は初心者[しょしんしゃ]向[む]きだ。|Gunung ini cocok untuk pemula.|向き
+L|この辛くない料理は子ども＿だ。|向き/だらけ/ごと/以来|Masakan yang tidak pedas ini cocok untuk anak-anak.
+L|この薄い布は夏＿だ。|向き/だらけ/以来/がち|Kain tipis ini cocok untuk musim panas.
+L|静かなこの家は、お年寄り＿だと思う。|向き/ごと/以来/だらけ|Menurutku rumah yang tenang ini cocok untuk lansia.
+B|この^メニューは^体の^弱い人^向き^だ。|Menu ini cocok untuk orang yang badannya lemah.
+B|軽くて^女性^向き^の^機械が^売れている。|Mesin yang ringan dan cocok untuk wanita sedang laku.
+K|〜抜きで|Tanpa|名詞 + 抜きで|batas|朝[あさ]ご飯[はん]抜[ぬ]きで学校[がっこう]へ行[い]った。|Aku pergi ke sekolah tanpa sarapan.|抜きで
+L|冗談＿、本当に会社を辞めるんですか。|抜きで/だらけ/以来/向き|Tanpa bercanda, kamu benar-benar mau berhenti kerja?
+L|わさび＿、すしを注文した。|抜きで/以来/向き/だらけ|Aku memesan sushi tanpa wasabi.
+B|今日は^敬語^抜き^で^話して^ください。|Hari ini silakan bicara tanpa bahasa sopan.
+B|昼休み^抜き^で^夜^まで^働いた。|Aku bekerja sampai malam tanpa istirahat siang.
+B|彼^抜きで^この^計画は^進め^られない。|Rencana ini tidak bisa jalan tanpa dia.
+@70
+K|〜ことに|Yang membuat ... adalah (perasaan)|い形容詞・な形容詞な・動詞た形 + ことに|keadaan|うれしいことに、試験[しけん]に合格[ごうかく]した。|Yang menggembirakan, aku lulus ujian.|ことに
+L|残念な＿、旅行は中止になった。|ことに/くせに/ために/とおりに|Sayangnya, perjalanannya dibatalkan.
+L|驚いた＿、彼は医者だった。|ことに/とおりに/くせに/ために|Yang mengejutkan, ternyata dia dokter.
+L|困った＿、財布がどこにもない。|ことに/とおりに/くせに/わりに|Repotnya, dompetku tidak ada di mana-mana.
+B|不思議な^こと^に^誰も^いなかった^。|Anehnya, tidak ada siapa-siapa.
+B|ありがたい^こと^に^宿を^貸して^くれた。|Untungnya, mereka meminjamkan tempat menginap.
+K|〜たものだ|Dulu sering (kenangan)|動詞た形 + ものだ|keadaan|子[こ]どものころ、よくこの川[かわ]で泳[およ]いだものだ。|Waktu kecil aku sering berenang di sungai ini.|ものだ
+L|学生時代は、よく友達と朝まで話した＿。|ものだ/せいだ/ばかりだ/ものか|Zaman kuliah, aku sering mengobrol dengan teman sampai pagi.
+L|昔は夫とよく釣りに行った＿。|ものだ/ものか/せいだ/ふりだ|Dulu aku sering pergi memancing dengan suami.
+B|若い^ころは^山^に^登った^ものだ。|Waktu muda, aku sering naik gunung.
+B|この店で^昼ご飯^を^食べた^もの^だ。|Dulu aku sering makan siang di toko ini.
+B|小さい^とき^は^父に^叱られた^ものだ。|Waktu kecil aku sering dimarahi ayah.
+@71
+K|〜次第で|Tergantung pada|名詞 + 次第で|syarat|努力[どりょく]次第[しだい]で、結果[けっか]が変[か]わる。|Hasilnya berubah tergantung usaha.|次第で
+L|相手の返事＿、予定が変わる。|次第で/だらけ/以来/抜きで|Jadwalnya berubah tergantung jawaban pihak lain.
+L|使い方＿、便利にも不便にもなる。|次第で/だらけ/以来/向き|Tergantung cara pakainya, bisa jadi praktis atau tidak praktis.
+L|天気＿、試合をやめることもある。|次第で/抜きで/だらけ/以来|Tergantung cuaca, pertandingannya bisa dihentikan.
+B|値段は^店^との^話^次第^で変わる。|Harganya berubah tergantung pembicaraan dengan toko.
+B|考え方^次第^で^人生は^楽しく^なる。|Tergantung cara berpikir, hidup bisa jadi menyenangkan.
+K|〜ほかない|Tidak ada cara lain selain (formal)|動詞辞書形 + ほかない|batas|雪[ゆき]で電車[でんしゃ]が止[と]まり、待[ま]つほかない。|Keretanya berhenti karena salju, tidak ada cara lain selain menunggu.|ほかない
+L|けがをしたのだから、試合は諦める＿。|ほかない/ふりだ/ところだった/ものか|Karena cedera, tidak ada cara lain selain merelakan pertandingan.
+L|お金がないなら、家を売る＿。|ほかない/ものか/ふりだ/ところだった|Kalau tidak ada uang, tidak ada cara lain selain menjual rumah.
+B|誰も^いないので^自分で^やる^ほか^ない。|Karena tidak ada siapa-siapa, tidak ada cara lain selain mengerjakan sendiri.
+B|契約を^守れない^なら^やめる^ほか^ない。|Kalau tidak bisa menepati kontrak, tidak ada cara lain selain berhenti.
+B|今は^医者を^信じて^待つ^ほか^ない。|Sekarang tidak ada cara lain selain percaya pada dokter dan menunggu.
+@72
+K|〜ところへ|Tepat saat ... (datang sesuatu)|動詞て形いる・辞書形・た形 + ところへ|waktu|出[で]かけようとしたところへ、客[きゃく]が来[き]た。|Tepat saat aku hendak pergi, datang tamu.|ところへ
+L|彼の話をしている＿、本人が来た。|ところへ/くせに/とおりに/わりに|Tepat saat kami membicarakannya, orangnya datang.
+L|ご飯を食べている＿、娘が帰ってきた。|ところへ/わりに/とおりに/くせに|Tepat saat aku makan, anak perempuanku pulang.
+L|困っている＿、友達が助けに来てくれた。|ところへ/くせに/わりに/とおりに|Tepat saat aku kesulitan, teman datang menolong.
+B|寝よう^と^した^ところへ^電話が^かかってきた。|Tepat saat aku hendak tidur, ada telepon masuk.
+B|案内を^待って^いる^ところ^へ^田中さんが来た。|Tepat saat aku menunggu dipandu, Tanaka datang.
+K|〜ようなら|Kalau ternyata / Kalau sampai|普通形 + ようなら|syarat|明日[あした]も熱[ねつ]があるようなら、病院[びょういん]に行[い]きなさい。|Kalau besok ternyata masih demam, pergilah ke rumah sakit.|ようなら
+L|遅れる＿、電話してください。|ようなら/くせに/ところへ/とたんに|Kalau ternyata terlambat, tolong telepon.
+L|痛みが続く＿、この薬を飲んでください。|ようなら/とたんに/くせに/ところへ|Kalau sakitnya ternyata berlanjut, minumlah obat ini.
+B|無理な^よう^なら^ほかの^人に^頼みます。|Kalau ternyata tidak bisa, saya minta tolong orang lain.
+B|雨が^降る^よう^なら^作品を^中に入れよう。|Kalau ternyata hujan, ayo masukkan karyanya ke dalam.
+B|似合わない^ようなら^別の^色を^試して^ください。|Kalau ternyata tidak cocok, silakan coba warna lain.
+@73
+K|〜からすると|Dilihat dari / Menurut sudut pandang|名詞 + からすると|duga|話[はな]し方[かた]からすると、彼[かれ]は関西[かんさい]の人[ひと]だ。|Dilihat dari cara bicaranya, dia orang Kansai.|からすると
+L|声＿、若い店員のようだ。|からすると/にかけて/に代わって/以来|Dilihat dari suaranya, sepertinya pegawai toko yang masih muda.
+L|親＿、子どもの健康が一番大切だ。|からすると/にかけて/以来/抜きで|Dari sudut pandang orang tua, kesehatan anak yang paling penting.
+L|この情報＿、地震は北で起きたらしい。|からすると/に代わって/にかけて/以来|Dilihat dari informasi ini, gempanya terjadi di utara.
+B|服装^から^すると^彼は^お金持ち^のようだ。|Dilihat dari pakaiannya, dia seperti orang kaya.
+B|今の^成績^から^すると^合格は^難しい。|Dilihat dari nilai sekarang, sulit untuk lulus.
+K|〜とは言えない|Tidak bisa dibilang|普通形 + とは言えない|duga|この料理[りょうり]は、おいしいとは言[い]えない。|Masakan ini tidak bisa dibilang enak.|とは言えない
+L|この弁当は、体にいい＿。|とは言えない/ところだった/ずにすむ/ようとしない|Bekal ini tidak bisa dibilang baik untuk badan.
+L|予算は十分だ＿。|とは言えない/ずにすむ/ところだった/ようとしない|Anggarannya tidak bisa dibilang cukup.
+B|彼の^やり方が^正しい^とは^言え^ない。|Caranya tidak bisa dibilang benar.
+B|この町は^まだ^安全だ^とは^言え^ない。|Kota ini belum bisa dibilang aman.
+B|まだ^日本語が^上手だ^とは^言え^ません。|Bahasa Jepang saya belum bisa dibilang bagus.
+@74
+K|〜さ|Ke-...-an (mengubah kata sifat jadi benda)|い形容詞(い)・な形容詞 + さ|dasar|この山[やま]の高[たか]さは三千[さんぜん]メートルだ。|Ketinggian gunung ini tiga ribu meter.|さ
+L|この岩の重＿を量る。|さ/い/く/くて|Menimbang berat batu ini.
+L|今年の冬の寒＿は特別だ。|さ/く/くて/い|Dinginnya musim dingin tahun ini luar biasa.
+L|私は家族の大切＿を知った。|さ/な/に/だ|Aku menyadari pentingnya keluarga.
+B|金庫の^大き^さ^と^重さ^を調べた。|Aku memeriksa ukuran dan berat brankasnya.
+B|彼の^やさし^さ^に^みんな^感謝している。|Semua berterima kasih atas kebaikannya.
+K|〜のではないか|Bukankah / Jangan-jangan|普通形・な形容詞な・名詞な + のではないか|duga|彼[かれ]はもう帰[かえ]ったのではないか。|Jangan-jangan dia sudah pulang.|のではないか
+L|この金庫は壊れている＿と思う。|のではないか/ふり/ばかり/ところだった|Kurasa jangan-jangan brankas ini rusak.
+L|骨折した＿と心配している。|のではないか/ばかり/べきだ/ところだった|Aku khawatir jangan-jangan patah tulang.
+B|道を^間違えた^の^では^ない^かと思う。|Kurasa jangan-jangan kita salah jalan.
+B|この^問題は^簡単な^の^では^ないか。|Bukankah soal ini mudah?
+B|少し^働き^すぎな^の^では^ないだろうか。|Bukankah kamu terlalu banyak bekerja?
+@75
+K|めったに〜ない|Jarang sekali|めったに + 動詞ない形|batas|彼[かれ]はめったに怒[おこ]らない。|Dia jarang sekali marah.|めったに
+L|父は＿笑わない。|めったに/必ず/せっかく/どんなに|Ayah jarang sekali tertawa.
+L|この町では＿雪が降らない。|めったに/必ず/せっかく/いったい|Di kota ini jarang sekali turun salju.
+L|こんなチャンスは＿ない。|めったに/せっかく/必ず/どうも|Kesempatan seperti ini jarang sekali ada.
+B|こんなに^安い^ことは^めったに^ない^。|Jarang sekali semurah ini.
+B|あの人が^学校を^休む^ことは^めったに^ない。|Orang itu jarang sekali absen sekolah.
+K|決して〜ない|Sama sekali tidak / Tidak akan pernah|決して + 動詞ない形|batas|あなたのことは決[けっ]して忘[わす]れない。|Aku tidak akan pernah melupakanmu.|決して
+L|努力を＿やめない。|決して/せっかく/いったい/どうも|Tidak akan pernah berhenti berusaha.
+L|私は＿うそをつきません。|決して/いったい/せっかく/どんなに|Saya sama sekali tidak akan berbohong.
+B|この^ドアは^決して^開けないで^ください^。|Jangan sekali-kali membuka pintu ini.
+B|彼は^決して^悪い^人^では^ない。|Dia sama sekali bukan orang jahat.
+B|政治の^話は^決して^簡単な^もの^ではない。|Pembicaraan politik sama sekali bukan hal mudah.
+@76
+K|せっかく〜のに|Padahal sudah susah payah|せっかく + 普通形 + のに|lawan|せっかく料理[りょうり]を作[つく]ったのに、誰[だれ]も来[こ]なかった。|Padahal sudah susah payah masak, tidak ada yang datang.|せっかく
+L|＿空港まで行ったのに、会えなかった。|せっかく/めったに/決して/まさか|Padahal sudah jauh-jauh ke bandara, tidak bisa bertemu.
+L|＿パスポートを取ったのに、旅行に行けない。|せっかく/いったい/めったに/まさか|Padahal sudah susah payah buat paspor, tidak bisa pergi.
+L|せっかく勉強した＿、試験が中止になった。|のに/から/ように/ので|Padahal sudah susah payah belajar, ujiannya dibatalkan.
+B|せっかく^早く^起きた^のに^雨が^降っている。|Padahal sudah susah payah bangun pagi, malah hujan.
+B|せっかく^プレゼントを^買った^のに^渡せ^なかった。|Padahal sudah susah payah beli hadiah, tidak bisa kuberikan.
+K|どうも〜ようだ|Entah bagaimana sepertinya|どうも + 普通形 + ようだ・らしい|duga|どうも風邪[かぜ]をひいたようだ。|Sepertinya aku masuk angin.|どうも
+L|＿道を間違えたようだ。|どうも/決して/めったに/せっかく|Sepertinya aku salah jalan.
+L|＿彼は何か隠しているらしい。|どうも/めったに/せっかく/決して|Entah kenapa sepertinya dia menyembunyikan sesuatu.
+B|どうも^電車が^遅れて^いる^よう^だ。|Sepertinya keretanya terlambat.
+B|どうも^中に^誰も^いない^よう^です。|Sepertinya di dalam tidak ada siapa-siapa.
+B|どうも^机の^上に^忘れて^きた^らしい。|Sepertinya tertinggal di atas meja.
+@77
+K|〜とは思わなかった|Tidak menyangka|普通形 + とは思わなかった|duga|ここで会[あ]えるとは思[おも]わなかった。|Aku tidak menyangka bisa bertemu di sini.|とは思わなかった
+L|彼が優勝する＿。|とは思わなかった/ようとしない/ずにすんだ/ものではない|Aku tidak menyangka dia akan juara.
+L|試験がこんなに難しい＿。|とは思わなかった/ようとしない/ところだった/ずにすんだ|Aku tidak menyangka ujiannya sesulit ini.
+L|冗談が本当になる＿。|とは思わなかった/ずにすんだ/ようとしない/ずつ|Aku tidak menyangka candaannya jadi kenyataan.
+B|日本が^こんなに^暑い^とは^思わ^なかった。|Aku tidak menyangka Jepang sepanas ini.
+B|こんな^ところに^店が^ある^とは^思わなかった。|Aku tidak menyangka ada toko di tempat seperti ini.
+K|〜つもりだった|Tadinya berniat|動詞辞書形・た形 + つもりだった|niat|早[はや]く寝[ね]るつもりだったが、二時[にじ]になった。|Tadinya berniat tidur cepat, tapi jadi jam dua.|つもりだった
+L|参加する＿が、熱が出てしまった。|つもりだった/ところへ/ものか/とおりだ|Tadinya berniat ikut, tapi aku demam.
+L|貯蓄する＿のに、全部使ってしまった。|つもりだった/ものか/とおりだ/ところへ|Tadinya berniat menabung, tapi malah kupakai semua.
+B|今日は^和食を^作る^つもり^だった^が、材料がない。|Tadinya hari ini berniat masak masakan Jepang, tapi bahannya tidak ada.
+B|電話を^する^つもり^だった^のに^忘れていた。|Padahal tadinya berniat menelepon, aku lupa.
+B|父親に^相談^する^つもり^だった^が、やめた。|Tadinya berniat konsultasi dengan ayah, tapi tidak jadi.
+@78
+K|〜まで(強調)|Bahkan (sampai)|名詞(＋助詞) + まで|batas|君[きみ]まで私[わたし]を疑[うたが]うのか。|Bahkan kamu pun mencurigaiku?|まで
+L|親友に＿うそをつかれた。|まで/しか/より/ずつ|Bahkan sahabatku sendiri membohongiku.
+L|風が強くて、床＿ぬれてしまった。|まで/しか/より/ごと|Anginnya kencang sampai lantainya pun basah.
+L|彼は借金をして＿、ヨットを買った。|まで/より/しか/ずつ|Dia membeli yacht bahkan sampai berutang.
+B|祖父母^まで^応援^に^来て^くれた。|Bahkan kakek dan nenek datang mendukung.
+B|最近は^子ども^まで^携帯を^持って^いる。|Akhir-akhir ini bahkan anak-anak pun punya ponsel.
+K|〜てみると|Setelah dicoba, ternyata|動詞て形 + みると|syarat|食[た]べてみると、意外[いがい]においしかった。|Setelah dicoba, ternyata enak.|みると
+L|よく考えて＿、彼の言うとおりだ。|みると/あげると/おくと/しまうと|Setelah dipikir baik-baik, ternyata benar katanya.
+L|箱を開けて＿、古い写真が入っていた。|みると/おくと/あげると/しまうと|Setelah kotaknya dibuka, ternyata ada foto lama.
+B|実際に^会って^みると^優しい^人^だった。|Setelah bertemu langsung, ternyata orangnya baik.
+B|思い出の^場所に^行って^みると^何も^なかった。|Setelah kudatangi tempat kenangan itu, ternyata tidak ada apa-apa.
+B|背景を^調べて^みると^大きな^問題が^見つかった。|Setelah latar belakangnya diselidiki, ternyata ditemukan masalah besar.
+@79
+K|〜といったら|Betapa ... (tak terkatakan)|名詞 + といったら|banding|その時[とき]の寒[さむ]さといったら、言葉[ことば]にできない。|Dinginnya waktu itu tak bisa diungkapkan kata-kata.|といったら
+L|あの日の吹雪＿、本当にひどかった。|といったら/に代わって/をもとに/にかけて|Badai salju hari itu, betapa parahnya.
+L|優勝した時のうれしさ＿、言葉にならない。|といったら/に代わって/を除いて/をもとに|Senangnya waktu juara, tak terkatakan.
+L|渋滞のひどさ＿、一時間も動かなかった。|といったら/を除いて/をもとに/に代わって|Betapa parah macetnya, satu jam tidak bergerak.
+B|その^景色の^美しさ^と^いったら^なかった。|Betapa indahnya pemandangan itu, tak ada bandingannya.
+B|子どもの^喜び方^と^いったら^本当に^かわいかった。|Betapa girangnya anak itu, sungguh menggemaskan.
+K|どんなに〜ことか|Betapa ...!|どんなに・どれほど + 普通形 + ことか|banding|どんなに会[あ]いたかったことか。|Betapa aku ingin bertemu!|ことか
+L|この日をどんなに待っていた＿。|ことか/ばかり/といい/べきだ|Betapa aku menantikan hari ini!
+L|＿心配したことか。|どんなに/めったに/決して/せっかく|Betapa khawatirnya aku!
+B|事実を^知って^どんなに^驚いた^こと^か。|Betapa terkejutnya aku mengetahui kenyataannya!
+B|家族と^離れて^どんなに^寂しかった^こと^か。|Betapa kesepiannya jauh dari keluarga!
+B|親が^どんなに^喜ぶ^こと^か^と思う。|Aku membayangkan betapa senangnya orang tuaku.
+@80
+K|お〜ください|Silakan (sangat sopan)|お + 動詞ます形 + ください|orang|こちらで少々[しょうしょう]お待[ま]ちください。|Silakan tunggu sebentar di sini.|ください
+L|どうぞ、こちらにお座り＿。|ください/ながら/たい/します|Silakan duduk di sini.
+L|安全のため、ベルトをお締め＿。|ください/します/たい/ながら|Demi keselamatan, silakan kencangkan sabuk Anda.
+L|展望台へは、このバスをお使い＿。|ください/たい/ながら/します|Untuk ke menara pandang, silakan gunakan bus ini.
+B|荷物は^こちらの^棚に^お^置き^ください。|Silakan taruh barang Anda di rak ini.
+B|わからない^ことは^何でも^お^聞き^ください。|Silakan tanyakan apa saja yang tidak Anda mengerti.
+K|〜られる(尊敬)|Bentuk hormat (untuk perbuatan orang lain)|動詞ない形 + れる・られる|orang|先生[せんせい]は明日[あした]、京都[きょうと]へ行[い]かれます。|Besok Bapak/Ibu guru pergi ke Kyoto.|れます
+L|社長は何時に帰ら＿か。|れます/せます/ます/たい|Jam berapa Bapak direktur pulang?
+L|先生は、もうこの本を読ま＿か。|れました/せました/ました/たい|Apakah Bapak/Ibu guru sudah membaca buku ini?
+B|部長は^毎朝^早く^来^られ^ます。|Bapak kepala bagian datang pagi-pagi setiap hari.
+B|先生が^この^製品を^作ら^れた^そうです。|Katanya produk ini dibuat oleh Bapak/Ibu guru.
+B|お客様は^観光地^へ^出発^され^ました。|Tamunya sudah berangkat ke tempat wisata.
