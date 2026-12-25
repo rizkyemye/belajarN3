@@ -5,6 +5,7 @@ import { TEMPAT_KERJA, PUJI, BERIKUT } from '../app/js/tempat-kerja.mjs';
 import { PANGKAT, pangkatDari, aturan, TOKO, rapikan, saldo, catatShift, beli, pakai, pindahTamu, teksPamer } from '../app/js/karier.mjs';
 import { bahanKerja, bahanAwal } from '../app/js/bahan-kerja.mjs';
 import { T, TEMPAT, bangunDunia, bangunTempat, hiasan, barang3d, orang, peti, gabung, LEBAR_PETI, TINGGI_PETI } from './toko3d.mjs';
+import { bukaPapan, isiPapan } from '../app/js/papan.mjs';
 import { bangunKota } from './kota3d.mjs';
 import { maskot } from '../app/js/maskot.mjs';
 import { idKata, idGame, idKalimat, bacaanKata } from '../app/js/dengar.mjs';
@@ -25,6 +26,10 @@ const ambilData = (n) => fetch(`${AKAR}v2/${n}`).then((r) => (r.ok ? r.json() : 
 const muatBahan = (async () => { const [a, b] = await Promise.all([ambilData(`data-${level.toLowerCase()}.json`), ambilData('bunpou-soal.json')]); kartu = a || []; bank = b && b[level]; })();
 // Kunjungan game dihitung tanpa data pribadi (aset/analitik.js); tiap peristiwa sekali per kunjungan.
 const tercatat = new Set(), catat = (nama) => { if (tercatat.has(nama)) return; try { if (window.goatcounter?.count) { window.goatcounter.count({ path: nama, title: nama, event: true }); tercatat.add(nama); } } catch { /* abaikan */ } };
+/* ---------- peringkat: klien Supabase baru dimuat saat dipakai; sesi masuknya sama dengan aplikasi ---------- */
+const muatSkrip = (src) => new Promise((r, x) => { const s = document.createElement('script'); s.src = src; s.onload = r; s.onerror = x; document.head.append(s); });
+let klien = null; const papan = bukaPapan(() => (klien ||= (async () => { await Promise.all([muatSkrip('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js'), muatSkrip('../aset/supabase-config.js')]); return window.supabase.createClient(window.N3_SUPABASE.url, window.N3_SUPABASE.anonKey); })().catch((e) => { klien = null; throw e; })));
+let kirim = Promise.resolve(false), hasilAkhir = null;                                           // hasil shift terakhir: ikut dihitung bila pemain baru bergabung sesudahnya
 const CONTOH = document.documentElement.dataset.contoh ? { 1: ['sesi1', 'sesi2', 'sesi3', 'bunpou'] } : null;   // halaman contoh tanpa akun
 
 /* ---------- suara: satu elemen audio supaya iPhone tidak memblokir baris berikutnya ---------- */
@@ -229,7 +234,7 @@ function tutup(s, daftar) {
   $('potret').innerHTML = warnaOllie(maskot(h.lulus ? 'party' : 'oops', 96)); muka(Aku, h.lulus ? 'senang' : 'kesal', h.lulus ? 2 : 0); $('judul').textContent = naik ? 'Naik pangkat!' : h.lulus ? 'Shift selesai!' : 'Istirahat dulu, ya';
   $('gaji').innerHTML = `Gaji <b>${h.gaji} koin</b>${tugasBeres ? ' (dobel, tugas harianmu beres)' : ''}. ${naik ? `Sekarang kamu <b lang="ja">${ruby(PANGKAT[p].jp)}</b>. ${PANGKAT[p].baru}` : h.lulus ? (lanjut ? `${lanjut.bintang - game.bintang} bintang lagi jadi ${lanjut.id.toLowerCase()}.` : 'Kamu sudah di pangkat tertinggi.') : 'Kata yang merah coba dibaca lagi.'}`;
   $('bintang').innerHTML = [1, 2, 3].map((n) => `<svg viewBox="0 0 24 24"><path d="M12 2l3 6.500 7 .8-5.200 4.800 1.400 7L12 17.600 5.800 21l1.400-7L2 9.300l7-.8z" fill="${n <= h.bintang ? '#ffc800' : '#eadfce'}" stroke="#6b4a3a" stroke-width="1.400" stroke-linejoin="round"/></svg>`).join('');
-  const kata = [...new Map(daftar.slice(0, Math.max(1, (s.beres || 0) + 1)).flatMap((t) => t.kata)).entries()].sort((a, b) => s.lupa.has(b[0]) - s.lupa.has(a[0])); $('kata').innerHTML = kata.map(([jp, id]) => `<div class="${s.lupa.has(jp) ? 'salah' : ''}"><b lang="ja">${tampil(jp)}</b><span>${aman(id)}</span></div>`).join(''); catat('game-selesai'); pamer = teksPamer({ bintang: h.bintang, pangkat: p, naik }); $('pamer').textContent = 'Pamerkan'; $('ajak').hidden = !!pengguna || !!CONTOH; $('selesai').hidden = false;
+  const kata = [...new Map(daftar.slice(0, Math.max(1, (s.beres || 0) + 1)).flatMap((t) => t.kata)).entries()].sort((a, b) => s.lupa.has(b[0]) - s.lupa.has(a[0])); $('kata').innerHTML = kata.map(([jp, id]) => `<div class="${s.lupa.has(jp) ? 'salah' : ''}"><b lang="ja">${tampil(jp)}</b><span>${aman(id)}</span></div>`).join(''); catat('game-selesai'); hasilAkhir = { h, p }; if (pengguna && !CONTOH) kirim = papan.catat(h, p).then((ya) => { if (ya) hasilAkhir = null; return ya; }); pamer = teksPamer({ bintang: h.bintang, pangkat: p, naik }); $('pamer').textContent = 'Pamerkan'; $('ajak').hidden = !!pengguna || !!CONTOH; $('selesai').hidden = false;
 }
 
 /* ---------- layar depan dan toko ---------- */
@@ -248,10 +253,18 @@ function belanja() {
 }
 // iPhone: suara hanya terbuka oleh ketukan penuh (click), jadi jangan dibuka di pointerdown. Bila tetap ditolak, ketukan berikutnya mengulang ucapannya.
 const bukaSuara = () => { try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch { /* tanpa nada */ } pemutar.bukaKunci(); };
-document.addEventListener('click', () => { ac?.resume(); if (terblokir && tugas) { terblokir = false; ulangi(); } }, true); $('kerja').onclick = $('lagi').onclick = () => { bukaSuara(); shift(); }; $('ke-toko').onclick = $('ke-toko2').onclick = belanja; $('tutup-toko').onclick = $('ke-awal').onclick = awal;
+document.addEventListener('click', () => { ac?.resume(); if (terblokir && tugas) { terblokir = false; ulangi(); } }, true); $('kerja').onclick = $('lagi').onclick = () => { bukaSuara(); shift(); }; $('ke-toko').onclick = belanja; $('tutup-toko').onclick = $('ke-awal').onclick = awal;
 $('keluar').onclick = () => { berhenti(); hapusTamu(); taruhMeja(null); pegang(Aku, null); Object.assign(Aku, kaki('kasir'), { rute: [] }); awal(); };
 $('ajak').addEventListener('click', () => catat('game-daftar'));
 $('pamer').onclick = async () => { const alamat = new URL('./', location.href.split(/[?#]/)[0]).href; catat('game-dibagikan'); try { if (navigator.share) return await navigator.share({ text: pamer, url: alamat }); await navigator.clipboard.writeText(`${pamer} ${alamat}`); $('pamer').textContent = 'Tersalin!'; } catch (e) { if (e.name !== 'AbortError') $('pamer').textContent = 'Belum bisa'; } };
+let asalPapan = 'mulai'; async function bukaLayarPapan(asal) {
+  if (asal) asalPapan = asal; $('mulai').hidden = $('selesai').hidden = true; $('papan-kerja').hidden = false; $('papan-ikut').hidden = $('papan-daftar').hidden = $('papan-keluar').hidden = true; $('papan-isi').innerHTML = '<p>Memuat...</p>'; await kirim; const r = await papan.lihat(); if ($('papan-kerja').hidden) return;
+  if (r.galat) { $('papan-isi').innerHTML = `<p>${r.galat === 'segera' ? 'Peringkat segera dibuka.' : 'Peringkat belum bisa dimuat. Coba lagi sebentar lagi.'}</p>`; return; }
+  $('papan-isi').innerHTML = isiPapan(r); $('papan-daftar').hidden = !!pengguna; $('papan-ikut').hidden = !pengguna || !!r.aku; $('papan-keluar').hidden = !r.aku; $('papan-keluar').textContent = 'Berhenti ikut peringkat'; if (!$('papan-nama').value) $('papan-nama').value = (pengguna || '').slice(0, 16); $('papan-isi').querySelector('.aku')?.scrollIntoView({ block: 'nearest' });
+}
+$('ke-papan').onclick = () => bukaLayarPapan('mulai'); $('ke-papan2').onclick = () => bukaLayarPapan('selesai'); $('tutup-papan').onclick = () => { $('papan-kerja').hidden = true; if (asalPapan === 'selesai') $('selesai').hidden = false; else awal(); };
+$('papan-ikut').onsubmit = async (e) => { e.preventDefault(); $('papan-pesan').textContent = ''; $('papan-nama').blur(); const r = await papan.ikut($('papan-nama').value); if (!r?.ok) { $('papan-pesan').textContent = r?.pesan || 'Belum bisa. Coba lagi.'; return; } if (hasilAkhir) { const x = hasilAkhir; hasilAkhir = null; kirim = papan.catat(x.h, x.p); } bukaLayarPapan(); };
+$('papan-keluar').onclick = async () => { const t = $('papan-keluar'); if (t.dataset.yakin) { delete t.dataset.yakin; await papan.keluar(); bukaLayarPapan(); } else { t.dataset.yakin = 1; t.textContent = 'Yakin? Bintang minggu ini hilang. Ketuk lagi'; } };
 $('dengar').onclick = () => tugas && ulangi();
 $('lihat-arti').onclick = () => { if (!terbuka) { terbuka = true; $('jp').innerHTML = $('jp').dataset.isi; $('lihat-arti').textContent = 'Arti'; if (sedang) sedang.bantuan++; return; } $('arti').hidden = !$('arti').hidden; document.body.classList.toggle('buka-furi', !$('arti').hidden); if (!$('arti').hidden && sedang) sedang.bantuan++; };
 $('bantu').onclick = () => { if (!sedang || !target) return; sedang.bantuan++; if (!terbuka) { terbuka = true; $('jp').innerHTML = $('jp').dataset.isi; $('lihat-arti').textContent = 'Arti'; } $('arti').hidden = false; sorot(true); };
