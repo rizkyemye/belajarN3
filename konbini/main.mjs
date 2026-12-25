@@ -2,7 +2,7 @@
 // Aturan: app/js/konbini.mjs. Isi tempat kerja: app/js/tempat-kerja.mjs. Pangkat dan toko: app/js/karier.mjs. Kata dari pelajaran: app/js/bahan-kerja.mjs.
 import { susunShift, hitungHasil, mendarat, ruby, polos, NYAWA } from '../app/js/konbini.mjs';
 import { TEMPAT_KERJA, PUJI, BERIKUT } from '../app/js/tempat-kerja.mjs';
-import { PANGKAT, pangkatDari, aturan, TOKO, rapikan, saldo, catatShift, beli, pakai } from '../app/js/karier.mjs';
+import { PANGKAT, pangkatDari, aturan, TOKO, rapikan, saldo, catatShift, beli, pakai, pindahTamu } from '../app/js/karier.mjs';
 import { bahanKerja } from '../app/js/bahan-kerja.mjs';
 import { T, TEMPAT, bangunDunia, bangunTempat, hiasan, barang3d, orang, peti, gabung, LEBAR_PETI, TINGGI_PETI } from './toko3d.mjs';
 import { bangunKota } from './kota3d.mjs';
@@ -19,6 +19,7 @@ await Promise.race([document.fonts.load('900 60px "Zen Maru Gothic"', 'いりぐ
 const bacaLs = (k) => { try { return localStorage.getItem(k); } catch { return null; } }, json = (k, awal) => { try { return JSON.parse(bacaLs(k)) ?? awal; } catch { return awal; } }, tulisLs = (k, v) => { try { localStorage.setItem(k, v); } catch { /* tidak tersimpan */ } };
 const level = (/[?&]lv=(N[345])/i.exec(location.search)?.[1] || bacaLs('n3_level') || 'N3').toUpperCase(), kunci = (n) => `${n}:${bacaLs('n3_username') || '-'}:${level}`, hariSrs = () => Math.floor((Date.now() - 5 * 3600 * 1000) / 86400000);
 const salah = bukaSalah(simpananLokal(kunci('app_salah_v2')), { ...simpananLokal(kunci('app_srs_v2')), hariIni: hariSrs }), langkahHari = json(kunci('app_progres_v2'), {}), tglEfektif = (() => { const d = new Date(Date.now() - 5 * 3600 * 1000); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })(), tugasBeres = bacaLs(kunci('app_beres_tgl')) === tglEfektif;
+const pengguna = bacaLs('n3_username'); pindahTamu({ baca: bacaLs, tulis: tulisLs, hapus: (k) => { try { localStorage.removeItem(k); } catch { /* abaikan */ } }, pengguna, level });
 let game = rapikan(json(kunci('app_game_v1'), null)), kartu = [], bank = null, lupa = []; const simpan = (g) => { game = g; tulisLs(kunci('app_game_v1'), JSON.stringify(g)); }, HTML = new Map(), tampil = (jp) => HTML.get(jp) || ruby(jp);
 const muatBahan = (async () => { const f = (n) => fetch(`${AKAR}v2/${n}`).then((r) => (r.ok ? r.json() : null)).catch(() => null), [a, b] = await Promise.all([f(`data-${level.toLowerCase()}.json`), f('bunpou-soal.json')]); kartu = a || []; bank = b && b[level]; })();
 const CONTOH = document.documentElement.dataset.contoh ? { 1: ['sesi1', 'sesi2', 'sesi3', 'bunpou'] } : null;   // halaman contoh tanpa akun
@@ -224,7 +225,7 @@ function tutup(s, daftar) {
   $('potret').innerHTML = warnaOllie(maskot(h.lulus ? 'party' : 'oops', 96)); muka(Aku, h.lulus ? 'senang' : 'kesal', h.lulus ? 2 : 0); $('judul').textContent = naik ? 'Naik pangkat!' : h.lulus ? 'Shift selesai!' : 'Istirahat dulu, ya';
   $('gaji').innerHTML = `Gaji <b>${h.gaji} koin</b>${tugasBeres ? ' (dobel, tugas harianmu beres)' : ''}. ${naik ? `Sekarang kamu <b lang="ja">${ruby(PANGKAT[p].jp)}</b>. ${PANGKAT[p].baru}` : h.lulus ? (lanjut ? `${lanjut.bintang - game.bintang} bintang lagi jadi ${lanjut.id.toLowerCase()}.` : 'Kamu sudah di pangkat tertinggi.') : 'Kata yang merah coba dibaca lagi.'}`;
   $('bintang').innerHTML = [1, 2, 3].map((n) => `<svg viewBox="0 0 24 24"><path d="M12 2l3 6.500 7 .8-5.200 4.800 1.400 7L12 17.600 5.800 21l1.400-7L2 9.300l7-.8z" fill="${n <= h.bintang ? '#ffc800' : '#eadfce'}" stroke="#6b4a3a" stroke-width="1.400" stroke-linejoin="round"/></svg>`).join('');
-  const kata = [...new Map(daftar.slice(0, Math.max(1, (s.beres || 0) + 1)).flatMap((t) => t.kata)).entries()].sort((a, b) => s.lupa.has(b[0]) - s.lupa.has(a[0])); $('kata').innerHTML = kata.map(([jp, id]) => `<div class="${s.lupa.has(jp) ? 'salah' : ''}"><b lang="ja">${tampil(jp)}</b><span>${aman(id)}</span></div>`).join(''); $('selesai').hidden = false;
+  const kata = [...new Map(daftar.slice(0, Math.max(1, (s.beres || 0) + 1)).flatMap((t) => t.kata)).entries()].sort((a, b) => s.lupa.has(b[0]) - s.lupa.has(a[0])); $('kata').innerHTML = kata.map(([jp, id]) => `<div class="${s.lupa.has(jp) ? 'salah' : ''}"><b lang="ja">${tampil(jp)}</b><span>${aman(id)}</span></div>`).join(''); $('ajak').hidden = !!pengguna || !!CONTOH; $('selesai').hidden = false;
 }
 
 /* ---------- layar depan dan toko ---------- */
@@ -249,6 +250,6 @@ $('dengar').onclick = () => tugas && ulangi();
 $('lihat-arti').onclick = () => { if (!terbuka) { terbuka = true; $('jp').innerHTML = $('jp').dataset.isi; $('lihat-arti').textContent = 'Arti'; if (sedang) sedang.bantuan++; return; } $('arti').hidden = !$('arti').hidden; document.body.classList.toggle('buka-furi', !$('arti').hidden); if (!$('arti').hidden && sedang) sedang.bantuan++; };
 $('bantu').onclick = () => { if (!sedang || !target) return; sedang.bantuan++; if (!terbuka) { terbuka = true; $('jp').innerHTML = $('jp').dataset.isi; $('lihat-arti').textContent = 'Arti'; } $('arti').hidden = false; sorot(true); };
 for (const b of document.querySelectorAll('[data-pekerja]')) b.onclick = () => { pilihanku = b.dataset.pekerja; gantiAku(); muka(Aku, 'senang', 0.9); tulisLs('konbini_pekerja', pilihanku); awal(); };
-if (TK().pangkat > pangkatDari(game.bintang)) tempat = 'konbini'; gantiTempat(tempat); gantiAku(); gantiHias(); if (CONTOH) $('pulang').hidden = true;
+if (TK().pangkat > pangkatDari(game.bintang)) tempat = 'konbini'; gantiTempat(tempat); gantiAku(); gantiHias(); if (CONTOH) $('pulang').hidden = true; if (!pengguna) $('pulang').href = '../';
 addEventListener('resize', ukur); ukur(); awal(); cam = camTuju; dekat = dekatTuju; geser = geserTuju; miring = miringTuju; $('kerja').disabled = false; requestAnimationFrame(putar);
 window.__konbini = { get tugas() { return tugas; }, get target() { return target?.(); }, get tumpukan() { return tumpukan; }, get sedang() { return sedang; }, get beban() { return mesin.info.render; }, get audio() { return el.src; }, atur(g) { simpan(rapikan(g)); gantiAku(); gantiHias(); awal(); } };   // untuk tes otomatis

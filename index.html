@@ -70,6 +70,8 @@ h2{margin:0 0 8px;font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.25;font-wei
 .hape img{display:block;width:100%;max-width:260px;height:auto;margin:0 auto 14px;border:8px solid #3c3c3c;border-radius:34px;box-shadow:0 8px 0 var(--abu)}
 .hape figcaption{color:var(--redup);font-weight:700;font-size:.93rem;line-height:1.5}.hape b{display:block;color:var(--teks);font-size:1.05rem;font-weight:900}
 @media (max-width:719px){.hape{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 8px;gap:18px;-webkit-overflow-scrolling:touch}.hape figure{flex:0 0 min(72%,260px);scroll-snap-align:center}}
+.game{display:grid;gap:22px;justify-items:center;text-align:center}.game img{display:block;width:min(62%,240px);height:auto;border:8px solid #3c3c3c;border-radius:34px;box-shadow:0 8px 0 var(--abu)}.game small{display:block;margin-top:14px;color:var(--redup);font-weight:700}
+@media (min-width:720px){.game{grid-template-columns:auto 1fr;gap:56px;max-width:860px;text-align:left;align-items:center}.game img{width:260px}.game h2,.game .sub{text-align:left;margin-left:0}}
 .coba{max-width:560px;min-height:430px;margin:0 auto;border:2px solid var(--abu);border-radius:22px;box-shadow:0 5px 0 var(--abu);padding:18px 18px 22px}
 .cb-atas{display:flex;align-items:center;gap:12px;font-weight:900;color:var(--redup)}.cb-bar{flex:1;height:12px;border-radius:99px;background:var(--abu);overflow:hidden}.cb-bar i{display:block;height:100%;border-radius:99px;background:var(--hijau);transition:width .3s}
 .cb-jenis{margin-top:14px;font-weight:900;font-size:.8rem;letter-spacing:.05em;color:var(--biru-b)}.cb-tanya{margin:10px 0 4px;text-align:center;font-size:clamp(1.35rem,5.5vw,1.9rem);font-weight:900;line-height:1.5}
@@ -116,7 +118,7 @@ footer a{color:var(--biru-b);font-weight:900;text-decoration:none}
     <div class="teks">
       <h1>Belajar Jepang, satu hari satu langkah.</h1>
       <p>Peta belajar harian untuk JLPT. Tiap hari 30 kosakata, tata bahasa, bacaan, latihan mendengar, dan kuis, lalu simulasi ujian. Ditemani Ollie, burung kecil yang cerewet.</p>
-      <div class="cta"><a class="tb putih" id="cta-utama" href="fitur/login.html">Mulai gratis</a><a class="tb garis" id="cta-coba" href="#coba">Coba 5 soal</a></div>
+      <div class="cta"><a class="tb putih" id="cta-utama" href="fitur/login.html">Mulai gratis</a><a class="tb garis" id="cta-coba" href="#coba">Coba 5 soal</a><a class="tb garis" id="cta-game" href="konbini/">Coba game-nya</a></div>
       <div class="chip-lv"><span>N5</span><span>N4</span><span>N3</span></div>
     </div>
     <div id="ollie" aria-hidden="true"></div>
@@ -128,6 +130,13 @@ footer a{color:var(--biru-b);font-weight:900;text-decoration:none}
   <h2>Coba 5 soal, tanpa daftar</h2>
   <p class="sub">Dari N5 sampai N3: kosakata, tata bahasa, kanji, dan mendengar. Salah pun langsung dijelaskan.</p>
   <div class="coba" id="kotak-coba"><noscript>Nyalakan JavaScript untuk mencoba soalnya.</noscript></div>
+</div></section>
+
+<section id="game"><div class="wadah game">
+  <img src="aset/layar-game.webp" alt="Game kerja sambilan: melayani tamu di konbini Jepang" width="600" height="1160" loading="lazy">
+  <div><h2>Kerja sambilan di Jepang</h2>
+  <p class="sub">Jaga konbini sambil latihan bahasa Jepang. Turuti suruhan atasan, layani tamu, kumpulkan gaji, lalu naik pangkat sampai jadi kepala toko.</p>
+  <a class="tb hijau" id="cta-game2" href="konbini/">Coba game-nya</a><small>Tanpa daftar. Satu shift sekitar 3 menit.</small></div>
 </div></section>
 
 <section id="cara"><div class="wadah">
