@@ -136,6 +136,10 @@
   "髪": {
    "back": "かみ - rambut\n\n【Contoh Kalimat】\n昨日、髪を切りました。\n(Kemarin saya potong rambut.)",
    "furi": "<ruby>昨日<rt>きのう</rt></ruby>、<ruby>髪<rt>かみ</rt></ruby>を<ruby>切<rt>き</rt></ruby>りました。"
+  },
+  "ソフト": {
+   "back": "ソフト - perangkat lunak; software; lembut\n\n【Contoh Kalimat】\n新しいソフトをパソコンに入れました。\n(Saya memasang software baru di komputer.)",
+   "furi": "<ruby>新<rt>あたら</rt></ruby>しいソフトをパソコンに<ruby>入<rt>い</rt></ruby>れました。"
   }
  },
  "N3": {
@@ -147,16 +151,19 @@
    "furi": "あと<ruby>一<rt>いっ</rt></ruby><ruby>点<rt>てん</rt></ruby>で<ruby>負<rt>ま</rt></ruby>けて、<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>悔<rt>くや</rt></ruby>しい。"
   },
   "盛り": {
-   "back": "puncak; masa paling aktif\n\n【Contoh Kalimat】\n彼は働き盛りだ。\n(Dia sedang puncak produktif.)"
+   "back": "さかり - puncak; masa paling ramai\n\n【Contoh Kalimat】\n桜は今が盛りだ。\n(Sekarang bunga sakura sedang di puncak mekarnya.)",
+   "furi": "<ruby>桜<rt>さくら</rt></ruby>は<ruby>今<rt>いま</rt></ruby>が<ruby>盛<rt>さか</rt></ruby>りだ。"
   },
   "度": {
-   "furi": "<ruby>仏<rt>ほとけ</rt></ruby>の<ruby>顔<rt>かお</rt></ruby>も<ruby>三<rt>さん</rt></ruby><ruby>度<rt>ど</rt></ruby>。"
+   "furi": "この<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>見<rt>み</rt></ruby>る<ruby>度<rt>たび</rt></ruby>に、<ruby>国<rt>くに</rt></ruby>を<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>だ</rt></ruby>す。",
+   "back": "たび - setiap kali; kali\n\n【Contoh Kalimat】\nこの写真を見る度に、国を思い出す。\n(Setiap kali melihat foto ini, aku teringat negaraku.)"
   },
   "食材": {
    "furi": "<ruby>市場<rt>いちば</rt></ruby>で<ruby>新鮮<rt>しんせん</rt></ruby>な<ruby>食材<rt>しょくざい</rt></ruby>を<ruby>買っ<rt>かっ</rt></ruby>てきました。"
   },
   "来": {
-   "back": "mendatang (awalan, mis. 来週); datang\n\n【Contoh Kalimat】\n来て下さい。\n(Silakan datang.)"
+   "back": "らい - mendatang; berikutnya (awalan)\n\n【Contoh Kalimat】\n来学期から新しい先生が教える。\n(Mulai semester depan guru baru yang mengajar.)",
+   "furi": "<ruby>来<rt>らい</rt></ruby><ruby>学期<rt>がっき</rt></ruby>から<ruby>新<rt>あたら</rt></ruby>しい<ruby>先生<rt>せんせい</rt></ruby>が<ruby>教<rt>おし</rt></ruby>える。"
   },
   "分野": {
    "furi": "<ruby>君<rt>きみ</rt></ruby>の<ruby>専攻分野<rt>せんこうぶんや</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。"
@@ -168,7 +175,8 @@
    "kata_kana": "すみません"
   },
   "バッグ": {
-   "furi": "バッグが<ruby>開<rt>あ</rt></ruby>いてるよ。"
+   "furi": "バッグが<ruby>開<rt>あ</rt></ruby>いてるよ。",
+   "back": "tas\n\n【Contoh Kalimat】\nバッグが開いてるよ。\n(Tasnya terbuka, lho.)"
   },
   "入院": {
    "furi": "<ruby>父<rt>ちち</rt></ruby>は<ruby>一<rt>いっ</rt></ruby><ruby>週間<rt>しゅうかん</rt></ruby><ruby>入院<rt>にゅういん</rt></ruby>していました。"
@@ -959,6 +967,843 @@
   "終": {
    "back": "おわり - akhir\n\n【Contoh Kalimat】\n物語の終はとても悲しかった。\n(Akhir ceritanya sangat sedih.)",
    "furi": "<ruby>物語<rt>ものがたり</rt></ruby>の<ruby>終<rt>おわり</rt></ruby>はとても<ruby>悲<rt>かな</rt></ruby>しかった。"
+  },
+  "臭い": {
+   "back": "くさい - bau; berbau busuk\n\n【Contoh Kalimat】\nこの靴下は臭い。\n(Kaus kaki ini bau.)",
+   "furi": "この<ruby>靴下<rt>くつした</rt></ruby>は<ruby>臭<rt>くさ</rt></ruby>い。"
+  },
+  "空き": {
+   "back": "あき - tempat kosong; lowong\n\n【Contoh Kalimat】\n駐車場に空きがない。\n(Tidak ada tempat kosong di parkiran.)",
+   "furi": "<ruby>駐車場<rt>ちゅうしゃじょう</rt></ruby>に<ruby>空<rt>あ</rt></ruby>きがない。"
+  },
+  "喜び": {
+   "back": "よろこび - kegembiraan\n\n【Contoh Kalimat】\n合格の喜びを家族に伝えた。\n(Aku menyampaikan kegembiraan karena lulus kepada keluarga.)",
+   "furi": "<ruby>合格<rt>ごうかく</rt></ruby>の<ruby>喜<rt>よろこ</rt></ruby>びを<ruby>家族<rt>かぞく</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>えた。"
+  },
+  "グランド": {
+   "back": "グランド - lapangan olahraga\n\n【Contoh Kalimat】\n放課後、グランドでサッカーをする。\n(Sepulang sekolah aku bermain sepak bola di lapangan.)",
+   "furi": "<ruby>放課後<rt>ほうかご</rt></ruby>、グランドでサッカーをする。"
+  },
+  "老い": {
+   "back": "おい - usia tua; penuaan\n\n【Contoh Kalimat】\n最近、体の老いを感じる。\n(Akhir-akhir ini aku merasakan tubuhku menua.)",
+   "furi": "<ruby>最近<rt>さいきん</rt></ruby>、<ruby>体<rt>からだ</rt></ruby>の<ruby>老<rt>お</rt></ruby>いを<ruby>感<rt>かん</rt></ruby>じる。"
+  },
+  "なお": {
+   "back": "なお - selain itu; sebagai tambahan\n\n【Contoh Kalimat】\n会議は三時からです。なお、場所は二階です。\n(Rapat mulai jam tiga. Sebagai tambahan, tempatnya di lantai dua.)",
+   "furi": "<ruby>会議<rt>かいぎ</rt></ruby>は<ruby>三時<rt>さんじ</rt></ruby>からです。なお、<ruby>場所<rt>ばしょ</rt></ruby>は<ruby>二階<rt>にかい</rt></ruby>です。"
+  },
+  "達する": {
+   "back": "たっする - mencapai; sampai\n\n【Contoh Kalimat】\n気温が三十五度に達した。\n(Suhu udara mencapai 35 derajat.)",
+   "furi": "<ruby>気温<rt>きおん</rt></ruby>が<ruby>三十五度<rt>さんじゅうごど</rt></ruby>に<ruby>達<rt>たっ</rt></ruby>した。"
+  },
+  "止す": {
+   "back": "よす - berhenti; tidak jadi melakukan\n\n【Contoh Kalimat】\n冗談は止してください。\n(Tolong berhenti bercanda.)",
+   "furi": "<ruby>冗談<rt>じょうだん</rt></ruby>は<ruby>止<rt>よ</rt></ruby>してください。"
+  },
+  "プラス": {
+   "back": "プラス - plus; nilai tambah\n\n【Contoh Kalimat】\nこの経験は将来のプラスになる。\n(Pengalaman ini akan jadi nilai tambah untuk masa depan.)",
+   "furi": "この<ruby>経験<rt>けいけん</rt></ruby>は<ruby>将来<rt>しょうらい</rt></ruby>のプラスになる。"
+  },
+  "もしも": {
+   "back": "もしも - jika; seandainya\n\n【Contoh Kalimat】\nもしも雨が降ったら、試合は中止です。\n(Seandainya hujan, pertandingannya dibatalkan.)",
+   "furi": "もしも<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ったら、<ruby>試合<rt>しあい</rt></ruby>は<ruby>中止<rt>ちゅうし</rt></ruby>です。"
+  },
+  "で": {
+   "back": "で - di; dengan (partikel tempat/alat)\n\n【Contoh Kalimat】\n駅の前で会いましょう。\n(Ayo bertemu di depan stasiun.)",
+   "furi": "<ruby>駅<rt>えき</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>で<ruby>会<rt>あ</rt></ruby>いましょう。"
+  },
+  "独り": {
+   "back": "ひとり - sendirian; belum menikah\n\n【Contoh Kalimat】\n彼は独りで暮らしている。\n(Dia hidup sendirian.)",
+   "furi": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>独<rt>ひと</rt></ruby>りで<ruby>暮<rt>く</rt></ruby>らしている。"
+  },
+  "バン": {
+   "back": "バン - mobil van\n\n【Contoh Kalimat】\n荷物をバンに載せた。\n(Aku menaikkan barang ke mobil van.)",
+   "furi": "<ruby>荷物<rt>にもつ</rt></ruby>をバンに<ruby>載<rt>の</rt></ruby>せた。"
+  },
+  "騒ぎ": {
+   "back": "さわぎ - keributan; kegaduhan\n\n【Contoh Kalimat】\n外の騒ぎで目が覚めた。\n(Aku terbangun karena keributan di luar.)",
+   "furi": "<ruby>外<rt>そと</rt></ruby>の<ruby>騒<rt>さわ</rt></ruby>ぎで<ruby>目<rt>め</rt></ruby>が<ruby>覚<rt>さ</rt></ruby>めた。"
+  },
+  "ケース": {
+   "back": "ケース - kotak; wadah; kasus\n\n【Contoh Kalimat】\n眼鏡をケースに入れる。\n(Memasukkan kacamata ke kotaknya.)",
+   "furi": "<ruby>眼鏡<rt>めがね</rt></ruby>をケースに<ruby>入<rt>い</rt></ruby>れる。"
+  },
+  "流れ": {
+   "back": "ながれ - aliran; arus\n\n【Contoh Kalimat】\nこの川は流れが速い。\n(Sungai ini arusnya deras.)",
+   "furi": "この<ruby>川<rt>かわ</rt></ruby>は<ruby>流<rt>なが</rt></ruby>れが<ruby>速<rt>はや</rt></ruby>い。"
+  },
+  "別れ": {
+   "back": "わかれ - perpisahan\n\n【Contoh Kalimat】\n駅で友達に別れを告げた。\n(Aku mengucapkan perpisahan kepada teman di stasiun.)",
+   "furi": "<ruby>駅<rt>えき</rt></ruby>で<ruby>友達<rt>ともだち</rt></ruby>に<ruby>別<rt>わか</rt></ruby>れを<ruby>告<rt>つ</rt></ruby>げた。"
+  },
+  "振る": {
+   "back": "ふる - melambaikan; mengayunkan\n\n【Contoh Kalimat】\n電車の窓から手を振った。\n(Aku melambaikan tangan dari jendela kereta.)",
+   "furi": "<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>窓<rt>まど</rt></ruby>から<ruby>手<rt>て</rt></ruby>を<ruby>振<rt>ふ</rt></ruby>った。"
+  },
+  "苦しい": {
+   "back": "くるしい - sesak; menyiksa; berat\n\n【Contoh Kalimat】\n食べ過ぎておなかが苦しい。\n(Perutku begah karena makan terlalu banyak.)",
+   "furi": "<ruby>食<rt>た</rt></ruby>べ<ruby>過<rt>す</rt></ruby>ぎておなかが<ruby>苦<rt>くる</rt></ruby>しい。"
+  },
+  "違い": {
+   "back": "ちがい - perbedaan; selisih\n\n【Contoh Kalimat】\nこの言葉の意味の違いを説明する。\n(Menjelaskan perbedaan arti kata ini.)",
+   "furi": "この<ruby>言葉<rt>ことば</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>の<ruby>違<rt>ちが</rt></ruby>いを<ruby>説明<rt>せつめい</rt></ruby>する。"
+  },
+  "積もる": {
+   "back": "つもる - menumpuk (salju, debu)\n\n【Contoh Kalimat】\n一晩で雪が積もった。\n(Salju menumpuk dalam semalam.)",
+   "furi": "<ruby>一晩<rt>ひとばん</rt></ruby>で<ruby>雪<rt>ゆき</rt></ruby>が<ruby>積<rt>つ</rt></ruby>もった。"
+  },
+  "ボーイ": {
+   "back": "ボーイ - pelayan pria (hotel, restoran)\n\n【Contoh Kalimat】\nホテルのボーイが荷物を運んでくれた。\n(Pelayan hotel membawakan barangku.)",
+   "furi": "ホテルのボーイが<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>運<rt>はこ</rt></ruby>んでくれた。"
+  },
+  "たとえ": {
+   "back": "たとえ - meskipun; seandainya pun (〜ても)\n\n【Contoh Kalimat】\nたとえ雨が降っても行きます。\n(Meskipun hujan, saya akan pergi.)",
+   "furi": "たとえ<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>っても<ruby>行<rt>い</rt></ruby>きます。"
+  },
+  "感じ": {
+   "back": "かんじ - kesan; perasaan\n\n【Contoh Kalimat】\n彼は感じのいい人だ。\n(Dia orang yang memberi kesan baik.)",
+   "furi": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>感<rt>かん</rt></ruby>じのいい<ruby>人<rt>ひと</rt></ruby>だ。"
+  },
+  "倒す": {
+   "back": "たおす - menjatuhkan; merobohkan; mengalahkan\n\n【Contoh Kalimat】\n強い風が木を倒した。\n(Angin kencang merobohkan pohon.)",
+   "furi": "<ruby>強<rt>つよ</rt></ruby>い<ruby>風<rt>かぜ</rt></ruby>が<ruby>木<rt>き</rt></ruby>を<ruby>倒<rt>たお</rt></ruby>した。"
+  },
+  "連れ": {
+   "back": "つれ - teman seperjalanan; orang yang datang bersama\n\n【Contoh Kalimat】\n連れが先に来ているはずです。\n(Teman saya seharusnya sudah datang lebih dulu.)",
+   "furi": "<ruby>連<rt>つ</rt></ruby>れが<ruby>先<rt>さき</rt></ruby>に<ruby>来<rt>き</rt></ruby>ているはずです。"
+  },
+  "主に": {
+   "back": "おもに - terutama; kebanyakan\n\n【Contoh Kalimat】\nこの店の客は主に学生だ。\n(Pelanggan toko ini kebanyakan mahasiswa.)",
+   "furi": "この<ruby>店<rt>みせ</rt></ruby>の<ruby>客<rt>きゃく</rt></ruby>は<ruby>主<rt>おも</rt></ruby>に<ruby>学生<rt>がくせい</rt></ruby>だ。"
+  },
+  "ダイヤ": {
+   "back": "ダイヤ - jadwal kereta; berlian\n\n【Contoh Kalimat】\n雪で電車のダイヤが乱れた。\n(Jadwal kereta kacau karena salju.)",
+   "furi": "<ruby>雪<rt>ゆき</rt></ruby>で<ruby>電車<rt>でんしゃ</rt></ruby>のダイヤが<ruby>乱<rt>みだ</rt></ruby>れた。"
+  },
+  "現す": {
+   "back": "あらわす - menampakkan; memperlihatkan\n\n【Contoh Kalimat】\n雲の間から富士山が姿を現した。\n(Gunung Fuji menampakkan diri dari sela awan.)",
+   "furi": "<ruby>雲<rt>くも</rt></ruby>の<ruby>間<rt>あいだ</rt></ruby>から<ruby>富士山<rt>ふじさん</rt></ruby>が<ruby>姿<rt>すがた</rt></ruby>を<ruby>現<rt>あらわ</rt></ruby>した。"
+  },
+  "スター": {
+   "back": "スター - bintang (artis)\n\n【Contoh Kalimat】\n彼女は映画のスターだ。\n(Dia bintang film.)",
+   "furi": "<ruby>彼女<rt>かのじょ</rt></ruby>は<ruby>映画<rt>えいが</rt></ruby>のスターだ。"
+  },
+  "アウト": {
+   "back": "アウト - out (olahraga); gagal\n\n【Contoh Kalimat】\nボールを取られてアウトになった。\n(Bolanya tertangkap dan aku out.)",
+   "furi": "ボールを<ruby>取<rt>と</rt></ruby>られてアウトになった。"
+  },
+  "プロ": {
+   "back": "プロ - profesional\n\n【Contoh Kalimat】\n兄はプロの選手を目指している。\n(Kakakku bercita-cita jadi atlet profesional.)",
+   "furi": "<ruby>兄<rt>あに</rt></ruby>はプロの<ruby>選手<rt>せんしゅ</rt></ruby>を<ruby>目指<rt>めざ</rt></ruby>している。"
+  },
+  "御": {
+   "back": "お - (awalan hormat)\n\n【Contoh Kalimat】\nここに御名前を書いてください。\n(Tolong tulis nama Anda di sini.)",
+   "furi": "ここに<ruby>御<rt>お</rt></ruby><ruby>名前<rt>なまえ</rt></ruby>を<ruby>書<rt>か</rt></ruby>いてください。"
+  },
+  "単に": {
+   "back": "たんに - hanya; sekadar\n\n【Contoh Kalimat】\n単に忘れただけです。\n(Saya cuma sekadar lupa.)",
+   "furi": "<ruby>単<rt>たん</rt></ruby>に<ruby>忘<rt>わす</rt></ruby>れただけです。"
+  },
+  "越す": {
+   "back": "こす - melewati; melampaui; pindah rumah\n\n【Contoh Kalimat】\n寒さも山を越した。\n(Puncak dinginnya sudah lewat.)",
+   "furi": "<ruby>寒<rt>さむ</rt></ruby>さも<ruby>山<rt>やま</rt></ruby>を<ruby>越<rt>こ</rt></ruby>した。"
+  },
+  "対する": {
+   "back": "たいする - terhadap; menghadapi\n\n【Contoh Kalimat】\n質問に対する答えを書く。\n(Menulis jawaban terhadap pertanyaan.)",
+   "furi": "<ruby>質問<rt>しつもん</rt></ruby>に<ruby>対<rt>たい</rt></ruby>する<ruby>答<rt>こた</rt></ruby>えを<ruby>書<rt>か</rt></ruby>く。"
+  },
+  "うなる": {
+   "back": "うなる - mengerang; menggeram\n\n【Contoh Kalimat】\n犬が知らない人にうなっている。\n(Anjing itu menggeram pada orang asing.)",
+   "furi": "<ruby>犬<rt>いぬ</rt></ruby>が<ruby>知<rt>し</rt></ruby>らない<ruby>人<rt>ひと</rt></ruby>にうなっている。"
+  },
+  "働き": {
+   "back": "はたらき - kerja; jasa; peran\n\n【Contoh Kalimat】\n彼の働きで問題が解決した。\n(Masalahnya selesai berkat jasanya.)",
+   "furi": "<ruby>彼<rt>かれ</rt></ruby>の<ruby>働<rt>はたら</rt></ruby>きで<ruby>問題<rt>もんだい</rt></ruby>が<ruby>解決<rt>かいけつ</rt></ruby>した。"
+  },
+  "違いない": {
+   "back": "ちがいない - pasti; tidak salah lagi (〜に違いない)\n\n【Contoh Kalimat】\n彼は本当のことを知っているに違いない。\n(Dia pasti tahu yang sebenarnya.)",
+   "furi": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>本当<rt>ほんとう</rt></ruby>のことを<ruby>知<rt>し</rt></ruby>っているに<ruby>違<rt>ちが</rt></ruby>いない。"
+  },
+  "ホーム": {
+   "back": "ホーム - peron\n\n【Contoh Kalimat】\n三番ホームに電車が来る。\n(Kereta datang di peron tiga.)",
+   "furi": "<ruby>三番<rt>さんばん</rt></ruby>ホームに<ruby>電車<rt>でんしゃ</rt></ruby>が<ruby>来<rt>く</rt></ruby>る。"
+  },
+  "直に": {
+   "back": "じかに - langsung (tanpa perantara)\n\n【Contoh Kalimat】\n熱いので、直に触らないでください。\n(Ini panas, jadi jangan disentuh langsung.)",
+   "furi": "<ruby>熱<rt>あつ</rt></ruby>いので、<ruby>直<rt>じか</rt></ruby>に<ruby>触<rt>さわ</rt></ruby>らないでください。"
+  },
+  "ところで": {
+   "back": "ところで - ngomong-ngomong\n\n【Contoh Kalimat】\nところで、明日の予定は決まりましたか。\n(Ngomong-ngomong, jadwal besok sudah pasti?)",
+   "furi": "ところで、<ruby>明日<rt>あした</rt></ruby>の<ruby>予定<rt>よてい</rt></ruby>は<ruby>決<rt>き</rt></ruby>まりましたか。"
+  },
+  "デモ": {
+   "back": "デモ - demonstrasi; unjuk rasa\n\n【Contoh Kalimat】\n駅前で大きなデモがあった。\n(Ada unjuk rasa besar di depan stasiun.)",
+   "furi": "<ruby>駅前<rt>えきまえ</rt></ruby>で<ruby>大<rt>おお</rt></ruby>きなデモがあった。"
+  },
+  "不": {
+   "back": "ふ - tidak; non- (awalan)\n\n【Contoh Kalimat】\nこの説明は不十分だ。\n(Penjelasan ini tidak cukup.)",
+   "furi": "この<ruby>説明<rt>せつめい</rt></ruby>は<ruby>不<rt>ふ</rt></ruby><ruby>十分<rt>じゅうぶん</rt></ruby>だ。"
+  },
+  "トップ": {
+   "back": "トップ - puncak; peringkat teratas\n\n【Contoh Kalimat】\n彼の成績はクラスでトップだ。\n(Nilainya teratas di kelas.)",
+   "furi": "<ruby>彼<rt>かれ</rt></ruby>の<ruby>成績<rt>せいせき</rt></ruby>はクラスでトップだ。"
+  },
+  "カー": {
+   "back": "カー - mobil (dalam kata gabungan)\n\n【Contoh Kalimat】\n週末はマイカーで出かける。\n(Akhir pekan aku pergi naik mobil sendiri.)",
+   "furi": "<ruby>週末<rt>しゅうまつ</rt></ruby>はマイカーで<ruby>出<rt>で</rt></ruby>かける。"
+  },
+  "どうか": {
+   "back": "どうか - tolong; kiranya\n\n【Contoh Kalimat】\nどうか許してください。\n(Tolong maafkan saya.)",
+   "furi": "どうか<ruby>許<rt>ゆる</rt></ruby>してください。"
+  },
+  "切れ": {
+   "back": "きれ - potongan; irisan\n\n【Contoh Kalimat】\nケーキを一切れ食べた。\n(Aku makan sepotong kue.)",
+   "furi": "ケーキを<ruby>一<rt>ひと</rt></ruby><ruby>切<rt>き</rt></ruby>れ<ruby>食<rt>た</rt></ruby>べた。"
+  },
+  "詰める": {
+   "back": "つめる - memasukkan sampai penuh; merapatkan\n\n【Contoh Kalimat】\nかばんに服を詰める。\n(Memasukkan baju ke tas.)",
+   "furi": "かばんに<ruby>服<rt>ふく</rt></ruby>を<ruby>詰<rt>つ</rt></ruby>める。"
+  },
+  "張る": {
+   "back": "はる - membentangkan; memasang\n\n【Contoh Kalimat】\n公園にテントを張った。\n(Kami memasang tenda di taman.)",
+   "furi": "<ruby>公園<rt>こうえん</rt></ruby>にテントを<ruby>張<rt>は</rt></ruby>った。"
+  },
+  "当たる": {
+   "back": "あたる - kena; tepat; menang (undian)\n\n【Contoh Kalimat】\n彼の予想が当たった。\n(Tebakannya tepat.)",
+   "furi": "<ruby>彼<rt>かれ</rt></ruby>の<ruby>予想<rt>よそう</rt></ruby>が<ruby>当<rt>あ</rt></ruby>たった。"
+  },
+  "今日": {
+   "back": "こんにち - dewasa ini; masa kini\n\n【Contoh Kalimat】\n今日の社会は変化が速い。\n(Masyarakat dewasa ini cepat berubah.)",
+   "furi": "<ruby>今日<rt>こんにち</rt></ruby>の<ruby>社会<rt>しゃかい</rt></ruby>は<ruby>変化<rt>へんか</rt></ruby>が<ruby>速<rt>はや</rt></ruby>い。"
+  },
+  "様": {
+   "back": "よう - seperti; keadaan\n\n【Contoh Kalimat】\n夢の様な話だ。\n(Ceritanya seperti mimpi.)",
+   "furi": "<ruby>夢<rt>ゆめ</rt></ruby>の<ruby>様<rt>よう</rt></ruby>な<ruby>話<rt>はなし</rt></ruby>だ。"
+  },
+  "羽": {
+   "back": "はね - bulu (burung); sayap\n\n【Contoh Kalimat】\n鳥が羽を広げた。\n(Burung itu membentangkan sayapnya.)",
+   "furi": "<ruby>鳥<rt>とり</rt></ruby>が<ruby>羽<rt>はね</rt></ruby>を<ruby>広<rt>ひろ</rt></ruby>げた。"
+  },
+  "満ちる": {
+   "back": "みちる - penuh; dipenuhi; pasang (air laut)\n\n【Contoh Kalimat】\n彼の顔は自信に満ちていた。\n(Wajahnya penuh percaya diri.)",
+   "furi": "<ruby>彼<rt>かれ</rt></ruby>の<ruby>顔<rt>かお</rt></ruby>は<ruby>自信<rt>じしん</rt></ruby>に<ruby>満<rt>み</rt></ruby>ちていた。"
+  },
+  "まるで": {
+   "back": "まるで - seolah-olah; persis seperti\n\n【Contoh Kalimat】\nまるで夢を見ているようだ。\n(Rasanya seolah-olah sedang bermimpi.)",
+   "furi": "まるで<ruby>夢<rt>ゆめ</rt></ruby>を<ruby>見<rt>み</rt></ruby>ているようだ。"
+  },
+  "旧": {
+   "back": "きゅう - lama; terdahulu (awalan)\n\n【Contoh Kalimat】\n旧校舎は今、図書館になっている。\n(Gedung sekolah lama sekarang jadi perpustakaan.)",
+   "furi": "<ruby>旧<rt>きゅう</rt></ruby><ruby>校舎<rt>こうしゃ</rt></ruby>は<ruby>今<rt>いま</rt></ruby>、<ruby>図書館<rt>としょかん</rt></ruby>になっている。"
+  },
+  "計る": {
+   "back": "はかる - mengukur (waktu, jumlah)\n\n【Contoh Kalimat】\n駅までの時間を計る。\n(Mengukur waktu sampai ke stasiun.)",
+   "furi": "<ruby>駅<rt>えき</rt></ruby>までの<ruby>時間<rt>じかん</rt></ruby>を<ruby>計<rt>はか</rt></ruby>る。"
+  },
+  "平ら": {
+   "back": "たいら - datar; rata\n\n【Contoh Kalimat】\n平らな道を走る。\n(Berlari di jalan yang datar.)",
+   "furi": "<ruby>平<rt>たい</rt></ruby>らな<ruby>道<rt>みち</rt></ruby>を<ruby>走<rt>はし</rt></ruby>る。"
+  },
+  "抱える": {
+   "back": "かかえる - mendekap; menanggung (masalah)\n\n【Contoh Kalimat】\n彼は大きな問題を抱えている。\n(Dia sedang menanggung masalah besar.)",
+   "furi": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>大<rt>おお</rt></ruby>きな<ruby>問題<rt>もんだい</rt></ruby>を<ruby>抱<rt>かか</rt></ruby>えている。"
+  },
+  "取り上げる": {
+   "back": "とりあげる - mengangkat (topik); mengambil; menyita\n\n【Contoh Kalimat】\n新聞がこの問題を取り上げた。\n(Koran mengangkat masalah ini.)",
+   "furi": "<ruby>新聞<rt>しんぶん</rt></ruby>がこの<ruby>問題<rt>もんだい</rt></ruby>を<ruby>取<rt>と</rt></ruby>り<ruby>上<rt>あ</rt></ruby>げた。"
+  },
+  "吐く": {
+   "back": "はく - muntah; mengembuskan (napas)\n\n【Contoh Kalimat】\n気分が悪くて吐いてしまった。\n(Aku muntah karena tidak enak badan.)",
+   "furi": "<ruby>気分<rt>きぶん</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>くて<ruby>吐<rt>は</rt></ruby>いてしまった。"
+  },
+  "留める": {
+   "back": "とめる - menyematkan; mengaitkan; mengencangkan\n\n【Contoh Kalimat】\n書類をピンで留める。\n(Menyematkan dokumen dengan pin.)",
+   "furi": "<ruby>書類<rt>しょるい</rt></ruby>をピンで<ruby>留<rt>と</rt></ruby>める。"
+  },
+  "切れる": {
+   "back": "きれる - habis; terputus; tajam\n\n【Contoh Kalimat】\n電池が切れた。\n(Baterainya habis.)",
+   "furi": "<ruby>電池<rt>でんち</rt></ruby>が<ruby>切<rt>き</rt></ruby>れた。"
+  },
+  "種": {
+   "back": "たね - biji; benih\n\n【Contoh Kalimat】\n庭に花の種をまく。\n(Menabur benih bunga di halaman.)",
+   "furi": "<ruby>庭<rt>にわ</rt></ruby>に<ruby>花<rt>はな</rt></ruby>の<ruby>種<rt>たね</rt></ruby>をまく。"
+  },
+  "降ろす": {
+   "back": "おろす - menurunkan (barang, penumpang)\n\n【Contoh Kalimat】\n車から荷物を降ろす。\n(Menurunkan barang dari mobil.)",
+   "furi": "<ruby>車<rt>くるま</rt></ruby>から<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>降<rt>お</rt></ruby>ろす。"
+  },
+  "ばったり": {
+   "back": "ばったり - (bertemu) tanpa sengaja; (jatuh) ambruk\n\n【Contoh Kalimat】\n駅で昔の友達にばったり会った。\n(Aku tak sengaja bertemu teman lama di stasiun.)",
+   "furi": "<ruby>駅<rt>えき</rt></ruby>で<ruby>昔<rt>むかし</rt></ruby>の<ruby>友達<rt>ともだち</rt></ruby>にばったり<ruby>会<rt>あ</rt></ruby>った。"
+  },
+  "限る": {
+   "back": "かぎる - terbatas pada; membatasi\n\n【Contoh Kalimat】\n参加は学生に限ります。\n(Peserta terbatas untuk mahasiswa.)",
+   "furi": "<ruby>参加<rt>さんか</rt></ruby>は<ruby>学生<rt>がくせい</rt></ruby>に<ruby>限<rt>かぎ</rt></ruby>ります。"
+  },
+  "精々": {
+   "back": "せいぜい - paling-paling; paling banyak\n\n【Contoh Kalimat】\n駅まで精々五分だ。\n(Ke stasiun paling-paling lima menit.)",
+   "furi": "<ruby>駅<rt>えき</rt></ruby>まで<ruby>精々<rt>せいぜい</rt></ruby><ruby>五分<rt>ごふん</rt></ruby>だ。"
+  },
+  "暮れ": {
+   "back": "くれ - akhir tahun; senja\n\n【Contoh Kalimat】\n年の暮れは忙しい。\n(Akhir tahun itu sibuk.)",
+   "furi": "<ruby>年<rt>とし</rt></ruby>の<ruby>暮<rt>く</rt></ruby>れは<ruby>忙<rt>いそが</rt></ruby>しい。"
+  },
+  "決まり": {
+   "back": "きまり - peraturan; ketentuan\n\n【Contoh Kalimat】\nここでは靴を脱ぐのが決まりです。\n(Peraturannya, di sini harus melepas sepatu.)",
+   "furi": "ここでは<ruby>靴<rt>くつ</rt></ruby>を<ruby>脱<rt>ぬ</rt></ruby>ぐのが<ruby>決<rt>き</rt></ruby>まりです。"
+  },
+  "無事": {
+   "back": "ぶじ - selamat; tanpa masalah\n\n【Contoh Kalimat】\n全員、無事に帰ってきた。\n(Semuanya pulang dengan selamat.)",
+   "furi": "<ruby>全員<rt>ぜんいん</rt></ruby>、<ruby>無事<rt>ぶじ</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>ってきた。"
+  },
+  "調子": {
+   "back": "ちょうし - kondisi; keadaan\n\n【Contoh Kalimat】\n今日は体の調子がいい。\n(Hari ini kondisi badanku baik.)",
+   "furi": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>体<rt>からだ</rt></ruby>の<ruby>調子<rt>ちょうし</rt></ruby>がいい。"
+  },
+  "微妙": {
+   "back": "びみょう - sedikit sekali (bedanya); sulit dinilai\n\n【Contoh Kalimat】\nこの色とその色は微妙に違う。\n(Warna ini dan itu sedikit berbeda.)",
+   "furi": "この<ruby>色<rt>いろ</rt></ruby>とその<ruby>色<rt>いろ</rt></ruby>は<ruby>微妙<rt>びみょう</rt></ruby>に<ruby>違<rt>ちが</rt></ruby>う。"
+  },
+  "典型": {
+   "back": "てんけい - contoh khas; tipe yang khas\n\n【Contoh Kalimat】\n彼は努力家の典型だ。\n(Dia contoh khas orang yang gigih.)",
+   "furi": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>努力家<rt>どりょくか</rt></ruby>の<ruby>典型<rt>てんけい</rt></ruby>だ。"
+  },
+  "対象": {
+   "back": "たいしょう - sasaran; target; objek\n\n【Contoh Kalimat】\nこのアンケートは学生が対象です。\n(Sasaran angket ini adalah mahasiswa.)",
+   "furi": "このアンケートは<ruby>学生<rt>がくせい</rt></ruby>が<ruby>対象<rt>たいしょう</rt></ruby>です。"
+  },
+  "支配": {
+   "back": "しはい - kekuasaan; penguasaan\n\n【Contoh Kalimat】\n王がこの国を支配していた。\n(Dulu raja menguasai negara ini.)",
+   "furi": "<ruby>王<rt>おう</rt></ruby>がこの<ruby>国<rt>くに</rt></ruby>を<ruby>支配<rt>しはい</rt></ruby>していた。"
+  },
+  "当てる": {
+   "back": "あてる - menebak dengan tepat; mengenai; menempelkan\n\n【Contoh Kalimat】\nクイズの答えを当てた。\n(Aku berhasil menebak jawaban kuisnya.)",
+   "furi": "クイズの<ruby>答<rt>こた</rt></ruby>えを<ruby>当<rt>あ</rt></ruby>てた。"
+  },
+  "皮": {
+   "back": "かわ - kulit (buah, hewan)\n\n【Contoh Kalimat】\nりんごの皮をむく。\n(Mengupas kulit apel.)",
+   "furi": "りんごの<ruby>皮<rt>かわ</rt></ruby>をむく。"
+  },
+  "機関": {
+   "back": "きかん - lembaga; sarana; mesin\n\n【Contoh Kalimat】\nバスは大切な交通機関だ。\n(Bus adalah sarana transportasi yang penting.)",
+   "furi": "バスは<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>交通<rt>こうつう</rt></ruby><ruby>機関<rt>きかん</rt></ruby>だ。"
+  },
+  "なかなか": {
+   "back": "cukup; lumayan; (tidak) kunjung (dengan bentuk negatif)\n\n【Contoh Kalimat】\nなかなかやるなあ。\n(Lumayan juga, ya.)"
+  },
+  "年間": {
+   "back": "ねんかん - selama (satu, dua) tahun; per tahun\n\n【Contoh Kalimat】\n保証は一年間です。\n(Garansi berlaku satu tahun.)"
+  },
+  "起こる": {
+   "back": "おこる - terjadi; timbul\n\n【Contoh Kalimat】\n何が起こるだろう。\n(Apa yang akan terjadi?)"
+  },
+  "氷": {
+   "back": "こおり - es; es batu\n\n【Contoh Kalimat】\n氷は入れる？\n(Mau pakai es?)"
+  },
+  "生じる": {
+   "back": "しょうじる - timbul; muncul; menimbulkan\n\n【Contoh Kalimat】\n事故は不注意から生じる。\n(Kecelakaan timbul dari kelalaian.)"
+  },
+  "抱く": {
+   "back": "いだく - memendam (perasaan); menyimpan (harapan)\n\n【Contoh Kalimat】\n不満を抱く部下も多かった。\n(Banyak bawahan yang merasa tidak puas.)"
+  },
+  "同一": {
+   "back": "どういつ - sama; identik\n\n【Contoh Kalimat】\n同一現象が観察された。\n(Fenomena yang sama teramati.)"
+  },
+  "余り": {
+   "back": "あまり - tidak begitu (dengan bentuk negatif); sisa\n\n【Contoh Kalimat】\n余り楽しくなかったな。\n(Tadi tidak begitu menyenangkan ya.)"
+  },
+  "譲る": {
+   "back": "ゆずる - memberikan; merelakan (untuk orang lain); mengalah\n\n【Contoh Kalimat】\n若者は老人に席を譲るべきだ。\n(Orang muda harus memberi tempat duduk kepada orang tua.)"
+  },
+  "避ける": {
+   "back": "さける - menghindari; menjauhi\n\n【Contoh Kalimat】\n悪友は避けるべきだ。\n(Hindari teman yang membawa pengaruh buruk.)"
+  },
+  "生命": {
+   "back": "せいめい - kehidupan; nyawa\n\n【Contoh Kalimat】\n水は生命です。\n(Air adalah kehidupan.)"
+  },
+  "退屈": {
+   "back": "たいくつ - membosankan; bosan\n\n【Contoh Kalimat】\n退屈だなあ。\n(Membosankan sekali.)"
+  },
+  "濠": {
+   "back": "ほり - parit (di sekeliling kastel)\n\n【Contoh Kalimat】\nお城の周りに濠がある。\n(Di sekitar kastil ada parit.)"
+  },
+  "訴える": {
+   "back": "うったえる - mengeluhkan; mengadukan; menuntut\n\n【Contoh Kalimat】\n彼はしばしば歯痛を訴える。\n(Dia sering mengeluh sakit gigi.)"
+  },
+  "平等": {
+   "back": "びょうどう - kesetaraan; sama rata\n\n【Contoh Kalimat】\n人は皆平等だ。\n(Semua manusia setara.)"
+  },
+  "これら": {
+   "back": "ini semua; hal-hal ini\n\n【Contoh Kalimat】\nこれらは人間だ。\n(Ini adalah manusia.)"
+  },
+  "平均": {
+   "back": "へいきん - rata-rata\n\n【Contoh Kalimat】\n平均気温が上昇した。\n(Suhu rata-rata meningkat.)"
+  },
+  "活用": {
+   "back": "かつよう - pemanfaatan; konjugasi (tata bahasa)\n\n【Contoh Kalimat】\n彼は風呂敷を十分に活用した。\n(Dia memanfaatkan kain furoshiki dengan baik.)"
+  },
+  "格好": {
+   "back": "かっこう - penampilan; gaya; bentuk\n\n【Contoh Kalimat】\n格好つけるな。\n(Jangan sok keren.)"
+  },
+  "嫁": {
+   "back": "よめ - istri; menantu perempuan; pengantin perempuan\n\n【Contoh Kalimat】\n彼女が嫁だ。\n(Dia adalah istriku.)"
+  },
+  "水準": {
+   "back": "すいじゅん - tingkat; standar\n\n【Contoh Kalimat】\n彼の仕事は水準に達した。\n(Pekerjaannya mencapai standar.)"
+  },
+  "贈る": {
+   "back": "おくる - memberi (hadiah); menghadiahkan\n\n【Contoh Kalimat】\n彼女は贈るものを紙で包んだ。\n(Dia membungkus hadiah dengan kertas.)"
+  },
+  "不思議": {
+   "back": "ふしぎ - aneh; ajaib; misterius\n\n【Contoh Kalimat】\n不思議な話でした。\n(Itu cerita yang ajaib.)"
+  },
+  "週間": {
+   "back": "しゅうかん - selama (satu, dua) minggu\n\n【Contoh Kalimat】\n三週間経った。\n(Tiga minggu telah berlalu.)"
+  },
+  "豊富": {
+   "back": "ほうふ - berlimpah; kaya akan\n\n【Contoh Kalimat】\n食物は豊富にある。\n(Makanan tersedia melimpah.)"
+  },
+  "有効": {
+   "back": "ゆうこう - berlaku; sah; efektif\n\n【Contoh Kalimat】\n切符は三日間有効だ。\n(Tiketnya berlaku tiga hari.)"
+  },
+  "陽気": {
+   "back": "ようき - ceria; riang\n\n【Contoh Kalimat】\n彼は陽気に笑った。\n(Dia tertawa dengan riang.)"
+  },
+  "手間": {
+   "back": "てま - waktu dan tenaga; kerepotan\n\n【Contoh Kalimat】\n手間がかかる作業です。\n(Pekerjaan yang memakan waktu.)"
+  },
+  "必死": {
+   "back": "ひっし - mati-matian; sekuat tenaga\n\n【Contoh Kalimat】\n彼は必死に逃げた。\n(Dia melarikan diri dengan putus asa.)"
+  },
+  "まさに": {
+   "back": "benar-benar; tepat; persis\n\n【Contoh Kalimat】\nまさに傑作だ。\n(Sungguh mahakarya.)"
+  },
+  "興奮": {
+   "back": "こうふん - bersemangat sekali; terbawa emosi\n\n【Contoh Kalimat】\n試合の最後は興奮して眠れなかった。\n(Akhir pertandingannya bikin aku semangat sampai tidak bisa tidur.)"
+  },
+  "常識": {
+   "back": "じょうしき - pengetahuan umum; hal yang lumrah\n\n【Contoh Kalimat】\n一般常識よ。\n(Itu pengetahuan umum.)"
+  },
+  "塀": {
+   "back": "へい - tembok; pagar (tembok)\n\n【Contoh Kalimat】\n塀に登るな。\n(Jangan memanjat tembok.)"
+  },
+  "祝い": {
+   "back": "いわい - perayaan; ucapan selamat; hadiah\n\n【Contoh Kalimat】\n御成功をお祝いします。\n(Saya mengucapkan selamat atas kesuksesan Anda.)"
+  },
+  "表面": {
+   "back": "ひょうめん - permukaan; bagian luar\n\n【Contoh Kalimat】\n彼は月の表面に立った。\n(Dia berdiri di permukaan bulan.)"
+  },
+  "次第": {
+   "back": "しだい - tergantung pada; segera setelah\n\n【Contoh Kalimat】\n君次第だよ。\n(Terserah kamu.)"
+  },
+  "型": {
+   "back": "かた - tipe; model; cetakan\n\n【Contoh Kalimat】\n血液型何型？\n(Golongan darahmu apa?)"
+  },
+  "さっぱり": {
+   "back": "sama sekali (tidak); segar; lega\n\n【Contoh Kalimat】\n私にはさっぱり。\n(Aku tidak mengerti sama sekali.)"
+  },
+  "差別": {
+   "back": "さべつ - diskriminasi\n\n【Contoh Kalimat】\n彼は人種差別と戦った。\n(Dia melawan diskriminasi ras.)"
+  },
+  "販売": {
+   "back": "はんばい - penjualan; pemasaran\n\n【Contoh Kalimat】\n私は販売員です。\n(Saya seorang tenaga penjual.)"
+  },
+  "散らかす": {
+   "back": "ちらかす - mengacak-acak; membuat berantakan\n\n【Contoh Kalimat】\n子どもがおもちゃを散らかした。\n(Anak-anak mengacak-acak mainan.)"
+  },
+  "電子": {
+   "back": "でんし - elektron; elektronik\n\n【Contoh Kalimat】\n電子レンジ使える？\n(Bisa pakai microwave?)"
+  },
+  "やや": {
+   "back": "agak; sedikit\n\n【Contoh Kalimat】\n風がやや衰えた。\n(Angin sedikit melemah.)"
+  },
+  "刀": {
+   "back": "かたな - pedang (Jepang)\n\n【Contoh Kalimat】\n綺麗な刀だな。\n(Pedang yang indah.)"
+  },
+  "導入": {
+   "back": "どうにゅう - penerapan; pemakaian (sistem atau alat baru)\n\n【Contoh Kalimat】\n新しい機械をオフィスに導入する。\n(Mengimplementasikan mesin baru ke kantor.)"
+  },
+  "より": {
+   "back": "lebih; daripada\n\n【Contoh Kalimat】\n論より証拠。\n(Bukti lebih kuat dari argumen.)"
+  },
+  "連続": {
+   "back": "れんぞく - berturut-turut; terus-menerus\n\n【Contoh Kalimat】\n３日連続して雨が降った。\n(Hujan turun tiga hari berturut-turut.)"
+  },
+  "誘う": {
+   "back": "さそう - mengajak; mengundang\n\n【Contoh Kalimat】\n宇宙の果てへと私を誘う。\n(Kau mengajakku ke ujung alam semesta.)"
+  },
+  "きつい": {
+   "back": "ketat; sempit; berat\n\n【Contoh Kalimat】\n私の靴、きついの。\n(Sepatuku sempit.)"
+  },
+  "偶々": {
+   "back": "たまたま - kebetulan; secara tak sengaja\n\n【Contoh Kalimat】\n偶々駅で友達に会った。\n(Kebetulan saya bertemu teman di stasiun.)"
+  },
+  "犯人": {
+   "back": "はんにん - pelaku kejahatan\n\n【Contoh Kalimat】\n警察はすぐに犯人を逮捕した。\n(Polisi langsung menangkap pelakunya.)"
+  },
+  "被る": {
+   "back": "かぶる - memakai (topi, di kepala)\n\n【Contoh Kalimat】\n教室では帽子を被るべきではない。\n(Jangan pakai topi di kelas.)"
+  },
+  "指導": {
+   "back": "しどう - bimbingan; arahan\n\n【Contoh Kalimat】\n彼は指導力のある人だ。\n(Dia orang yang punya jiwa kepemimpinan.)"
+  },
+  "景気": {
+   "back": "けいき - kondisi ekonomi\n\n【Contoh Kalimat】\n景気はどう？\n(Bagaimana kondisi ekonomi?)"
+  },
+  "スケート": {
+   "back": "seluncur es; skating\n\n【Contoh Kalimat】\nスケートってできる？\n(Kamu bisa main sepatu roda?)"
+  },
+  "しかも": {
+   "back": "lagi pula; terlebih lagi\n\n【Contoh Kalimat】\n彼は優しく、しかも頭がいい。\n(Dia baik hati, terlebih lagi pintar.)"
+  },
+  "丘": {
+   "back": "おか - bukit\n\n【Contoh Kalimat】\n私は丘を見た。\n(Saya melihat bukit.)"
+  },
+  "設計": {
+   "back": "せっけい - perancangan; desain\n\n【Contoh Kalimat】\n彼がその車を設計した。\n(Dia merancang mobil itu.)"
+  },
+  "紐": {
+   "back": "ひも - tali\n\n【Contoh Kalimat】\n靴の紐を結びなさい。\n(Ikat tali sepatumu.)"
+  },
+  "陸": {
+   "back": "りく - darat; daratan\n\n【Contoh Kalimat】\n陸が見えてきた。\n(Daratan mulai terlihat.)"
+  },
+  "鬼": {
+   "back": "おに - iblis; raksasa (oni)\n\n【Contoh Kalimat】\n鬼の目にも涙。\n(Bahkan iblis pun menitikkan air mata.)"
+  },
+  "通す": {
+   "back": "とおす - melewatkan; menghantarkan; meloloskan\n\n【Contoh Kalimat】\n銅はよく電気を通す。\n(Tembaga menghantarkan listrik dengan baik.)"
+  },
+  "相続": {
+   "back": "そうぞく - warisan; pewarisan\n\n【Contoh Kalimat】\n財産を相続する。\n(Mewarisi harta.)"
+  },
+  "支給": {
+   "back": "しきゅう - pemberian; pembayaran (gaji, tunjangan, seragam)\n\n【Contoh Kalimat】\n私たちは制服を支給された。\n(Kami disediakan seragam.)"
+  },
+  "方々": {
+   "back": "かたがた - orang-orang (sopan)\n\n【Contoh Kalimat】\n多くの方々に届けることができた。\n(Berhasil tersampaikan kepada banyak orang.)"
+  },
+  "ノック": {
+   "back": "ketukan (pintu)\n\n【Contoh Kalimat】\n誰かノックしてる？\n(Ada yang mengetuk pintu?)"
+  },
+  "パス": {
+   "back": "operan (bola); lolos\n\n【Contoh Kalimat】\nボール、パス！\n(Bola, oper!)"
+  },
+  "サイン": {
+   "back": "tanda tangan; isyarat\n\n【Contoh Kalimat】\nここでサインして。\n(Tanda tangan di sini.)"
+  },
+  "男子": {
+   "back": "だんし - laki-laki; anak laki-laki\n\n【Contoh Kalimat】\n男子トイレは2階です。\n(Toilet pria di lantai dua.)"
+  },
+  "明確": {
+   "back": "めいかく - jelas; tegas\n\n【Contoh Kalimat】\n明確な返事が欲しい。\n(Aku ingin jawaban yang jelas.)"
+  },
+  "通過": {
+   "back": "つうか - melewati; lolos\n\n【Contoh Kalimat】\n車は門を通過した。\n(Mobil melewati gerbang.)"
+  },
+  "徹底": {
+   "back": "てってい - menyeluruh; tuntas\n\n【Contoh Kalimat】\n殺菌処理を徹底します。\n(Lakukan sterilisasi secara menyeluruh.)"
+  },
+  "真似": {
+   "back": "まね - tiruan; meniru\n\n【Contoh Kalimat】\n真似しないでよ。\n(Jangan meniru.)"
+  },
+  "笛": {
+   "back": "ふえ - peluit; seruling\n\n【Contoh Kalimat】\n合図の笛がなった。\n(Peluit isyarat berbunyi.)"
+  },
+  "強力": {
+   "back": "きょうりょく - kuat; bertenaga\n\n【Contoh Kalimat】\n彼らはより強力な武器を作った。\n(Mereka membuat senjata lebih kuat.)"
+  },
+  "ちょうだい": {
+   "back": "minta; tolong beri\n\n【Contoh Kalimat】\n飴ちょうだい。\n(Beri aku permen.)"
+  },
+  "連想": {
+   "back": "れんそう - asosiasi; teringat (hal lain)\n\n【Contoh Kalimat】\n緑は草を連想させる。\n(Hijau mengingatkan pada rumput.)"
+  },
+  "かわいらしい": {
+   "back": "imut; manis\n\n【Contoh Kalimat】\n何とかわいらしい人形だ！\n(Boneka yang lucu sekali!)"
+  },
+  "怠ける": {
+   "back": "なまける - bermalas-malasan; lalai\n\n【Contoh Kalimat】\n彼は怠ける傾向がある。\n(Dia cenderung malas.)"
+  },
+  "既に": {
+   "back": "すでに - sudah; telah\n\n【Contoh Kalimat】\nあ、既にあった！\n(Ah, ternyata sudah ada!)"
+  },
+  "指す": {
+   "back": "さす - menunjuk; mengarah ke\n\n【Contoh Kalimat】\n磁石の針は北を指す。\n(Jarum magnet menunjuk ke utara.)"
+  },
+  "収める": {
+   "back": "おさめる - meraih; menyimpan\n\n【Contoh Kalimat】\n彼が選挙で勝利を収めるのは明らかだ。\n(Sudah jelas dia akan meraih kemenangan di pemilu.)"
+  },
+  "感心": {
+   "back": "かんしん - kagum\n\n【Contoh Kalimat】\n君の勇気には感心する。\n(Aku kagum pada keberanianmu.)"
+  },
+  "正式": {
+   "back": "せいしき - resmi; formal\n\n【Contoh Kalimat】\nどの程度正式なのですか。\n(Seberapa formal ini?)"
+  },
+  "あんまり": {
+   "back": "tidak begitu; terlalu\n\n【Contoh Kalimat】\nあんまり無理するなよ。\n(Jangan terlalu memaksakan diri.)"
+  },
+  "得意": {
+   "back": "とくい - mahir; jago; andalan\n\n【Contoh Kalimat】\nバスケ得意？\n(Jago basket?)"
+  },
+  "いずれ": {
+   "back": "suatu saat nanti; cepat atau lambat\n\n【Contoh Kalimat】\nいずれは死ぬんだよ。\n(Suatu saat kita akan mati.)"
+  },
+  "整理": {
+   "back": "せいり - penataan; merapikan\n\n【Contoh Kalimat】\n彼は自分の身辺を整理した。\n(Dia merapikan sekitarnya.)"
+  },
+  "全然": {
+   "back": "ぜんぜん - sama sekali (tidak)\n\n【Contoh Kalimat】\nいや、全然。\n(Tidak, sama sekali tidak.)"
+  },
+  "左右": {
+   "back": "さゆう - kiri dan kanan; memengaruhi\n\n【Contoh Kalimat】\n彼は左右を見た。\n(Dia melihat ke kiri dan kanan.)"
+  },
+  "金融": {
+   "back": "きんゆう - keuangan; finansial\n\n【Contoh Kalimat】\n国際金融で仕事を続けるつもりです。\n(Saya berniat lanjut bekerja di keuangan internasional.)"
+  },
+  "強盗": {
+   "back": "ごうとう - perampok; perampokan\n\n【Contoh Kalimat】\n強盗は縛られていた。\n(Perampok itu terikat.)"
+  },
+  "相当": {
+   "back": "そうとう - cukup; lumayan; setara\n\n【Contoh Kalimat】\n相当高齢である。\n(Usianya cukup lanjut.)"
+  },
+  "体育": {
+   "back": "たいいく - pendidikan jasmani; olahraga\n\n【Contoh Kalimat】\nトムは体育の先生だ。\n(Tom adalah guru olahraga.)"
+  },
+  "社交的": {
+   "back": "しゃこうてき - mudah bergaul\n\n【Contoh Kalimat】\n彼女は社交的ですぐ友達ができる。\n(Dia mudah bergaul dan langsung punya teman.)"
+  },
+  "甘える": {
+   "back": "あまえる - bermanja; mengandalkan kebaikan orang\n\n【Contoh Kalimat】\n末の子はいつも母に甘えている。\n(Anak bungsu selalu manja kepada ibunya.)"
+  },
+  "下す": {
+   "back": "くだす - menjatuhkan (keputusan, hukuman)\n\n【Contoh Kalimat】\n決定を下すのは彼の権限だ。\n(Yang berwenang memutuskan adalah dia.)",
+   "kata_kana": "くだす"
+  },
+  "未だ": {
+   "back": "まだ - masih; belum\n\n【Contoh Kalimat】\n戦争は未だに続いている。\n(Perang masih terus berlanjut.)"
+  },
+  "居眠り": {
+   "back": "いねむり - tertidur; terkantuk-kantuk\n\n【Contoh Kalimat】\n彼は居眠りをした。\n(Dia tertidur sebentar.)"
+  },
+  "同僚": {
+   "back": "どうりょう - rekan kerja\n\n【Contoh Kalimat】\n同僚と一緒にランチを食べに行く。\n(Pergi makan siang bersama rekan kerja.)"
+  },
+  "近代": {
+   "back": "きんだい - zaman modern\n\n【Contoh Kalimat】\n彼は近代文学を専攻している。\n(Dia mengambil jurusan sastra modern.)"
+  },
+  "見舞い": {
+   "back": "みまい - menjenguk (orang sakit)\n\n【Contoh Kalimat】\nお見舞いありがとう。\n(Terima kasih atas kunjungannya.)"
+  },
+  "ワイン": {
+   "back": "anggur (minuman)\n\n【Contoh Kalimat】\nワインです。\n(Ini anggur.)"
+  },
+  "自動": {
+   "back": "じどう - otomatis\n\n【Contoh Kalimat】\n自動ドアです。\n(Ini pintu otomatis.)"
+  },
+  "罹る": {
+   "back": "かかる - terjangkit; terkena (penyakit)\n\n【Contoh Kalimat】\n彼は病気に罹る。\n(Dia menderita penyakit.)"
+  },
+  "掲示": {
+   "back": "けいじ - pengumuman (yang ditempel)\n\n【Contoh Kalimat】\nボードに掲示を張ってください。\n(Tempelkan pengumuman di papan.)"
+  },
+  "味方": {
+   "back": "みかた - kawan; pihak yang mendukung\n\n【Contoh Kalimat】\n彼の味方になる。\n(Aku akan berpihak padanya.)"
+  },
+  "頂上": {
+   "back": "ちょうじょう - puncak (gunung)\n\n【Contoh Kalimat】\n頂上まで登ったよ。\n(Aku sudah sampai puncak.)"
+  },
+  "撃つ": {
+   "back": "うつ - menembak\n\n【Contoh Kalimat】\n動くな撃つぞ。\n(Jangan bergerak, aku tembak!)"
+  },
+  "全く": {
+   "back": "まったく - benar sekali; sama sekali (tidak)\n\n【Contoh Kalimat】\n全くですね。\n(Benar sekali ya.)"
+  },
+  "寂しい": {
+   "back": "さびしい - kesepian; sepi\n\n【Contoh Kalimat】\n一人暮らしを始めて最初の頃は寂しかった。\n(Awal-awal mulai tinggal sendiri terasa sepi.)"
+  },
+  "縄": {
+   "back": "なわ - tali (jerami, rami)\n\n【Contoh Kalimat】\nこの縄は丈夫だ。\n(Tali ini kuat.)"
+  },
+  "日常": {
+   "back": "にちじょう - sehari-hari; keseharian\n\n【Contoh Kalimat】\n日常の運動は体に良い。\n(Olahraga rutin baik untuk tubuh.)"
+  },
+  "叩く": {
+   "back": "たたく - mengetuk; memukul; menepuk\n\n【Contoh Kalimat】\n戸を叩く音がした。\n(Terdengar suara mengetuk pintu.)"
+  },
+  "失望": {
+   "back": "しつぼう - kekecewaan\n\n【Contoh Kalimat】\n結果を聞いて深く失望した。\n(Sangat kecewa setelah mendengar hasilnya.)"
+  },
+  "飛ばす": {
+   "back": "とばす - melewati; menerbangkan\n\n【Contoh Kalimat】\nテストで解らないところは飛ばす。\n(Lewati soal ujian yang tidak dimengerti.)"
+  },
+  "外部": {
+   "back": "がいぶ - pihak luar; bagian luar\n\n【Contoh Kalimat】\n外部には知らせないでください。\n(Jangan beri tahu orang luar.)"
+  },
+  "街": {
+   "back": "まち - kota; kawasan ramai\n\n【Contoh Kalimat】\n街に行きたい。\n(Aku ingin pergi ke kota.)"
+  },
+  "グラス": {
+   "back": "gelas\n\n【Contoh Kalimat】\nグラスを割った。\n(Aku memecahkan gelas.)"
+  },
+  "生地": {
+   "back": "きじ - adonan; kain\n\n【Contoh Kalimat】\n生地をこねます。\n(Menguleni adonan.)"
+  },
+  "重視": {
+   "back": "じゅうし - mementingkan; mengutamakan\n\n【Contoh Kalimat】\n彼を重視しているのですか。\n(Apakah kamu menganggapnya penting?)"
+  },
+  "実は": {
+   "back": "じつは - sebenarnya; sejujurnya\n\n【Contoh Kalimat】\n実は、退屈なんだ。\n(Sebenarnya, aku bosan.)"
+  },
+  "大した": {
+   "back": "たいした - hebat; (tidak) seberapa\n\n【Contoh Kalimat】\n君は大したものだ。\n(Kamu memang hebat.)"
+  },
+  "相手": {
+   "back": "あいて - lawan; pihak lain; pasangan\n\n【Contoh Kalimat】\n相手が悪かったな。\n(Lawanmu terlalu kuat.)"
+  },
+  "金庫": {
+   "back": "きんこ - brankas\n\n【Contoh Kalimat】\n金庫はどこ？\n(Di mana brankasnya?)"
+  },
+  "熱中": {
+   "back": "ねっちゅう - asyik; tenggelam (dalam kegiatan)\n\n【Contoh Kalimat】\n仕事に熱中しなさい。\n(Tekunilah pekerjaanmu.)"
+  },
+  "請求": {
+   "back": "せいきゅう - tagihan; klaim; permintaan\n\n【Contoh Kalimat】\nこれ全部、請求書。\n(Semua ini tagihan.)"
+  },
+  "離す": {
+   "back": "はなす - melepaskan; memisahkan; menjauhkan\n\n【Contoh Kalimat】\n手を離すなよ。\n(Jangan lepaskan tanganmu!)"
+  },
+  "独特": {
+   "back": "どくとく - khas; unik\n\n【Contoh Kalimat】\nこれは日本独特の慣習だ。\n(Ini kebiasaan khas Jepang.)"
+  },
+  "綿": {
+   "back": "めん - kapas; katun\n\n【Contoh Kalimat】\n綿は水を吸収する。\n(Kapas menyerap air.)"
+  },
+  "明ける": {
+   "back": "あける - menyingsing (fajar); berakhir (masa, liburan)\n\n【Contoh Kalimat】\n夜が明ける。\n(Fajar menyingsing.)"
+  },
+  "幸い": {
+   "back": "さいわい - untungnya; keberuntungan\n\n【Contoh Kalimat】\n幸い天気は良かった。\n(Untung cuacanya bagus.)"
+  },
+  "恩": {
+   "back": "おん - budi; jasa; utang budi\n\n【Contoh Kalimat】\n恩に着るよ。\n(Aku berhutang budi.)"
+  },
+  "癖": {
+   "back": "くせ - kebiasaan (sering kali buruk)\n\n【Contoh Kalimat】\n癖になった。\n(Sudah menjadi kebiasaan.)"
+  },
+  "悲観的": {
+   "back": "ひかんてき - pesimis\n\n【Contoh Kalimat】\nそんなに悲観的にならないで。\n(Jangan terlalu pesimis begitu.)"
+  },
+  "運動": {
+   "back": "うんどう - gerakan (sosial); olahraga\n\n【Contoh Kalimat】\n環境保護のための署名運動に参加する。\n(Berpartisipasi dalam gerakan petisi untuk perlindungan lingkungan.)"
+  },
+  "監督": {
+   "back": "かんとく - pelatih; sutradara; pengawas\n\n【Contoh Kalimat】\n監督は選手たちを厳しく指導する。\n(Pelatih membimbing para pemain dengan keras.)"
+  },
+  "再利用": {
+   "back": "さいりよう - pemakaian ulang; daur ulang\n\n【Contoh Kalimat】\nプラスチックを再利用する。\n(Mendaur ulang plastik.)"
+  },
+  "賞味期限": {
+   "back": "しょうみきげん - batas waktu terbaik untuk dimakan\n\n【Contoh Kalimat】\n買う前に賞味期限を必ず確認します。\n(Sebelum membeli, saya selalu memeriksa tanggal kedaluwarsanya.)"
+  },
+  "発電": {
+   "back": "はつでん - pembangkitan listrik\n\n【Contoh Kalimat】\n太陽光による発電を行う。\n(Melakukan pembangkitan listrik tenaga surya.)"
+  },
+  "納得": {
+   "back": "なっとく - menerima (penjelasan); benar-benar paham\n\n【Contoh Kalimat】\n彼の説明に納得しました。\n(Saya paham dengan penjelasan dia.)"
+  },
+  "名作": {
+   "back": "めいさく - mahakarya; karya terkenal\n\n【Contoh Kalimat】\n世界中で愛され続ける映画の名作を観る。\n(Menonton mahakarya film yang terus dicintai di seluruh dunia.)"
+  },
+  "日本": {
+   "back": "にっぽん - Jepang\n\n【Contoh Kalimat】\n日本人ですか。\n(Apakah Anda orang Jepang?)"
+  },
+  "決勝": {
+   "back": "けっしょう - babak final\n\n【Contoh Kalimat】\n決勝は来週の土曜日に行われる。\n(Babak final dilaksanakan Sabtu depan.)",
+   "kata_kana": "けっしょう"
+  },
+  "共働き": {
+   "back": "ともばたらき - suami istri sama-sama bekerja\n\n【Contoh Kalimat】\nうちは共働きなので、家事を分担しています。\n(Karena kami dua-duanya bekerja, pekerjaan rumah dibagi.)",
+   "kata_kana": "ともばたらき"
+  },
+  "根": {
+   "back": "ね - akar\n\n【Contoh Kalimat】\nこの木は根が深い。\n(Akar pohon ini dalam.)",
+   "furi": "この<ruby>木<rt>き</rt></ruby>は<ruby>根<rt>ね</rt></ruby>が<ruby>深<rt>ふか</rt></ruby>い。"
+  },
+  "行き": {
+   "back": "いき - perjalanan pergi; berangkat\n\n【Contoh Kalimat】\n行きは電車で、帰りはバスです。\n(Berangkatnya naik kereta, pulangnya naik bus.)",
+   "furi": "<ruby>行<rt>い</rt></ruby>きは<ruby>電車<rt>でんしゃ</rt></ruby>で、<ruby>帰<rt>かえ</rt></ruby>りはバスです。"
+  },
+  "腰": {
+   "back": "こし - pinggang\n\n【Contoh Kalimat】\n腰痛めたの？\n(Pinggangmu sakit?)"
+  },
+  "行動": {
+   "back": "こうどう - tindakan; perilaku\n\n【Contoh Kalimat】\n彼は行動家だ。\n(Dia orang yang cepat bertindak.)"
+  },
+  "頃": {
+   "back": "ころ - sekitar; kira-kira (waktu)\n\n【Contoh Kalimat】\n７時頃にね。\n(Sekitar jam tujuh, ya.)"
+  },
+  "行儀": {
+   "back": "ぎょうぎ - tata krama; sopan santun\n\n【Contoh Kalimat】\n行儀よくしなさい。\n(Jaga sopan santunmu.)"
+  },
+  "穀物": {
+   "back": "こくもつ - biji-bijian (padi, gandum)\n\n【Contoh Kalimat】\n彼は穀物を商っている。\n(Dia berdagang biji-bijian.)"
+  },
+  "航空": {
+   "back": "こうくう - penerbangan\n\n【Contoh Kalimat】\n航空便でお願いします。\n(Tolong kirim lewat pos udara.)"
+  },
+  "高速": {
+   "back": "こうそく - kecepatan tinggi\n\n【Contoh Kalimat】\n高速道路が渋滞している。\n(Jalan tol sedang macet.)"
+  },
+  "高価": {
+   "back": "こうか - mahal\n\n【Contoh Kalimat】\n金は高価です。\n(Emas itu mahal.)"
+  },
+  "構成": {
+   "back": "こうせい - susunan; struktur\n\n【Contoh Kalimat】\nこの小説は三部構成だ。\n(Novel ini terdiri dari tiga bagian.)"
+  },
+  "豪華": {
+   "back": "ごうか - mewah\n\n【Contoh Kalimat】\n豪華ですね。\n(Mewah, ya.)"
+  },
+  "構う": {
+   "back": "かまう - peduli; menghiraukan\n\n【Contoh Kalimat】\nもう構うのはやめてくれよ。\n(Berhentilah mengurusi aku.)"
+  },
+  "考慮": {
+   "back": "こうりょ - pertimbangan\n\n【Contoh Kalimat】\n彼の提案は考慮に値する。\n(Usulannya layak dipertimbangkan.)"
+  },
+  "考え": {
+   "back": "かんがえ - pikiran; gagasan; niat\n\n【Contoh Kalimat】\n考えとくよ。\n(Akan kupikirkan dulu.)"
+  },
+  "硬貨": {
+   "back": "こうか - koin; uang logam\n\n【Contoh Kalimat】\n私は硬貨で払った。\n(Aku membayar dengan koin.)"
+  },
+  "黒板": {
+   "back": "こくばん - papan tulis\n\n【Contoh Kalimat】\n黒板を見なさい。\n(Lihat papan tulis.)"
+  },
+  "骨折": {
+   "back": "こっせつ - patah tulang\n\n【Contoh Kalimat】\n骨折はしてない。\n(Tidak patah tulang.)"
+  },
+  "硬い": {
+   "back": "かたい - keras; kaku\n\n【Contoh Kalimat】\n体が硬いね。\n(Badanmu kaku, ya.)"
+  },
+  "クリスマス": {
+   "back": "クリスマス - Natal\n\n【Contoh Kalimat】\nクリスマスに家族とケーキを食べる。\n(Makan kue bersama keluarga saat Natal.)",
+   "furi": "クリスマスに<ruby>家族<rt>かぞく</rt></ruby>とケーキを<ruby>食<rt>た</rt></ruby>べる。"
+  },
+  "マーケット": {
+   "back": "マーケット - pasar\n\n【Contoh Kalimat】\n日曜日に駅前のマーケットで野菜を買った。\n(Hari Minggu aku membeli sayur di pasar depan stasiun.)",
+   "furi": "<ruby>日曜日<rt>にちようび</rt></ruby>に<ruby>駅前<rt>えきまえ</rt></ruby>のマーケットで<ruby>野菜<rt>やさい</rt></ruby>を<ruby>買<rt>か</rt></ruby>った。"
+  },
+  "ベルト": {
+   "back": "ベルト - ikat pinggang; sabuk\n\n【Contoh Kalimat】\nズボンが大きいので、ベルトをする。\n(Celananya kebesaran, jadi aku pakai ikat pinggang.)",
+   "furi": "ズボンが<ruby>大<rt>おお</rt></ruby>きいので、ベルトをする。"
+  },
+  "センター": {
+   "back": "センター - pusat (gedung, lembaga); tengah\n\n【Contoh Kalimat】\nこの町のセンターで日本語を習っている。\n(Aku belajar bahasa Jepang di pusat kegiatan kota ini.)",
+   "furi": "この<ruby>町<rt>まち</rt></ruby>のセンターで<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>習<rt>なら</rt></ruby>っている。"
+  },
+  "スタンド": {
+   "back": "スタンド - lampu meja; dudukan; stan\n\n【Contoh Kalimat】\n机の上のスタンドをつける。\n(Menyalakan lampu meja.)",
+   "furi": "<ruby>机<rt>つくえ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>のスタンドをつける。"
   }
  }
 }
