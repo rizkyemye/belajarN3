@@ -32,6 +32,7 @@ export function semuaUcapan() {
   for (const j of Object.values(TETAP)) for (const [v, x] of Object.entries(j)) t(v, x[0]); for (const [v, jp, , jawab] of SEMUA_TANYA) { t(v, jp); pemain(jawab); }
   for (const o of OBROLAN) for (const g of o.giliran) { t(o.siapa, g.jp); pemain(g.benar[0]); } for (const d of Object.values(LAYANAN)) for (const x of d) { t(x[0], x[1]); pemain(x[3]); }
   for (const [n, T] of Object.entries(TEMPAT_KERJA)) { for (const k of Object.keys(T.barang)) t('c', kalimatTebak(k)[0]); for (const u of URUT[n]) t('c', kalimatUrut(T.barang, u)[0]); for (const u of TELEPON[n] || []) t('l', kalimatTelepon(T.barang, u)[0]); }
+  for (const T of Object.values(TEMPAT_KERJA)) for (const b of Object.values(T.barang)) t('w', b.jp);
   for (const k of Object.keys(CIRI)) t('a', kalimatOrang(k)[0]); t('c', KUCING[0]); t('w', BAYAR[0]); t('l', BAYAR[0]); for (const k of Object.values(KEJADIAN)) t(k.siapa, k.jp); for (const [v, d] of Object.entries(PUJI_LAIN)) for (const x of d) t(v, x);
   for (const [v, d] of Object.entries(PUJI)) for (const x of d) t(v, x); for (const [v, x] of Object.entries(BERIKUT)) t(v, x); for (const [v, x] of DATANG) t(v, x);
   for (const v of ['w', 'l']) { t(v, SERAHKAN[0]); t(v, HARGA[0]); for (const p of PAMIT) t(v, p[0]); } for (const p of PAMIT) pemain(p[2]); for (const x of Object.values(TAWAR)) pemain(x[0]); pemain(SAMBUT[0]); pemain(KETEMU[0]);
