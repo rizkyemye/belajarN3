@@ -278,5 +278,6 @@
 "まるで":{"f":"berarti \"persis seperti\", dipakai untuk perumpamaan","r":"まるで + 名詞 + のようだ","c":"まるで夢のようだ。","a":"Rasanya persis seperti mimpi."},
 "必ずしも":{"f":"berarti \"tidak selalu\", diikuti bentuk negatif","r":"必ずしも + 〜ない","c":"高い物が必ずしもいいとは限らない。","a":"Barang mahal tidak selalu bagus."},
 "せっかく":{"f":"berarti \"sudah susah-susah\"","r":"せっかく + 普通形 + のに／から","c":"せっかく作ったのに、だれも食べなかった。","a":"Sudah susah-susah dibuat, tidak ada yang makan."},
-"ことだ":{"f":"memberi nasihat (\"sebaiknya …\")","r":"動詞辞書形・ない形 + ことだ","c":"上手になりたければ、毎日練習することだ。","a":"Kalau ingin mahir, sebaiknya latihan tiap hari."}
+"ことだ":{"f":"memberi nasihat (\"sebaiknya …\")","r":"動詞辞書形・ない形 + ことだ","c":"上手になりたければ、毎日練習することだ。","a":"Kalau ingin mahir, sebaiknya latihan tiap hari."},
+"れ":{"f":"membentuk kalimat pasif (dikenai perbuatan), bukan menyuruh orang lain","r":"う動詞ない形 + れる","c":"先生に名前を呼ばれました。","a":"Nama saya dipanggil guru."}
 }

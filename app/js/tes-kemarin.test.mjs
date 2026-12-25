@@ -25,3 +25,11 @@ test('paketTesKemarin: tanpa bank bunpou/kanji tetap 20 soal kosakata; hari < 3 
   assert.ok(p.every((s) => !['on', 'kun', 'lengkapi', 'bintang'].includes(s.tipe)));
   assert.deepEqual(paketTesKemarin({ data: data(), hari: 2, kolam: semua, acak: benih(), hariKanji: 1 }), []);
 });
+
+test('paketTesKemarin: bunpou hanya dari dua hari terakhir, juga bila soal hari lain pernah salah', async () => {
+  const { readFileSync } = await import('node:fs'), j = JSON.parse(readFileSync(new URL('../../aset/v2/bunpou-soal.json', import.meta.url), 'utf8'));
+  for (const lv of ['N5', 'N4', 'N3']) for (const h of [3, 5, 7]) {
+    const salah = j[lv].lengkapi.map((x) => 'bp:' + x.k), p = paketTesKemarin({ data: { ...data(), bunpouSoal: j[lv] }, hari: h, kolam: semua, acak: benih(h), sejarah: { srs: {}, salah } }).filter((s) => s.d);
+    assert.equal(p.length, 4); assert.ok(p.every((s) => s.d === h - 1 || s.d === h - 2), `${lv} hari ${h}: ${p.map((s) => s.d)}`);
+  }
+});

@@ -5,7 +5,7 @@ import { buatPaket, uraiKata } from './soal.mjs';
 import { buatLaporan, pasangLapor } from './lapor.mjs';
 import { paketChoukai } from './choukai.mjs';
 import { bisaUcap } from './ucap.mjs';
-import { paketBunpou, bankDipelajari, jelaskanBunpou, jelaskanSalah } from './bunpou-soal.mjs';
+import { paketHarian, bankDipelajari, jelaskanBunpou, jelaskanSalah } from './bunpou-soal.mjs';
 import { paketTesKemarin } from './tes-kemarin.mjs';
 import { bagiSesi, kataDipelajari, antrianKartu, lulus, butuhBenar } from './sesi.mjs';
 import { kataUlang } from './ulang.mjs';
@@ -285,7 +285,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
 
   // --- soal bunpou ★: langkah wajib dengan gerbang nilai yang sama (tidak bisa dilewati)
   const EKSTRA = {
-    'bunpou-soal': () => paketBunpou(bankDipelajari(data.bunpouSoal, progres), hari, { sisihkan: true }, acak, salah.sejarah ? salah.sejarah() : null),
+    'bunpou-soal': () => paketHarian(bankDipelajari(data.bunpouSoal, progres), hari, data.hari(hari).bunpou.length > 0, acak, salah.sejarah ? salah.sejarah() : null),
   };
   async function sesiEkstra(id) {
     const r = await sesiGerbang(EKSTRA[id], 'Langkah berikutnya sudah terbuka.');

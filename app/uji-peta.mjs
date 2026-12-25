@@ -1451,6 +1451,24 @@ for (const tanpaAuth of [false, true]) {
   }
 }
 
+// --- Soal bunpou Hari 7 N3: semuanya dari pola hari itu, walau soal hari lain pernah salah dan sudah waktunya diulang
+{
+  const penuh = ['tes', 'sesi1', 'sesi2', 'sesi3', 'bunpou', 'bunpou-soal', 'dokkai', 'choukai', 'kuis'], j = JSON.parse(fs.readFileSync(new URL('../aset/v2/bunpou-soal.json', import.meta.url), 'utf8')).N3;
+  const { page, ctx, galat } = await buka('N3', { mulaiHariLalu: 6, progres: { ...Object.fromEntries([1, 2, 3, 4, 5, 6].map((h) => [h, penuh])), 7: ['tes', 'sesi1', 'sesi2', 'sesi3', 'bunpou'] } });
+  await page.evaluate((k) => localStorage.setItem('app_salah_v2:tes:N3', JSON.stringify(k)), j.lengkapi.filter((x) => x.d < 7).map((x) => 'bp:' + x.k)); await page.reload();
+  page.setDefaultTimeout(4000); await page.waitForSelector('#pembuka', { state: 'detached' }); await page.click('#lanjut'); await page.click('#mulai'); await page.waitForSelector('.soal');
+  const hariDari = new Map([...j.lengkapi.map((x) => [x.k.replace('＿', x.p[0]), x.d]), ...j.bintang.map((x) => [x.pre + x.c.join('') + x.post, x.d])]), hari = [], tipe = [];
+  while (await page.$('.soal')) {
+    const { b, t } = await page.evaluate(() => ({ b: Number(document.querySelector('.soal').dataset.benar), t: document.querySelector('.soal').dataset.tipe }));
+    await page.click(`.opsi[data-i="${b}"]`); const isi = await page.evaluate(() => document.querySelector('.umpan-isi').textContent); hari.push([...hariDari].find(([k]) => isi.includes(k))?.[1]); tipe.push(t);
+    if (t === 'bintang' && process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/bintang.png` });
+    await page.click('#lanjut-soal');
+  }
+  cek('Soal bunpou Hari 7: 5 lengkapi + 5 bintang, semuanya pola Hari 7', hari.length === 10 && hari.every((h) => h === 7) && tipe.filter((t) => t === 'bintang').length === 5, `${hari} | ${tipe}`);
+  cek('Tanpa galat skrip (soal bunpou harian)', galat.length === 0, galat.join(' | '));
+  await ctx.close();
+}
+
 // --- Data gagal dimuat -> pesan ramah
 {
   const { page, ctx } = await buka('N3', { gagalData: true });

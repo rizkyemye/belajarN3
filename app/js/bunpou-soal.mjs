@@ -21,17 +21,6 @@ const pilihSoal = (daftar, kunciDari, jumlah, maksUlang, sejarah, acak) => {
   const kapan = (x) => (srs[kunciDari(x)] ? terakhir(x) : -Infinity);
   return [...ulang, ...baru.sort((x, y) => y.d - x.d), ...lama.sort((x, y) => kapan(x) - kapan(y))].slice(0, jumlah);
 };
-/**
- * Latihan hari ini tidak memakai `SISIH` soal terakhir dari hari ini: disimpan supaya Tes kemarin besok punya soal baru.
- * Selalu tersisa minimal satu soal hari ini, dan simpanan dikembalikan bila soal lain kurang dari `jumlah`. Hari 1 tidak punya tes sesudahnya.
- */
-const SISIH = 2;
-const tanpaSimpanan = (daftar, hari, jumlah) => {
-  const kini = daftar.filter((x) => x.d === hari), n = hari < 2 ? 0 : Math.min(SISIH, kini.length - 1);
-  if (n <= 0) return daftar;
-  const simpan = new Set(kini.slice(-n)), sisa = daftar.filter((x) => !simpan.has(x));
-  return sisa.length >= jumlah ? sisa : daftar;
-};
 const kunciLengkapi = (x) => `bp:${x.k}`;
 const kunciBintang = (x) => `bp:${x.pre}${x.c.join('')}${x.post}`;
 
@@ -55,16 +44,22 @@ function soalBintang(x, acak, slot = 2) {
   return { tipe: 'bintang', label: 'Soal bintang ★: pilih yang masuk ke ★', tanya: `${x.pre}${[0, 1, 2, 3].map((i) => (i === slot ? '★' : '＿')).join(' ')}${x.post}`, pilihan, benar: pilihan.indexOf(x.c[slot]), urutan: x.c, slot, kunci: kunciBintang(x), d: x.d, contoh: x.pre + x.c.join('') + x.post, contohArti: x.t, pola: x.pola };
 }
 
-/** Paket latihan: `lengkapi` soal lengkapi kalimat, lalu `bintang` soal bintang, dari soal yang sudah terbuka sampai `hari`. `sejarah`: lihat pilihSoal. */
-export function paketBunpou(bank, hari, { lengkapi = 5, bintang = 5, maksUlang = [2, 2], sisihkan = false } = {}, acak = Math.random, sejarah = null) {
+/**
+ * Paket latihan: `lengkapi` soal lengkapi kalimat, lalu `bintang` soal bintang, dari soal hari `dari`..`hari`. `sejarah`: lihat pilihSoal.
+ * Bawaan `dari` = 1 (semua yang sudah terbuka). Satu kalimat tidak muncul di dua jenis sekaligus selama soal lain masih cukup.
+ */
+export function paketBunpou(bank, hari, { lengkapi = 5, bintang = 5, maksUlang = [2, 2], dari = 1 } = {}, acak = Math.random, sejarah = null) {
   if (!bank || !(hari >= 1)) return [];
-  const srs = (sejarah && sejarah.srs) || {};
-  const buka = (daftar, n) => (sisihkan ? tanpaSimpanan(terbuka(daftar, hari), hari, n) : terbuka(daftar, hari));
+  const srs = (sejarah && sejarah.srs) || {}, buka = (daftar) => terbuka(daftar, hari).filter((x) => x.d >= dari);
+  const a = pilihSoal(buka(bank.lengkapi), kunciLengkapi, lengkapi, maksUlang[0], sejarah, acak);
+  const teks = new Set(a.map((x) => x.k.replace('＿', x.p[0]))), semua = buka(bank.bintang), lain = semua.filter((x) => !teks.has(x.pre + x.c.join('') + x.post));
   return [
-    ...pilihSoal(buka(bank.lengkapi, lengkapi), kunciLengkapi, lengkapi, maksUlang[0], sejarah, acak).map((x) => soalLengkapi(x, acak)),
-    ...pilihSoal(buka(bank.bintang, bintang), kunciBintang, bintang, maksUlang[1], sejarah, acak).map((x) => soalBintang(x, acak, srs[kunciBintang(x)] ? [1, 3, 2, 0][Math.floor(acak() * 4)] : 2)),
+    ...a.map((x) => soalLengkapi(x, acak)),
+    ...pilihSoal(lain.length >= bintang ? lain : semua, kunciBintang, bintang, maksUlang[1], sejarah, acak).map((x) => soalBintang(x, acak, srs[kunciBintang(x)] ? [1, 3, 2, 0][Math.floor(acak() * 4)] : 2)),
   ];
 }
+/** Soal bunpou harian: hanya pola hari itu. Hari tanpa pola baru (`adaPola` false) = ulangan: soal hari itu dulu, lalu pola lama. */
+export const paketHarian = (bank, hari, adaPola, acak = Math.random, sejarah = null) => paketBunpou(bank, hari, { dari: adaPola ? hari : 1 }, acak, sejarah);
 
 /** Penjelasan jawaban: pola hari `s.d` yang muncul di kalimat benar (atau semua pola hari itu), dengan arti dan rumusnya. `polaHari` = [{front, back}]. */
 export function jelaskanBunpou(s, polaHari, rumus) {
