@@ -16,6 +16,9 @@ import { fileURLToPath } from 'node:url';
 import { kataRekam, idKalimat, idKata, idGame, bacaanKata, pecahKalimat } from '../app/js/dengar.mjs';
 import { uraiKata } from '../app/js/soal.mjs';
 import { NAMA } from './bangun-choukai.mjs';
+import { ucapanJalan } from '../app/js/perjalanan.mjs';
+import { ucapanRumah } from '../app/js/fungsi-rumah.mjs';
+import { ucapanPerabot } from '../app/js/perabot.mjs';
 import { semuaUcapan, polos, bacaan } from '../app/js/konbini.mjs';
 import { bacaContoh } from './pasang-contoh.mjs';
 
@@ -94,9 +97,9 @@ export function kerjaJenis(jenis) {
 }
 
 /** Ucapan game kerja. Kalimat pendek gampang salah baca, jadi kanji yang punya banyak bacaan dikirim sebagai kana. */
-const RAWAN = /(床|棚|台|汚|拭|積|越|空|昼|一|来|明日|洗|見|今日|水|字|落|早|次|入|焼|物|悪|出)\[([^\]]+)\]/g;
+const RAWAN = /(?<![\u3400-\u9fff々])(跳|止|右側|左側|葉|服|傘|木|四時|七時|九時|十分|二十分|角|降|通|青|赤|絵|兜|掛|畳|机|渡|待|床|棚|台|汚|拭|積|越|空|昼|一|来|明日|洗|見|今日|水|字|落|早|次|入|焼|物|悪|出)\[([^\]]+)\]/g;
 const SUARA_GAME = { a: ['L', 0], b: ['L', 1], c: ['W', 0], w: ['W', 1], l: ['L', 2], pw: ['W', 2], pl: ['L', 2] };
-export const kerjaGame = () => semuaUcapan().map(({ v, jp }) => ({ berkas: `${idGame(v, polos(jp).replace(/ /g, ''))}-1.mp3`, teks: polos(jp.replace(RAWAN, '$2')).replace(/([。、！？…]) /g, '$1').replace(/ /g, ''), pembicara: `G:${v}` }));
+export const kerjaGame = () => [...new Map([...semuaUcapan(), ...ucapanJalan(), ...ucapanPerabot(), ...ucapanRumah()].map((x) => [x.v + x.jp, x])).values()].map(({ v, jp }) => ({ berkas: `${idGame(v, polos(jp).replace(/ /g, ''))}-1.mp3`, teks: polos(jp.replace(RAWAN, '$2')).replace(/([。、！？…]) /g, '$1').replace(/ /g, ''), pembicara: `G:${v}` }));
 
 const ada = (p) => access(p).then(() => true, () => false);
 
