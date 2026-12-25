@@ -1484,6 +1484,8 @@ for (const tanpaAuth of [false, true]) {
 // --- Kerja sambilan: tautan di Latihan, kata pelajaran dipakai, kata salah masuk jadwal ulang, gaji dan belanja tersimpan
 {
   const penuh = ['tes', 'sesi1', 'sesi2', 'sesi3', 'bunpou', 'bunpou-soal', 'dokkai', 'choukai', 'kuis'], { page, ctx, galat } = await buka('N3', { mulaiHariLalu: 2, progres: { 1: penuh, 2: penuh } });
+  // Aturan iPhone: elemen audio hanya boleh bunyi otomatis bila pernah diputar di dalam ketukan penuh (click), bukan saat jari baru menempel
+  await page.addInitScript(() => { const boleh = new WeakSet(); window.__bunyi = []; window.__tolak = 0; HTMLMediaElement.prototype.play = function () { if (window.event && window.event.type === 'click') boleh.add(this); if (!boleh.has(this)) { window.__tolak++; return Promise.reject(new DOMException('diblokir', 'NotAllowedError')); } if (/\.mp3$/.test(this.src)) window.__bunyi.push(this.src.split('/').pop()); setTimeout(() => this.dispatchEvent(new Event('ended')), 30); return Promise.resolve(); }; });
   page.setDefaultTimeout(25000); await page.waitForSelector('#pembuka', { state: 'detached' }); await page.click('.nav a[href="#latihan"]'); const teksLatihan = await page.textContent('#lat-kerja'); const alamat = await page.getAttribute('#lat-kerja', 'href');
   cek('Latihan: tautan kerja sambilan dengan pangkat', /Anak baru/.test(teksLatihan) && alamat === '../konbini/?lv=N3', `${teksLatihan} ${alamat}`);
   await page.goto(new URL(alamat + '#uji', page.url()).href); await page.waitForFunction(() => window.__konbini && !document.querySelector('#kerja').disabled);
@@ -1497,6 +1499,7 @@ for (const tanpaAuth of [false, true]) {
     await page.waitForTimeout(120);
   }
   const akhir = await page.evaluate(() => { const ambil = (n) => Object.keys(localStorage).filter((k) => k.startsWith(n)).map((k) => JSON.parse(localStorage.getItem(k)))[0]; return { game: ambil('app_game_v1'), salah: ambil('app_salah_v2'), srs: ambil('app_srs_v2'), judul: document.querySelector('#judul').textContent }; });
+  const bunyi = await page.evaluate(() => ({ b: window.__bunyi, t: window.__tolak })); cek('Kerja: rekaman ucapan dan kata berbunyi dengan aturan iPhone', bunyi.t === 0 && bunyi.b.filter((x) => /^gm-/.test(x)).length >= 10 && bunyi.b.some((x) => /^kt-/.test(x)), `ditolak ${bunyi.t}, bunyi ${bunyi.b.length}`);
   cek('Kerja: satu shift selesai, gaji dan bintang tercatat, naik pangkat', akhir.game.shift === 3 && akhir.game.dapat > 900 && akhir.game.bintang >= 6 && akhir.judul === 'Naik pangkat!', JSON.stringify(akhir.game) + akhir.judul);
   cek('Kerja: kata pelajaran yang salah masuk jadwal ulang aplikasi', !!salahKata && akhir.salah.includes(salahKata) && akhir.srs[salahKata].kotak === 0, `${salahKata} ${JSON.stringify(akhir.salah)}`);
   cek('Tanpa galat skrip (kerja sambilan)', galat.length === 0, galat.join(' | ')); await ctx.close();
