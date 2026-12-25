@@ -49,3 +49,8 @@ test('karier: gabungan dua perangkat tidak menghilangkan apa pun dan bebas uruta
   const a = { bintang: 9, dapat: 900, shift: 4, beli: ['baju-merah'], pakai: { baju: 'baju-merah' }, waktu: 10 }, b = { bintang: 7, dapat: 1000, shift: 5, beli: ['topi-koki'], pakai: { topi: 'topi-koki' }, waktu: 20 }, g = gabungGame(a, b);
   assert.deepEqual(g, gabungGame(b, a)); assert.deepEqual([g.bintang, g.dapat, g.shift, g.beli, g.pakai.topi, g.pakai.baju], [9, 1000, 5, ['baju-merah', 'topi-koki'], 'topi-koki', null]); assert.deepEqual(gabungGame(null, null), {}); assert.deepEqual(gabungGame(g, g), g); assert.equal(rapikan({ beli: ['palsu'], dapat: -5 }).beli.length, 0);
 });
+
+test('rekaman game: kata lepas dan kalimat kebanyakan kanji dikirim sebagai kana, supaya tidak dibaca Mandarin', async () => {
+  const { kerjaGame, teksGame } = await import('../../tools/buat-suara.mjs'), n = (t, r) => (t.match(r) || []).length; assert.equal(teksGame('冷蔵庫[れいぞうこ]。'), 'れいぞうこ。'); assert.equal(teksGame('次[つぎ]は、上野[うえの]、上野[うえの]です。'), 'つぎは、うえの、うえのです。');
+  for (const { teks } of kerjaGame()) { const k = n(teks, /[\u3400-\u9fff々]/g); assert.ok(!k || n(teks, /[\u3041-\u3096\u30a1-\u30fa]/g) > k + 2, teks); }
+});

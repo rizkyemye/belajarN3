@@ -99,7 +99,10 @@ export function kerjaJenis(jenis) {
 /** Ucapan game kerja. Kalimat pendek gampang salah baca, jadi kanji yang punya banyak bacaan dikirim sebagai kana. */
 const RAWAN = /(?<![\u3400-\u9fff々])(跳|止|右側|左側|葉|服|傘|木|四時|七時|九時|十分|二十分|角|降|通|青|赤|絵|兜|掛|畳|机|渡|待|床|棚|台|汚|拭|積|越|空|昼|一|来|明日|洗|見|今日|水|字|落|早|次|入|焼|物|悪|出)\[([^\]]+)\]/g;
 const SUARA_GAME = { a: ['L', 0], b: ['L', 1], c: ['W', 0], w: ['W', 1], l: ['L', 2], pw: ['W', 2], pl: ['L', 2] };
-export const kerjaGame = () => [...new Map([...semuaUcapan(), ...ucapanJalan(), ...ucapanPerabot(), ...ucapanRumah()].map((x) => [x.v + x.jp, x])).values()].map(({ v, jp }) => ({ berkas: `${idGame(v, polos(jp).replace(/ /g, ''))}-1.mp3`, teks: polos(jp.replace(RAWAN, '$2')).replace(/([。、！？…]) /g, '$1').replace(/ /g, ''), pembicara: `G:${v}` }));
+const jumlah = (t, r) => (t.match(r) || []).length, rapat = (t) => polos(t).replace(/([。、！？…]) /g, '$1').replace(/ /g, '');
+/** Kata lepas dan kalimat yang kebanyakan kanji dibaca seperti bahasa Mandarin oleh mesinnya, jadi seluruhnya dikirim sebagai kana. */
+export function teksGame(jp) { const t = rapat(jp.replace(RAWAN, '$2')), kanji = jumlah(t, /[\u3400-\u9fff々]/g), kana = jumlah(t, /[\u3041-\u3096\u30a1-\u30fa]/g); return kanji && (kanji >= kana - 2 || t.length <= 9) ? rapat(jp.replace(/([\u3400-\u9fff々]+)\[([^\]]+)\]/g, '$2')).replace(/[123](?=ばんせん)/, (n) => ['いち', 'に', 'さん'][n - 1]) : t; }
+export const kerjaGame = () => [...new Map([...semuaUcapan(), ...ucapanJalan(), ...ucapanPerabot(), ...ucapanRumah()].map((x) => [x.v + x.jp, x])).values()].map(({ v, jp }) => ({ berkas: `${idGame(v, polos(jp).replace(/ /g, ''))}-1.mp3`, teks: teksGame(jp), pembicara: `G:${v}` }));
 
 const ada = (p) => access(p).then(() => true, () => false);
 
