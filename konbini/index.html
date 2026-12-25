@@ -2,10 +2,22 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>Jaga konbini</title>
+<title>Kerja sambilan di Jepang · BelajarN3</title>
 <meta name="claude:search" content="Game belajar bahasa Jepang 3D: pemain bekerja satu shift di minimarket Jepang, ditemani tutor Ollie si burung putih. Pemain mengikuti perintah santai kepala toko, direktur, dan kepala koki, serta melayani tamu dalam bahasa Jepang, mengambil barang, menjawab, dan menumpuk kotak. Toko digambar miring dari atas dengan warna cerah. Ada tiga tempat kerja, pangkat, dan toko seragam. Simulasi toko, kosakata JLPT.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="robots" content="noindex">
+<meta name="description" content="Game belajar bahasa Jepang: jaga konbini, layani tamu, dan naik pangkat sampai jadi kepala toko. Gratis, tanpa daftar.">
+<link rel="canonical" href="https://rizkyemye.github.io/belajarN3/konbini/">
+<meta property="og:title" content="Kerja sambilan di Jepang: game belajar bahasa Jepang">
+<meta property="og:description" content="Jaga konbini, layani tamu, naik pangkat. Gratis, tanpa daftar.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rizkyemye.github.io/belajarN3/konbini/">
+<meta property="og:image" content="https://rizkyemye.github.io/belajarN3/aset/og-game.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Toko konbini 3D dengan pegawai, atasan, dan Ollie si burung putih">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../aset/logo.svg">
+<script src="../aset/analitik.js" defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--hijau:#58cc02;--hijau-b:#58a700;--teks:#4a2f25;--garis:#6b4a3a;--krem:#fffaf0;--merah:#ff4b4b;--emas:#ffc800;color-scheme:light}
@@ -52,7 +64,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .koin{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:14px;background:#fff;border:2.5px solid #e2d3bd;font-weight:900}.koin svg,.kisi svg{width:20px;height:20px}
 .siapa.tiga{grid-template-columns:repeat(3,minmax(0,1fr))}.siapa.tiga button{padding:4px;line-height:1.25;font-size:15px}.siapa small{display:block;font-size:12px;color:#80685a}.siapa button:disabled{opacity:.6;cursor:default}.siapa button svg{width:15px;height:15px;vertical-align:-2px;margin-right:3px}
 #barang-toko{max-height:44vh;overflow:auto;text-align:left}#barang-toko h2{font-size:15px;margin:10px 0 6px;font-weight:900}#barang-toko h2:first-child{margin-top:0}.kisi{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kisi button{display:grid;grid-template-columns:22px 1fr;gap:2px 8px;align-items:center;text-align:left;padding:8px 10px;border-radius:14px;background:#fff;border:2.5px solid #e2d3bd;font-size:14px;line-height:1.3;min-height:58px}.kisi button i{width:22px;height:22px;border-radius:7px;border:2px solid var(--garis);grid-row:span 2}.kisi button b{display:flex;align-items:center;gap:4px;font-size:13px}.kisi button[aria-pressed=true]{border-color:var(--hijau-b);background:#e6f9d2}.kisi button:disabled{opacity:.55}
-#ajak{display:grid;gap:2px;padding:10px 14px;border-radius:16px;border:2.5px solid #b98a00;background:#ffe98a;color:inherit;text-decoration:none;line-height:1.4}#ajak[hidden]{display:none}#ajak b{font-size:17px;font-weight:900}#ajak span{font-size:13px}
+#pamer{border-color:var(--hijau-b);color:var(--hijau-b)}#ajak{display:grid;gap:2px;padding:10px 14px;border-radius:16px;border:2.5px solid #b98a00;background:#ffe98a;color:inherit;text-decoration:none;line-height:1.4}#ajak[hidden]{display:none}#ajak b{font-size:17px;font-weight:900}#ajak span{font-size:13px}
 @media(max-height:680px){.papan{padding:14px;gap:9px}.papan h1{font-size:26px}#potret svg{height:60px}#bintang svg{height:36px;width:36px}#kata{max-height:16vh}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -74,7 +86,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
   <div class="siapa"><button data-pekerja="cowok" aria-pressed="true">Cowok</button><button data-pekerja="cewek" aria-pressed="false">Cewek</button></div>
   <button id="kerja" class="utama" disabled>Mulai kerja</button></div></div>
 <div id="belanja" class="tirai" hidden><div class="papan kotak"><div class="baris"><h1>Belanja</h1><span class="koin"></span></div><div id="barang-toko"></div><button id="tutup-toko" class="utama">Selesai</button></div></div>
-<div id="selesai" class="tirai" hidden><div class="papan kotak"><div id="potret"></div><h1 id="judul"></h1><div id="bintang"></div><p id="gaji"></p><div id="kata"></div><a id="ajak" href="../fitur/login.html?daftar=1" hidden><b>Daftar gratis</b><span>Biar koin dan pangkatmu kesimpen, dan kata yang kamu pelajari ikut muncul di sini</span></a><button id="lagi" class="utama">Main lagi</button><div class="siapa"><button id="ke-toko2">Belanja</button><button id="ke-awal">Ganti tempat</button></div></div></div>
-<script type="module" src="main.mjs?v=3"></script>
+<div id="selesai" class="tirai" hidden><div class="papan kotak"><div id="potret"></div><h1 id="judul"></h1><div id="bintang"></div><p id="gaji"></p><div id="kata"></div><a id="ajak" href="../fitur/login.html?daftar=1" hidden><b>Daftar gratis</b><span>Biar koin dan pangkatmu kesimpen, dan kata yang kamu pelajari ikut muncul di sini</span></a><button id="lagi" class="utama">Main lagi</button><div class="siapa tiga"><button id="pamer">Pamerkan</button><button id="ke-toko2">Belanja</button><button id="ke-awal">Ganti tempat</button></div></div></div>
+<script type="module" src="main.mjs?v=4"></script>
 </body>
 </html>
