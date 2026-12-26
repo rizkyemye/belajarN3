@@ -55,6 +55,11 @@ export function mendarat(s, { tgl, kini }) { if (!sudahTiba(s)) return s; const 
 /** Timer manual dihitung dari jam, jadi tetap jalan walau layar mati. */
 export const mulaiManual = (s, menit, kini) => ({ ...s, manual: { mulai: kini, lama: Math.min(menit * 60, Math.max(1, sisaDetik(s))) }, waktu: kini });
 export const sisaManual = (s, kini) => (s.manual ? Math.max(0, s.manual.lama - (kini - s.manual.mulai) / 1000) : 0);
+/** Satu sesi jam paling lama 2 jam, supaya layar yang terlupakan tidak menerbangkan sendiri. */
+export const SESI_MAKS = 120;
+/** Sisa perjalanan saat ini, termasuk sesi jam yang sedang jalan. */
+export const sisaJalan = (s, kini) => Math.max(0, sisaDetik(s) - (s.manual ? s.manual.lama - sisaManual(s, kini) : 0));
+export const teksJam = (d) => { const s = Math.ceil(d), j = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return `${j ? j + ':' + String(m).padStart(2, '0') : m}:${String(s % 60).padStart(2, '0')}`; };
 export function selesaiManual(s, { tgl, kini }) { if (!s.manual) return s; const d = Math.max(0, Math.min(s.manual.lama, (kini - s.manual.mulai) / 1000)); return tambahWaktu({ ...s, manual: null, waktu: kini }, d, { tgl, kini }); }
 /** Dua perangkat: yang waktu terbangnya paling banyak menang; cap tidak pernah hilang. */
 export function gabungTerbang(a, b) { const x = rapikanTerbang(a), y = rapikanTerbang(b); if (!x.asal && !y.asal) return {}; const m = x.total > y.total || (x.total === y.total && x.waktu >= y.waktu) ? x : y, l = m === x ? y : x; const cap = [...m.cap]; for (const c of l.cap) if (!cap.some((z) => z.id === c.id)) cap.push(c); return { ...m, cap: cap.sort((p, q) => (p.tgl + p.id < q.tgl + q.id ? -1 : 1)) }; }
