@@ -39,7 +39,7 @@ import { bukaKunciSuara, pilihPercakapan } from './suara-mp3.mjs';
 import { renderBicara, mulaiBicara } from './layar-bicara.mjs';
 import { siapkanKartu } from './bicara-app.mjs';
 import { kanjiPerHari, rincianKanji, daftarTulis } from './kanji.mjs';
-import { gabungGame, pangkatDari, pindahTamu, rapikan, PANGKAT } from './karier.mjs';
+import { gabungGame, kunciGame, pangkatDari, satukanGame, rapikan, PANGKAT } from './karier.mjs';
 import { catatStat, gabungStat, ringkasStat } from './statistik.mjs';
 import { paketKalimat } from './kalimat.mjs';
 import { mulaiKalimat } from './layar-kalimat.mjs';
@@ -55,7 +55,7 @@ const dariAlamat = /[?&]lv=(N[345])/i.exec(location.search);
 const level = String(window.N3_LEVEL || (dariAlamat && dariAlamat[1]) || baca('n3_level') || 'N3').toUpperCase();
 if (dariAlamat) tulis('n3_level', level);
 const kunci = (n) => n + ':' + (pengguna || '-') + ':' + level;
-pindahTamu({ baca, tulis, hapus: (k) => { try { localStorage.removeItem(k); } catch (e) { /* abaikan */ } }, pengguna, level });   // sebelum sinkron, supaya ikut terkirim
+satukanGame({ baca, tulis, hapus: (k) => { try { localStorage.removeItem(k); } catch (e) { /* abaikan */ } }, pengguna });   // sebelum sinkron, supaya ikut terkirim
 
 const teks = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const hariEfektifTeks = () => (window.N3Unlock ? window.N3Unlock.hariEfektif() : teks(new Date(Date.now() - 5 * 3600 * 1000)));
@@ -95,7 +95,7 @@ const bacaJson = (k, awal) => { try { const v = JSON.parse(baca(k)); return v ==
 /** Daftar jadwal ulang berisi kata dan juga soal bunpou/kanji dan pemahaman (lihat kunciKata); hitungan 'kata' hanya kata. */
 const soalKata = (daftar) => daftar.filter(kunciKata);
 const liburHari = () => Math.max(0, parseInt(baca(kunci('app_libur_v2')) || '0', 10) || 0);
-const keadaanLokal = () => ({ mulai: baca(kunci('app_mulai_v2')), hari: bacaJson(kunci('app_progres_v2'), {}), salah: bacaJson(kunci('app_salah_v2'), []), cek: bacaJson(kunci('app_cek_v2'), []), kana: bacaJson(kunci('app_kana_v2'), {}), ujian: bacaJson(kunci('app_ujian_v2'), []), srs: bacaJson(kunci('app_srs_v2'), {}), kanjiTulis: bacaJson(kunci('app_kanji_v2'), []), stat: bacaJson(kunci('app_stat_v2'), {}), rekap: bacaJson(kunci('app_rekap_v1'), {}), kamus: bacaJson(kunci('app_kamus_v1'), {}), game: bacaJson(kunci('app_game_v1'), null), libur: liburHari() });
+const keadaanLokal = () => ({ mulai: baca(kunci('app_mulai_v2')), hari: bacaJson(kunci('app_progres_v2'), {}), salah: bacaJson(kunci('app_salah_v2'), []), cek: bacaJson(kunci('app_cek_v2'), []), kana: bacaJson(kunci('app_kana_v2'), {}), ujian: bacaJson(kunci('app_ujian_v2'), []), srs: bacaJson(kunci('app_srs_v2'), {}), kanjiTulis: bacaJson(kunci('app_kanji_v2'), []), stat: bacaJson(kunci('app_stat_v2'), {}), rekap: bacaJson(kunci('app_rekap_v1'), {}), kamus: bacaJson(kunci('app_kamus_v1'), {}), game: bacaJson(kunciGame(pengguna), null), libur: liburHari() });
 const simpanKeadaan = (st) => {
   if (st.mulai) { mulai = st.mulai; tulis(kunci('app_mulai_v2'), st.mulai); }
   tulis(kunci('app_progres_v2'), JSON.stringify(st.hari));
@@ -108,7 +108,7 @@ const simpanKeadaan = (st) => {
   if (st.libur > liburHari()) tulis(kunci('app_libur_v2'), String(st.libur));
   if (st.kamus) tulis(kunci('app_kamus_v1'), JSON.stringify(gabungKamus(bacaJson(kunci('app_kamus_v1'), {}), st.kamus)));
   if (st.rekap) tulis(kunci('app_rekap_v1'), JSON.stringify(gabungRekap(bacaJson(kunci('app_rekap_v1'), {}), st.rekap)));
-  if (st.game) tulis(kunci('app_game_v1'), JSON.stringify(gabungGame(bacaJson(kunci('app_game_v1'), null), st.game)));   // game berjalan di halaman lain: jangan menimpa hasil shift terbaru
+  if (st.game) tulis(kunciGame(pengguna), JSON.stringify(gabungGame(bacaJson(kunciGame(pengguna), null), st.game)));   // game berjalan di halaman lain: jangan menimpa hasil shift terbaru
   if (st.stat) tulis(kunci('app_stat_v2'), JSON.stringify(gabungStat(bacaJson(kunci('app_stat_v2'), {}), st.stat)));
   migrasiWajib();   // hari lama dari perangkat lain ikut dianggap beres
 };
@@ -268,7 +268,7 @@ function render() {
   if (layar === 'pustaka') { const tab = tabPustaka || 'kata'; tabPustaka = null; return renderPustaka(isi, { data, sampai: hariBuka, tab }); }
   if (layar === 'latihan') {
     return renderLatihan(isi, {
-      kerja: { alamat: '../konbini/?lv=' + level, pangkat: PANGKAT[pangkatDari(rapikan(bacaJson(kunci('app_game_v1'), null)).bintang)].id },
+      kerja: { alamat: '../konbini/?lv=' + level, pangkat: PANGKAT[pangkatDari(rapikan(bacaJson(kunciGame(pengguna), null)).bintang)].id },
       sampai: hariBuka, jumlahSalah: soalKata(salah.daftarTempo()).length, jumlahSalahSemua: soalKata(salah.sering()).length, level,
       kamus: { jumlah: daftarKamus(data.kamus.isi()).length, tempo: data.kamus.tempo().length, latih: data.kamus.latih },
       mulaiDengar: bisaUcap() ? async () => {
