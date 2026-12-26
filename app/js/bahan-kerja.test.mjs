@@ -25,3 +25,9 @@ test('bahanTulis: N5 kata kana 2-3 huruf, N4 satu kanji dari katanya, semuanya p
   const a = bahanTulis({ kata: kata('n5'), tingkat: 'N5', gores: g('kana-svg.json') }); assert.equal(a.length, 3); for (const x of a) { assert.equal(x.huruf.map((h) => h.k).join(''), x.kana); assert.ok(x.huruf.every((h) => h.s.length)); }
   const b = bahanTulis({ kata: kata('n4'), tingkat: 'N4', gores: g('kanji-svg.json') }); assert.equal(b.length, 3); for (const x of b) assert.ok(x.jp.includes(x.huruf[0].k) && x.huruf[0].s.length <= 13); assert.deepEqual(bahanTulis({ kata: kata('n5'), tingkat: 'N5', gores: {} }), []);
 });
+
+test('bahanKerja campur: mulai shift ketiga sehari, kata hari lama diselang-seling dengan hari terakhir; kata ulangan tetap di depan', () => {
+  const penuh = ['sesi1', 'sesi2', 'sesi3', 'bunpou'], langkah = { 1: penuh, 2: penuh, 3: penuh }, h1 = kartu.filter((k) => k.jenis === 'kotoba' && k.day === 1).map((k) => k.front), hari = (x) => kartu.find((k) => k.front === x.kunci).day;
+  const biasa = bahanKerja({ kartu, bank, langkah }), c = bahanKerja({ kartu, bank, langkah, tempo: [h1[2]], campur: true }); assert.ok(biasa.kata.every((x) => hari(x) === 3)); assert.equal(c.kata[0].kunci, h1[2]); const depan = c.kata.slice(1, 11).filter((x) => hari(x) < 3).length; assert.ok(depan >= 3 && depan <= 7, String(depan)); assert.equal(c.kata.length, 26);
+  assert.ok(c.bunpou.some((x) => bank.lengkapi.find((y) => y.k === x.k).d < 3)); const satu = bahanKerja({ kartu, bank, langkah: { 1: penuh }, campur: true }); assert.equal(satu.kata.length, 26); assert.equal(satu.bunpou.length, 3);
+});

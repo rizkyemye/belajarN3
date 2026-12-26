@@ -1581,6 +1581,7 @@ for (const lv of ['N5', 'N4']) {
   const bunyi = await page.evaluate(() => ({ b: window.__bunyi, t: window.__tolak })); cek('Kerja: rekaman ucapan dan kata berbunyi dengan aturan iPhone', bunyi.t === 0 && bunyi.b.filter((x) => /^gm-/.test(x)).length >= 10 && bunyi.b.some((x) => /^kt-/.test(x)), `ditolak ${bunyi.t}, bunyi ${bunyi.b.length}`);
   cek('Kerja: satu shift selesai, gaji dan bintang tercatat, naik pangkat', akhir.game.shift === 3 && akhir.game.dapat > 900 && akhir.game.bintang >= 6 && akhir.judul === 'Naik pangkat!', JSON.stringify(akhir.game) + akhir.judul);
   cek('Kerja: shift punya obrolan dan kejadian kucing', jenisTugas.has('obrol') && jenisTugas.has('kucing'), [...jenisTugas].join());
+  cek('Kerja: jumlah shift hari ini tercatat (dipakai untuk mencampur kata)', await page.evaluate(() => Object.keys(localStorage).some((k) => k.startsWith('konbini_hari:') && JSON.parse(localStorage.getItem(k)).n === 1)), '');
   cek('Kerja: kata pelajaran yang salah masuk jadwal ulang aplikasi', !!salahKata && akhir.salah.includes(salahKata) && akhir.srs[salahKata].kotak === 0, `${salahKata} ${JSON.stringify(akhir.salah)}`);
   cek('Tanpa galat skrip (kerja sambilan)', galat.length === 0, galat.join(' | ')); await ctx.close();
 }
