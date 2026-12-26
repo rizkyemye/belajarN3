@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { bahanKerja, bahanAwal, KATA_AWAL, rubyKata, artiPendek } from './bahan-kerja.mjs';
+import { bahanTulis, bahanKerja, bahanAwal, KATA_AWAL, rubyKata, artiPendek } from './bahan-kerja.mjs';
 import { idKata, bacaanKata } from './dengar.mjs';
 const baca = (f) => JSON.parse(readFileSync(new URL('../../aset/v2/' + f, import.meta.url), 'utf8')), kartu = baca('data-n3.json'), bank = baca('bunpou-soal.json').N3;
 test('bahanKerja: hanya yang sudah dipelajari, kata jatuh tempo dan lupa paling depan, hari terakhir berikutnya', () => {
@@ -18,4 +18,10 @@ test('bahanAwal: kata dasar N5 untuk yang belum belajar, semua ada di data dan p
   assert.equal(b.kata.length, KATA_AWAL.length); assert.ok(KATA_AWAL.length >= 60 && new Set(KATA_AWAL).size === KATA_AWAL.length); assert.equal(new Set(b.kata.map((x) => x.arti)).size, KATA_AWAL.length);
   for (const x of b.kata) assert.ok(indeks.has(`${idKata(bacaanKata(x.kana))}-1.mp3`), x.jp);
   assert.equal(b.kata[0].kunci, '猫'); assert.equal(b.awal, true); assert.deepEqual(b.bunpou, []); assert.equal(bahanAwal({ kartu: n5 }).kata.length, 26);
+});
+
+test('bahanTulis: N5 kata kana 2-3 huruf, N4 satu kanji dari katanya, semuanya punya data goresan', () => {
+  const g = (f) => JSON.parse(readFileSync(new URL('../../aset/' + f, import.meta.url), 'utf8')), kata = (lv) => bahanKerja({ kartu: baca(`data-${lv}.json`), bank: null, langkah: { 1: ['sesi1', 'sesi2', 'sesi3'], 2: ['sesi1', 'sesi2', 'sesi3'] } }).kata;
+  const a = bahanTulis({ kata: kata('n5'), tingkat: 'N5', gores: g('kana-svg.json') }); assert.equal(a.length, 3); for (const x of a) { assert.equal(x.huruf.map((h) => h.k).join(''), x.kana); assert.ok(x.huruf.every((h) => h.s.length)); }
+  const b = bahanTulis({ kata: kata('n4'), tingkat: 'N4', gores: g('kanji-svg.json') }); assert.equal(b.length, 3); for (const x of b) assert.ok(x.jp.includes(x.huruf[0].k) && x.huruf[0].s.length <= 13); assert.deepEqual(bahanTulis({ kata: kata('n5'), tingkat: 'N5', gores: {} }), []);
 });

@@ -40,11 +40,16 @@ export function gabungGame(a, b) {
   if (!a && !b) return {}; const x = rapikan(a), y = rapikan(b); if (!x.shift && !y.shift) return {}; const baru = x.waktu >= y.waktu ? x : y;
   return rapikan({ bintang: Math.max(x.bintang, y.bintang), dapat: Math.max(x.dapat, y.dapat), shift: Math.max(x.shift, y.shift), beli: [...x.beli, ...y.beli], pakai: baru.pakai, rumah: baru.rumah, waktu: baru.waktu });
 }
-/** Hasil main tanpa akun (kunci '-') pindah ke akun yang baru masuk, sekali. Simpanan tamu dihapus hanya bila yang baru terbukti tersimpan. */
-export function pindahTamu({ baca, tulis, hapus, pengguna, level }) {
-  if (!pengguna) return false; const ambil = (k) => { try { return JSON.parse(baca(k)); } catch (e) { return null; } }, tamu = ['N5', 'N4', 'N3'].map((lv) => `app_game_v1:-:${lv}`).filter((k) => rapikan(ambil(k)).shift);
-  if (!tamu.length) return false; const tujuan = `app_game_v1:${pengguna}:${level}`, isi = JSON.stringify(tamu.reduce((g, k) => gabungGame(g, ambil(k)), ambil(tujuan)));
-  tulis(tujuan, isi); if (baca(tujuan) !== isi) return false; tamu.forEach(hapus); return true;
+/** Karier satu untuk semua tingkat. */
+export const kunciGame = (pengguna) => `app_game_v1:${pengguna || '-'}:semua`;
+/**
+ * Satukan simpanan lama (dulu kepisah per tingkat) dan hasil main tanpa akun ke satu karier. Yang lama dihapus hanya bila yang baru terbukti tersimpan.
+ * Mengembalikan true bila ada yang dipindahkan.
+ */
+export function satukanGame({ baca, tulis, hapus, pengguna }) {
+  const ambil = (k) => { try { return JSON.parse(baca(k)); } catch (e) { return null; } }, tujuan = kunciGame(pengguna), milik = (u) => ['N5', 'N4', 'N3'].map((lv) => `app_game_v1:${u}:${lv}`);
+  const sumber = [...milik(pengguna || '-'), ...(pengguna ? [...milik('-'), kunciGame(null)] : [])].filter((k) => rapikan(ambil(k)).shift); if (!sumber.length) return false;
+  const isi = JSON.stringify(sumber.reduce((g, k) => gabungGame(g, ambil(k)), ambil(tujuan))); tulis(tujuan, isi); if (baca(tujuan) !== isi) return false; sumber.forEach(hapus); return true;
 }
 /** Tulisan untuk dibagikan setelah shift; alamat game ditambahkan pemanggil. */
 export function teksPamer({ bintang, pangkat, naik }) {

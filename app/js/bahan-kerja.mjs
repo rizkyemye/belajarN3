@@ -3,6 +3,7 @@ import { uraiKata } from './soal.mjs';
 import { bagiSesi } from './sesi.mjs';
 import { kunciKata } from './paham-ulang.mjs';
 
+const satu = (a, acak) => a[Math.floor(acak() * a.length)];
 const kocok = (a, acak) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(acak() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 /** Furigana satu kata: okurigana di depan dan belakang yang sama dilepas dulu. 食べる/たべる -> <ruby>食<rt>た</rt></ruby>べる */
 export function rubyKata(kata, kana) {
@@ -35,4 +36,15 @@ export const KATA_AWAL = '行く 父 音楽 飛行機 部屋 黒 地図 星 書�
 export function bahanAwal({ kartu, lupa = [], acak = Math.random, maks = 26 }) {
   const ada = new Map(kartu.filter((k) => k.jenis === 'kotoba' && KATA_AWAL.includes(k.front)).map((k) => [k.front, k])), dulu = lupa.filter((f) => ada.has(f)), kata = [...dulu, ...kocok([...ada.keys()].filter((f) => !dulu.includes(f)), acak)].slice(0, maks).map((f) => jadi(ada.get(f)));
   return { kata, bunpou: [], hari: 0, awal: true };
+}
+
+/**
+ * Kata untuk ditulis: { ...kata, cara: 'kana' | 'katakana' | 'kanji', huruf: [{ k, s }] }. gores = { huruf: { s: [jalur] } }.
+ * N5 menulis seluruh kata pendek dengan kana; tingkat lain menulis satu kanji dari katanya.
+ */
+export function bahanTulis({ kata, tingkat, gores, acak = Math.random }) {
+  const h = []; for (const x of kocok(kata, acak)) {
+    if (tingkat === 'N5') { const k = [...x.kana]; if (k.length >= 2 && k.length <= 3 && k.every((c) => gores[c])) h.push({ ...x, cara: /^[\u30a0-\u30ff]+$/.test(x.kana) ? 'katakana' : 'kana', huruf: k.map((c) => ({ k: c, s: gores[c].s })) }); }
+    else { const k = [...x.jp].filter((c) => /[\u3400-\u9fff]/.test(c) && gores[c] && gores[c].s.length <= 13); if (k.length) { const c = satu(k, acak); h.push({ ...x, cara: 'kanji', huruf: [{ k: c, s: gores[c].s }] }); } }
+  } return h.slice(0, 3);
 }
