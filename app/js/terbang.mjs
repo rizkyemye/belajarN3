@@ -31,7 +31,7 @@ export function titikJalur(a, b, t) {
 /** Moda dan lama tempuh kira-kira. Naha dan Sapporo terpisah laut atau terlalu jauh untuk kereta, kecuali Sapporo - Hakodate. */
 export function hitungRute(dari, ke) {
   const a = tempatRute(dari), b = tempatRute(ke), km = jarakKm(a, b), jauh = (x) => ['naha', 'sapporo'].includes(x), kereta = !!cariKota(dari) && !!cariKota(ke) && km < 950 && !((jauh(dari) || jauh(ke)) && ![dari, ke].includes('hakodate'));
-  return { dari, ke, moda: kereta ? 'kereta' : 'pesawat', menit: Math.max(25, Math.round((kereta ? 12 + km * 1.2 / 230 * 60 : 35 + km / 860 * 60) / 5) * 5), detik: 0 };
+  const menit = Math.max(25, Math.round((kereta ? 12 + km * 1.2 / 230 * 60 : 35 + km / 860 * 60) / 5) * 5); return { dari, ke, moda: kereta ? 'kereta' : 'pesawat', menit, asli: menit, detik: 0 };
 }
 /** Tujuan yang mungkin: penerbangan pertama ke kota berbandara, sesudahnya kota yang belum punya cap (semua, bila sudah lengkap). */
 export function pilihanTujuan(s) {
@@ -41,11 +41,14 @@ export const TERBANG_AWAL = { asal: null, di: null, rute: null, cap: [], total: 
 const angka = (x) => (Number.isFinite(x) && x > 0 ? Math.floor(x) : 0);
 export function rapikanTerbang(o) {
   const s = o && typeof o === 'object' && !Array.isArray(o) ? o : {}, r = s.rute, cap = []; for (const c of Array.isArray(s.cap) ? s.cap : []) if (c && cariKota(c.id) && !cap.some((x) => x.id === c.id)) cap.push({ id: c.id, tgl: String(c.tgl || '').slice(0, 10) });
-  return { asal: cariBandara(s.asal) ? s.asal : null, di: cariKota(s.di) ? s.di : null, rute: r && tempatRute(r.dari) && cariKota(r.ke) && angka(r.menit) ? { dari: r.dari, ke: r.ke, moda: r.moda === 'kereta' ? 'kereta' : 'pesawat', menit: angka(r.menit), detik: Math.min(angka(r.detik), angka(r.menit) * 60) } : null, cap, total: angka(s.total), hari: { tgl: String((s.hari || {}).tgl || '').slice(0, 10), detik: angka((s.hari || {}).detik) }, manual: s.manual && angka(s.manual.mulai) && angka(s.manual.lama) ? { mulai: angka(s.manual.mulai), lama: angka(s.manual.lama) } : null, waktu: angka(s.waktu) };
+  return { asal: cariBandara(s.asal) ? s.asal : null, di: cariKota(s.di) ? s.di : null, rute: r && tempatRute(r.dari) && cariKota(r.ke) && angka(r.menit) ? { dari: r.dari, ke: r.ke, moda: r.moda === 'kereta' ? 'kereta' : 'pesawat', menit: angka(r.menit), asli: Math.max(angka(r.asli), angka(r.menit)), detik: Math.min(angka(r.detik), angka(r.menit) * 60) } : null, cap, total: angka(s.total), hari: { tgl: String((s.hari || {}).tgl || '').slice(0, 10), detik: angka((s.hari || {}).detik) }, manual: s.manual && angka(s.manual.mulai) && angka(s.manual.lama) ? { mulai: angka(s.manual.mulai), lama: angka(s.manual.lama) } : null, waktu: angka(s.waktu) };
 }
 export const berangkat = (s, ke, kini) => ({ ...s, rute: hitungRute(s.di || cariBandara(s.asal).jp || s.asal, ke), waktu: kini });
 /** Tambah waktu belajar; tanpa rute tidak dihitung. */
 export function tambahWaktu(s, detik, { tgl, kini }) { if (!s.rute || !(detik > 0)) return s; const pakai = Math.min(Math.floor(detik), s.rute.menit * 60 - s.rute.detik); if (pakai <= 0) return s; return { ...s, rute: { ...s.rute, detik: s.rute.detik + pakai }, total: s.total + pakai, hari: { tgl, detik: (s.hari.tgl === tgl ? s.hari.detik : 0) + pakai }, waktu: kini }; }
+/** Pemain boleh memendekkan perjalanan: paling sedikit 15 menit dan tidak kurang dari yang sudah ditempuh, paling banyak lama aslinya. */
+export const MENIT_MIN = 15;
+export function aturMenit(s, menit, kini) { if (!s.rute || s.manual) return s; const m = Math.min(s.rute.asli, Math.max(MENIT_MIN, Math.ceil(s.rute.detik / 60), Math.round(menit))); return m === s.rute.menit ? s : { ...s, rute: { ...s.rute, menit: m }, waktu: kini }; }
 export const sisaDetik = (s) => (s.rute ? s.rute.menit * 60 - s.rute.detik : 0);
 export const sudahTiba = (s) => !!s.rute && sisaDetik(s) <= 0;
 export function mendarat(s, { tgl, kini }) { if (!sudahTiba(s)) return s; const id = s.rute.ke; return { ...s, di: id, rute: null, manual: null, cap: s.cap.some((c) => c.id === id) ? s.cap : [...s.cap, { id, tgl }], waktu: kini }; }
@@ -66,7 +69,9 @@ export const posisi = (s) => { const a = tempatRute(s.rute.dari), b = tempatRute
 /** Keterangan tempat kira-kira: "di sekitar Kalimantan". */
 export function dekatMana(s) { if (!s.rute) return ''; const a = tempatRute(s.rute.dari), b = tempatRute(s.rute.ke); if (s.rute.moda === 'kereta') return `di antara ${a.nama} dan ${b.nama}`; const p = posisi(s); if (p.t < 0.03) return `baru lepas landas dari ${a.nama}`; if (p.t > 0.97) return `sebentar lagi mendarat di ${b.nama}`; return 'di sekitar ' + WILAYAH.reduce((m, w) => (jarakKm(w, p) < jarakKm(m, p) ? w : m)).nama; }
 export const teksLama = (detik) => { const m = Math.ceil(detik / 60), j = Math.floor(m / 60); return j ? `${j} jam${m % 60 ? ` ${m % 60} menit` : ''}` : `${m} menit`; };
-export const KOIN_TIBA = { pesawat: 100, kereta: 60 };
+const KOIN_TIBA = { pesawat: 100, kereta: 60 };
+/** Koin sebanding dengan lama belajarnya; perjalanan yang dipendekkan dapat lebih sedikit. */
+export const koinTiba = (r) => Math.max(10, Math.round(KOIN_TIBA[r.moda] * r.menit / r.asli / 5) * 5);
 
 /* ---------- ucapan ---------- */
 export const UMUM = { naik: ['ご搭乗[とうじょう] ありがとうございます。', 'Terima kasih sudah naik.'], sabuk: ['シートベルトを お締[し]め ください。', 'Tolong pasang sabuk pengaman.'], lepas: ['まもなく 離陸[りりく]します。', 'Sebentar lagi lepas landas.'], kereta: ['ドアが 閉[し]まります。', 'Pintu akan ditutup.'], belajar: ['スマホを 置[お]いて、勉強[べんきょう]しましょう。', 'Taruh HP-nya, ayo belajar.'], selesai: ['お疲[つか]れさまでした。', 'Kerja bagus.'] };
