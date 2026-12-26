@@ -101,7 +101,9 @@ const KUNCI_TERBANG = 'app_terbang_v1:' + (pengguna || '-') + ':semua', bacaTerb
 const pelacak = Terbang.buatPelacak(); let tabungan = 0;
 const setorTerbang = () => { if (tabungan < 1) return; const d = Math.floor(tabungan), s = bacaTerbang(); tabungan -= d; if (s.rute && !s.manual) simpanTerbang(Terbang.tambahWaktu(s, d, { tgl: hariEfektifTeks(), kini: Date.now() })); };
 for (const n of ['pointerdown', 'keydown']) document.addEventListener(n, () => pelacak.sentuh(Date.now()), { capture: true, passive: true });
-setInterval(() => { tabungan += pelacak.detak(Date.now(), !document.hidden && !!app.querySelector('.alur')); if (tabungan >= 10) setorTerbang(); }, 1000);
+setInterval(() => { tabungan += pelacak.detak(Date.now(), !document.hidden && !!app.querySelector('.alur')); if (tabungan >= 10) setorTerbang(); jamPelajaran(); }, 1000);
+/** Sisa perjalanan di kepala layar pelajaran, supaya terlihat waktunya jalan. */
+function jamPelajaran() { const atas = app.querySelector('.alur-atas'), s = atas && bacaTerbang(); if (!s || !s.rute) return; let el = atas.querySelector('.jam-terbang'); if (!el) { el = document.createElement('span'); el.className = 'jam-terbang'; atas.append(el); } const d = Math.max(0, Terbang.sisaJalan(s, Date.now()) - (s.manual ? 0 : tabungan)); el.textContent = d > 0 ? `✈ ${Terbang.teksJam(d)}` : '✈ Tiba!'; }
 /** Kalimat di layar "Hari beres". */
 const kabarTerbang = () => { setorTerbang(); const s = bacaTerbang(); if (!s.rute || s.hari.tgl !== hariEfektifTeks() || s.hari.detik < 60) return ''; return Terbang.sudahTiba(s) ? `Perjalananmu sampai di ${Terbang.cariKota(s.rute.ke).nama}! Buka dari Peta.` : `Hari ini kamu maju ${Terbang.teksLama(s.hari.detik)}. Sekarang ${Terbang.dekatMana(s)}.`; };
 async function layarTerbang(tampil) {

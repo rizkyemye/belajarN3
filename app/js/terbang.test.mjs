@@ -42,3 +42,8 @@ test('waktu tempuh bisa dipendekkan: batas 15 menit dan yang sudah ditempuh, tid
   let s = T.berangkat({ ...T.TERBANG_AWAL, asal: 'CGK' }, 'osaka', 1); const asli = s.rute.asli; assert.equal(T.koinTiba(s.rute), 100); s = T.aturMenit(s, asli - 190, 2); assert.equal(s.rute.menit, asli - 190); assert.ok(T.koinTiba(s.rute) < 60 && T.koinTiba(s.rute) >= 50); assert.equal(T.aturMenit(s, 9999, 3).rute.menit, asli); assert.equal(T.aturMenit(s, -5, 3).rute.menit, 15); assert.equal(T.koinTiba(T.aturMenit(s, 0, 3).rute), 10);
   s = T.tambahWaktu(s, 40 * 60, w); s = T.aturMenit(s, 20, 4); assert.equal(s.rute.menit, 40); assert.ok(T.sudahTiba(s)); assert.deepEqual(T.rapikanTerbang(JSON.parse(JSON.stringify(s))), s); const lama = T.rapikanTerbang({ asal: 'CGK', rute: { dari: 'CGK', ke: 'osaka', moda: 'pesawat', menit: 415, detik: 60 } }); assert.equal(lama.rute.asli, 415); const m = T.mulaiManual(T.berangkat(s.asal ? { ...s, rute: null } : s, 'tokyo', 1), 25, 1); assert.equal(T.aturMenit(m, 20, 2), m);
 });
+
+test('jam perjalanan: berkurang tiap detik selama sesi jalan, dan berhenti saat dijeda', () => {
+  let s = T.aturMenit(T.berangkat({ ...T.TERBANG_AWAL, asal: 'CGK' }, 'osaka', 1), 60, 1); assert.equal(T.sisaJalan(s, 9e9), 3600); s = T.mulaiManual(s, 60, 1000); assert.equal(T.sisaJalan(s, 1000), 3600); assert.equal(T.sisaJalan(s, 6000), 3595); assert.equal(T.teksJam(T.sisaJalan(s, 6000)), '59:55'); assert.equal(T.teksJam(3661), '1:01:01');
+  s = T.selesaiManual(s, { tgl: '2026-12-26', kini: 11000 }); assert.equal(T.sisaJalan(s, 99e6), 3590);
+});
