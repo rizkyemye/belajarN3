@@ -37,7 +37,7 @@ export function beli(g, id, kini) {
 export function pakai(g, id, kini) { const t = TOKO.find((x) => x.id === id); if (!t || !g.beli.includes(id)) return g; const lepas = t.jenis === 'hias' ? g.pakai.hias.includes(id) : g.pakai[t.jenis] === id; return { ...g, waktu: kini, pakai: lepas ? (t.jenis === 'hias' ? { ...g.pakai, hias: g.pakai.hias.filter((x) => x !== id) } : { ...g.pakai, [t.jenis]: null }) : pasangkan(g, t) }; }
 /** Gabungan dua perangkat: angka terbesar menang, barang tidak pernah hilang, yang dipakai mengikuti perangkat terakhir. */
 export function gabungGame(a, b) {
-  if (!a && !b) return {}; const x = rapikan(a), y = rapikan(b); if (!x.shift && !y.shift) return {}; const baru = x.waktu >= y.waktu ? x : y;
+  if (!a && !b) return {}; const x = rapikan(a), y = rapikan(b); const ada = (z) => z.shift || z.dapat || z.beli.length; if (!ada(x) && !ada(y)) return {}; const baru = x.waktu >= y.waktu ? x : y;
   return rapikan({ bintang: Math.max(x.bintang, y.bintang), dapat: Math.max(x.dapat, y.dapat), shift: Math.max(x.shift, y.shift), beli: [...x.beli, ...y.beli], pakai: baru.pakai, rumah: baru.rumah, waktu: baru.waktu });
 }
 /** Karier satu untuk semua tingkat. */
@@ -48,7 +48,7 @@ export const kunciGame = (pengguna) => `app_game_v1:${pengguna || '-'}:semua`;
  */
 export function satukanGame({ baca, tulis, hapus, pengguna }) {
   const ambil = (k) => { try { return JSON.parse(baca(k)); } catch (e) { return null; } }, tujuan = kunciGame(pengguna), milik = (u) => ['N5', 'N4', 'N3'].map((lv) => `app_game_v1:${u}:${lv}`);
-  const sumber = [...milik(pengguna || '-'), ...(pengguna ? [...milik('-'), kunciGame(null)] : [])].filter((k) => rapikan(ambil(k)).shift); if (!sumber.length) return false;
+  const sumber = [...milik(pengguna || '-'), ...(pengguna ? [...milik('-'), kunciGame(null)] : [])].filter((k) => { const g = rapikan(ambil(k)); return g.shift || g.dapat || g.beli.length; }); if (!sumber.length) return false;
   const isi = JSON.stringify(sumber.reduce((g, k) => gabungGame(g, ambil(k)), ambil(tujuan))); tulis(tujuan, isi); if (baca(tujuan) !== isi) return false; sumber.forEach(hapus); return true;
 }
 /** Tulisan untuk dibagikan setelah shift; alamat game ditambahkan pemanggil. */
@@ -56,3 +56,5 @@ export function teksPamer({ bintang, pangkat, naik }) {
   const p = PANGKAT[pangkat], nama = `${p.jp.replace(/\[[^\]]*\]/g, '')} (${p.id.toLowerCase()})`, b = bintang ? ' ' + '⭐'.repeat(bintang) : '';
   return `${naik ? `Naik pangkat jadi ${nama} di game kerja di Jepang!${b}` : `Baru selesai satu shift kerja di Jepang${b || '.'} Pangkatku sekarang ${nama}.`} Cobain juga, gratis dan tanpa daftar:`;
 }
+/** Tiba di kota baru: koin dan oleh-olehnya masuk, langsung dipajang bila muat. */
+export function hadiahKota(g, kota, koin, kini) { const id = 'rm-oleh-' + kota, baru = !g.beli.includes(id) && cari(id), o = baru && cariTempat(g.rumah.isi, id, pangkatDari(g.bintang)); return { ...g, dapat: g.dapat + koin, shift: g.shift, beli: baru ? [...g.beli, id].sort() : g.beli, rumah: o ? taruh(g.rumah, o, pangkatDari(g.bintang)) : g.rumah, waktu: kini }; }
