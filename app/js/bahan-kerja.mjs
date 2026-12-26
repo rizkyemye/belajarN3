@@ -14,19 +14,21 @@ export function rubyKata(kata, kana) {
 /** Arti pendek untuk ditulis di kotak: pilihan pertama, tanpa keterangan dalam kurung. */
 export const artiPendek = (arti) => { const p = arti.replace(/\s*[(（][^)）]*[)）]/g, '').split(/[;；/]/).map((x) => x.trim()).filter(Boolean)[0] || arti; return p.length > 26 ? p.split(',')[0].trim() : p; };
 
+const selang = (a, b) => Array.from({ length: Math.max(a.length, b.length) }, (_, i) => [a[i], b[i]]).flat().filter(Boolean);
 const jadi = (k) => { const u = uraiKata(k); return { kunci: k.front, jp: k.front, kana: u.kana || k.front, html: rubyKata(k.front, u.kana), arti: artiPendek(u.arti) }; };
 
 /**
  * kartu = data satu tingkat, langkah = { hari: [langkah selesai] }, tempo = kunci yang jatuh tempo, lupa = kata yang salah di shift sebelumnya.
+ * campur = selang-seling dengan kata dan bunpou hari-hari sebelumnya, untuk yang main berkali-kali di hari yang sama.
  * Hasil { kata, bunpou, hari } dari yang sudah dipelajari saja; belum belajar = kosong.
  */
-export function bahanKerja({ kartu, bank, langkah = {}, tempo = [], lupa = [], acak = Math.random, maks = 26 }) {
+export function bahanKerja({ kartu, bank, langkah = {}, tempo = [], lupa = [], campur = false, acak = Math.random, maks = 26 }) {
   const hariKe = Object.keys(langkah).map(Number).filter((h) => (langkah[h] || []).some((l) => /^sesi/.test(l))).sort((a, b) => b - a), dipelajari = new Map();
   for (const h of hariKe) bagiSesi(kartu.filter((k) => k.jenis === 'kotoba' && k.day === h)).forEach((s, i) => { if (langkah[h].includes('sesi' + (i + 1))) for (const k of s) if (!dipelajari.has(k.front)) dipelajari.set(k.front, k); });
   const ulang = kocok([...new Set([...lupa, ...tempo.filter(kunciKata)])].filter((k) => dipelajari.has(k)), acak).slice(0, 9), baru = kocok([...dipelajari.values()].filter((k) => k.day === hariKe[0] && !ulang.includes(k.front)), acak), lama = kocok([...dipelajari.values()].filter((k) => k.day !== hariKe[0] && !ulang.includes(k.front)), acak);
-  const kata = [], arti = new Set(); for (const k of [...ulang.map((f) => dipelajari.get(f)), ...baru, ...lama]) { const x = jadi(k); if (kata.length < maks && !arti.has(x.arti)) { arti.add(x.arti); kata.push(x); } }
+  const kata = [], arti = new Set(); for (const k of [...ulang.map((f) => dipelajari.get(f)), ...(campur ? selang(lama, baru) : [...baru, ...lama])]) { const x = jadi(k); if (kata.length < maks && !arti.has(x.arti)) { arti.add(x.arti); kata.push(x); } }
   const hariBp = hariKe.filter((h) => (langkah[h] || []).includes('bunpou')), semua = ((bank && bank.lengkapi) || []).filter((x) => hariBp.includes(x.d) && !x.u), bp = (x) => 'bp:' + x.k, wajib = semua.filter((x) => tempo.includes(bp(x))), hariIni = semua.filter((x) => x.d === hariBp[0]);
-  const bunpou = [...new Set([...kocok(wajib, acak), ...kocok(hariIni, acak)])].slice(0, 3).map((x) => ({ kunci: bp(x), k: x.k, p: x.p, t: x.t }));
+  const bunpou = [...new Set([...kocok(wajib, acak), ...(campur ? selang(kocok(semua.filter((x) => x.d !== hariBp[0]), acak), kocok(hariIni, acak)) : kocok(hariIni, acak))])].slice(0, 3).map((x) => ({ kunci: bp(x), k: x.k, p: x.p, t: x.t }));
   return { kata, bunpou, hari: hariKe[0] || 0 };
 }
 
