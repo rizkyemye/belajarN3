@@ -6,6 +6,7 @@ import { rapikanUjian } from './riwayat.mjs';
 import { gabungRekap } from './rekap.mjs';
 import { gabungKamus } from './kamus.mjs';
 import { gabungGame } from './karier.mjs';
+import { gabungTerbang } from './terbang.mjs';
 const gabungDaftar = (a, b) => [...new Set([...(a || []), ...(b || [])])];
 
 const gabungUjian = (a, b) => {
@@ -55,6 +56,8 @@ export function gabung(lokal, jauh) {
   if (Object.keys(kamus).length) hasil.kamus = kamus;
   const game = gabungGame(lokal.game, jauh.game);      // karier di game kerja; hanya ada bila pernah main
   if (Object.keys(game).length) hasil.game = game;
+  const terbang = gabungTerbang(lokal.terbang, jauh.terbang);   // penerbangan dan paspor; hanya ada bila sudah memilih bandara
+  if (Object.keys(terbang).length) hasil.terbang = terbang;
   const libur = Math.max(Number.isInteger(lokal.libur) ? lokal.libur : 0, Number.isInteger(jauh.libur) ? jauh.libur : 0);   // hari yang digeser (istirahat); angka terbesar menang
   if (libur > 0) hasil.libur = libur;
   const beda = (a, b) => JSON.stringify(norm(a)) !== JSON.stringify(norm(b));
@@ -69,6 +72,7 @@ const norm = (s) => ({
   kana: Object.fromEntries(Object.keys(s.kana || {}).sort().map((n) => [n, [...s.kana[n]].sort()])),
   ujian: gabungUjian(s.ujian, []),
   game: s.game ? gabungGame(s.game, null) : {},
+  terbang: s.terbang ? gabungTerbang(s.terbang, null) : {},
   srs: gabungSrs(s.srs, {}),
   kanjiTulis: [...new Set(s.kanjiTulis || [])].sort((x, y) => x - y),
   stat: gabungStat(s.stat, {}),
@@ -92,6 +96,8 @@ export function keBaris(s) {
   if (Object.keys(gabungStat(s.stat, {})).length) baris.push({ kunci: 'stat', nilai: gabungStat(s.stat, {}) });
   if (Object.keys(gabungRekap(s.rekap, {})).length) baris.push({ kunci: 'rekap', nilai: gabungRekap(s.rekap, {}) });
   if (Object.keys(gabungKamus(s.kamus, {})).length) baris.push({ kunci: 'kamus', nilai: gabungKamus(s.kamus, {}) });
+  if (s.game && Object.keys(gabungGame(s.game, null)).length) baris.push({ kunci: 'game', nilai: gabungGame(s.game, null) });
+  if (s.terbang && Object.keys(gabungTerbang(s.terbang, null)).length) baris.push({ kunci: 'terbang', nilai: gabungTerbang(s.terbang, null) });
   return baris;
 }
 
@@ -106,6 +112,8 @@ export function dariBaris(baris) {
     else if (kunci === 'libur' && Number.isInteger(nilai)) s.libur = nilai;
     else if (kunci === 'stat' && nilai && typeof nilai === 'object' && !Array.isArray(nilai)) s.stat = nilai;
     else if (kunci === 'kamus' && nilai && typeof nilai === 'object' && !Array.isArray(nilai)) s.kamus = nilai;
+    else if (kunci === 'game' && nilai && typeof nilai === 'object' && !Array.isArray(nilai)) s.game = nilai;
+    else if (kunci === 'terbang' && nilai && typeof nilai === 'object' && !Array.isArray(nilai)) s.terbang = nilai;
     else if (kunci === 'rekap' && nilai && typeof nilai === 'object' && !Array.isArray(nilai)) s.rekap = nilai;
     else if (kunci === 'srs' && nilai && typeof nilai === 'object' && !Array.isArray(nilai)) s.srs = nilai;
     else if (/^hari:\d+$/.test(kunci) && Array.isArray(nilai)) s.hari[kunci.slice(5)] = nilai;

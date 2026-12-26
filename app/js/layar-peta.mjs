@@ -91,6 +91,7 @@ export function renderPeta(el, k) {
         <div class="bar"><i style="width:${p.persen}%"></i></div>
         <div class="baris redup"><span>Hari ${Math.min(hariIni, data.jumlahHari)} dari ${data.jumlahHari} materi</span><span>${p.persen}%</span></div>
       </div>
+      ${k.terbang ? `<button class="strip-terbang" id="terbang" type="button"><i aria-hidden="true">✈</i><span><b>${k.terbang.teks}</b><small>${k.terbang.sub}</small></span>${k.terbang.persen === null ? '' : `<em class="bar"><i style="width:${k.terbang.persen}%"></i></em>`}</button>` : ''}
     </div>
     <div class="petawrap"><div class="peta" id="peta"><div class="peta-latar" id="peta-latar"><div class="peta-isi" id="peta-isi" style="height:${tinggi}px"></div></div></div>
       <div class="ollie"><div class="gelembung">${ucapan}</div>${maskot(ekspresi, 64)}</div>
@@ -103,6 +104,7 @@ export function renderPeta(el, k) {
     <aside class="panel" id="panel" aria-live="polite"></aside>`;
   el.classList.add('peta-layar');
 
+  if (k.terbang) el.querySelector('#terbang').addEventListener('click', () => { k.suara.bunyi('klik'); k.terbang.buka(); });
   const gulir = el.querySelector('#peta');
   const lebar = Math.max(LEBAR_MIN, Math.min(LEBAR_MAKS, gulir.clientWidth || 390));
   const { posisi, html } = bangunPeta(lebar);

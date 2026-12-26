@@ -39,7 +39,9 @@ import { bukaKunciSuara, pilihPercakapan } from './suara-mp3.mjs';
 import { renderBicara, mulaiBicara } from './layar-bicara.mjs';
 import { siapkanKartu } from './bicara-app.mjs';
 import { kanjiPerHari, rincianKanji, daftarTulis } from './kanji.mjs';
-import { gabungGame, kunciGame, pangkatDari, satukanGame, rapikan, PANGKAT } from './karier.mjs';
+import * as Terbang from './terbang.mjs';
+import { bukaTerbang, stripTerbang, htmlPaspor } from './layar-terbang.mjs';
+import { hadiahKota, gabungGame, kunciGame, pangkatDari, satukanGame, rapikan, PANGKAT } from './karier.mjs';
 import { catatStat, gabungStat, ringkasStat } from './statistik.mjs';
 import { paketKalimat } from './kalimat.mjs';
 import { mulaiKalimat } from './layar-kalimat.mjs';
@@ -94,8 +96,24 @@ let sink = null, statusSinkron = 'lokal';          // lokal | ok | gagal
 const bacaJson = (k, awal) => { try { const v = JSON.parse(baca(k)); return v == null ? awal : v; } catch (e) { return awal; } };
 /** Daftar jadwal ulang berisi kata dan juga soal bunpou/kanji dan pemahaman (lihat kunciKata); hitungan 'kata' hanya kata. */
 const soalKata = (daftar) => daftar.filter(kunciKata);
+/* Terbang ke Jepang: satu perjalanan untuk semua tingkat; waktu belajar di aplikasi menambah jaraknya. */
+const KUNCI_TERBANG = 'app_terbang_v1:' + (pengguna || '-') + ':semua', bacaTerbang = () => Terbang.rapikanTerbang(bacaJson(KUNCI_TERBANG, null)), simpanTerbang = (s) => tulis(KUNCI_TERBANG, JSON.stringify(Terbang.rapikanTerbang(s)));
+const pelacak = Terbang.buatPelacak(); let tabungan = 0;
+const setorTerbang = () => { if (tabungan < 1) return; const d = Math.floor(tabungan), s = bacaTerbang(); tabungan -= d; if (s.rute && !s.manual) simpanTerbang(Terbang.tambahWaktu(s, d, { tgl: hariEfektifTeks(), kini: Date.now() })); };
+for (const n of ['pointerdown', 'keydown']) document.addEventListener(n, () => pelacak.sentuh(Date.now()), { capture: true, passive: true });
+setInterval(() => { tabungan += pelacak.detak(Date.now(), !document.hidden && !!app.querySelector('.alur')); if (tabungan >= 10) setorTerbang(); }, 1000);
+/** Kalimat di layar "Hari beres". */
+const kabarTerbang = () => { setorTerbang(); const s = bacaTerbang(); if (!s.rute || s.hari.tgl !== hariEfektifTeks() || s.hari.detik < 60) return ''; return Terbang.sudahTiba(s) ? `Perjalananmu sampai di ${Terbang.cariKota(s.rute.ke).nama}! Buka dari Peta.` : `Hari ini kamu maju ${Terbang.teksLama(s.hari.detik)}. Sekarang ${Terbang.dekatMana(s)}.`; };
+async function layarTerbang(tampil) {
+  suara.bukaKunci(); bukaKunciSuara(); setorTerbang(); const h = Math.max(1, nomorHari(mulai, hariEfektifTeks()) - liburHari()), beres = h > data.jumlahHari || progres.hariBeres(h, wajibHari(data, h));
+  const mau = await bukaTerbang(app, {
+    baca: bacaTerbang, simpan: (s) => { simpanTerbang(s); dorongKeAkun(); }, tgl: hariEfektifTeks, nama: baca('n3_display') || pengguna, pelajaran: h > data.jumlahHari ? `Ulangan ${level}` : `${level} · Hari ${h}`, gerak: bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() }), bunyi: (n) => suara.bunyi(n), tampil,
+    kuis: async () => { const hari = Array.from({ length: data.jumlahHari }, (_, i) => i + 1).filter((n) => progres.selesaiLangkah(n).some((l) => /^sesi/.test(l))).slice(-3), bahan = hari.flatMap((n) => kataDipelajari(data, n, progres)); if (bahan.length < 5) return null; const r = await mulaiAlur(app, { latihan: { judul: 'Imigrasi', bahan, jumlah: 5 }, data, progres, jumlahHari: data.jumlahHari, suara, gerak: bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() }), salah }); return r ? r : false; },
+    hadiah: (kota, koin) => { tulis(kunciGame(pengguna), JSON.stringify(hadiahKota(rapikan(bacaJson(kunciGame(pengguna), null)), kota, koin, Date.now()))); dorongKeAkun(); },
+  }); render(); if (mau === 'belajar') { if (beres) location.hash = '#latihan'; else mulaiHari(h); }
+}
 const liburHari = () => Math.max(0, parseInt(baca(kunci('app_libur_v2')) || '0', 10) || 0);
-const keadaanLokal = () => ({ mulai: baca(kunci('app_mulai_v2')), hari: bacaJson(kunci('app_progres_v2'), {}), salah: bacaJson(kunci('app_salah_v2'), []), cek: bacaJson(kunci('app_cek_v2'), []), kana: bacaJson(kunci('app_kana_v2'), {}), ujian: bacaJson(kunci('app_ujian_v2'), []), srs: bacaJson(kunci('app_srs_v2'), {}), kanjiTulis: bacaJson(kunci('app_kanji_v2'), []), stat: bacaJson(kunci('app_stat_v2'), {}), rekap: bacaJson(kunci('app_rekap_v1'), {}), kamus: bacaJson(kunci('app_kamus_v1'), {}), game: bacaJson(kunciGame(pengguna), null), libur: liburHari() });
+const keadaanLokal = () => ({ mulai: baca(kunci('app_mulai_v2')), hari: bacaJson(kunci('app_progres_v2'), {}), salah: bacaJson(kunci('app_salah_v2'), []), cek: bacaJson(kunci('app_cek_v2'), []), kana: bacaJson(kunci('app_kana_v2'), {}), ujian: bacaJson(kunci('app_ujian_v2'), []), srs: bacaJson(kunci('app_srs_v2'), {}), kanjiTulis: bacaJson(kunci('app_kanji_v2'), []), stat: bacaJson(kunci('app_stat_v2'), {}), rekap: bacaJson(kunci('app_rekap_v1'), {}), kamus: bacaJson(kunci('app_kamus_v1'), {}), game: bacaJson(kunciGame(pengguna), null), terbang: bacaTerbang(), libur: liburHari() });
 const simpanKeadaan = (st) => {
   if (st.mulai) { mulai = st.mulai; tulis(kunci('app_mulai_v2'), st.mulai); }
   tulis(kunci('app_progres_v2'), JSON.stringify(st.hari));
@@ -109,6 +127,7 @@ const simpanKeadaan = (st) => {
   if (st.kamus) tulis(kunci('app_kamus_v1'), JSON.stringify(gabungKamus(bacaJson(kunci('app_kamus_v1'), {}), st.kamus)));
   if (st.rekap) tulis(kunci('app_rekap_v1'), JSON.stringify(gabungRekap(bacaJson(kunci('app_rekap_v1'), {}), st.rekap)));
   if (st.game) tulis(kunciGame(pengguna), JSON.stringify(gabungGame(bacaJson(kunciGame(pengguna), null), st.game)));   // game berjalan di halaman lain: jangan menimpa hasil shift terbaru
+  if (st.terbang) simpanTerbang(Terbang.gabungTerbang(bacaTerbang(), st.terbang));
   if (st.stat) tulis(kunci('app_stat_v2'), JSON.stringify(gabungStat(bacaJson(kunci('app_stat_v2'), {}), st.stat)));
   migrasiWajib();   // hari lama dari perangkat lain ikut dianggap beres
 };
@@ -131,7 +150,7 @@ async function sinkronAkun() {
     if (r.berubah) render();
   } catch (e) { console.warn('[peta] sinkron gagal:', e); setStatus('gagal'); }
 }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') dorongKeAkun(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { setorTerbang(); dorongKeAkun(); } });
 window.addEventListener('pagehide', dorongKeAkun);
 const lebarDesktop = window.matchMedia('(min-width: 900px)');
 
@@ -323,7 +342,7 @@ function render() {
     const riwayatUjian = bacaJson(kunci('app_ujian_v2'), []);
     let kanaSelesai = 0;
     for (let i = 1; i <= 10; i++) if (selesaiPelajaran(progresKana.selesaiLangkah(i))) kanaSelesai++;
-    return renderProfil(isi, {
+    return renderProfil(isi, { paspor: { html: htmlPaspor(bacaTerbang()), jumlah: bacaTerbang().cap.length, buka: () => layarTerbang('paspor') },
       statistik: { hariBeres, kata, salah: soalKata(salah.sering()).length },
       riwayat: ringkasRiwayat(riwayatUjian),
       tesPenempatan: async () => { const lv = await tesPenempatan(); if (lv && lv !== level) location.href = '?lv=' + lv; else if (lv) location.hash = '#peta'; },
@@ -378,7 +397,7 @@ function render() {
     geserJadwal: (n) => { tulis(kunci('app_libur_v2'), String(liburHari() + n)); dorongKeAkun(); render(); },
     level, data, progres, hariIni, ujian, suara, gerak: bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() }),
     hariUjianKe: hariIni + selisihHari(sekarang, ujian),
-    mulai: mulaiHari,
+    mulai: mulaiHari, terbang: { ...stripTerbang(bacaTerbang(), Date.now()), buka: () => layarTerbang() },
     sibuk: (() => {
       const rekap = bacaJson(kunci('app_rekap_v1'), {}), beres = hariIni <= data.jumlahHari && progres.hariBeres(hariIni, wajibHari(data, hariIni));
       const kata = kataSibuk(data, hariIni, progres, soalKata(salah.daftarTempo()));
@@ -419,7 +438,7 @@ async function mulaiSibuk(h, kata) {
 async function mulaiHari(h, dari) {
   suara.bukaKunci();
   const cuplik = () => ({ langkah: baca(kunci('app_progres_v2')), beres: Array.from({ length: data.jumlahHari }, (_, i) => i + 1).filter((n) => progres.hariBeres(n, wajibHari(data, n))) }), sebelum = cuplik();
-  await mulaiAlur(app, { hari: h, dari, hariKanji: hariMulaiKanji(level), kerja: '../konbini/?lv=' + level, saatBeres: () => tulis(kunci('app_beres_tgl'), hariEfektifTeks()), data, progres, jumlahHari: data.jumlahHari, suara, gerak: bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() }), salah });
+  await mulaiAlur(app, { hari: h, dari, hariKanji: hariMulaiKanji(level), kerja: '../konbini/?lv=' + level, saatBeres: () => tulis(kunci('app_beres_tgl'), hariEfektifTeks()), kabarTerbang, data, progres, jumlahHari: data.jumlahHari, suara, gerak: bolehGerak({ kurangi: kurangiGerak(), sistemKurangi: sistemKurangi() }), salah });
   const kini = cuplik(), baru = kini.beres.filter((n) => !sebelum.beres.includes(n));
   if (baru.length) ubahRekap(catatBeres, baru); else if (kini.langkah !== sebelum.langkah) ubahRekap(catatAktif);
   dorongKeAkun();

@@ -18,6 +18,7 @@ import { uraiKata } from '../app/js/soal.mjs';
 import { NAMA } from './bangun-choukai.mjs';
 import { ucapanJalan } from '../app/js/perjalanan.mjs';
 import { ucapanRumah } from '../app/js/fungsi-rumah.mjs';
+import { ucapanTerbang } from '../app/js/terbang.mjs';
 import { ucapanPerabot } from '../app/js/perabot.mjs';
 import { semuaUcapan, polos, bacaan } from '../app/js/konbini.mjs';
 import { bacaContoh } from './pasang-contoh.mjs';
@@ -102,7 +103,7 @@ const SUARA_GAME = { a: ['L', 0], b: ['L', 1], c: ['W', 0], w: ['W', 1], l: ['L'
 const jumlah = (t, r) => (t.match(r) || []).length, rapat = (t) => polos(t).replace(/([。、！？…]) /g, '$1').replace(/ /g, '');
 /** Kata lepas dan kalimat yang kebanyakan kanji dibaca seperti bahasa Mandarin oleh mesinnya, jadi seluruhnya dikirim sebagai kana. */
 export function teksGame(jp) { const t = rapat(jp.replace(RAWAN, '$2')), kanji = jumlah(t, /[\u3400-\u9fff々]/g), kana = jumlah(t, /[\u3041-\u3096\u30a1-\u30fa]/g); return kanji && (kanji >= kana - 2 || t.length <= 9) ? rapat(jp.replace(/([\u3400-\u9fff々]+)\[([^\]]+)\]/g, '$2')).replace(/[123](?=ばんせん)/, (n) => ['いち', 'に', 'さん'][n - 1]) : t; }
-export const kerjaGame = () => [...new Map([...semuaUcapan(), ...ucapanJalan(), ...ucapanPerabot(), ...ucapanRumah()].map((x) => [x.v + x.jp, x])).values()].map(({ v, jp }) => ({ berkas: `${idGame(v, polos(jp).replace(/ /g, ''))}-1.mp3`, teks: teksGame(jp), pembicara: `G:${v}` }));
+export const kerjaGame = () => [...new Map([...semuaUcapan(), ...ucapanJalan(), ...ucapanPerabot(), ...ucapanRumah(), ...ucapanTerbang()].map((x) => [x.v + x.jp, x])).values()].map(({ v, jp }) => ({ berkas: `${idGame(v, polos(jp).replace(/ /g, ''))}-1.mp3`, teks: teksGame(jp), pembicara: `G:${v}` }));
 
 const ada = (p) => access(p).then(() => true, () => false);
 

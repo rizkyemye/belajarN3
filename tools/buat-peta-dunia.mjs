@@ -1,0 +1,9 @@
+// Membuat aset/dunia.json (garis pantai) dari paket npm world-atlas (data Natural Earth, domain publik).
+//   node tools/buat-peta-dunia.mjs <folder world-atlas>
+// Isi: daftar poligon [lon, lat, lon, lat, ...] dalam sepersepuluh derajat; Asia Tenggara sampai Jepang lebih rinci (seperlima puluh derajat di `rinci`).
+import { readFileSync, writeFileSync } from 'node:fs';
+const dir = process.argv[2], baca = (n) => { const t = JSON.parse(readFileSync(`${dir}/${n}`)), { scale: [sx, sy], translate: [tx, ty] } = t.transform, busur = t.arcs.map((a) => { let x = 0, y = 0; return a.map(([dx, dy]) => { x += dx; y += dy; return [x * sx + tx, y * sy + ty]; }); }), cincin = (r) => r.flatMap((i, n) => { const a = i < 0 ? [...busur[~i]].reverse() : busur[i]; return n ? a.slice(1) : a; }); return t.objects.land.geometries.flatMap((g) => (g.type === 'Polygon' ? [g.arcs] : g.arcs)).map((p) => cincin(p[0])); };
+const kotak = (p) => [Math.min(...p.map((q) => q[0])), Math.min(...p.map((q) => q[1])), Math.max(...p.map((q) => q[0])), Math.max(...p.map((q) => q[1]))], dalam = (p) => { const [a, b, c, d] = kotak(p); return a > 92 && c < 157 && b > -13 && d < 50; }, luas = (p) => { const [a, b, c, d] = kotak(p); return (c - a) * (d - b); };
+const rapat = (p, k, jarak) => { const h = []; let l = null; for (const [x, y] of p) if (!l || Math.hypot(x - l[0], y - l[1]) > jarak) { h.push(Math.round(x * k), Math.round(y * k)); l = [x, y]; } return h.length >= 6 ? h : null; };
+const dunia = baca('land-110m.json').filter((p) => !dalam(p) && kotak(p)[1] > -85).map((p) => rapat(p, 10, 0.5)).filter(Boolean), rinci = baca('land-50m.json').filter((p) => dalam(p) && luas(p) > 0.05).map((p) => rapat(p, 50, 0.09)).filter(Boolean);
+const isi = JSON.stringify({ dunia, rinci }); writeFileSync(new URL('../aset/dunia.json', import.meta.url), isi); console.log(dunia.length, rinci.length, isi.length);

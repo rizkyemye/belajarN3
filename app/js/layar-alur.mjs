@@ -23,7 +23,7 @@ const TUTUP = Symbol('tutup');
 const JUDUL = { 'bunpou-soal': 'Soal bunpou ★', tes: 'Tes kemarin', sesi1: 'Sesi pagi', sesi2: 'Sesi siang', sesi3: 'Sesi malam', bunpou: 'Bunpou', dokkai: 'Dokkai', choukai: 'Choukai', kuis: 'Kuis harian', ulang: 'Ulang cerdas' };
 
 /** Jalankan alur hari `hari`, mulai dari `dari` (opsional). Selesai ketika ditutup atau hari beres. */
-export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, suara, gerak, salah, latihan, hariKanji = 1, acak = Math.random, kerja = null, saatBeres = null }) {
+export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, suara, gerak, salah, latihan, hariKanji = 1, acak = Math.random, kerja = null, saatBeres = null, kabarTerbang = null }) {
   const el = document.createElement('div');
   el.className = 'alur';
   el.setAttribute('role', 'dialog');
@@ -411,7 +411,7 @@ export async function mulaiAlur(root, { hari, dari, data, progres, jumlahHari, s
     // hari beres
     if (saatBeres) saatBeres();
     suara.bunyi('hari');
-    badan.innerHTML = `${sakura()}<div class="hasil beres">${ollie('party', 140)}<h1>Hari ${hari} beres!</h1><p class="redup">${hari > jumlahHari ? 'Ulangan hari ini selesai. Jaga ingatanmu sampai hari ujian!' : 'Semua langkah hari ini selesai. Sampai besok!'}</p></div>
+    badan.innerHTML = `${sakura()}<div class="hasil beres">${ollie('party', 140)}<h1>Hari ${hari} beres!</h1><p class="redup">${hari > jumlahHari ? 'Ulangan hari ini selesai. Jaga ingatanmu sampai hari ujian!' : 'Semua langkah hari ini selesai. Sampai besok!'}</p>${kabarTerbang && kabarTerbang() ? `<p class="kabar-terbang">✈ ${kabarTerbang()}</p>` : ''}</div>
       <div class="aksi2">${kerja ? `<a class="tombol kedua" id="ke-kerja" href="${kerja}">Bonus: kerja sambilan (koin dobel)</a>` : ''}<button class="tombol" id="ke-peta" type="button">Ke peta</button></div>`;
     persen(1);
     await klik('#ke-peta');

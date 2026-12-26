@@ -12,8 +12,11 @@ export const PERABOT = [
   ...[['krem', '白[しろ]い 壁[かべ]', 'Dinding krem', 0, '#fff4dc'], ['biru', '青[あお]い 壁[かべ]', 'Dinding biru', 250, '#cfe9f7'], ['hijau', '緑[みどり]の 壁[かべ]', 'Dinding hijau', 250, '#dcefc6'], ['sakura', 'ピンクの 壁[かべ]', 'Dinding sakura', 400, '#ffdbe7']].map(([id, jp, nama, harga, warna]) => ({ id: 'dd-' + id, jenis: 'dinding', jp, nama, harga, warna })),
   ...[['tatami', '畳[たたみ]', 'Tatami', 0, '#dbd99a'], ['kayu', '木[き]の 床[ゆか]', 'Lantai kayu', 300, '#d9a06a'], ['ubin', 'タイル', 'Ubin', 300, '#e6ebf0']].map(([id, jp, nama, harga, warna]) => ({ id: 'lt-' + id, jenis: 'lantai', jp, nama, harga, warna })),
 ];
+/* Oleh-oleh: tidak dijual, didapat saat tiba di kotanya (terbang.mjs). */
+const OLEH = [['tokyo', '東京[とうきょう]タワー', 'Menara Tokyo mini', 1, 1], ['osaka', 'たこ焼[や]き', 'Takoyaki', 2, 2], ['nagoya', 'しゃちほこ', 'Shachihoko emas', 2, 2], ['fukuoka', 'だるま', 'Daruma', 1, 1], ['sapporo', '木彫[きぼ]りの 熊[くま]', 'Beruang kayu', 2, 2], ['naha', 'シーサー', 'Shisa', 1, 1], ['kyoto', '扇子[せんす]', 'Kipas lipat', 2, 1], ['hiroshima', '鳥居[とりい]', 'Torii Miyajima', 3, 1], ['sendai', 'こけし', 'Boneka kokeshi', 1, 1], ['kanazawa', '金[きん]の 箱[はこ]', 'Kotak emas', 1, 1], ['nagasaki', 'カステラ', 'Kue kastela', 2, 2], ['kagoshima', '桜島[さくらじま]', 'Gunung Sakurajima', 2, 2], ['yokohama', '観覧車[かんらんしゃ]', 'Bianglala', 3, 1], ['kobe', 'ポートタワー', 'Menara Pelabuhan', 1, 1], ['nara', '鹿[しか]', 'Rusa Nara', 2, 2], ['hakodate', 'イカ', 'Cumi Hakodate', 1, 1]];
+for (const [kota, jp, nama, w, d] of OLEH) PERABOT.push({ ...P('oleh-' + kota, jp, nama, 0, w, d), hadiah: kota });
 export const cariPerabot = (id) => PERABOT.find((p) => p.id === id);
-export const GRATIS = PERABOT.filter((p) => !p.harga).map((p) => p.id);
+export const GRATIS = PERABOT.filter((p) => !p.harga && !p.hadiah).map((p) => p.id);
 /** Luas kamar per pangkat, dalam petak [lebar, dalam]. */
 export const KAMAR = [[8, 8], [9, 8], [10, 9], [11, 10], [12, 11]];
 export const ukuran = (id, p) => { const [w, d] = cariPerabot(id).ukuran; return p % 2 ? [d, w] : [w, d]; };

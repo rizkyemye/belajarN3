@@ -209,3 +209,8 @@ test('gabung: karier game kerja ikut tersimpan, angka terbesar menang, dan tidak
   const a = { bintang: 5, dapat: 400, shift: 2, beli: ['baju-merah'], waktu: 1 }, b = { bintang: 3, dapat: 500, shift: 3, beli: [], waktu: 2 }, g = gabung({ hari: {}, game: a }, { hari: {}, game: b });
   assert.deepEqual([g.hasil.game.bintang, g.hasil.game.dapat, g.hasil.game.shift, g.hasil.game.beli], [5, 500, 3, ['baju-merah']]); assert.ok(g.perluDorong); assert.ok(!('game' in gabung({ hari: {}, game: null }, { hari: {} }).hasil)); assert.ok(!gabung({ hari: {}, game: g.hasil.game }, { hari: {}, game: g.hasil.game }).perluDorong);
 });
+
+test('karier game dan penerbangan benar-benar dikirim ke server dan terbaca lagi', () => {
+  const s = { hari: {}, game: { bintang: 5, dapat: 400, shift: 2, beli: ['baju-merah'], waktu: 1 }, terbang: { asal: 'CGK', total: 60, rute: { dari: 'CGK', ke: 'osaka', moda: 'pesawat', menit: 400, detik: 60 }, waktu: 2 } }, baris = keBaris(s), b = dariBaris(baris);
+  assert.deepEqual(baris.map((x) => x.kunci), ['game', 'terbang']); assert.deepEqual([b.game.bintang, b.game.beli, b.terbang.rute.detik], [5, ['baju-merah'], 60]); assert.ok(!gabung(b, dariBaris(baris)).perluDorong); assert.deepEqual(keBaris({ hari: {}, game: null }), []);
+});
