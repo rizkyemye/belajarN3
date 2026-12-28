@@ -37,7 +37,7 @@ const koin3d = () => { const g = kelompok(tabung(0.3, 0.3, 0.08, '#ffc800', 0, 0
  * Hasil: { adegan, kamera, bos, muka(), lampu(warna), gerak(dt, lebar, tinggi), buang() }. Bila lari null: hanya ruas tujuan, untuk turun dari kereta.
  */
 export function bangunJalan({ lari, ruas, kendaraan, tempat, rupa, rupaBos, cuaca, cepat = 1 }) {
-  const [adegan, matahari] = duniaBaru(cuaca), kamera = new T.PerspectiveCamera(60, 1, 0.3, 80), gerakan = [], mulai = [], koin = []; let pos = new T.Vector3(), arah = 0, nomor = Math.floor(Math.random() * 6), lampu = null, bos = null;
+  const [adegan, matahari] = duniaBaru(cuaca), kamera = new T.PerspectiveCamera(60, 1, 0.3, 44), gerakan = [], mulai = [], koin = []; let pos = new T.Vector3(), arah = 0, nomor = Math.floor(Math.random() * 6), lampu = null, bos = null;
   const tanah = balok(160, 0.1, 160, cuaca === 'dingin' ? '#e3ead8' : '#d3e6a8', 0, -0.13, 0); tanah.castShadow = false; adegan.add(tanah); const dunia = (p, a, x, z) => new T.Vector3(x, 0, z).applyAxisAngle(new T.Vector3(0, 1, 0), a).add(p), aspal = (w, d, x, z) => { const o = balok(w, 0.1, d, '#8a92a3', x, -0.07, z); o.castShadow = false; return o; };
   const deret = (g, dari, sampai, ry = 0, oz = 0) => { const h = new T.Group(); for (let z = dari; z - 3.6 > sampai; z -= 3.9) for (const s of [-1, 1]) h.add(di(rumah(nomor++ * 5 + (s > 0 ? 2 : 0)), s * 4.95, 0, z - 1.9, -s * Math.PI / 2)); g.add(di(h, 0, 0, oz, ry)); };
   for (const r of ruas) {
@@ -48,10 +48,10 @@ export function bangunJalan({ lari, ruas, kendaraan, tempat, rupa, rupaBos, cuac
     if (r.simpang) {
       const l = r.simpang; g.add(aspal(LEBAR, LEBAR, 0, -L)); for (const [k, s] of [[l.patokan[0], -1], [l.patokan[1], 1]]) g.add(di(patokan(k, s), s * 4.75, 0, -L + 4.5)); for (const s of [-1, 1]) g.add(di(s < 0 ? sakura(0.9) : mesinMinum('#58a700'), s * 3.6, 0, -L - 3.6)); for (let i = 0; i < 5; i++) g.add(balok(0.5, 0.03, 1.2, '#ffffff', -2 + i, -0.012, -L + 3.1));
       for (const k of ['kiri', 'lurus', 'kanan']) if (k !== l.benar) { const h = di(new T.Group(), 0, 0, -L, PUTAR[k]); h.add(aspal(LEBAR, 26, 0, -13)); g.add(h); deret(h, -6.4, -18.5); }   // jalan yang tidak dilewati, hilang di kabut
-      gabung(g, hidup); adegan.add(g); pos = dunia(pos, arah, 0, -L); arah += PUTAR[l.benar]; continue;
+      gabung(g, hidup, 12); adegan.add(g); pos = dunia(pos, arah, 0, -L); arah += PUTAR[l.benar]; continue;
     }
-    const [nama, warna, dinding] = TUJUAN[tempat], h = tempat === 'eki' ? 6.4 : 5; g.add(di(gedung(8.4, h, 4, dinding, warna, '', warna), 0, 0, -L - 3)); const p = papan(nama, tempat === 'eki' ? 2.6 : 5.4, 1.3, warna, '#fff', 0.72); p.position.set(0, h - 0.9, -L - 0.86); g.add(balok(tempat === 'eki' ? 2.9 : 5.7, 1.55, 0.14, '#ffffff', 0, h - 0.9, -L - 0.96), p, di(sakura(1), -5.4, 0, -L - 1), di(sakura(1, '#ffc6dc'), 5.4, 0, -L - 1));
-    if (rupaBos) { bos = orang(rupaBos); bos.akar.position.set(0.95, 0, -L + 0.9); bos.arah = -0.2; g.add(bos.akar); hidup.push(bos.akar); gerakan.push((dt) => bos.gerak(dt, false, null)); } gabung(g, hidup); adegan.add(g);
+    const [nama, warna, dinding] = TUJUAN[tempat], h = tempat === 'eki' ? 6.4 : 5; g.add(di(gedung(8.4, h, 4, dinding, warna, '', warna, 'rata', { toko: true }), 0, 0, -L - 3)); const p = papan(nama, tempat === 'eki' ? 2.6 : 5.4, 1.3, warna, '#fff', 0.72); p.position.set(0, h - 0.9, -L - 0.86); g.add(balok(tempat === 'eki' ? 2.9 : 5.7, 1.55, 0.14, '#ffffff', 0, h - 0.9, -L - 0.96), p, di(sakura(1), -5.4, 0, -L - 1), di(sakura(1, '#ffc6dc'), 5.4, 0, -L - 1));
+    if (rupaBos) { bos = orang(rupaBos); bos.akar.position.set(0.95, 0, -L + 0.9); bos.arah = -0.2; g.add(bos.akar); hidup.push(bos.akar); gerakan.push((dt) => bos.gerak(dt, false, null)); } gabung(g, hidup, 12); adegan.add(g);
   }
   /* pemain */
   const aku = orang(rupa), badan = new T.Group(), P = new T.Vector3(); let yawKamera = 0, xKamera = 0, naik = 0, waktu = 0, terakhir = -1, dariYaw = 0; if (kendaraan === 'sepeda') { const s = sepeda('#2fa58c'); s.rotation.y = -Math.PI / 2; s.position.y = 0.02; badan.add(gabung(kelompok(s))); aku.akar.position.y = naik = 0.42; } badan.add(aku.akar); adegan.add(badan);
