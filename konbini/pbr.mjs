@@ -3,12 +3,12 @@
 // dan semua bahan tetap bisa digambar dalam satu panggilan.
 import * as T from './three.min.mjs';
 
-const U = 256, LAPIS = ['rata', 'kayu', 'plester', 'bata', 'logam', 'kain', 'kardus', 'organik', 'aspal', 'paving', 'rumput', 'daun', 'genteng', 'samak'];
+const U = 256, LAPIS = ['rata', 'kayu', 'plester', 'bata', 'logam', 'kain', 'kardus', 'organik', 'aspal', 'paving', 'rumput', 'daun', 'genteng', 'samak', 'ubin'];
 /** Tiap bahan: [lapisan, kasar 0..1, logam 0..1, ulangan tekstur per satuan]. */
 export const BAHAN = {
   plastik: ['rata', 0.42, 0, 1.5], botol: ['rata', 0.16, 0, 2], keramik: ['rata', 0.14, 0, 2], kaca: ['rata', 0.05, 0.25, 0.5], cat: ['rata', 0.3, 0.05, 0.7], mobil: ['rata', 0.16, 0.25, 0.5], kuah: ['rata', 0.1, 0, 3], karet: ['aspal', 0.85, 0, 3], kulit: ['rata', 0.62, 0, 1], awan: ['rata', 1, 0, 0.1],
   kayu: ['kayu', 0.55, 0, 0.7], lantaiKayu: ['kayu', 0.34, 0, 0.55], plester: ['plester', 0.88, 0, 0.5], bata: ['bata', 0.86, 0, 0.55], logam: ['logam', 0.3, 0.75, 1.2], emas: ['logam', 0.26, 0.7, 2], foil: ['rata', 0.24, 0.35, 1], kain: ['kain', 0.92, 0, 2.4], kardus: ['kardus', 0.9, 0, 1.6], kertas: ['kardus', 0.8, 0, 3],
-  organik: ['organik', 0.6, 0, 2.6], nasi: ['rata', 0.45, 0, 3], aspal: ['aspal', 0.93, 0, 0.55], paving: ['paving', 0.82, 0, 0.4], ubin: ['rata', 0.17, 0, 0.6], tatami: ['kain', 0.85, 0, 1.6], rumput: ['rumput', 0.95, 0, 0.5], daun: ['daun', 0.7, 0, 1.1], genteng: ['genteng', 0.46, 0.05, 0.9], samak: ['samak', 0.46, 0, 3], anyam: ['kain', 0.75, 0, 4],
+  organik: ['organik', 0.6, 0, 2.6], nasi: ['rata', 0.45, 0, 3], aspal: ['aspal', 0.93, 0, 0.55], paving: ['paving', 0.82, 0, 0.4], ubin: ['ubin', 0.15, 0, 0.5 / 1.06], ubinRumah: ['ubin', 0.15, 0, 0.5 / 0.8], tatami: ['kain', 0.85, 0, 1.6], rumput: ['rumput', 0.95, 0, 0.5], daun: ['daun', 0.7, 0, 1.1], genteng: ['genteng', 0.46, 0.05, 0.9], samak: ['samak', 0.46, 0, 3], anyam: ['kain', 0.75, 0, 4],
 };
 /* Bahan bawaan dari warnanya: abu-abu kebiruan = logam, cokelat = kayu, biru pucat = kaca, dan seterusnya. */
 const WARNA = Object.fromEntries(Object.entries({
@@ -45,6 +45,7 @@ const RESEP = {
   rumput: () => { const a = derau(70, 26), b = derau(100, 40), c = derau(5); return [(x, y, i) => { const n = (a[i] - 0.5) + (b[i] - 0.5) * 0.8; return [n * 1.3, 0, n * 0.22 + (c[i] - 0.5) * 0.22]; }, 2.2]; },
   daun: () => { const [a, b] = sel(13), c = derau(6); return [(x, y, i) => { const k = Math.min(1, b[i] * 2.4); return [k * 1.4 - a[i] * 1.2, -k * 0.2, (k - 0.55) * 0.2 - a[i] * 0.12 + 0.05 + (c[i] - 0.5) * 0.12]; }, 1.5]; },
   genteng: () => { const a = lapis([derau(14), 0.7], [derau(64), 0.6]), b = derau(5); return [(x, y, i) => [a(i) * 0.5, a(i) * 0.5 + (b[i] - 0.5) * 0.5, a(i) * 0.12 + (b[i] - 0.5) * 0.2], 1.5]; },
+  ubin: () => { const a = lapis([derau(3), 1]), b = lapis([derau(30), 1]); return [(x, y, i) => { const dx = Math.min(x % 128, 128 - x % 128), dy = Math.min(y % 128, 128 - y % 128), t = Math.min(1, Math.max(0, (Math.min(dx, dy) - 1) / 3)); return [t * 1.5 + a(i) * 0.5, (1 - t) * 0.9 + a(i) * 0.12, (t - 1) * 0.2 + b(i) * 0.03]; }, 1.8]; },
   samak: () => { const [, b] = sel(26), a = lapis([derau(8), 1]); return [(x, y, i) => { const k = Math.min(1, b[i] * 3.2); return [k * 1.1, -k * 0.35 + a(i) * 0.3, (k - 0.7) * 0.16 + a(i) * 0.14]; }, 1.8]; },
 };
 /** Data semua lapisan: U x U x banyak lapisan, 4 byte per titik. */
@@ -56,20 +57,26 @@ export function dataTekstur() {
 }
 
 /* ---------- bahan ---------- */
+/** Pantulan bidang datar, diisi cermin.mjs tiap bingkai. basah = jalan sesudah hujan: genangan memantulkan, sisanya lebih gelap dan licin. */
+export const pantulan = { peta: { value: null }, matriks: { value: new T.Matrix4() }, kuat: { value: 0 }, basah: { value: 0 } };
 const tekstur = { value: null }, semua = new Set(); let langit = null;
 const sihir = (s) => {
-  s.uniforms.tumpukan = tekstur;
-  s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 bahan; varying vec4 vBahan; varying vec3 vLetak; varying vec3 vArah;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvBahan = bahan; vLetak = position * bahan.w; vArah = normal;');
+  s.uniforms.tumpukan = tekstur; s.uniforms.cerminPeta = pantulan.peta; s.uniforms.cerminMatriks = pantulan.matriks; s.uniforms.cerminKuat = pantulan.kuat; s.uniforms.basah = pantulan.basah;
+  s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 bahan; varying vec4 vBahan; varying vec3 vLetak; varying vec3 vArah; varying vec4 vDunia;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvBahan = bahan; vLetak = position * bahan.w; vArah = normal; vDunia = vec4((modelMatrix * vec4(position, 1.)).xyz, (mat3(modelMatrix) * normal).y);');
   s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-uniform highp sampler2DArray tumpukan; uniform mat3 normalMatrix; varying vec4 vBahan; varying vec3 vLetak; varying vec3 vArah;`)
+uniform highp sampler2DArray tumpukan; uniform mat3 normalMatrix; varying vec4 vBahan; varying vec3 vLetak; varying vec3 vArah; varying vec4 vDunia; uniform sampler2D cerminPeta; uniform mat4 cerminMatriks; uniform float cerminKuat, basah;`)
     .replace('#include <color_fragment>', `#include <color_fragment>
 vec3 arahAbs = abs(vArah), lx = dFdx(vLetak), ly = dFdy(vLetak), sbU, sbV; vec2 uvB, gx, gy;
 if (arahAbs.y > arahAbs.x && arahAbs.y > arahAbs.z) { uvB = vLetak.xz; gx = lx.xz; gy = ly.xz; sbU = vec3(1., 0., 0.); sbV = vec3(0., 0., 1.); }
 else if (arahAbs.x > arahAbs.z) { uvB = vLetak.zy; gx = lx.zy; gy = ly.zy; sbU = vec3(0., 0., 1.); sbV = vec3(0., 1., 0.); }
 else { uvB = vLetak.xy; gx = lx.xy; gy = ly.xy; sbU = vec3(1., 0., 0.); sbV = vec3(0., 1., 0.); }
-vec4 tb = textureGrad(tumpukan, vec3(uvB, vBahan.x), gx, gy); diffuseColor.rgb *= .5 + tb.a;`)
-    .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(vBahan.y + (tb.b - .5) * .6, .04, 1.);').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vBahan.z;')
-    .replace('#include <normal_fragment_maps>', 'normal = normalize(normal + normalMatrix * (sbU * (tb.r - .5) + sbV * (tb.g - .5)) * 1.7);')
+vec4 tb = textureGrad(tumpukan, vec3(uvB, vBahan.x), gx, gy); diffuseColor.rgb *= .5 + tb.a;
+float lantai = step(.7, vDunia.w) * step(abs(vDunia.y), .13), genang = 0.;
+if (basah > 0.) { vec2 q = vDunia.xz; float n = sin(q.x * .83 + sin(q.y * .57) * 1.4) * sin(q.y * .71 + sin(q.x * .49 + 1.3) * 1.2) + sin(q.x * 2.3 + q.y * 1.7) * .16; genang = smoothstep(.12, .3, n) * lantai * basah; diffuseColor.rgb *= mix(1., .74, basah * lantai) * mix(1., .5, genang); }`)
+    .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(vBahan.y + (tb.b - .5) * .6, .04, 1.); roughnessFactor = mix(roughnessFactor * mix(1., .6, basah * lantai), .05, genang);').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vBahan.z;')
+    .replace('#include <normal_fragment_maps>', 'normal = normalize(normal + normalMatrix * (sbU * (tb.r - .5) + sbV * (tb.g - .5)) * 2. * (1. - genang * .92));')
+    .replace('#include <opaque_fragment>', `if (cerminKuat > 0. && lantai > .5) { vec4 cp = cerminMatriks * vec4(vDunia.xyz, 1.); vec4 pt = texture2D(cerminPeta, cp.xy / cp.w + (tb.rg - .5) * .07 * (1. - genang), basah > 0. ? 0. : vBahan.y * 5.); float fr = pow(1. - clamp(dot(normal, normalize(vViewPosition)), 0., 1.), 3.), licin = basah > 0. ? genang : 1. - smoothstep(.12, .5, roughnessFactor); outgoingLight = mix(outgoingLight, pt.rgb, clamp(pt.a, 0., 1.) * licin * min(1., cerminKuat * (.3 + fr))); }
+#include <opaque_fragment>`)
     .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n#if defined( RE_IndirectDiffuse )\niblIrradiance *= 0.;\n#endif\n#if defined( RE_IndirectSpecular )\nradiance *= mix(.5, 1.2, vBahan.z);\n#endif');   // cahaya dasarnya sudah dari lampu langit; pantulan saja yang dari peta
 };
 /** Bahan PBR bersama. opsi: { side, map, vertexColors }. */

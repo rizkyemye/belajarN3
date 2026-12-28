@@ -1,6 +1,7 @@
 // Dunia perjalanan ke tempat kerja: jalan perumahan dengan persimpangan, penyeberangan, lalu (untuk stasiun) peron dan isi kereta.
 // Langkahnya dibuat app/js/perjalanan.mjs; percakapan dan tombolnya di main.mjs.
 import { T, M, G, buat, bola, balok, tabung, kelompok, papan, gabung, orang } from './toko3d.mjs';
+import { kubahLangit, cakrawala } from './langit.mjs';
 import { JALUR } from '../app/js/lari.mjs';
 import { gedung, sakura, tiang, mesinMinum, kotakPos, sepeda, mobil, pejalan } from './kota3d.mjs';
 
@@ -17,8 +18,8 @@ function patokan(k, s) {
 }
 function lampuOrang() { const g = kelompok(tabung(0.07, 0.09, 3.4, '#8b98a5', 0, 1.7, 0, 10), balok(0.62, 1.2, 0.34, '#3d4650', 0, 3.3, 0)), l = {}; for (const [k, y, w] of [['merah', 3.58, '#ff3b3b'], ['hijau', 3.02, '#2ee6a0']]) { const o = new T.Mesh(G('Circle', 0.22, 20), new T.MeshBasicMaterial({ color: w })); o.position.set(0, y, 0.19); g.add(o); l[k] = [o, w]; } g.userData.setel = (n) => { for (const k in l) l[k][0].material.color.set(k === n ? l[k][1] : '#59636d'); }; g.userData.setel('merah'); return g; }
 
-const langit = { hujan: ['#a9bccb', 1.5, 1.2], cerah: ['#bfe8fb', 2.1, 2.3], dingin: ['#d5e3ee', 1.9, 1.5] };
-function duniaBaru(cuaca) { const [w, a, b] = langit[cuaca] || langit.cerah, s = new T.Scene(); s.background = new T.Color(w); s.fog = new T.Fog(w, 20, 42); s.add(new T.HemisphereLight('#fff6e6', '#e8b98a', a)); const m = new T.DirectionalLight('#fff0d8', b); m.castShadow = true; m.shadow.mapSize.set(1024, 1024); Object.assign(m.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 40 }); m.shadow.bias = -0.0012; m.shadow.normalBias = 0.03; s.add(m, m.target); return [s, m]; }
+const cahaya = { hujan: [0, 1.5, 1.2], cerah: [0, 2.1, 2.3], dingin: [0, 1.9, 1.5] };
+function duniaBaru(cuaca) { const [, a, b] = cahaya[cuaca] || cahaya.cerah, w = cakrawala(cuaca), s = new T.Scene(); s.add(s.userData.langit = kubahLangit(cuaca)); s.background = new T.Color(w); s.fog = new T.Fog(w, 20, 42); s.add(new T.HemisphereLight('#fff6e6', '#e8b98a', a)); const m = new T.DirectionalLight('#fff0d8', b); m.castShadow = true; m.shadow.mapSize.set(1024, 1024); Object.assign(m.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 40 }); m.shadow.bias = -0.0012; m.shadow.normalBias = 0.03; s.add(m, m.target); return [s, m]; }
 const buang = (s) => s.traverse((o) => { if (o.isMesh && o.geometry.type === 'BufferGeometry') o.geometry.dispose(); if (o.isMesh && o.material.map) { o.material.map.dispose(); o.material.dispose(); } });
 
 /* rintangan dan koin */
@@ -38,7 +39,7 @@ const koin3d = () => { const g = kelompok(tabung(0.3, 0.3, 0.08, '#ffc800', 0, 0
  */
 export function bangunJalan({ lari, ruas, kendaraan, tempat, rupa, rupaBos, cuaca, cepat = 1 }) {
   const [adegan, matahari] = duniaBaru(cuaca), kamera = new T.PerspectiveCamera(60, 1, 0.3, 44), gerakan = [], mulai = [], koin = []; let pos = new T.Vector3(), arah = 0, nomor = Math.floor(Math.random() * 6), lampu = null, bos = null;
-  const tanah = balok(160, 0.1, 160, cuaca === 'dingin' ? '#e3ead8' : '#d3e6a8', 0, -0.13, 0); tanah.castShadow = false; adegan.add(tanah); const dunia = (p, a, x, z) => new T.Vector3(x, 0, z).applyAxisAngle(new T.Vector3(0, 1, 0), a).add(p), aspal = (w, d, x, z) => { const o = balok(w, 0.1, d, '#8a92a3', x, -0.07, z); o.castShadow = false; return o; };
+  const tanah = balok(160, 0.1, 160, cuaca === 'dingin' ? '#e3ead8' : '#d3e6a8', 0, -0.13, 0); tanah.castShadow = false; adegan.add(tanah); if (cuaca === 'hujan') adegan.userData.cermin = { kuat: 1, basah: 1, sembunyi: [tanah], latar: true }; const dunia = (p, a, x, z) => new T.Vector3(x, 0, z).applyAxisAngle(new T.Vector3(0, 1, 0), a).add(p), aspal = (w, d, x, z) => { const o = balok(w, 0.1, d, '#8a92a3', x, -0.07, z); o.castShadow = false; return o; };
   const deret = (g, dari, sampai, ry = 0, oz = 0) => { const h = new T.Group(); for (let z = dari; z - 3.6 > sampai; z -= 3.9) for (const s of [-1, 1]) h.add(di(rumah(nomor++ * 5 + (s > 0 ? 2 : 0)), s * 4.95, 0, z - 1.9, -s * Math.PI / 2)); g.add(di(h, 0, 0, oz, ry)); };
   for (const r of ruas) {
     const g = di(new T.Group(), pos.x, 0, pos.z, arah), L = r.L, hidup = []; mulai.push([pos.clone(), arah]); g.add(aspal(LEBAR, L + LEBAR / 2, 0, -L / 2)); for (const x of [-0.78, 0.78]) for (let z = -4; z > -L + 5; z -= 3) g.add(balok(0.09, 0.03, 1.3, '#c3cad6', x, -0.015, z));
@@ -60,7 +61,7 @@ export function bangunJalan({ lari, ruas, kendaraan, tempat, rupa, rupaBos, cuac
   return {
     adegan, kamera, badan, bos: () => bos, lampu(w) { lampu?.userData.setel(w); if (lampu) lampu.userData.jalan = w === 'merah'; }, muka(m, sorak = 0) { aku.setMuka(m); aku.sorak = sorak; },
     gerak(dt, lebar, tinggi) {
-      waktu += dt; for (const f of gerakan) f(dt); const s = lari ? lari.s : { i: 0, d: ruas[0].L - 2.8, x: -0.75, y: 0, tunduk: 0, selesai: true }, [p, a] = mulai[s.i], diam = s.selesai || s.tahan > 0 || s.lampu === 'hijau';
+      waktu += dt; adegan.userData.langit.maju(dt); for (const f of gerakan) f(dt); const s = lari ? lari.s : { i: 0, d: ruas[0].L - 2.8, x: -0.75, y: 0, tunduk: 0, selesai: true }, [p, a] = mulai[s.i], diam = s.selesai || s.tahan > 0 || s.lampu === 'hijau';
       if (s.i !== terakhir) { if (terakhir >= 0) dariYaw = yawKamera; terakhir = s.i; } P.copy(dunia(p, a, s.x, -s.d)); const lebih = ruas[s.i].simpang && s.pilihan ? Math.max(0, 1 - (ruas[s.i].L - s.d) / 4) * 0.5 : 0, yaw = a + PUTAR[s.pilihan || 'lurus'] * lebih; badan.position.set(P.x, s.y, P.z); badan.rotation.y = belok(badan.rotation.y, yaw, dt * 12 * cepat); badan.rotation.z += ((lari ? (s.x - xKamera) * -0.16 : 0) - badan.rotation.z) * Math.min(1, dt * 10); const pendek = s.tunduk ? 0.52 : 1; aku.akar.scale.y += (pendek * (aku.akar.scale.x || 1) - aku.akar.scale.y) * Math.min(1, dt * 16 * cepat); aku.arah = Math.PI; if (!waktu) aku.akar.rotation.y = Math.PI; aku.gerak(dt * (diam ? 1 : 1.25), !diam && !s.y, null); if (s.y) aku.akar.position.y = naik; if (cuacaBergerak) cuacaBergerak(dt);
       for (const [k, o] of koin) { if (k.ambil) o.visible = false; else o.rotation.y = waktu * 3.2; } yawKamera = belok(yawKamera, yaw, dt * 5.5 * Math.max(1, cepat * 0.6)); xKamera += (s.x - xKamera) * Math.min(1, dt * 7);
       const mj = u.set(-Math.sin(yawKamera), 0, -Math.cos(yawKamera)).clone(), kn = new T.Vector3(-mj.z, 0, mj.x), T2 = P.clone().addScaledVector(kn, -(s.x - xKamera) - xKamera * 0.35); kamera.aspect = lebar / tinggi; kamera.fov = Math.min(76, Math.max(46, 2 * Math.atan(Math.tan(0.36) / kamera.aspect) * 180 / Math.PI)); const serong = Math.abs(Math.sin(2 * (yawKamera - a)));                              // saat belok kamera merapat dan naik, supaya tidak menembus gedung di sudut
