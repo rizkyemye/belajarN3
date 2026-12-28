@@ -14,6 +14,7 @@ import { buatLari, susunRuas, TERIAK } from '../app/js/lari.mjs';
 import { buatPerjalanan, jamKerja, bonusTiba, TIBA, LAMPU } from '../app/js/perjalanan.mjs';
 import { bangunRumah, perabot3d } from './rumah3d.mjs';
 import { bangunJalan, bangunKereta } from './jalan3d.mjs';
+import { siapkanPbr } from './pbr.mjs';
 import { bangunKota, kucing as kucing3d } from './kota3d.mjs';
 import { maskot } from '../app/js/maskot.mjs';
 import { idKata, idGame, idKalimat, bacaanKata } from '../app/js/dengar.mjs';
@@ -51,7 +52,7 @@ const berkasUcap = (v, jp) => `${idGame(v, polos(jp).replace(/ /g, ''))}-1.mp3`,
 const kanaDari = (jp) => jp.replace(/([\u3400-\u9fff々]+)\[([^\]]+)\]/g, '$2');
 
 /* ---------- dunia ---------- */
-const mesin = new T.WebGLRenderer({ canvas: kanvas, antialias: true, powerPreference: 'high-performance' }); mesin.shadowMap.enabled = true; mesin.shadowMap.type = T.PCFSoftShadowMap; mesin.toneMapping = T.NoToneMapping;
+const mesin = new T.WebGLRenderer({ canvas: kanvas, antialias: true, powerPreference: 'high-performance' }); mesin.shadowMap.enabled = true; mesin.shadowMap.type = T.PCFSoftShadowMap; mesin.toneMapping = T.NoToneMapping; siapkanPbr(mesin);
 const adegan = bangunDunia(), kamera = new T.PerspectiveCamera(26, 1, 1, 220), kota = bangunKota(adegan), FOTO = {}; let miring = 0.3, miringTuju = 0.3;
 { const f = new T.Scene(), k = new T.PerspectiveCamera(17.5, 1, 0.1, 20), l = new T.DirectionalLight('#fff', 2.3); l.position.set(2, 5, 4); f.add(l, new T.HemisphereLight('#fff', '#f3dcc0', 2.2)); k.position.set(0.75, 1.5, 2.5); k.lookAt(0, 0.29, 0); mesin.setPixelRatio(1); mesin.setSize(200, 200, false); mesin.setClearColor('#e4f5ff', 1); for (const id of new Set(Object.values(TEMPAT_KERJA).flatMap((t) => Object.keys(t.barang)))) { const o = barang3d(id); f.add(o); mesin.render(f, k); FOTO[id] = kanvas.toDataURL('image/jpeg', 0.92); f.remove(o); } }
 const kaki = (r) => { const [x, z] = TEMPAT[r]; return r === 'kasir' ? { x: -2.1, z: 2.3 } : { x, z: z + 1.35 }; }, TITIK_TAMU = { x: -1.35, z: 4.9 }, PINTU = { x: 2.5, z: 9.6 };
@@ -111,7 +112,13 @@ function langkahTumpuk(dt) {
 let figuran = [], binatang = null, layar = 'rumah', dunia = null, jalanKini = null, kunciKamera = '', noda = null, sabar = null, akhir = 0, cam = 0, camTuju = 0, dekat = 1, dekatTuju = 1, geser = 0, geserTuju = 0, sedang = null, tugas = null, target = null;   // target = elemen yang benar, untuk petunjuk
 const v3 = new T.Vector3(), keLayar = (x, y, z) => { v3.set(x, y, z).project(kamera); return [(v3.x + 1) / 2 * innerWidth, (1 - v3.y) / 2 * innerHeight]; };
 const UJI = location.hash === '#uji'; if (UJI) mesin.shadowMap.enabled = false;                // tes otomatis tanpa kartu grafis
-function ukur() { mesin.setPixelRatio(UJI ? 0.4 : Math.min(2, devicePixelRatio || 1)); mesin.setSize(innerWidth, innerHeight, false); kamera.aspect = innerWidth / innerHeight; kamera.updateProjectionMatrix(); }
+let halus = 2, laju = { n: 0, t: 0, lambat: 0, dulu: 0, tetap: false };                      // ketajaman gambar; turun sendiri bila HP tidak kuat
+/** Tiap 60 bingkai: dua kali berturut-turut di bawah 38 fps = kurangi ketajaman. Bila tidak menolong (misalnya mode hemat daya 30 fps), kembalikan dan berhenti. */
+function jagaLaju(ms) {
+  if (UJI || laju.tetap || document.hidden || ms > 200) return; laju.n++; laju.t += ms; if (laju.n < 60) return; const r = laju.t / laju.n; laju.n = laju.t = 0;
+  if (laju.dulu) { if (r > laju.dulu * 0.92) { halus += 0.25; laju.tetap = true; ukur(); return; } laju.dulu = 0; } laju.lambat = r > 26 ? laju.lambat + 1 : 0; if (laju.lambat >= 2 && halus > 1.25) { laju.dulu = r; laju.lambat = 0; halus -= 0.25; ukur(); }
+}
+function ukur() { mesin.setPixelRatio(UJI ? 0.4 : Math.min(halus, devicePixelRatio || 1)); mesin.setSize(innerWidth, innerHeight, false); kamera.aspect = innerWidth / innerHeight; kamera.updateProjectionMatrix(); }
 let muat = 1, turun = 0;                                                                        // semua papan nama harus terlihat di antara percakapan dan Ollie
 function pasKamera(dt) {
   if (tumpukan || camTuju || !sedang) { muat += (1 - muat) * Math.min(1, dt * 5); turun += (0 - turun) * Math.min(1, dt * 5); return; }
@@ -130,7 +137,7 @@ function letakLabel() {
 }
 let bingkai = 0; const gambar = (a, k) => { if (!UJI || ++bingkai % 5 === 0) mesin.render(a, k); };     // mode tes: gambar seperlima bingkai saja
 function putar(ms) {
-  const dt = Math.min(0.05, (ms - akhir) / 1000 || 0), k = Math.min(1, dt * 5); akhir = ms; cam += (camTuju - cam) * k; dekat += (dekatTuju - dekat) * k; geser += (geserTuju - geser) * k; miring += (miringTuju - miring) * k;
+  const dt = Math.min(0.05, (ms - akhir) / 1000 || 0), k = Math.min(1, dt * 5); jagaLaju(ms - akhir); akhir = ms; cam += (camTuju - cam) * k; dekat += (dekatTuju - dekat) * k; geser += (geserTuju - geser) * k; miring += (miringTuju - miring) * k;
   if (layar === 'jalan' && dunia) { if (jalanKini && !document.hidden) { jamJalan(dt); if (jalanKini?.lari?.jalan) jalanKini.lari.maju(dt); } dunia.gerak(dt, innerWidth, innerHeight); gambar(dunia.adegan, dunia.kamera); return requestAnimationFrame(putar); }
   if (layar === 'rumah') { rumah3.gerak(dt); pasKameraRumah(); gambar(rumah3.adegan, kamera); return requestAnimationFrame(putar); }
   if (sabar && !document.hidden) { sabar.sisa -= dt; if (sabar.sisa < sabar.penuh * 0.35 && !sabar.petunjuk) { sabar.petunjuk = true; sorot(true); } if (sabar.sisa <= 0) { sabar.sisa = sabar.penuh; kurang('Kelamaan, jadi kesal. Ikuti yang berkedip.'); sorot(true); } }

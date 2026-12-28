@@ -1,6 +1,7 @@
 // Rumah pemain: kamar, perabot, dan Ollie. Tata letak: app/js/perabot.mjs.
 import { T, M, G, buat, bola, balok, tabung, kapsul, kelompok, papan, gabung } from './toko3d.mjs';
 import { gedung, sakura, tiang, mesinMinum, kotakPos, torii, sepeda, mobil, kucing, pejalan } from './kota3d.mjs';
+import { bahanPbr, beriBahan } from './pbr.mjs';
 import { KAMAR, cariPerabot, ukuran, muatDi } from '../app/js/perabot.mjs';
 
 export const PETAK = 0.8; const TINGGI = 4.1, KAYU = '#a9713f', KAYU2 = '#8a5a30', miring = (o, x = 0, y = 0, z = 0) => { o.rotation.set(x, y, z); return o; }, kerucut = (r, h, w, x, y, z, s = 20) => buat(G('Cone', r, h, s), M(w), x, y, z), cakram = (r, w, x, y, z) => miring(tabung(r, r, 0.05, w, x, y, z, 28), Math.PI / 2);
@@ -90,7 +91,7 @@ export function bangunRumah() {
   let W = 8, D = 8, kunciKamar = '', pangkat = 0, rumah = null, ollie = null, warnaOllie = '', penghuni = null, waktu = 0; const benda = new Map(), sasar = new T.Raycaster(), bidang = new T.Plane(), titik = new T.Vector3(), lompat = { x: 0, z: 0, x2: 0, z2: 0, t: 2, arah: 0 };
   const px = (x, w) => (x + w / 2 - W / 2) * PETAK, pz = (z, d) => (z + d / 2 - D / 2) * PETAK, letak = (g, o) => { const b = cariPerabot(o.id), [w, d] = ukuran(o.id, o.p); if (b.lapis === 'dinding') g.position.set(px(o.x, w), 2.55, -D * PETAK / 2 + 0.02); else { g.position.set(px(o.x, w), b.lapis === 'alas' ? 0.005 : 0.03, pz(o.z, d)); g.rotation.y = -o.p * Math.PI / 2; } };
   function gambarKamar() {
-    kamar.clear(); const lw = W * PETAK, ld = D * PETAK, warna = cariPerabot(rumah.dinding).warna, l = new T.Mesh(new T.PlaneGeometry(lw, ld), new T.MeshLambertMaterial({ map: lantaiPeta(rumah.lantai, W, D) })); l.rotation.x = -Math.PI / 2; l.receiveShadow = true;
+    kamar.clear(); const lw = W * PETAK, ld = D * PETAK, warna = cariPerabot(rumah.dinding).warna, l = new T.Mesh(beriBahan(new T.PlaneGeometry(lw, ld), /kayu/.test(rumah.lantai) ? 'lantaiKayu' : /ubin|keramik/.test(rumah.lantai) ? 'ubin' : 'tatami'), bahanPbr({ map: lantaiPeta(rumah.lantai, W, D) })); l.rotation.x = -Math.PI / 2; l.receiveShadow = true;
     kamar.add(balok(lw + 0.5, 0.4, ld + 0.5, '#8a5a30', 0, -0.21, 0), balok(lw + 0.5, TINGGI, 0.24, warna, 0, TINGGI / 2, -ld / 2 - 0.12), balok(lw + 0.5, 0.26, 0.3, '#a9713f', 0, 0.13, -ld / 2 - 0.1), balok(lw + 0.5, 0.2, 0.34, '#a9713f', 0, TINGGI, -ld / 2 - 0.12), balok(0.24, TINGGI, ld + 0.24, warna, -lw / 2 - 0.12, TINGGI / 2, 0), balok(0.3, 0.26, ld + 0.2, '#a9713f', -lw / 2 - 0.1, 0.13, 0), balok(0.34, 0.2, ld + 0.3, '#a9713f', -lw / 2 - 0.12, TINGGI, 0));
     const j = kelompok(balok(2.7, 1.9, 0.12, '#ffffff', 0, 0, 0), balok(2.45, 1.65, 0.05, '#9fdcf7', 0, 0, 0.06), kerucut(0.85, 0.9, '#8fb0d8', 0.2, -0.3, 0.07).translateY(0), kerucut(0.3, 0.32, '#ffffff', 0.2, -0.005, 0.08), balok(2.45, 0.3, 0.09, '#8fcf6a', 0, -0.7, 0.07), balok(0.08, 1.7, 0.14, '#ffffff', 0, 0, 0.05), ...[-1, 1].map((s) => balok(0.45, 2.1, 0.14, '#ff9f8f', s * 1.45, -0.05, 0.12)), miring(tabung(0.05, 0.05, 3.7, KAYU2, 0, 1.08, 0.14), 0, 0, Math.PI / 2)); for (const o of j.children) if (o.geometry.type === 'ConeGeometry') o.scale.z = 0.05; j.position.set(-lw / 2 + 0.02, 2.4, 0); j.rotation.y = Math.PI / 2; kamar.add(j); gabung(kamar); kamar.add(l);
   }
