@@ -96,6 +96,7 @@ const fuji = () => {
   const kawah = tabung(1.2, 1.2, 0.1, '#dfeaf4', 0, 15.02, 0, 20); kawah.castShadow = false; return kelompok(lereng(0, 15, '#8fb0d8', 'fuji'), lereng(12.1, 15.1, '#ffffff', 'fuji', -1.2), kawah);
 };
 export function bangunKota(adegan) {
+  const sudah = new Set(adegan.children);
   const k = new T.Group(), pasang = (o) => { k.add(o); return o; };
   /* tanah, trotoar, jalan raya */
   pasang(balok(120, 0.1, 90, '#d9e6b8', 0, -0.2, -20)); pasang(balok(120, 0.1, 4.6, '#eadfd0', 0, -0.1, 9.4)); pasang(balok(120, 0.1, 5.4, '#7f8799', 0, -0.16, 14.4)); pasang(balok(120, 0.1, 5, '#eadfd0', 0, -0.1, 19.6)); pasang(balok(120, 0.16, 0.24, '#ffffff', 0, -0.08, 11.7)); pasang(balok(24, 0.1, 17, '#e9dfcc', 0, -0.13, -1));
@@ -120,8 +121,9 @@ export function bangunKota(adegan) {
   const orang2 = Array.from({ length: 9 }, (_, i) => { const o = pejalan(), a = { o, x: -13 + i * 3.1 + Math.random(), z: i % 3 === 2 ? 17.7 + Math.random() : 8.7 + (i % 2) * 0.95 + Math.random() * 0.4, v: (i % 2 ? 1 : -1) * (1.3 + Math.random() * 1.1), diam: 0 }; o.arah = a.v > 0 ? Math.PI / 2 : -Math.PI / 2; o.akar.rotation.y = o.arah; adegan.add(o.akar); return a; });
   const kend = [['#ff8a5c', 'kei', 1], ['#ffd24a', 'taksi', -1], ['#49b8a0', 'truk', 1], ['#9fd0ff', 'kei', -1]].map(([w, j, s], i) => { const o = mobil(w, j); o.rotation.y = s > 0 ? 0 : Math.PI; adegan.add(o); return { o, x: -24 + i * 13, z: s > 0 ? 15.6 : 13.1, v: s * (4.2 + i * 0.5) }; });
   const kc = kucing(); adegan.add(kc); const meong = { x: 5.2, v: 0, t: 2 }; let waktu = 0;
+  adegan.userData.cermin?.sembunyi.push(...adegan.children.filter((o) => !sudah.has(o)));                  // pantulan lantai toko cukup isi tokonya
   return { gerak(dt) {
-    waktu += dt; for (const a of orang2) { if (a.diam > 0) { a.diam -= dt; if (a.diam <= 0) a.o.arah = a.v > 0 ? Math.PI / 2 : -Math.PI / 2; } else { a.x += a.v * dt; if (Math.random() < dt * 0.03 && Math.abs(a.x) < 7 && a.z < 12) { a.diam = 2 + Math.random() * 2; a.o.arah = Math.PI * (Math.random() < 0.5 ? 1 : 0); } if (Math.abs(a.x) > 15) a.x = -Math.sign(a.v) * 15; } a.o.akar.position.set(a.x, 0, a.z); a.o.gerak(dt, a.diam <= 0, null); }
+    waktu += dt; adegan.userData.langit?.maju(dt); for (const a of orang2) { if (a.diam > 0) { a.diam -= dt; if (a.diam <= 0) a.o.arah = a.v > 0 ? Math.PI / 2 : -Math.PI / 2; } else { a.x += a.v * dt; if (Math.random() < dt * 0.03 && Math.abs(a.x) < 7 && a.z < 12) { a.diam = 2 + Math.random() * 2; a.o.arah = Math.PI * (Math.random() < 0.5 ? 1 : 0); } if (Math.abs(a.x) > 15) a.x = -Math.sign(a.v) * 15; } a.o.akar.position.set(a.x, 0, a.z); a.o.gerak(dt, a.diam <= 0, null); }
     for (const m of kend) { m.x += m.v * dt; if (Math.abs(m.x) > 28) m.x = -Math.sign(m.v) * 28; m.o.position.set(m.x, -0.1 + Math.abs(Math.sin(waktu * 9 + m.z)) * 0.03, m.z); }
     meong.t -= dt; if (meong.t <= 0) { meong.v = meong.v ? 0 : (meong.x > 5 ? -1 : 1) * 0.8; meong.t = 1.5 + Math.random() * 2.5; } meong.x += meong.v * dt; kc.position.set(meong.x, meong.v ? Math.abs(Math.sin(waktu * 9)) * 0.05 : 0, 8.25); if (meong.v) kc.rotation.y = meong.v > 0 ? 0 : Math.PI;
   } };

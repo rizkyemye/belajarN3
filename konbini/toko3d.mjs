@@ -1,6 +1,7 @@
 // Dunia 3D tempat kerja: toko, rak, orang, dan kotak kiriman. Bentuk dasarnya di bentuk.mjs, barangnya di barang.mjs.
 import { T, M, G, buat, bola, balok, tabung, kapsul, kelompok, papan, gabung, kubus, dinding, putar, cetak, gumpal, pipa, kain, awning, acak, kisi } from './bentuk.mjs';
 import { pakai, bahanPbr, beriBahan } from './pbr.mjs';
+import { kubahLangit } from './langit.mjs';
 import { barangMentah, barang3d } from './barang.mjs';
 export { M, G, buat, bola, balok, tabung, kapsul, kelompok, papan, gabung, barang3d };
 
@@ -87,7 +88,7 @@ function gudang() {
 const RUSUK = kali(19, (i) => { const t = i / 18 * 2 - 1; return [+(Math.sqrt(1 - t * t * 0.74) * 0.3 * (i % 2 ? 0.955 : 1)).toFixed(3), +(t * 0.31).toFixed(3)]; });
 const lampion = (t) => { const g = kelompok(pakai(putar(RUSUK, '#ff5a45', 0, 0, 0, 20), 'kertas'), putar([[0, -0.05], [0.16, -0.04], [0.17, 0.02], [0.14, 0.05], [0, 0.05]], '#3a2a2a', 0, 0.33, 0, 14), putar([[0, -0.05], [0.14, -0.05], [0.17, -0.02], [0.16, 0.04], [0, 0.05]], '#3a2a2a', 0, -0.33, 0, 14), tabung(0.012, 0.012, 0.3, '#3a2a2a', 0, 0.5, 0, 5), putar([[0, 0], [0.03, 0.02], [0.018, 0.16], [0, 0.17]].map(([a, b]) => [a, b - 0.17]), '#ffc800', 0, -0.37, 0, 8)), p = papan(t, 0.3, 0.34, '#ff5a45', '#fff', 0.8); p.position.z = 0.312; g.add(p); return g; };
 export function bangunDunia() {
-  const adegan = new T.Scene(); adegan.background = new T.Color('#bfe8fb');
+  const adegan = new T.Scene(); adegan.background = new T.Color('#bfe8fb'); adegan.add(adegan.userData.langit = kubahLangit('cerah')); adegan.userData.cermin = { kuat: 0.85, sembunyi: [], latar: false };
   adegan.add(new T.HemisphereLight('#fff6e6', '#e8b98a', 2.1)); const m = new T.DirectionalLight('#fff0d8', 2.2); m.position.set(6, 16, 9); m.castShadow = true; m.shadow.mapSize.set(2048, 2048); Object.assign(m.shadow.camera, { left: -13, right: 13, top: 14, bottom: -15, near: 1, far: 45 }); m.shadow.bias = -0.0012; m.shadow.normalBias = 0.03; m.shadow.radius = 4; adegan.add(m, m.target); return adegan;
 }
 let daunPot = null; const DAUNPOT = () => (daunPot ||= kisi(4, 8, (u, v) => { const x = (u * 2 - 1) * 0.17 * Math.sin(Math.PI * Math.min(1, v * 0.92 + 0.06)) ** 0.7; return [x, Math.sin(v * 2.1) * 0.62 + Math.abs(x) * 0.35, v * 0.62, 0.68 + v * 0.34 + Math.abs(x) * 0.6]; }));
@@ -100,7 +101,7 @@ function hiasDinding(tempat, R) {
 /** Satu tempat kerja: { akar, diMeja, gerak(dt) }. `barang` = isi TEMPAT_KERJA[tempat].barang. */
 export function bangunTempat(tempat, barang) {
   const R = RUPA[tempat], akar = new T.Group(), c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); x.fillStyle = R.lantai[0]; x.fillRect(0, 0, 128, 128); x.fillStyle = R.lantai[1]; if (tempat === 'ramen') for (let i = 0; i < 4; i++) x.fillRect(i * 32, 0, 2, 128); else { x.fillRect(0, 0, 64, 64); x.fillRect(64, 64, 64, 64); x.fillStyle = 'rgba(120,90,60,.13)'; for (const k of [0, 64]) { x.fillRect(k, 0, 2, 128); x.fillRect(0, k, 128, 2); } x.fillStyle = 'rgba(255,255,255,.35)'; for (const k of [2, 66]) { x.fillRect(k, 0, 2, 128); x.fillRect(0, k, 128, 2); } } if (tempat === 'ramen') { const a = acak('kayu'); for (let i = 0; i < 26; i++) { x.fillStyle = `rgba(110,62,28,${0.08 + a() * 0.12})`; x.fillRect(Math.floor(a() * 4) * 32 + 4 + a() * 22, a() * 128, 1.5, 14 + a() * 40); } for (let i = 0; i < 4; i++) { x.fillStyle = 'rgba(90,48,22,.4)'; x.fillRect(i * 32, i * 37 % 128, 32, 2); } }
-  const u = new T.CanvasTexture(c); u.wrapS = u.wrapT = T.RepeatWrapping; u.repeat.set(5, 7); u.colorSpace = T.SRGBColorSpace; const lantai = new T.Mesh(beriBahan(new T.PlaneGeometry(10.6, 14.2), tempat === 'ramen' ? 'lantaiKayu' : 'ubin'), bahanPbr({ map: u })); lantai.rotation.x = -Math.PI / 2; lantai.receiveShadow = true; akar.add(lantai);
+  const u = new T.CanvasTexture(c); u.wrapS = u.wrapT = T.RepeatWrapping; if (tempat === 'ramen') u.repeat.set(5, 7); else { u.repeat.set(5, 14.2 / 2.12); u.offset.y = -7.1 / 2.12; u.offset.x = 0.5; } u.colorSpace = T.SRGBColorSpace; const lantai = new T.Mesh(beriBahan(new T.PlaneGeometry(10.6, 14.2), tempat === 'ramen' ? 'lantaiKayu' : 'ubin'), bahanPbr({ map: u })); lantai.rotation.x = -Math.PI / 2; lantai.receiveShadow = true; akar.add(lantai);
   let kereta = null;
   if (tempat === 'eki') {                                                                        // peron terbuka dengan kereta lewat
     akar.add(balok(10.9, 1, 0.2, R.dinding, 0, 0.5, -7.15), balok(10.95, 0.14, 0.3, R.garis, 0, 1.05, -7.15), balok(10.9, 0.3, 2.2, '#c9d3dc', 0, 5.1, -7.4), balok(10.9, 0.12, 2.3, R.garis, 0, 4.92, -7.4)); for (const a of [-5, 5]) akar.add(tabung(0.14, 0.14, 5, '#8b98a5', a, 2.5, -7.2, 12));

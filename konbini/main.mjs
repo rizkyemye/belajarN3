@@ -14,6 +14,7 @@ import { buatLari, susunRuas, TERIAK } from '../app/js/lari.mjs';
 import { buatPerjalanan, jamKerja, bonusTiba, TIBA, LAMPU } from '../app/js/perjalanan.mjs';
 import { bangunRumah, perabot3d } from './rumah3d.mjs';
 import { bangunJalan, bangunKereta } from './jalan3d.mjs';
+import { buatCermin } from './cermin.mjs';
 import { siapkanPbr } from './pbr.mjs';
 import { bangunKota, kucing as kucing3d } from './kota3d.mjs';
 import { maskot } from '../app/js/maskot.mjs';
@@ -52,7 +53,7 @@ const berkasUcap = (v, jp) => `${idGame(v, polos(jp).replace(/ /g, ''))}-1.mp3`,
 const kanaDari = (jp) => jp.replace(/([\u3400-\u9fff々]+)\[([^\]]+)\]/g, '$2');
 
 /* ---------- dunia ---------- */
-const mesin = new T.WebGLRenderer({ canvas: kanvas, antialias: true, powerPreference: 'high-performance' }); mesin.shadowMap.enabled = true; mesin.shadowMap.type = T.PCFSoftShadowMap; mesin.toneMapping = T.NoToneMapping; siapkanPbr(mesin);
+const mesin = new T.WebGLRenderer({ canvas: kanvas, antialias: true, powerPreference: 'high-performance' }); mesin.shadowMap.enabled = true; mesin.shadowMap.type = T.PCFSoftShadowMap; mesin.toneMapping = T.NoToneMapping; siapkanPbr(mesin); const cermin = buatCermin(mesin, { maks: location.hash === '#uji' ? 96 : 900 });
 const adegan = bangunDunia(), kamera = new T.PerspectiveCamera(26, 1, 1, 220), kota = bangunKota(adegan), FOTO = {}; let miring = 0.3, miringTuju = 0.3;
 { const f = new T.Scene(), k = new T.PerspectiveCamera(17.5, 1, 0.1, 20), l = new T.DirectionalLight('#fff', 2.3); l.position.set(2, 5, 4); f.add(l, new T.HemisphereLight('#fff', '#f3dcc0', 2.2)); k.position.set(0.75, 1.5, 2.5); k.lookAt(0, 0.29, 0); mesin.setPixelRatio(1); mesin.setSize(200, 200, false); mesin.setClearColor('#e4f5ff', 1); for (const id of new Set(Object.values(TEMPAT_KERJA).flatMap((t) => Object.keys(t.barang)))) { const o = barang3d(id); f.add(o); mesin.render(f, k); FOTO[id] = kanvas.toDataURL('image/jpeg', 0.92); f.remove(o); } }
 const kaki = (r) => { const [x, z] = TEMPAT[r]; return r === 'kasir' ? { x: -2.1, z: 2.3 } : { x, z: z + 1.35 }; }, TITIK_TAMU = { x: -1.35, z: 4.9 }, PINTU = { x: 2.5, z: 9.6 };
@@ -113,10 +114,10 @@ let figuran = [], binatang = null, layar = 'rumah', dunia = null, jalanKini = nu
 const v3 = new T.Vector3(), keLayar = (x, y, z) => { v3.set(x, y, z).project(kamera); return [(v3.x + 1) / 2 * innerWidth, (1 - v3.y) / 2 * innerHeight]; };
 const UJI = location.hash === '#uji'; if (UJI) mesin.shadowMap.enabled = false;                // tes otomatis tanpa kartu grafis
 let halus = 2, laju = { n: 0, t: 0, lambat: 0, dulu: 0, tetap: false };                      // ketajaman gambar; turun sendiri bila HP tidak kuat
-/** Tiap 60 bingkai: dua kali berturut-turut di bawah 38 fps = kurangi ketajaman. Bila tidak menolong (misalnya mode hemat daya 30 fps), kembalikan dan berhenti. */
+/** Tiap 60 bingkai: dua kali berturut-turut di bawah 38 fps = matikan pantulan, lalu kurangi ketajaman. Bila tidak menolong (misalnya mode hemat daya 30 fps), kembalikan dan berhenti. */
 function jagaLaju(ms) {
   if (UJI || laju.tetap || document.hidden || ms > 200) return; laju.n++; laju.t += ms; if (laju.n < 60) return; const r = laju.t / laju.n; laju.n = laju.t = 0;
-  if (laju.dulu) { if (r > laju.dulu * 0.92) { halus += 0.25; laju.tetap = true; ukur(); return; } laju.dulu = 0; } laju.lambat = r > 26 ? laju.lambat + 1 : 0; if (laju.lambat >= 2 && halus > 1.25) { laju.dulu = r; laju.lambat = 0; halus -= 0.25; ukur(); }
+  if (laju.dulu) { if (r > laju.dulu * 0.92) { if (laju.cermin) cermin.mati = false; else { halus += 0.25; ukur(); } laju.tetap = true; return; } laju.dulu = 0; laju.cermin = false; } laju.lambat = r > 26 ? laju.lambat + 1 : 0; if (laju.lambat >= 2 && !cermin.mati) { laju.dulu = r; laju.lambat = 0; laju.cermin = cermin.mati = true; } else if (laju.lambat >= 2 && halus > 1.25) { laju.dulu = r; laju.lambat = 0; halus -= 0.25; ukur(); }
 }
 function ukur() { mesin.setPixelRatio(UJI ? 0.4 : Math.min(halus, devicePixelRatio || 1)); mesin.setSize(innerWidth, innerHeight, false); kamera.aspect = innerWidth / innerHeight; kamera.updateProjectionMatrix(); }
 let muat = 1, turun = 0;                                                                        // semua papan nama harus terlihat di antara percakapan dan Ollie
@@ -135,7 +136,7 @@ function letakLabel() {
   for (const b of $('label').children) { const r = b.dataset.r, [x, z] = TEMPAT[r], [a, c] = r === 'kasir' ? keLayar(x - 1.05, 0.5, z + 0.6) : keLayar(x, 2.75, z + 0.45); b.style.left = Math.min(innerWidth - b.offsetWidth / 2 - 3, Math.max(b.offsetWidth / 2 + 3, a)) + 'px'; b.style.top = c + 'px'; }
   const p = !tumpukan && sabar && yangMinta(), c = $('cincin'); c.hidden = !p; if (!p) return; const [a, e] = keLayar(p.x + 0.75, 2.75, p.z), s = Math.max(0, sabar.sisa / sabar.penuh); c.style.left = Math.min(innerWidth - 24, a) + 'px'; c.style.top = Math.max($('ucapan').getBoundingClientRect().bottom + 24, e) + 'px'; c.style.background = `conic-gradient(${s > 0.55 ? '#58cc02' : s > 0.28 ? '#ffb000' : '#ff4b4b'} ${s * 360}deg,#e2d3bd 0)`; c.dataset.m = s > 0.55 ? 'a' : s > 0.28 ? 'b' : 'c'; if (s < 0.28 && p.tubuh.muka === 'biasa') p.tubuh.setMuka('kesal');
 }
-let bingkai = 0; const gambar = (a, k) => { if (!UJI || ++bingkai % 24 === 0) mesin.render(a, k); };     // mode tes (tanpa kartu grafis): gambar satu dari 24 bingkai saja
+let bingkai = 0; const gambar = (a, k) => { if (!UJI || ++bingkai % 24 === 0) cermin.gambar(a, k); };     // mode tes (tanpa kartu grafis): gambar satu dari 24 bingkai saja
 function putar(ms) {
   const dt = Math.min(0.05, (ms - akhir) / 1000 || 0), k = Math.min(1, dt * 5); jagaLaju(ms - akhir); akhir = ms; cam += (camTuju - cam) * k; dekat += (dekatTuju - dekat) * k; geser += (geserTuju - geser) * k; miring += (miringTuju - miring) * k;
   if (layar === 'jalan' && dunia) { if (jalanKini && !document.hidden) { jamJalan(dt); if (jalanKini?.lari?.jalan) jalanKini.lari.maju(dt); } dunia.gerak(dt, innerWidth, innerHeight); gambar(dunia.adegan, dunia.kamera); return requestAnimationFrame(putar); }
@@ -311,7 +312,7 @@ async function shift() {
   })();
   const hasil = await Promise.race([main, kalah]); if (hasil === 'batal' || s !== sedang) return; if (hasil === 'kalah') await tunggu(1500); tutup(s, daftar);
 }
-const lampuToko = (nyala) => { for (const o of adegan.children) { if (o.isHemisphereLight) o.intensity = nyala ? 2.1 : 0.42; if (o.isDirectionalLight) o.intensity = nyala ? 2.2 : 0.25; } adegan.background.set(nyala ? '#bfe8fb' : '#1d2340'); };
+const lampuToko = (nyala) => { for (const o of adegan.children) { if (o.isHemisphereLight) o.intensity = nyala ? 2.1 : 0.42; if (o.isDirectionalLight) o.intensity = nyala ? 2.2 : 0.25; } adegan.background.set(nyala ? '#bfe8fb' : '#1d2340'); adegan.userData.langit.setel(nyala ? 'cerah' : 'malam'); };
 function berhenti() { lampuToko(true); usirFiguran(); binatang = null; adegan.children.filter((o) => o.userData.kucing).forEach((o) => adegan.remove(o)); sedang = null; tugas = null; sabar = null; target = null; pemutar.henti(); bersihTumpukan(); noda?.forEach((n) => adegan.remove(n.m)); noda = null; $('noda').innerHTML = ''; Aku.antre = null; kanvas.onpointerdown = null; bAda = false; Object.assign(BOS.b, { x: 16, z: 30, rute: [], tiba: null }); $('atas').hidden = $('label').hidden = true; $('panel').innerHTML = ''; pesan(''); mundur(); }
 let pamer = '';
 function tutup(s, daftar) {
