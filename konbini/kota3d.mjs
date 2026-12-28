@@ -90,14 +90,18 @@ const kucing = () => { const g = kelompok(bola(0.22, '#f0a04b', 0, 0.22, 0, 1.35
 const BAJU = ['#ff7fb0', '#1cb0f6', '#ffcf3f', '#8f6fd8', '#ff8a5c', '#ffffff', '#4d5f8f', '#49b8a0', '#d9483b'], CELANA = ['#3d4a66', '#6b5a4a', '#ffffff', '#2f3440', '#7a5bb0'], RAMBUT = ['#3a2a22', '#22222c', '#6b3f2a', '#c0592f', '#8a6a3a', '#e8e4ec'];
 const pejalan = () => { const rambut = pilih(['ikal', 'kuncir', 'bob', 'cepol', 'pendek', 'pendek', 'kerudung']), rok = ['kuncir', 'bob', 'cepol', 'kerudung'].includes(rambut) && Math.random() < 0.6; return orang({ rambut, warnaRambut: rambut === 'kerudung' ? pilih(['#b79be8', '#8fd0c0', '#f2b6c6', '#6f8fd0']) : pilih(RAMBUT), baju: pilih(BAJU), celana: pilih(CELANA), rok, kulit: pilih(['#f3c196', '#f7d0ab', '#e0a67a', '#c98a5e']), kacamata: Math.random() < 0.2, topi: rambut === 'pendek' && Math.random() < 0.35 ? pilih(['#1cb0f6', '#ffc800', '#58cc02']) : null, tinggi: 0.78 + Math.random() * 0.3 }); };
 
+/** Gunung Fuji: lereng berusuk dengan salju yang tepinya bergerigi. Alas di y = 0. */
+const fuji = () => {
+  const lereng = (y0, y1, w, benih, tepi = 0) => { const a = acak(benih), f = Array.from({ length: 7 }, () => a() * 6.3), rusuk = (t) => Math.sin(t * 9 + f[0]) * 0.5 + Math.sin(t * 17 + f[1]) * 0.3 + Math.sin(t * 31 + f[2]) * 0.2, o = buat(kisi(72, 10, (u, v) => { const t = u * Math.PI * 2, y = y0 + (y1 - y0) * v + (1 - v) * tepi * (Math.abs(Math.sin(t * 13 + f[3])) + rusuk(t) * 0.6), k = 1 - y / 15.5, r = 1.1 + 16 * k ** 1.25 + rusuk(t) * 0.55 * k + (tepi ? 0.12 : 0); return [Math.cos(t) * r, y, Math.sin(t) * r, 0.9 + rusuk(t) * 0.09]; }, true), M(w)); o.userData.bahan = 'awan'; o.castShadow = o.receiveShadow = false; return o; };
+  const kawah = tabung(1.2, 1.2, 0.1, '#dfeaf4', 0, 15.02, 0, 20); kawah.castShadow = false; return kelompok(lereng(0, 15, '#8fb0d8', 'fuji'), lereng(12.1, 15.1, '#ffffff', 'fuji', -1.2), kawah);
+};
 export function bangunKota(adegan) {
   const k = new T.Group(), pasang = (o) => { k.add(o); return o; };
   /* tanah, trotoar, jalan raya */
   pasang(balok(120, 0.1, 90, '#d9e6b8', 0, -0.2, -20)); pasang(balok(120, 0.1, 4.6, '#eadfd0', 0, -0.1, 9.4)); pasang(balok(120, 0.1, 5.4, '#7f8799', 0, -0.16, 14.4)); pasang(balok(120, 0.1, 5, '#eadfd0', 0, -0.1, 19.6)); pasang(balok(120, 0.16, 0.24, '#ffffff', 0, -0.08, 11.7)); pasang(balok(24, 0.1, 17, '#e9dfcc', 0, -0.13, -1));
   for (let i = -20; i <= 20; i++) { pasang(balok(1.05, 0.03, 0.42, '#ffc800', i * 1.25, -0.04, 10.8)); if (i % 2 === 0) pasang(balok(1.3, 0.02, 0.14, '#ffffff', i * 1.5, -0.1, 14.4)); } for (let i = 0; i < 6; i++) pasang(balok(0.55, 0.02, 4.8, '#ffffff', 6.6 + i * 0.95, -0.1, 14.4));
   /* Fuji, menara, awan */
-  const lereng = (y0, y1, w, benih, tepi = 0) => { const a = acak(benih), f = Array.from({ length: 7 }, () => a() * 6.3), rusuk = (t) => Math.sin(t * 9 + f[0]) * 0.5 + Math.sin(t * 17 + f[1]) * 0.3 + Math.sin(t * 31 + f[2]) * 0.2, o = buat(kisi(72, 10, (u, v) => { const t = u * Math.PI * 2, y = y0 + (y1 - y0) * v + (1 - v) * tepi * (Math.abs(Math.sin(t * 13 + f[3])) + rusuk(t) * 0.6), k = 1 - y / 15.5, r = 1.1 + 16 * k ** 1.25 + rusuk(t) * 0.55 * k + (tepi ? 0.12 : 0); return [Math.cos(t) * r, y, Math.sin(t) * r, 0.9 + rusuk(t) * 0.09]; }, true), M(w), -1.5, -6.3, -62); o.userData.bahan = 'awan'; o.castShadow = o.receiveShadow = false; return o; };
-  pasang(lereng(0, 15, '#8fb0d8', 'fuji')); pasang(lereng(12.1, 15.1, '#ffffff', 'fuji', -1.2)); const kawah = tabung(1.2, 1.2, 0.1, '#dfeaf4', -1.5, 8.72, -62, 20); kawah.castShadow = false; pasang(kawah);
+  pasang(di(fuji(), -1.5, -6.3, -62));
   const mn = kelompok(); for (const x of [-1, 1]) for (const z of [-1, 1]) { const b = tabung(0.1, 0.22, 10, '#ff6a3d', x * 0.75, 5, z * 0.75, 6); b.rotation.set(-z * 0.13, 0, x * 0.13); mn.add(b); } mn.add(balok(2, 0.5, 2, '#ffffff', 0, 4.4, 0), balok(1.2, 0.5, 1.2, '#ffffff', 0, 7.6, 0), tabung(0.05, 0.12, 4.4, '#ff6a3d', 0, 11.6, 0, 8)); di(mn, 8.2, 0, -30); mn.scale.setScalar(1.25); pasang(mn);
   for (const [x, y, z, u] of [[-20, 15, -48, 1.6], [3, 17.5, -50, 1.3], [16, 14.5, -46, 1.7], [-6, 21, -52, 1.2]]) { const a = kelompok(...[[1.6, 0, 0, 1.5, 0.75], [1.2, 1.9, -0.15, 1.4, 0.7], [1.1, -1.8, -0.2, 1.4, 0.65], [0.9, 0.9, 0.6, 1.2, 0.8]].map(([r, ax, ay, sx, sy], i) => gumpal(r, 'awan' + i, '#ffffff', ax, ay, 0, { goyang: 0.1, rapat: 3, ruas: 14, gelap: 1.02, s: [sx, sy, 0.8] }))); a.traverse((o) => { o.castShadow = o.receiveShadow = false; }); a.scale.setScalar(u); pasang(di(a, x, y, z)); }
   /* deretan gedung: belakang, kiri, kanan, seberang */
@@ -122,4 +126,4 @@ export function bangunKota(adegan) {
     meong.t -= dt; if (meong.t <= 0) { meong.v = meong.v ? 0 : (meong.x > 5 ? -1 : 1) * 0.8; meong.t = 1.5 + Math.random() * 2.5; } meong.x += meong.v * dt; kc.position.set(meong.x, meong.v ? Math.abs(Math.sin(waktu * 9)) * 0.05 : 0, 8.25); if (meong.v) kc.rotation.y = meong.v > 0 ? 0 : Math.PI;
   } };
 }
-export { gedung, sakura, tiang, mesinMinum, kotakPos, torii, bendera, sepeda, mobil, kucing, pejalan };
+export { gedung, sakura, tiang, mesinMinum, kotakPos, torii, bendera, sepeda, mobil, kucing, pejalan, fuji };

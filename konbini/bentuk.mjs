@@ -40,7 +40,7 @@ export { T, M, G, buat, bola, balok, tabung, kapsul, kelompok };
 /* ---------- bentuk prosedural ---------- */
 /** Bilangan acak yang selalu sama untuk benih yang sama, supaya gedung tidak berubah tiap kali dibuka. */
 export const acak = (benih) => { let a = 0; for (const h of String(benih)) a = Math.imul(a ^ h.charCodeAt(0), 2654435761) + 0x9e37 | 0; return () => { a = a + 0x6d2b79f5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
-const simpan = (k, f) => { if (!geo.has(k)) geo.set(k, f()); return geo.get(k); };
+export const simpan = (k, f) => { if (!geo.has(k)) geo.set(k, f()); return geo.get(k); };
 /** Geometri dari kisi nu x nv: titik(u, v) -> [x, y, z, terang?]. `balik` membalik arah permukaan. */
 export function kisi(nu, nv, titik, balik = false) {
   const p = [], w = [], x = []; for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const [a, b, c, t = 1] = titik(i / nu, j / nv); p.push(a, b, c); w.push(t, t, t); }
@@ -67,6 +67,8 @@ export const gumpal = (r, benih, warna, x = 0, y = 0, z = 0, { goyang = 0.12, ra
   const a = acak(benih), f = Array.from({ length: 5 }, () => [a() * 2 - 1, a() * 2 - 1, a() * 2 - 1, a() * 6.3]), g = new T.SphereGeometry(r, ruas, Math.round(ruas * 0.7)), P = g.attributes.position, w = new Float32Array(P.count * 3);
   for (let i = 0; i < P.count; i++) { const X = P.getX(i) / r, Y = P.getY(i) / r, Z = P.getZ(i) / r, n = f.reduce((t, k) => t + Math.sin((X * k[0] + Y * k[1] + Z * k[2]) * rapat * 1.8 + k[3]), 0) / 5, q = 1 + n * goyang * 2; P.setXYZ(i, X * r * q, Y * r * q, Z * r * q); w.fill(gelap + (1.02 - gelap) * (Y * 0.5 + 0.5) + n * 0.08, i * 3, i * 3 + 3); }
   g.setAttribute('color', new T.BufferAttribute(w, 3)); g.computeVertexNormals(); return g; }), M(warna), x, y, z, ...s), /^(sakura|semak|pot|selada|brokoli)/.test(benih) ? 'daun' : /^awan/.test(benih) ? 'awan' : 'organik', true);
+/** Benda empuk (kasur, bantal, jok): kotak yang mengembung dengan sudut bulat dan kerutan halus, berpusat di (x, y, z). `kotak` kecil = makin bersudut. */
+export const empuk = (w, h, d, warna, x = 0, y = 0, z = 0, { kotak = 0.34, kerut = 0.02, benih = 'e' } = {}) => pakai(buat(simpan(`ep${w},${h},${d},${kotak},${kerut},${benih}`, () => { const a = acak(benih), f = Array.from({ length: 4 }, () => [a() * 5 - 2.5, a() * 5 - 2.5, a() * 6.3]), p = (v, e) => Math.sign(v) * Math.abs(v) ** e; return kisi(32, 14, (u, v) => { const t = u * Math.PI * 2, q = (v - 0.5) * Math.PI, c = p(Math.cos(q), kotak), X = c * p(Math.cos(t), kotak), Y = p(Math.sin(q), kotak * 1.5), Z = c * p(Math.sin(t), kotak), n = f.reduce((s, k) => s + Math.sin(X * w * k[0] + Z * d * k[1] + k[2]), 0) / 4; return [X * w / 2, Y * h / 2 + (Y > 0 ? n * kerut : 0), Z * d / 2, 0.86 + Y * 0.12 + n * 0.04]; }, true); }), M(warna), x, y, z), 'kain', true);
 /** Pipa lentur melewati titik-titik. */
 export const pipa = (titik, r, warna, ruas = 12, sisi = 6) => buat(simpan(`pp${titik.join('|')},${r},${ruas},${sisi}`, () => new T.TubeGeometry(new T.CatmullRomCurve3(titik.map((p) => new T.Vector3(...p))), ruas, r, sisi)), M(warna));
 /** Kain bergelombang, menggantung dari y = 0 ke bawah; dilihat dari dua sisi. */
